@@ -3,7 +3,7 @@
     {
       "time": "01:00",
       "country": "JP",
-      "event": "Índice de Liderança (MoM) (Fev)",
+      "event": "Índice Liderante (MoM) (Fev)",
       "impact": "High",
       "atual": "1.3%",
       "proj": "0.3%",
@@ -21,25 +21,25 @@
       "date": "27/04"
     },
     {
-      "time": "09:00",
-      "country": "FR",
-      "event": "Leilão de BTF Francês de 12 Meses",
+      "time": "10:30",
+      "country": "US",
+      "event": "Índice de Negócios da Fed de Dallas (Abr)",
       "impact": "High",
-      "atual": "2.551%",
+      "atual": "-2.3",
       "proj": "-",
-      "prev": "2.476%",
+      "prev": "-0.2",
       "date": "27/04"
     },
     {
-      "time": "12:59",
+      "time": "11:30",
       "country": "US",
-      "event": "Leilão de Títulos de 6 Meses",
+      "event": "Leilão de Títulos de 2 Anos",
       "impact": "High",
-      "atual": "3.590%",
+      "atual": "3.812%",
       "proj": "-",
-      "prev": "3.590%",
+      "prev": "3.936%",
       "date": "27/04"
     }
   ],
-  "last_update": "27/04/2026 21:58:30"
+  "last_update": "27/04/2026 23:58:05"
 }
