@@ -1,6 +1,10 @@
 import requests
 import json
 import os
+from dotenv import load_dotenv
+
+# Carrega variáveis do .env
+load_dotenv()
 
 def update_hg_data():
     # Chave encontrada no ticker.js (Plano do Usuário)

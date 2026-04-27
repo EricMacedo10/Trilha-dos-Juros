@@ -35,11 +35,13 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install requests
+          pip install requests python-dotenv
 
       - name: Run Market Update Script
+        env:
+          HG_API_KEY: ${{ secrets.HG_API_KEY }}
         run: python 4_Automacao_IA/update_market_data.py
-        # Nota: O script usa a chave cce1a3d7 que já está embutida nele.
+        # Nota: Agora o script usa a chave via variável de ambiente.
 
       - name: Commit and Push Changes
         run: |
