@@ -156,7 +156,12 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
 *   **Contexto:** Suspeitas de que automações de dados estivessem corrompendo a estrutura do front-end.
 *   **Decisão Exclusiva:** Auditoria completa dos arquivos `.yml`. Ficou estabelecido que as Actions possuem permissão apenas para adicionar arquivos JSON de dados (`git add 3_Front_End/*.json`). Qualquer modificação no `index.html` deve ser manual ou via commit explícito do desenvolvedor, mantendo a integridade da árvore de dependências de scripts.
 
+### ADR-025: Padronização de Segredos e Injeção de Dotenv
+*   **Data:** 27/Abril/2026
+*   **Contexto:** O script de sincronização de mercado (`update_market_data.py`) falhava cronicamente ao rodar via GitHub Actions e localmente por não carregar as variáveis de ambiente do arquivo `.env` e por inconsistência nos nomes das variáveis (`HG_KEY` vs `HG_API_KEY`).
+*   **Decisão Exclusiva:** Padronização global do nome da variável para **`HG_API_KEY`**. Inclusão obrigatória da biblioteca `python-dotenv` e da chamada `load_dotenv()` no cabeçalho de todos os scripts Python de automação. Além disso, os arquivos `.yml` de workflow devem obrigatoriamente injetar segredos via bloco `env:` para que o ambiente de nuvem reconheça as chaves de API, eliminando o erro de "Dados Cegos" (valid_key: false).
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 23/04/2026 — Milestone: Estabilização de Cache PWA e Integridade de Deploy.*
+*Documentação Auditada em 27/04/2026 — Milestone: Estabilização de Segredos e Padronização de Injeção de Dados.*
