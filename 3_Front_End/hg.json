@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 417646.818,
-                "sell": 417646.818,
-                "variation": 1.926
+                "buy": 410897.765,
+                "sell": 410897.765,
+                "variation": 0.278
             }
         },
         "stocks": {
