@@ -112,11 +112,17 @@ def load_market_snapshot():
             currencies = res.get("currencies", {})
             usd = currencies.get("USD", {})
             
+            taxes = res.get("taxes", [{}])[0]
+            selic = taxes.get("selic", "N/A")
+            cdi = taxes.get("cdi", "N/A")
+            
             snapshot = f"""
             DADOS REAIS DE MERCADO AGORA (FONTE: HG BRASIL):
             - Ibovespa: {ibov.get('points', 'N/A')} pts ({ibov.get('variation', '0')}% variação)
             - Dólar: R$ {usd.get('buy', 'N/A')} ({usd.get('variation', '0')}% variação)
             - Nasdaq: {nasdaq.get('points', 'N/A')} pts ({nasdaq.get('variation', '0')}% variação)
+            - Taxa SELIC: {selic}%
+            - Taxa CDI: {cdi}%
             """
             return snapshot
     except Exception as e:
@@ -247,15 +253,15 @@ def main():
         "last_update": datetime.now().isoformat()
     }
 
-    # Turnos baseados em UTC
-    if current_utc_hour < 13: # Morning Call
+    # Turnos baseados em UTC (Ajustados para tolerância de atraso do GitHub Actions)
+    if current_utc_hour < 14: # Morning Call (Até 11:00 BRT / 14:00 UTC)
         print("-> Turno Detectado: MATUTINO")
         call = generate_editorial(news_context, mode="morning")
         if call:
             call["date"] = datetime.now().strftime("%d/%m/%Y • 08:30h")
             feed_data["morning"] = call
             
-    elif 13 <= current_utc_hour < 17: # Coffee Break
+    elif 14 <= current_utc_hour < 18: # Coffee Break (Até 15:00 BRT / 18:00 UTC)
         print("-> Turno Detectado: INTERMEDIÁRIO")
         call = generate_editorial(news_context, mode="coffee")
         if call:

@@ -57,7 +57,11 @@ graph TD
 - **AI Engine:** Python 3.11 + DeepSeek API (OpenAI SDK).
 - **Backend Edge:** Node.js em Vercel Serverless Functions.
 - **Visualização:** Chart.js para gráficos de juros compostos.
-- **Segurança:** Proteção contra XSS, DDoS e arquitetura **Clean-Secret** (GitHub Secrets).
+- **Segurança (Defense-in-Depth):** 
+    1. **Local:** Gitleaks v8.30 (Cão de Guarda) via pre-commit hook.
+    2. **Remota:** GitHub Push Protection (Bloqueio server-side).
+    3. **Monitoramento:** Secret Scanning + Dependabot 24/7.
+    4. **Conformidade:** Arquitetura **Clean-Secret** (GitHub Secrets) e blindagem contra XSS/DDoS via Vercel Edge.
 
 ---
 

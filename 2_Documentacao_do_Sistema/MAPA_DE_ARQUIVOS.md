@@ -51,6 +51,18 @@ Orquestração de nuvem e robôs de manutenção.
 *   **Proteção de Segredos**: Uso de *GitHub Secrets* para chaves de IA (DeepSeek/Firecrawl) e Tokens de Gist.
 *   **Sanitização de Código**: Bloqueio de qualquer dado sensível em arquivos `.md` ou `.json` públicos (ADR-014).
 
+## 6. Defesa em Profundidade contra Vazamento de Credenciais (ADR-014)
+**Implantado em 28/04/2026** — Arquitetura de 3 camadas em série:
+
+| Camada | Ferramenta | Quando Atua | Função |
+|---|---|---|---|
+| **1. Local** | Gitleaks v8.30 (`.git/hooks/pre-commit`) | A cada `git commit` | Bloqueia commit se detectar padrões de API keys |
+| **2. Remota** | GitHub Push Protection | A cada `git push` | Segunda barreira server-side caso o hook local seja bypassado |
+| **3. Monitoramento** | GitHub Secret Scanning + Dependabot | 24/7 contínuo | Vigilância sobre repositório, histórico e dependências |
+
+*   **Configuração Gitleaks:** `.gitleaks.toml` (versionado na raiz). 11 regras customizadas cobrindo: DeepSeek (`sk-`), Firecrawl (`fc-`), Gemini (`AIza`), GitHub PAT (`ghp_`), HG Brasil, Commodity API (UUID), senhas genéricas, FTP, Bearer tokens, Instagram e conteúdo de `.env`.
+*   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
+
 ---
-**Ultima Auditoria:** 23 de Abril de 2026.
-*Status: Sistema Blindado, Cache v2 Ativo e 100% Sincronizado.*
+**Última Auditoria:** 28 de Abril de 2026.
+*Status: Sistema Blindado, Defesa em Profundidade Ativa, Cache v2 e 100% Sincronizado.*

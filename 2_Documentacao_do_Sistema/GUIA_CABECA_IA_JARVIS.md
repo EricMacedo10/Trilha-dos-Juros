@@ -31,7 +31,7 @@ A Cabeça monitora o portal oficial (`trilhadosjuros.com.br`) a cada 5 minutos.
 - **Dados:** A Cabeça lê os arquivos `hg.json`, `editorial_feed.json` e `radar_data.json` localmente para ter contexto real do que está no site.
 
 ## 5. Manutenção e Segurança
-- **API Keys:** Armazenadas de forma segura no servidor Python. Nunca exponha as chaves no código HTML.
+- **API Keys:** Armazenadas no servidor Python via `.env`. A integridade é garantida pelo **Gitleaks (Cão de Guarda)** que bloqueia qualquer vazamento acidental em commits.
 - **Estética:** Baseada em Three.js (Point-cloud organic brain) e Holographic HUD.
 
 ---
