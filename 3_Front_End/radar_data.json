@@ -11,35 +11,35 @@
       "date": "28/04"
     },
     {
-      "time": "08:00",
-      "country": "BR",
-      "event": "CPI (Índice de Preços ao Consumidor) (MoM) (Abr)",
-      "impact": "High",
-      "atual": "0.89%",
-      "proj": "1.00%",
-      "prev": "0.44%",
-      "date": "28/04"
-    },
-    {
-      "time": "08:15",
-      "country": "US",
-      "event": "Mudança no Emprego ADP Semanal",
-      "impact": "High",
-      "atual": "39.30K",
-      "proj": "-",
-      "prev": "40.25K",
-      "date": "28/04"
-    },
-    {
       "time": "10:00",
       "country": "US",
-      "event": "Confiança do Consumidor CB (Abr)",
+      "event": "Confiança do Consumidor (Abr)",
       "impact": "High",
       "atual": "92.8",
       "proj": "89.0",
       "prev": "92.2",
       "date": "28/04"
+    },
+    {
+      "time": "10:00",
+      "country": "US",
+      "event": "Índice de Serviços de Richmond (Abr)",
+      "impact": "High",
+      "atual": "9",
+      "proj": "-",
+      "prev": "9",
+      "date": "28/04"
+    },
+    {
+      "time": "10:30",
+      "country": "US",
+      "event": "Expectativa do Setor de Serviços do Texas (Abr)",
+      "impact": "High",
+      "atual": "-9.9",
+      "proj": "-",
+      "prev": "-13.3",
+      "date": "28/04"
     }
   ],
-  "last_update": "28/04/2026 20:21:24"
+  "last_update": "28/04/2026 22:04:09"
 }
