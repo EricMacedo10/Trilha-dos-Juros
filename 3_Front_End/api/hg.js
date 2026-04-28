@@ -1,5 +1,5 @@
 module.exports = async (req, res) => {
-    const HG_KEY = process.env.HG_KEY || 'cce1a3d7';
+    const HG_KEY = process.env.HG_KEY;
     const { symbol } = req.query; // Pega o símbolo se houver busca
 
     try {
