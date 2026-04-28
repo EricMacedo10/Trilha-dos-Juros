@@ -1,45 +1,45 @@
 {
   "events": [
     {
+      "time": "01:00",
+      "country": "JP",
+      "event": "CPI Principal do BoJ (YoY)",
+      "impact": "High",
+      "atual": "2.5%",
+      "proj": "-",
+      "prev": "2.2%",
+      "date": "28/04"
+    },
+    {
+      "time": "03:00",
+      "country": "ES",
+      "event": "Taxa de Desemprego Espanhola (Q1)",
+      "impact": "High",
+      "atual": "10.83%",
+      "proj": "9.80%",
+      "prev": "9.93%",
+      "date": "28/04"
+    },
+    {
+      "time": "03:00",
+      "country": "ES",
+      "event": "Vendas no Varejo Espanhol (YoY) (Mar)",
+      "impact": "High",
+      "atual": "4.1%",
+      "proj": "-",
+      "prev": "2.3%",
+      "date": "28/04"
+    },
+    {
       "time": "08:00",
       "country": "BR",
-      "event": "CPI (Índice de Preços ao Consumidor) (YoY) (Abr)",
+      "event": "CPI de Meia-Mês (YoY) (Abr)",
       "impact": "High",
       "atual": "4.37%",
       "proj": "4.48%",
       "prev": "3.90%",
       "date": "28/04"
-    },
-    {
-      "time": "10:00",
-      "country": "US",
-      "event": "Confiança do Consumidor (Abr)",
-      "impact": "High",
-      "atual": "92.8",
-      "proj": "89.0",
-      "prev": "92.2",
-      "date": "28/04"
-    },
-    {
-      "time": "10:00",
-      "country": "US",
-      "event": "Índice de Serviços de Richmond (Abr)",
-      "impact": "High",
-      "atual": "9",
-      "proj": "-",
-      "prev": "9",
-      "date": "28/04"
-    },
-    {
-      "time": "10:30",
-      "country": "US",
-      "event": "Expectativa do Setor de Serviços do Texas (Abr)",
-      "impact": "High",
-      "atual": "-9.9",
-      "proj": "-",
-      "prev": "-13.3",
-      "date": "28/04"
     }
   ],
-  "last_update": "28/04/2026 22:04:09"
+  "last_update": "28/04/2026 23:58:50"
 }
