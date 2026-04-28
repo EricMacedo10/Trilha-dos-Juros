@@ -5,9 +5,15 @@ on:
     - cron: '30 * * * *' # Executa no minuto 30 de cada hora
   workflow_dispatch: # Permite execução manual
 
+# Evita runs sobrepostos que sobrecarregam a fila de runners
+concurrency:
+  group: commodities-update
+  cancel-in-progress: true
+
 jobs:
   update-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 10  # Safety net: evita jobs travados eternamente
     permissions:
       contents: read  # SEGURANÇA: apenas leitura. O scraper usa GIST_TOKEN separado, nunca escreve no repo.
 
@@ -19,7 +25,7 @@ jobs:
           sparse-checkout-cone-mode: true
 
       - name: Configurar Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
