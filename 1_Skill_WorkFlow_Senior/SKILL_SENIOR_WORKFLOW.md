@@ -161,7 +161,15 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
 *   **Contexto:** O script de sincronização de mercado (`update_market_data.py`) falhava cronicamente ao rodar via GitHub Actions e localmente por não carregar as variáveis de ambiente do arquivo `.env` e por inconsistência nos nomes das variáveis (`HG_KEY` vs `HG_API_KEY`).
 *   **Decisão Exclusiva:** Padronização global do nome da variável para **`HG_API_KEY`**. Inclusão obrigatória da biblioteca `python-dotenv` e da chamada `load_dotenv()` no cabeçalho de todos os scripts Python de automação. Além disso, os arquivos `.yml` de workflow devem obrigatoriamente injetar segredos via bloco `env:` para que o ambiente de nuvem reconheça as chaves de API, eliminando o erro de "Dados Cegos" (valid_key: false).
 
+### ADR-026: Blindagem de IA contra Hallucinação Macro e Atrasos de Cloud
+*   **Data:** 28/Abril/2026
+*   **Contexto:** Ocorreram alucinações onde a IA afirmava uma Selic de 15,25% (valor real 14,75%) por falta de contexto oficial. Além disso, o Morning Call sumia quando o GitHub Actions atrasava mais de 1h30m, fazendo o script pular o turno matutino.
+*   **Decisão Exclusiva:** 
+    1. **Injeção de Verdade Absoluta**: O `editorial_engine.py` agora extrai obrigatoriamente a taxa Selic/CDI do `hg.json` e as injeta no prompt como dados imutáveis. 
+    2. **Janela de Tolerância Chronos**: Aumentada a janela de detecção do turno Morning Call para até 14:00 UTC (11:00 BRT). 
+    3. **Cache Busting v31**: Bumping forçado para `v=31` e `trilha-juros-v3` para garantir que correções críticas de dados cheguem instantaneamente ao usuário final sem retenção de cache viciado.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 27/04/2026 — Milestone: Estabilização de Segredos e Padronização de Injeção de Dados.*
+*Documentação Auditada em 28/04/2026 — Milestone: Blindagem Macroeditorial e Resiliência Chronos.*

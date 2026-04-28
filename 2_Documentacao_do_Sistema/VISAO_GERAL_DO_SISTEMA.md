@@ -51,5 +51,6 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 3.  **TransparÃªncia AdSense:** InjeÃ§Ã£o de disclaimers oficiais e conformidade de dados governamentais. **[CONCLUÃ�DO]**
 4.  **ResiliÃªncia PWA:** Cache-busting (`v=30`) e Service Worker otimizado para mÃ­dia externa. **[CONCLUÃ�DO]**
 5.  **Painel de Mercado & Radar FIIs:** IntegraÃ§Ã£o HG Brasil com cache inteligente de 10 minutos. **[CONCLUÃ�DO]**
-6. **Estabilização de Chaves & Sincronia de Automação:** Padronização de HG_API_KEY e correção de injeção de segredos via Dotenv. **[CONCLUÍDO - 27/04/2026]**
-7. **Defesa em Profundidade (Cyber-Defense Stack):** Gitleaks pre-commit hook + GitHub Push Protection + Secret Scanning + Dependabot ativo. **[CONCLUÍDO - 28/04/2026]**
+6. **EstabilizaÃ§Ã£o de Chaves & Sincronia de AutomaÃ§Ã£o:** PadronizaÃ§Ã£o de HG_API_KEY e correÃ§Ã£o de injeÃ§Ã£o de segredos via Dotenv. **[CONCLUÃDO - 27/04/2026]**
+7. **Defesa em Profundidade (Cyber-Defense Stack):** Gitleaks pre-commit hook + GitHub Push Protection + Secret Scanning + Dependabot ativo. **[CONCLUÃDO - 28/04/2026]**
+8. **Blindagem Macroeditorial (IA Hardening):** InjeÃ§Ã£o de "Verdade Absoluta" (Selic/CDI) no motor editorial, resiliÃªncia a atrasos de cron e cache-busting v31 para correÃ§Ã£o instantÃ¢nea de dados macro. **[CONCLUÃDO - 28/04/2026]**
