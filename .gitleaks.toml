@@ -1,0 +1,123 @@
+# ============================================================================
+# GITLEAKS CONFIGURATION — Trilha dos Juros
+# "Cão de Guarda Local" — ADR-014 Enforcement
+# ============================================================================
+# Este arquivo configura o Gitleaks para detectar padrões de credenciais
+# específicos do projeto (DeepSeek, HG Brasil, Firecrawl, Gemini, GitHub PAT,
+# Commodity API, FTP, etc.) além das regras padrão embutidas no Gitleaks.
+#
+# O Gitleaks roda automaticamente via Git pre-commit hook.
+# Se ele encontrar uma credencial, o commit é CANCELADO na hora.
+# ============================================================================
+
+title = "Trilha dos Juros — Gitleaks Security Policy"
+
+# --------------------------------------------------------------------------
+# REGRAS CUSTOMIZADAS (Padrões específicos do projeto)
+# --------------------------------------------------------------------------
+
+[[rules]]
+  id = "deepseek-api-key"
+  description = "DeepSeek API Key (sk-...)"
+  regex = '''sk-[a-zA-Z0-9]{20,}'''
+  tags = ["key", "deepseek"]
+
+[[rules]]
+  id = "firecrawl-api-key"
+  description = "Firecrawl API Key (fc-...)"
+  regex = '''fc-[a-zA-Z0-9]{20,}'''
+  tags = ["key", "firecrawl"]
+
+[[rules]]
+  id = "google-gemini-api-key"
+  description = "Google Gemini/GCP API Key (AIza...)"
+  regex = '''AIza[0-9A-Za-z_\-]{35}'''
+  tags = ["key", "google", "gemini"]
+
+[[rules]]
+  id = "github-pat"
+  description = "GitHub Personal Access Token (ghp_/gho_/github_pat_)"
+  regex = '''(ghp_[0-9a-zA-Z]{36}|gho_[0-9a-zA-Z]{36}|github_pat_[0-9a-zA-Z_]{82})'''
+  tags = ["key", "github"]
+
+[[rules]]
+  id = "hg-brasil-api-key"
+  description = "HG Brasil API Key (8 hex chars hardcoded)"
+  regex = '''(?i)(hg_key|HG_KEY|hg_api_key|HG_API_KEY)\s*[=:]\s*['"][a-f0-9]{6,10}['"]'''
+  tags = ["key", "hg-brasil"]
+
+[[rules]]
+  id = "commodity-api-uuid"
+  description = "Commodity Price API Key (UUID format)"
+  regex = '''['\"][0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}['\"]'''
+  tags = ["key", "commodity"]
+
+[[rules]]
+  id = "generic-password-assignment"
+  description = "Hardcoded password assignment (senha/password = '...')"
+  regex = '''(?i)(senha|password|passwd|secret)\s*[=:]\s*['"][^'"]{4,}['"]'''
+  tags = ["password"]
+
+[[rules]]
+  id = "ftp-credentials"
+  description = "FTP/SFTP credentials in code"
+  regex = '''(?i)(ftp_pass|ftp_password|ftp_user|sftp_pass)\s*[=:]\s*['"][^'"]+['"]'''
+  tags = ["credential", "ftp"]
+
+[[rules]]
+  id = "bearer-token-inline"
+  description = "Bearer token hardcoded in string"
+  regex = '''['"]Bearer\s+[a-zA-Z0-9_\-\.]{20,}['"]'''
+  tags = ["token"]
+
+[[rules]]
+  id = "instagram-access-token"
+  description = "Instagram/Meta Graph API Access Token"
+  regex = '''(?i)(instagram|ig|meta|graph).*token\s*[=:]\s*['"][a-zA-Z0-9]{20,}['"]'''
+  tags = ["token", "instagram"]
+
+[[rules]]
+  id = "env-file-content"
+  description = "Conteúdo de arquivo .env commitado acidentalmente"
+  regex = '''(?i)^(DEEPSEEK_API_KEY|FIRECRAWL_API_KEY|GEMINI_API_KEY|HG_API_KEY|GIST_TOKEN|COMMODITY_API_KEY|FTP_PASS|INSTAGRAM_TOKEN)\s*=\s*[^\s]+'''
+  tags = ["env", "credential"]
+
+# --------------------------------------------------------------------------
+# ALLOWLIST GLOBAL (Falsos positivos conhecidos)
+# --------------------------------------------------------------------------
+
+[allowlist]
+  description = "Allowlist global — Itens seguros que não devem acionar alarme"
+  paths = [
+    # Arquivos binários e assets visuais
+    '''\.mp4$''',
+    '''\.gif$''',
+    '''\.png$''',
+    '''\.jpg$''',
+    '''\.jpeg$''',
+    '''\.webp$''',
+    '''\.woff2?$''',
+    # Lockfiles e dependências
+    '''package-lock\.json$''',
+    '''yarn\.lock$''',
+    # O próprio arquivo de configuração do Gitleaks
+    '''\.gitleaks\.toml$''',
+    # Diretório de documentação do sistema (pode ter exemplos genéricos)
+    '''node_modules/''',
+  ]
+  regexTarget = "match"
+  regexes = [
+    # Permitir placeholders genéricos usados no código
+    '''SUA_CHAVE_AQUI''',
+    '''YOUR_KEY_HERE''',
+    '''PLACEHOLDER''',
+    # CSS mask-image usa "sk-" substring em nomes de propriedade
+    '''mask-image''',
+    # process.env references (são seguros, não são chaves)
+    '''process\.env\.\w+''',
+    '''os\.getenv\(''',
+    # GitHub Secrets interpolation (são mascarados)
+    '''\$\{\{\s*secrets\.\w+\s*\}\}''',
+    # Resource ID público do Tesouro Transparente (CKAN dataset, não é credencial)
+    '''796d2059-14e9-44e3-80c9-2d9e30b405c1''',
+  ]
