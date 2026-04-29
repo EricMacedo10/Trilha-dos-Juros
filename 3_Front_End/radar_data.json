@@ -3,7 +3,7 @@
     {
       "time": "03:00",
       "country": "ES",
-      "event": "Índice de Preços ao Consumidor da Espanha (YoY) (Abr)",
+      "event": "Inflação ao Consumidor da Espanha (Anual) (Abr)",
       "impact": "High",
       "atual": "3.2%",
       "proj": "3.5%",
@@ -13,7 +13,7 @@
     {
       "time": "03:00",
       "country": "ES",
-      "event": "Índice Harmonizado de Preços ao Consumidor da Espanha (YoY) (Abr)",
+      "event": "HICP da Espanha (Anual) (Abr)",
       "impact": "High",
       "atual": "3.5%",
       "proj": "3.5%",
@@ -21,25 +21,25 @@
       "date": "29/04"
     },
     {
-      "time": "05:30",
-      "country": "DE",
-      "event": "Leilão de Títulos de 10 Anos da Alemanha",
+      "time": "07:00",
+      "country": "US",
+      "event": "Taxa de Hipoteca de 30 Anos MBA",
       "impact": "High",
-      "atual": "3.080%",
-      "proj": "-",
-      "prev": "2.920%",
+      "atual": "6.37%",
+      "proj": "---",
+      "prev": "6.35%",
       "date": "29/04"
     },
     {
-      "time": "07:00",
+      "time": "14:00",
       "country": "US",
-      "event": "Taxa de Juros da MBA",
+      "event": "Decisão de Taxa de Juros do Fed",
       "impact": "High",
-      "atual": "6.37%",
-      "proj": "-",
-      "prev": "6.35%",
+      "atual": "3.75%",
+      "proj": "3.75%",
+      "prev": "3.75%",
       "date": "29/04"
     }
   ],
-  "last_update": "29/04/2026 22:04:23"
+  "last_update": "29/04/2026 23:59:49"
 }
