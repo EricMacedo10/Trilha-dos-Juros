@@ -3,7 +3,7 @@
     {
       "time": "03:00",
       "country": "ES",
-      "event": "Índice de Preços ao Consumidor (IPC) (Anual) (Abr)",
+      "event": "Índice de Preços ao Consumidor (YoY) (Abr)",
       "impact": "High",
       "atual": "3.2%",
       "proj": "3.5%",
@@ -13,7 +13,7 @@
     {
       "time": "03:00",
       "country": "ES",
-      "event": "HICP (Anual) (Abr)",
+      "event": "Índice Harmonizado de Preços ao Consumidor (YoY) (Abr)",
       "impact": "High",
       "atual": "3.5%",
       "proj": "3.5%",
@@ -21,25 +21,25 @@
       "date": "29/04"
     },
     {
-      "time": "05:00",
+      "time": "04:00",
       "country": "EU",
-      "event": "Expectativa de Inflação do Consumidor (Abr)",
+      "event": "Empréstimos para Corporações Não Financeiras (Mar)",
       "impact": "High",
-      "atual": "49.1",
-      "proj": "---",
-      "prev": "43.5",
+      "atual": "3.2%",
+      "proj": "-",
+      "prev": "2.9%",
       "date": "29/04"
     },
     {
       "time": "05:00",
       "country": "EU",
-      "event": "Clima de Negócios (Abr)",
+      "event": "Expectativas de Inflação do Consumidor (Abr)",
       "impact": "High",
-      "atual": "-0.28",
-      "proj": "---",
-      "prev": "-0.27",
+      "atual": "49.1",
+      "proj": "-",
+      "prev": "43.5",
       "date": "29/04"
     }
   ],
-  "last_update": "29/04/2026 12:20:18"
+  "last_update": "29/04/2026 20:14:20"
 }
