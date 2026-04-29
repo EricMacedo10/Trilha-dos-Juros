@@ -18,20 +18,23 @@ def update_hg_data():
         response.raise_for_status()
         data = response.json()
 
-        # Busca de FIIs em lote (MXRF11, HGLG11, XPML11, BTLG11, KNCR11)
-        tickers = "MXRF11,HGLG11,XPML11,BTLG11,KNCR11"
-        STOCKS_URL = f"https://api.hgbrasil.com/finance/stock_price?key={API_KEY}&symbol={tickers}"
+        # Busca de FIIs Individuais (Plano restrito a 1 símbolo por requisição)
+        tickers = ["MXRF11", "HGLG11", "XPML11", "BTLG11", "KNCR11"]
+        data["results"]["fii_quotes"] = {}
         
-        try:
-            stocks_res = requests.get(STOCKS_URL, timeout=10)
-            if stocks_res.ok:
-                stocks_data = stocks_res.json()
-                # Mescla os resultados de stocks no objeto principal
-                if "results" in stocks_data:
-                    data["results"]["fii_quotes"] = stocks_data["results"]
-                    print(f"[Trilha dos Juros] {len(stocks_data['results'])} cotações de FIIs sincronizadas.")
-        except Exception as se:
-            print(f"Aviso: Falha ao buscar FIIs específicos: {se}")
+        for ticker in tickers:
+            try:
+                STOCKS_URL = f"https://api.hgbrasil.com/finance/stock_price?key={API_KEY}&symbol={ticker}"
+                stocks_res = requests.get(STOCKS_URL, timeout=10)
+                if stocks_res.ok:
+                    stocks_data = stocks_res.json()
+                    if "results" in stocks_data and ticker in stocks_data["results"]:
+                        data["results"]["fii_quotes"][ticker] = stocks_data["results"][ticker]
+                        print(f"   - {ticker} sincronizado.")
+            except Exception as se:
+                print(f"   - Falha ao buscar {ticker}: {se}")
+        
+        print(f"[Trilha dos Juros] Total de {len(data['results']['fii_quotes'])} FIIs sincronizados.")
 
         # Caminho para salvar no Front-End
         script_dir = os.path.dirname(os.path.abspath(__file__))
