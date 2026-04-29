@@ -6,21 +6,21 @@
             "source": "BRL",
             "USD": {
                 "name": "Dollar",
-                "buy": 4.9975,
-                "sell": 5.0209,
-                "variation": 0.448
+                "buy": 4.9942,
+                "sell": 5.0191,
+                "variation": 0.382
             },
             "EUR": {
                 "name": "Euro",
-                "buy": 5.8378,
+                "buy": 5.828,
                 "sell": 5.8617,
-                "variation": 0.206
+                "variation": 0.038
             },
             "GBP": {
                 "name": "Pound Sterling",
-                "buy": 6.7382,
+                "buy": 6.7289,
                 "sell": null,
-                "variation": 0.24
+                "variation": 0.101
             },
             "ARS": {
                 "name": "Argentine Peso",
@@ -30,59 +30,59 @@
             },
             "CAD": {
                 "name": "Canadian Dollar",
-                "buy": 3.6537,
+                "buy": 3.6476,
                 "sell": null,
-                "variation": 0.501
+                "variation": 0.333
             },
             "AUD": {
                 "name": "Australian Dollar",
-                "buy": 3.5562,
+                "buy": 3.5486,
                 "sell": null,
-                "variation": -0.353
+                "variation": -0.566
             },
             "JPY": {
                 "name": "Japanese Yen",
-                "buy": 0.0311,
+                "buy": 0.031,
                 "sell": null,
-                "variation": 0.0
+                "variation": -0.322
             },
             "CNY": {
                 "name": "Renminbi",
-                "buy": 0.7323,
+                "buy": 0.7309,
                 "sell": null,
-                "variation": 0.687
+                "variation": 0.495
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 399806.526,
-                "sell": 399806.526,
-                "variation": -1.127
+                "buy": 401693.837,
+                "sell": 401693.837,
+                "variation": -0.595
             }
         },
         "stocks": {
             "IBOVESPA": {
                 "name": "BM&F BOVESPA",
                 "location": "Sao Paulo, Brazil",
-                "points": 184748.8,
-                "variation": -2.07
+                "points": 184750.42,
+                "variation": -2.05
             },
             "IFIX": {
                 "name": "Índice de Fundos de Investimentos Imobiliários B3",
                 "location": "Sao Paulo, Brazil",
-                "points": 3923.78,
-                "variation": -0.03
+                "points": 3927.12,
+                "variation": 0.06
             },
             "NASDAQ": {
                 "name": "NASDAQ Stock Market",
                 "location": "New York City, United States",
-                "points": 24648.65,
-                "variation": 0.05
+                "points": 24673.24,
+                "variation": 0.04
             },
             "DOWJONES": {
                 "name": "Dow Jones Industrial Average",
                 "location": "New York City, United States",
-                "points": 48881.54,
-                "variation": -0.54
+                "points": 48861.81,
+                "variation": -0.57
             },
             "CAC": {
                 "name": "CAC 40",
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 75663.33,
-                "buy": 75663.33,
-                "sell": 75663.33,
-                "variation": -0.878
+                "last": 75888.34,
+                "buy": 75888.34,
+                "sell": 75888.34,
+                "variation": -0.583
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 75576.0,
-                "buy": 75586.0,
-                "sell": 75585.0,
-                "variation": -0.949
+                "last": 75926.0,
+                "buy": 75937.0,
+                "sell": 75936.0,
+                "variation": -0.49
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 378305.0,
-                "variation": -0.482
+                "last": 379892.0,
+                "variation": -0.065
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 378516.0,
-                "buy": 378366.0,
-                "sell": 378516.0,
-                "variation": -0.364
+                "last": 379841.0,
+                "buy": 379677.0,
+                "sell": 379872.0,
+                "variation": -0.016
             }
         },
         "taxes": [
@@ -153,7 +153,229 @@
                 "selic_daily": 14.65,
                 "cdi_daily": 14.65
             }
-        ]
+        ],
+        "fii_quotes": {
+            "MXRF11": {
+                "kind": "fii",
+                "symbol": "MXRF11",
+                "name": "FII Maxi Ren",
+                "company_name": "Maxi Renda Fundo Investimento Imobiliario FII",
+                "document": "97.521.225/0001-25",
+                "description": "Financeiro e Outros/Fundos/Fundos Imobiliários",
+                "ai_description": "O FII Maxi Ren é um fundo de investimento imobiliário listado na B3, focado na aquisição e gestão de ativos imobiliários, especialmente imóveis comerciais e de varejo. Com uma estratégia sólida de diversificação e locação, o fundo visa proporcionar rentabilidade contínua aos seus cotistas por meio da distribuição de rendimentos. Os principais diferenciais competitivos do Maxi Ren incluem uma gestão profissionalizada, escolha criteriosa de locatários e localização estratégica dos imóveis, o que garante alta taxa de ocupação. Além disso, o setor imobiliário no Brasil tem se mostrado resiliente e promissor, conferindo ao FII uma posição robusta no mercado, além de uma saúde financeira sólida, que proporciona segurança para investidores de médio e longo prazo.",
+                "website": null,
+                "sector": "Papéis",
+                "related": [
+                    "CPTS11",
+                    "KNIP11",
+                    "VRTA11",
+                    "HGCR11",
+                    "MFII11"
+                ],
+                "bookkeeper": "BTG PACTUAL SERVIÇOS FINANC. S.A. DTVM",
+                "logo": null,
+                "financials": {
+                    "equity": 4316720449,
+                    "quota_count": 460269531,
+                    "equity_per_share": 9.379,
+                    "price_to_book_ratio": 1.056,
+                    "dividends": {
+                        "yield_12m": 12.071,
+                        "yield_12m_sum": 1.195,
+                        "last_payment": 0.095
+                    }
+                },
+                "region": "Brazil/Sao Paolo",
+                "currency": "BRL",
+                "market_time": {
+                    "open": "10:00",
+                    "close": "17:30",
+                    "timezone": -3
+                },
+                "market_cap": 4533.65,
+                "price": 9.85,
+                "change_percent": -0.51,
+                "change_price": -0.05,
+                "volume": 1430543,
+                "updated_at": "2026-04-29 17:07:50"
+            },
+            "HGLG11": {
+                "kind": "fii",
+                "symbol": "HGLG11",
+                "name": "FII HGLG Pax",
+                "company_name": "Pátria Log Fundo Investimento Imobiliário Responsabilidade Ltda",
+                "document": "11.728.688/0001-47",
+                "description": "Financeiro e Outros/Fundos/Fundos Imobiliários",
+                "ai_description": "O FII HGLG Pax, listado na B3, é um fundo de investimento imobiliário que se destaca no segmento de logística e galpões industriais. Seu core business foca na aquisição e gestão de propriedades voltadas para o armazenamento e distribuição, ressaltando-se pela localização estratégica e infraestrutura moderna. Os principais diferenciais competitivos da empresa incluem uma gestão ativa que visa maximizar o retorno sobre os imóveis e uma carteira diversificada que minimiza riscos. Em um cenário de crescente demanda por logística devido ao e-commerce, o FII HGLG Pax se mostra relevante, apresentando robustez financeira e potencial de valorização nos ativos, atraindo assim investidores em busca de rentabilidade e segurança.",
+                "website": null,
+                "sector": "Imóveis Industriais e Logísticos",
+                "related": [
+                    "XPLG11",
+                    "BTLG11",
+                    "KNRI11",
+                    "BRCO11",
+                    "RBRP11"
+                ],
+                "bookkeeper": "BANCO GENIAL S.A.",
+                "logo": null,
+                "financials": {
+                    "equity": 7026989403,
+                    "quota_count": 42404675,
+                    "equity_per_share": 165.713,
+                    "price_to_book_ratio": 0.941,
+                    "dividends": {
+                        "yield_12m": 8.462,
+                        "yield_12m_sum": 13.2,
+                        "last_payment": 1.1
+                    }
+                },
+                "region": "Brazil/Sao Paulo",
+                "currency": "BRL",
+                "market_time": {
+                    "open": "10:00",
+                    "close": "17:30",
+                    "timezone": -3
+                },
+                "market_cap": 6619.37,
+                "price": 156.1,
+                "change_percent": -0.57,
+                "change_price": -0.89,
+                "volume": 90850,
+                "updated_at": "2026-04-29 17:07:50"
+            },
+            "XPML11": {
+                "kind": "fii",
+                "symbol": "XPML11",
+                "name": "FII XP Malls",
+                "company_name": "XP Malls Fundo Investimento Imobiliario FII",
+                "document": "28.757.546/0001-00",
+                "description": "Financeiro e Outros/Fundos/Fundos Imobiliários",
+                "ai_description": "O FII XP Malls é um fundo de investimento imobiliário focado em shopping centers, atuando no setor de varejo, um dos pilares da economia brasileira. Com uma estratégia centrada na geração de renda estável e na valorização patrimonial, o fundo destaca-se pela gestão ativa de ativos premium e pela diversificação geográfica e de locatários, o que minimiza riscos e potencializa retornos aos investidores. Sua robustez financeira é comprovada por uma gestão eficiente e um portfólio de alta qualidade, que proporciona uma sólida distribuição de dividendos. Em um contexto de crescimento do e-commerce e a resiliência do varejo físico, o FII XP Malls se posiciona como uma opção atrativa para investidores em busca de rentabilidade e segurança.",
+                "website": null,
+                "sector": "Shoppings",
+                "related": [
+                    "IGTI11",
+                    "MULT3",
+                    "ALOS3",
+                    "VISC11",
+                    "VRTA11"
+                ],
+                "bookkeeper": "BTG PACTUAL SERVIÇOS FINANC. S.A. DTVM",
+                "logo": null,
+                "financials": {
+                    "equity": 6468497036,
+                    "quota_count": 64308055,
+                    "equity_per_share": 100.586,
+                    "price_to_book_ratio": 1.101,
+                    "dividends": {
+                        "yield_12m": 9.967,
+                        "yield_12m_sum": 11.04,
+                        "last_payment": 0.92
+                    }
+                },
+                "region": "Brazil/Sao Paulo",
+                "currency": "BRL",
+                "market_time": {
+                    "open": "10:00",
+                    "close": "17:30",
+                    "timezone": -3
+                },
+                "market_cap": 7100.9,
+                "price": 110.42,
+                "change_percent": -0.3,
+                "change_price": -0.33,
+                "volume": 105341,
+                "updated_at": "2026-04-29 17:07:50"
+            },
+            "BTLG11": {
+                "kind": "fii",
+                "symbol": "BTLG11",
+                "name": "FII Btlg",
+                "company_name": "BTG Pactual Logística Fundo De Investimento Imobiliário Responsabilidade Limitada",
+                "document": "11.839.593/0001-09",
+                "description": "Fundo Imobiliário",
+                "ai_description": "O FII Btlg é um fundo de investimento imobiliário listado na B3, focado na aquisição e gestão de imóveis com alta potencialidade de geração de renda. Seu core business se concentra na distribuição e locação de propriedades, o que proporciona aos investidores uma alternativa atrativa de diversificação de portfólio e rendimentos regulares. Com um sólido diferencial competitivo, o fundo se destaca pela rigorosa análise de mercado e seleção de ativos, garantindo uma gestão eficiente. No contexto atual do setor imobiliário, que demonstra resiliência e oportunidades de crescimento, o FII Btlg apresenta uma robustez financeira que inspira confiança e segurança aos seus cotistas, tornando-se uma escolha estratégica para aqueles que buscam valorização e renda passiva.",
+                "website": null,
+                "sector": "Imóveis Industriais e Logísticos",
+                "related": [
+                    "HGLG11",
+                    "XPLG11",
+                    "KNRI11",
+                    "BRCO11",
+                    "VGIR11"
+                ],
+                "bookkeeper": "BTG PACTUAL SERVIÇOS FINANCEIROS S.A. DTVM",
+                "logo": null,
+                "financials": {
+                    "equity": 5464841772,
+                    "quota_count": 53310352,
+                    "equity_per_share": 102.51,
+                    "price_to_book_ratio": 1.009,
+                    "dividends": {
+                        "yield_12m": 9.168,
+                        "yield_12m_sum": 9.48,
+                        "last_payment": 0.81
+                    }
+                },
+                "region": "Brazil/Sao Paulo",
+                "currency": "BRL",
+                "market_time": {
+                    "open": "10:00",
+                    "close": "17:30",
+                    "timezone": -3
+                },
+                "market_cap": 5511.22,
+                "price": 103.38,
+                "change_percent": 0.03,
+                "change_price": 0.03,
+                "volume": 66822,
+                "updated_at": "2026-04-29 17:07:50"
+            },
+            "KNCR11": {
+                "kind": "fii",
+                "symbol": "KNCR11",
+                "name": "FII Kinea Ri",
+                "company_name": "Kinea Rendimentos Imobiliário Fundo de Investimento Imobiliário FII",
+                "document": "16.706.958/0001-32",
+                "description": "Financeiro e Outros/Fundos/Fundos Imobiliários",
+                "ai_description": "O FII Kinea Ri é um fundo de investimento imobiliário que se destaca na B3, atuando principalmente na aquisição e gestão de ativos imobiliários, com foco em imóveis comerciais e logísticos de alta qualidade. Seu core business concentra-se na geração de renda através da locação desses ativos, proporcionando aos cotistas uma fonte estável de retorno. Os principais diferenciais competitivos do Kinea Ri incluem sua gestão ativa e a experiência da equipe, além de uma rigorosa análise de mercado, o que garante a escolha de locais estratégicos. Em um cenário de crescente demanda por imóveis corporativos e logísticos, a relevância do setor se torna evidente, juntamente com a robustez financeira do fundo, que se traduz em solidez e segurança para seus investidores.",
+                "website": null,
+                "sector": "Papéis",
+                "related": [
+                    "CPTS11",
+                    "KNIP11",
+                    "VRTA11",
+                    "HGCR11",
+                    "MFII11"
+                ],
+                "bookkeeper": "ITAU CORRETORA ACOES",
+                "logo": null,
+                "financials": {
+                    "equity": 10962220583,
+                    "quota_count": 107089622,
+                    "equity_per_share": 102.365,
+                    "price_to_book_ratio": 1.04,
+                    "dividends": {
+                        "yield_12m": 13.812,
+                        "yield_12m_sum": 14.7,
+                        "last_payment": 1.15
+                    }
+                },
+                "region": "Brazil/Sao Paulo",
+                "currency": "BRL",
+                "market_time": {
+                    "open": "10:00",
+                    "close": "17:30",
+                    "timezone": -3
+                },
+                "market_cap": 11456.45,
+                "price": 106.98,
+                "change_percent": -0.02,
+                "change_price": -0.02,
+                "volume": 154618,
+                "updated_at": "2026-04-29 17:07:50"
+            }
+        }
     },
     "execution_time": 0.0,
     "from_cache": true
