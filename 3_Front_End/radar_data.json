@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "01:00",
-      "country": "JP",
-      "event": "CPI Principal do BoJ (YoY)",
+      "time": "03:00",
+      "country": "ES",
+      "event": "Índice de Preços ao Consumidor (IPC) (Anual) (Abr)",
       "impact": "High",
-      "atual": "2.5%",
-      "proj": "-",
-      "prev": "2.2%",
-      "date": "28/04"
+      "atual": "3.2%",
+      "proj": "3.5%",
+      "prev": "3.4%",
+      "date": "29/04"
     },
     {
       "time": "03:00",
       "country": "ES",
-      "event": "Taxa de Desemprego Espanhola (Q1)",
+      "event": "HICP (Anual) (Abr)",
       "impact": "High",
-      "atual": "10.83%",
-      "proj": "9.80%",
-      "prev": "9.93%",
-      "date": "28/04"
+      "atual": "3.5%",
+      "proj": "3.5%",
+      "prev": "3.4%",
+      "date": "29/04"
     },
     {
-      "time": "03:00",
-      "country": "ES",
-      "event": "Vendas no Varejo Espanhol (YoY) (Mar)",
+      "time": "05:00",
+      "country": "EU",
+      "event": "Expectativa de Inflação do Consumidor (Abr)",
       "impact": "High",
-      "atual": "4.1%",
-      "proj": "-",
-      "prev": "2.3%",
-      "date": "28/04"
+      "atual": "49.1",
+      "proj": "---",
+      "prev": "43.5",
+      "date": "29/04"
     },
     {
-      "time": "08:00",
-      "country": "BR",
-      "event": "CPI de Meia-Mês (YoY) (Abr)",
+      "time": "05:00",
+      "country": "EU",
+      "event": "Clima de Negócios (Abr)",
       "impact": "High",
-      "atual": "4.37%",
-      "proj": "4.48%",
-      "prev": "3.90%",
-      "date": "28/04"
+      "atual": "-0.28",
+      "proj": "---",
+      "prev": "-0.27",
+      "date": "29/04"
     }
   ],
-  "last_update": "28/04/2026 23:58:50"
+  "last_update": "29/04/2026 12:20:18"
 }
