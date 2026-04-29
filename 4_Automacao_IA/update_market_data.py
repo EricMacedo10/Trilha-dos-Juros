@@ -18,6 +18,21 @@ def update_hg_data():
         response.raise_for_status()
         data = response.json()
 
+        # Busca de FIIs em lote (MXRF11, HGLG11, XPML11, BTLG11, KNCR11)
+        tickers = "MXRF11,HGLG11,XPML11,BTLG11,KNCR11"
+        STOCKS_URL = f"https://api.hgbrasil.com/finance/stock_price?key={API_KEY}&symbol={tickers}"
+        
+        try:
+            stocks_res = requests.get(STOCKS_URL, timeout=10)
+            if stocks_res.ok:
+                stocks_data = stocks_res.json()
+                # Mescla os resultados de stocks no objeto principal
+                if "results" in stocks_data:
+                    data["results"]["fii_quotes"] = stocks_data["results"]
+                    print(f"[Trilha dos Juros] {len(stocks_data['results'])} cotações de FIIs sincronizadas.")
+        except Exception as se:
+            print(f"Aviso: Falha ao buscar FIIs específicos: {se}")
+
         # Caminho para salvar no Front-End
         script_dir = os.path.dirname(os.path.abspath(__file__))
         dest_path = os.path.abspath(os.path.join(script_dir, "..", "3_Front_End", "hg.json"))

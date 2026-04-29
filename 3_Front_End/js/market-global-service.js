@@ -39,6 +39,15 @@ class MarketGlobalService {
 
             for (const ticker of initialTickers) {
                 try {
+                    // Tenta primeiro o dado que veio no hg.json (via GitHub Action)
+                    if (globalData && globalData.results && globalData.results.fii_quotes && globalData.results.fii_quotes[ticker]) {
+                        console.log(`[Market Service] Usando cotação estática para ${ticker}`);
+                        this.fiiData.push(globalData.results.fii_quotes[ticker]);
+                        this.renderFiis(this.fiiData);
+                        continue;
+                    }
+
+                    // Fallback para fetch individual (Caso o usuário busque um ticker novo ou o hg.json esteja desatualizado)
                     const data = await this.getBatchAssets(ticker);
                     if (data && data.results && data.results[ticker]) {
                         this.fiiData.push(data.results[ticker]);
