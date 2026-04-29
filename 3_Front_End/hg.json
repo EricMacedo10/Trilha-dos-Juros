@@ -6,21 +6,21 @@
             "source": "BRL",
             "USD": {
                 "name": "Dollar",
-                "buy": 5.0006,
-                "sell": 5.0188,
-                "variation": 0.511
+                "buy": 4.9984,
+                "sell": 5.0162,
+                "variation": 0.466
             },
             "EUR": {
                 "name": "Euro",
-                "buy": 5.8406,
-                "sell": 5.8651,
-                "variation": 0.254
+                "buy": 5.8458,
+                "sell": 5.872,
+                "variation": 0.343
             },
             "GBP": {
                 "name": "Pound Sterling",
-                "buy": 6.7415,
+                "buy": 6.7442,
                 "sell": null,
-                "variation": 0.289
+                "variation": 0.329
             },
             "ARS": {
                 "name": "Argentine Peso",
@@ -30,15 +30,15 @@
             },
             "CAD": {
                 "name": "Canadian Dollar",
-                "buy": 3.6494,
+                "buy": 3.6534,
                 "sell": null,
-                "variation": 0.382
+                "variation": 0.492
             },
             "AUD": {
                 "name": "Australian Dollar",
-                "buy": 3.5666,
+                "buy": 3.5637,
                 "sell": null,
-                "variation": -0.062
+                "variation": -0.143
             },
             "JPY": {
                 "name": "Japanese Yen",
@@ -48,47 +48,47 @@
             },
             "CNY": {
                 "name": "Renminbi",
-                "buy": 0.7312,
+                "buy": 0.7305,
                 "sell": null,
-                "variation": 0.536
+                "variation": 0.44
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 405882.314,
-                "sell": 405882.314,
-                "variation": 0.313
+                "buy": 402560.846,
+                "sell": 402560.846,
+                "variation": -0.464
             }
         },
         "stocks": {
             "IBOVESPA": {
                 "name": "BM&F BOVESPA",
                 "location": "Sao Paulo, Brazil",
-                "points": 187335.92,
-                "variation": -0.68
+                "points": 186250.52,
+                "variation": -1.26
             },
             "IFIX": {
                 "name": "Índice de Fundos de Investimentos Imobiliários B3",
                 "location": "Sao Paulo, Brazil",
-                "points": 3922.44,
-                "variation": -0.06
+                "points": 3924.67,
+                "variation": 0.0
             },
             "NASDAQ": {
                 "name": "NASDAQ Stock Market",
                 "location": "New York City, United States",
-                "points": 24600.81,
-                "variation": -0.26
+                "points": 24667.5,
+                "variation": 0.01
             },
             "DOWJONES": {
                 "name": "Dow Jones Industrial Average",
                 "location": "New York City, United States",
-                "points": 48979.78,
-                "variation": -0.33
+                "points": 48826.88,
+                "variation": -0.64
             },
             "CAC": {
                 "name": "CAC 40",
                 "location": "Paris, French",
-                "points": 8077.2,
-                "variation": -0.33
+                "points": 8072.13,
+                "variation": -0.39
             },
             "NIKKEI": {
                 "name": "Nikkei 225",
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 76572.38,
-                "buy": 76572.38,
-                "sell": 76572.38,
-                "variation": 0.313
+                "last": 75979.19,
+                "buy": 75979.19,
+                "sell": 75979.19,
+                "variation": -0.464
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 76624.0,
-                "buy": 76619.0,
-                "sell": 76618.0,
-                "variation": 0.425
+                "last": 75986.0,
+                "buy": 75964.0,
+                "sell": 75963.0,
+                "variation": -0.412
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 383419.0,
-                "variation": 0.863
+                "last": 379162.0,
+                "variation": -0.257
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 383364.0,
-                "buy": 383162.0,
-                "sell": 383328.0,
-                "variation": 0.912
+                "last": 379002.0,
+                "buy": 379015.0,
+                "sell": 379169.0,
+                "variation": -0.236
             }
         },
         "taxes": [
