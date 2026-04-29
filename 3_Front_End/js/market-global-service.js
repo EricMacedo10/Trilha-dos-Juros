@@ -63,12 +63,29 @@ class MarketGlobalService {
 
         try {
             const response = await fetch('/api/hg');
+            
+            if (!response.ok) throw new Error('API offline');
+            
             const data = await response.json();
-            sessionStorage.setItem(this.cacheKey, JSON.stringify(data));
-            sessionStorage.setItem(this.cacheTimeKey, now.toString());
-            return data;
+            
+            // Verifica se a chave é válida ou se houve erro de cota
+            if (data.results && data.valid_key !== false) {
+                sessionStorage.setItem(this.cacheKey, JSON.stringify(data));
+                sessionStorage.setItem(this.cacheTimeKey, now.toString());
+                return data;
+            } else {
+                throw new Error('API key limit or invalid');
+            }
         } catch (error) {
-            return cachedData ? JSON.parse(cachedData) : null;
+            console.warn('[Market Service] Fallback para hg.json estático devido a falha na API:', error.message);
+            try {
+                // FALLBACK NUCLEAR: Busca o JSON estático atualizado pelo GitHub Actions
+                const responseStatic = await fetch('./hg.json?v=' + Date.now());
+                const dataStatic = await responseStatic.json();
+                return dataStatic;
+            } catch (e) {
+                return cachedData ? JSON.parse(cachedData) : null;
+            }
         }
     }
 

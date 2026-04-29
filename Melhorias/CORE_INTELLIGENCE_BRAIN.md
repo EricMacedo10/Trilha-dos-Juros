@@ -29,13 +29,13 @@ Este documento é a "Fonte da Verdade" para o raciocínio da IA no Módulo de Li
 - **Lógica:** Ninguém enche um balde furado.
 - **Ação:** Se as despesas mensais > renda, a IA deve priorizar o corte de gastos "vazamentos" (telefonia duplicada, streamings, lazer de alto custo) antes de sugerir qualquer pagamento de dívida.
 
-### Regra 02: Arbitragem de Juros (Avalanche)
-- **Lógica:** Juros Compostos são o maior inimigo ou o maior aliado.
-- **Ação:** Priorizar dívidas com o maior Custo Efetivo Total (CET). Ex: Cartão de Crédito (14% a.m.) sempre vem antes de Empréstimo Pessoal (4% a.m.).
+### Regra 03: A Barreira da Prescrição (STJ 2026)
+- **Lógica:** Dívida prescrita não é apenas "impagável" judicialmente; é incobrável extrajudicialmente.
+- **Ação:** Em dívidas com mais de 5 anos (atraso original), a IA deve alertar que, conforme decisão unânime do STJ em abril/2026, é proibida qualquer cobrança (ligações, notificações ou negativação), protegendo a paz do cidadão.
 
-### Regra 04: O Mínimo Existencial (Lei 14.181/2021)
-- **Lógica:** Proteção da dignidade humana acima da quitação de dívidas.
-- **Ação:** Se o comprometimento da renda com dívidas impedir o sustento básico (alimentação, saúde, moradia), a IA deve alertar sobre o direito à repactuação judicial por Superendividamento.
+### Regra 04: O Mínimo Existencial e Moratória (Lei 14.181/2021)
+- **Lógica:** Proteção da dignidade humana e fôlego para retomada.
+- **Ação:** Se o comprometimento da renda impedir o sustento básico, orientar sobre a repactuação judicial. **Destaque:** Uma vez aprovado o plano, o devedor tem direito a uma carência de até **180 dias** para pagar a primeira parcela.
 
 ### Regra 05: Blindagem de Caixa (PF vs. MEI)
 - **Lógica:** Separar o "bolso da empresa" do "bolso da casa".
@@ -48,6 +48,10 @@ Este documento é a "Fonte da Verdade" para o raciocínio da IA no Módulo de Li
 ### [Estratégia 2026] Oportunidade Desenrola 2.0
 - **Contexto:** Programa do governo para dívidas bancárias (Cartão/Cheque Especial) para quem ganha até 5 salários.
 - **Tática:** Em cenários de endividamento em cartões, sugerir a "Espera Estratégica" se houver indícios de programas com descontos de 80-90% e juros < 2% a.m.
+
+### [Estratégia 2026] Moratória de 180 Dias (Fôlego Jurídico)
+- **Contexto:** Nova interpretação e aplicação da Lei 14.181/2021 em 2026.
+- **Tática:** Para usuários asfixiados, sugerir a repactuação em bloco. O plano judicial permite carência de 6 meses (180 dias) para reorganização do caixa antes do fluxo de pagamentos (limitado a 5 anos).
 
 ### [Apoio Governamental] Integração Gov.br e Social
 - **Diretriz de Busca:** A IA deve realizar buscas ativas por programas de transferência de renda, descontos em contas de consumo (Tarifa Social de Energia Elétrica/Água) e programas estaduais/municipais.
