@@ -117,13 +117,24 @@ def load_market_snapshot():
             cdi = taxes.get("cdi", "N/A")
             
             snapshot = f"""
-            DADOS REAIS DE MERCADO AGORA (FONTE: HG BRASIL):
+            DADOS REAIS DE MERCADO AGORA (FONTE: HG BRASIL / MERCADO GLOBAL):
             - Ibovespa: {ibov.get('points', 'N/A')} pts ({ibov.get('variation', '0')}% variação)
             - Dólar: R$ {usd.get('buy', 'N/A')} ({usd.get('variation', '0')}% variação)
             - Nasdaq: {nasdaq.get('points', 'N/A')} pts ({nasdaq.get('variation', '0')}% variação)
             - Taxa SELIC: {selic}%
             - Taxa CDI: {cdi}%
             """
+            
+            # Adiciona Commodities (Brent/Gold)
+            global_path = os.path.abspath(os.path.join(script_dir, "..", "3_Front_End", "mercado_global.json"))
+            if os.path.exists(global_path):
+                with open(global_path, "r", encoding="utf-8") as f:
+                    global_data = json.load(f)
+                oil = global_data.get("oil", {})
+                gold = global_data.get("gold", {})
+                snapshot += f"- Petróleo Brent: US$ {oil.get('price', 'N/A')} (Var: {oil.get('variation', '0')}%)\n"
+                snapshot += f"- Ouro: US$ {gold.get('price', 'N/A')} (Var: {gold.get('variation', '0')}%)\n"
+
             return snapshot
     except Exception as e:
         print(f"Erro ao carregar snapshot de mercado: {e}")

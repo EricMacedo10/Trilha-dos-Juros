@@ -1,13 +1,13 @@
 {
   "morning": {
-    "title": "Abertura: Foco em Copom e Dados de Inflação",
-    "date": "28/04/2026 • 08:30h",
-    "body": "<p><strong>Boa terça-feira. O mercado financeiro inicia o dia em compasso de espera pelas decisões de política monetária do Copom (Brasil) e do Fed (EUA), que serão anunciadas amanhã. A estabilidade dos indicadores macroeconômicos e o acompanhamento dos juros futuros ditam o ritmo da abertura.</strong></p>\n\n<p><strong>Cenário:</strong> Investidores analisam a resiliência da economia brasileira frente aos desafios fiscais. A expectativa é de manutenção da taxa Selic em 14,75% ao ano, conforme o consenso do mercado. No exterior, os futuros em Nova York operam estáveis, enquanto o petróleo continua sendo monitorado devido às tensões no Oriente Médio, impactando diretamente as cotações de Petrobras e o câmbio local.</p>"
+    "title": "Abertura: Petróleo Brent dispara para US$ 109 e eleva cautela global",
+    "date": "29/04/2026 • 08:30h",
+    "body": "<p><strong>Bom dia. O mercado financeiro inicia a quarta-feira sob forte pressão vinda das commodities. O petróleo Brent ultrapassou a marca de US$ 109 por barril, impulsionado por novas escaladas geopolíticas, o que gera preocupações imediatas sobre a inflação global e a trajetória dos juros.</strong></p>\n\n<p><strong>Cenário:</strong> Com o Brent sendo negociado a US$ 109,35, as atenções se voltam para o impacto nas bombas e nos custos de frete, podendo pressionar o Copom a manter uma postura ainda mais conservadora. No front corporativo, as ações da Petrobras devem refletir o movimento da commodity. Investidores também aguardam dados de emprego e atividade nos EUA, que podem ditar o humor das bolsas em Nova York.</p>"
   },
   "coffee": {
-    "title": "IPCA-15 e Copom no radar; mercado aguarda definições",
-    "date": "28/04/2026 • 12:00h",
-    "body": "<p>A manhã desta terça-feira (28) foi marcada pela cautela na véspera da Super Quarta. O Ibovespa operou com volatilidade, enquanto o mercado digeria dados preliminares de inflação e as projeções para a taxa de juros. A expectativa majoritária permanece na manutenção da Selic em 14,75%, refletindo a postura vigilante do Banco Central ante a trajetória inflacionária.</p><ul><li><strong>Mercado Local:</strong> Os juros futuros mostram pouca variação, confirmando a precificação de estabilidade na taxa básica. O dólar apresenta leve oscilação, mantendo-se próximo aos níveis de fechamento anteriores.</li><li><strong>Cenário Externo:</strong> Em Wall Street, o clima é de espera pelo Fed, com investidores buscando sinais sobre o início do ciclo de corte de juros nos EUA.</li></ul>"
+    "title": "Mercado digere alta do petróleo; Ibovespa busca direção",
+    "date": "29/04/2026 • 12:00h",
+    "body": "<p>A manhã desta quarta-feira (29) é de volatilidade. Enquanto o setor de petróleo se beneficia da alta do Brent, o restante da bolsa sofre com a aversão ao risco gerada pela inflação de custos. O dólar apresenta pressão compradora, refletindo a busca por proteção em ativos fortes diante das tensões geopolíticas internacionais.</p><ul><li><strong>Brasil:</strong> Curva de juros futura abre em alta acompanhando o cenário externo. O mercado calibra as expectativas para a próxima reunião monetária.</li><li><strong>Exterior:</strong> Títulos do Tesouro americano (Treasuries) operam com rendimentos elevados, enquanto a Europa fecha em tom misto.</li></ul>"
   },
   "evening": {
     "title": "Fechamento: Ibovespa recua com petróleo e cautela pré-Copom; Selic em foco",
@@ -15,8 +15,8 @@
     "body": "<p><strong>Fechamento do mercado (28/04/2026):</strong> O Ibovespa encerrou a terça-feira em queda de 0,51%, aos 188.618,69 pontos, pressionado pela alta do petróleo e pela escalada geopolítica no Oriente Médio. O dólar comercial fechou praticamente estável, com leve recuo de 0,17%, cotado a R$ 4,9742, refletindo a acomodação antes da decisão do Copom.</p><p><strong>Destaques do Dia:</strong></p><ul><li><strong>Expectativa Selic:</strong> O mercado aguarda a Super Quarta com a expectativa consolidada de manutenção da taxa Selic em <strong>14,75%</strong> ao ano. A decisão é vista como fundamental para ancorar as expectativas de inflação.</li><li><strong>Cenário Corporativo:</strong> A <strong>Gerdau</strong> reportou lucro de R$ 1 bilhão no 1T26, enquanto a <strong>Rumo</strong> aprovou R$ 201 milhões em dividendos.</li><li><strong>Exterior:</strong> O petróleo avançou com conflitos geopolíticos, elevando o prêmio de risco global e pressionando os índices em Nova York.</li></ul><p><em>Este boletim foi corrigido para refletir a taxa Selic oficial de 14,75% e restaurar a cronologia correta do portal.</em></p>"
   },
   "daily_term": {
-    "term": "Taxa de Juros",
-    "definition": "A taxa de juros é o 'preço do dinheiro' no tempo. Quando você empresta ou investe, ela determina o quanto será pago ou recebido pelo uso desse capital. No mercado, ela influencia desde o custo de um financiamento até a rentabilidade de investimentos como títulos públicos, e o Banco Central (Copom/Fed) a ajusta para controlar a inflação e estimular a economia."
+    "term": "Barril de Petróleo Brent",
+    "definition": "O Brent é o principal benchmark (referência) mundial para os preços do petróleo. Extraído no Mar do Norte, ele define o custo da commodity utilizada pelas refinarias em grande parte do mundo e influencia diretamente o preço dos combustíveis e a inflação global."
   },
-  "last_update": "2026-04-28T21:49:32.902417"
+  "last_update": "2026-04-29T10:31:00.000000"
 }
