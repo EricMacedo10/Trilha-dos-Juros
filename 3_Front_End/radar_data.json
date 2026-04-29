@@ -3,7 +3,7 @@
     {
       "time": "03:00",
       "country": "ES",
-      "event": "Índice de Preços ao Consumidor (IPC) (Anual) (Abr)",
+      "event": "IPC Espanhol (YoY) (Abr)",
       "impact": "High",
       "atual": "3.2%",
       "proj": "3.5%",
@@ -13,7 +13,7 @@
     {
       "time": "03:00",
       "country": "ES",
-      "event": "HICP (Anual) (Abr)",
+      "event": "HICP Espanhol (YoY) (Abr)",
       "impact": "High",
       "atual": "3.5%",
       "proj": "3.5%",
@@ -26,20 +26,20 @@
       "event": "Expectativa de Inflação do Consumidor (Abr)",
       "impact": "High",
       "atual": "49.1",
-      "proj": "---",
+      "proj": "-",
       "prev": "43.5",
       "date": "29/04"
     },
     {
       "time": "05:00",
       "country": "EU",
-      "event": "Clima de Negócios (Abr)",
+      "event": "Clima Empresarial (Abr)",
       "impact": "High",
       "atual": "-0.28",
-      "proj": "---",
+      "proj": "-",
       "prev": "-0.27",
       "date": "29/04"
     }
   ],
-  "last_update": "29/04/2026 12:20:18"
+  "last_update": "29/04/2026 15:20:56"
 }
