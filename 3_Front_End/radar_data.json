@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "03:00",
-      "country": "ES",
-      "event": "CPI espanhol (YoY) (Abr)",
+      "time": "07:00",
+      "country": "BR",
+      "event": "Índice de Inflação IGP-M (MoM) (Abr)",
       "impact": "High",
-      "atual": "3.2%",
-      "proj": "3.5%",
-      "prev": "3.4%",
+      "atual": "2.73%",
+      "proj": "2.50%",
+      "prev": "0.52%",
       "date": "30/04"
     },
     {
-      "time": "03:00",
-      "country": "ES",
-      "event": "HICP espanhol (YoY) (Abr)",
+      "time": "07:00",
+      "country": "US",
+      "event": "Taxa de Juros de 30 Anos MBA",
       "impact": "High",
-      "atual": "3.5%",
-      "proj": "3.5%",
-      "prev": "3.4%",
+      "atual": "6.37%",
+      "proj": "---",
+      "prev": "6.35%",
       "date": "30/04"
     },
     {
-      "time": "03:00",
-      "country": "ES",
-      "event": "CPI espanhol (MoM) (Abr)",
+      "time": "10:30",
+      "country": "US",
+      "event": "Inventários de Petróleo Bruto",
       "impact": "High",
-      "atual": "0.4%",
-      "proj": "0.6%",
-      "prev": "1.2%",
+      "atual": "-6.234M",
+      "proj": "0.300M",
+      "prev": "1.925M",
       "date": "30/04"
     },
     {
-      "time": "04:00",
-      "country": "CH",
-      "event": "Expectativas ZEW (Abr)",
+      "time": "12:00",
+      "country": "RU",
+      "event": "Vendas no Varejo (YoY) (Mar)",
       "impact": "High",
-      "atual": "-30.3",
-      "proj": "-",
-      "prev": "-35.0",
+      "atual": "6.2%",
+      "proj": "---",
+      "prev": "0.3%",
       "date": "30/04"
     }
   ],
-  "last_update": "30/04/2026 12:18:20"
+  "last_update": "30/04/2026 15:14:28"
 }
