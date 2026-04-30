@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "07:00",
-      "country": "BR",
-      "event": "Índice de Inflação IGP-M (MoM) (Abr)",
+      "time": "01:00",
+      "country": "JP",
+      "event": "Confiança das Famílias (Abr)",
       "impact": "High",
-      "atual": "2.73%",
-      "proj": "2.50%",
-      "prev": "0.52%",
+      "atual": "32.2",
+      "proj": "32.8",
+      "prev": "33.3",
       "date": "30/04"
     },
     {
-      "time": "07:00",
-      "country": "US",
-      "event": "Taxa de Juros de 30 Anos MBA",
+      "time": "01:30",
+      "country": "FR",
+      "event": "PIB Francês (Anual) (Q1)",
       "impact": "High",
-      "atual": "6.37%",
-      "proj": "---",
-      "prev": "6.35%",
+      "atual": "1.1%",
+      "proj": "-",
+      "prev": "1.3%",
       "date": "30/04"
     },
     {
-      "time": "10:30",
-      "country": "US",
-      "event": "Inventários de Petróleo Bruto",
+      "time": "02:00",
+      "country": "DE",
+      "event": "Índice de Preços de Importação (Anual) (Mar)",
       "impact": "High",
-      "atual": "-6.234M",
-      "proj": "0.300M",
-      "prev": "1.925M",
+      "atual": "2.3%",
+      "proj": "1.6%",
+      "prev": "-2.3%",
       "date": "30/04"
     },
     {
-      "time": "12:00",
-      "country": "RU",
-      "event": "Vendas no Varejo (YoY) (Mar)",
+      "time": "05:00",
+      "country": "EU",
+      "event": "Decisão da Taxa de Juros do BCE (Abr)",
       "impact": "High",
-      "atual": "6.2%",
-      "proj": "---",
-      "prev": "0.3%",
+      "atual": "2.15%",
+      "proj": "2.15%",
+      "prev": "2.15%",
       "date": "30/04"
     }
   ],
-  "last_update": "30/04/2026 15:14:28"
+  "last_update": "30/04/2026 18:14:43"
 }
