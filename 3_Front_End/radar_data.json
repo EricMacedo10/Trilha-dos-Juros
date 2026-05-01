@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "01:00",
-      "country": "JP",
-      "event": "Confiança do Consumidor (Abr)",
+      "time": "02:00",
+      "country": "UK",
+      "event": "Índice de Preços Residenciais (Mês) (Abr)",
       "impact": "High",
-      "atual": "32.2",
-      "proj": "32.8",
-      "prev": "33.3",
-      "date": "30/04"
+      "atual": "---",
+      "proj": "0.4%",
+      "prev": "0.9%",
+      "date": "01/05"
     },
     {
-      "time": "01:00",
-      "country": "JP",
-      "event": "Índice de Preços ao Consumidor (Abr)",
+      "time": "02:00",
+      "country": "UK",
+      "event": "Índice de Preços Residenciais (Ano) (Abr)",
       "impact": "High",
-      "atual": "1.1%",
-      "proj": "1.0%",
-      "prev": "1.0%",
-      "date": "30/04"
+      "atual": "---",
+      "proj": "3.0%",
+      "prev": "2.2%",
+      "date": "01/05"
     },
     {
-      "time": "02:45",
-      "country": "FR",
-      "event": "CPI (MoM) (Abr)",
+      "time": "02:30",
+      "country": "AU",
+      "event": "Preços de Commodidades (Ano) (Abr)",
       "impact": "High",
-      "atual": "1.0%",
-      "proj": "0.9%",
-      "prev": "1.0%",
-      "date": "30/04"
+      "atual": "---",
+      "proj": "15.7%",
+      "prev": "12.7%",
+      "date": "01/05"
     },
     {
-      "time": "08:30",
-      "country": "US",
-      "event": "PMI de Chicago (Abr)",
+      "time": "04:30",
+      "country": "UK",
+      "event": "PMI de Fabricação S&P Global (Abr)",
       "impact": "High",
-      "atual": "49.2",
-      "proj": "54.8",
-      "prev": "52.8",
-      "date": "30/04"
+      "atual": "---",
+      "proj": "53.7",
+      "prev": "51.0",
+      "date": "01/05"
     }
   ],
-  "last_update": "30/04/2026 23:56:33"
+  "last_update": "01/05/2026 12:02:15"
 }
