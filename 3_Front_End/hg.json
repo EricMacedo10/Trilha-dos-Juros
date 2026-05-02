@@ -146,9 +146,9 @@
         },
         "taxes": [
             {
-                "date": "2026-05-04",
-                "cdi": 14.75,
-                "selic": 14.75,
+                "date": "2026-04-30",
+                "cdi": 14.50,
+                "selic": 14.50,
                 "daily_factor": 0.0,
                 "selic_daily": 14.65,
                 "cdi_daily": 14.65

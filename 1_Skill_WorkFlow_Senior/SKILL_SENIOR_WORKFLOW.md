@@ -82,6 +82,14 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
 *   **Contexto:** O bug mais crítico da gamificação ("O Somiço do Desafio dos Depósitos") ocorreu pelo uso do comando hostil `window.location.reload(true)` combinado com deploys acidentais do Github Actions. Isso forçava os navegadores a atualizar o Service Worker e expurgar brutalmente o `localStorage` inteiro da origem.
 *   **Decisão Exclusiva:** É terminantemente proibido o uso de hard-reloads via javascript. A deleção de dados agora requer uma trava de segurança (`confirm`) e as repinturas de tela ocorrem puramente via manipulação local do DOM. Além disso, o foco primário para retenção é instruir o usuário educacionalmente a **Instalar o PWA (Adicionar à Tela Inicial)**, isolando os dados de cache num *sandbox* nativo imune a limpezas rotineiras de cookies do browser.
 
+### ADR-027: Motor de Carregamento Híbrido (Nuclear Safety FIIs)
+*   **Data:** 29/Abril/2026
+*   **Problema:** O plano da HG Brasil (stock_price) impõe uma trava de apenas 1 símbolo por requisição para FIIs e ações, gerando falhas (Erro 403) quando consultados em lote via proxy dinâmico. Além disso, falhas de rede causavam o esvaziamento total da tabela de cotações.
+*   **Decisão Exclusiva:** 
+    1. **Centralização em HG.JSON:** O script Python de automação foi expandido para realizar consultas individuais e consolidar os Top 5 FIIs diretamente no arquivo `hg.json` via GitHub Actions.
+    2. **Priorização Estática:** O frontend (`MarketGlobalService.js`) foi reconfigurado para priorizar a leitura desses dados pré-carregados. 
+    3. **Cache Busting v33:** Bumping para `v=33` e Service Worker `v5` para garantir que o navegador descarte caches viciados de versões anteriores que não possuíam o fallback. Isso garante 100% de persistência visual dos dados mesmo em cenários de instabilidade de API ou esgotamento de cota diária.
+
 ### ADR-011: Tipografia Responsiva Fluida (Fluid Typography)
 *   **Data:** 24/Março/2026
 *   **Contexto:** Textos e títulos que usavam dimensões estáticas (ex: `1.75rem`) quebravam layout em multilinhas indesejadas em dispositivos móveis menores ou desperdiçavam espaço em desktops Ultrawide.

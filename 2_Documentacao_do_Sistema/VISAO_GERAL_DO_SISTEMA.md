@@ -29,6 +29,7 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
     1.  **Camada Local — Gitleaks v8.30 (Cão de Guarda):** Pre-commit hook que escaneia automaticamente cada `git commit` procurando padrões de API keys (DeepSeek, Firecrawl, Gemini, GitHub PAT, HG Brasil, FTP, Instagram). Se detectar uma credencial, o commit é **bloqueado na hora**. Configuração em `.gitleaks.toml` (versionado) com 11 regras customizadas e allowlist de falsos positivos.
     2.  **Camada Remota — GitHub Push Protection:** O GitHub bloqueia qualquer `git push` que contenha segredos reconhecidos por padrões de provedores (segunda barreira caso o hook local seja bypassado).
     3.  **Camada de Monitoramento — GitHub Secret Scanning + Dependabot:** Vigilância contínua 24/7 sobre o repositório e o histórico. Dependabot alerta automaticamente sobre vulnerabilidades conhecidas em dependências Python/Node.
+    4.  **Camada de Integridade Editorial — Macro Context Override (ADR-028):** Uso de `macro_context.json` para injetar fatos imutáveis (como Selic real após Copom ou Feriados) que sobrepõem qualquer dado de API externa, eliminando "erros bobos" por delay de provedores.
 
 ### 2.4. Arquitetura de Dados Oficiais (Tesouro Direto)
 *   **Fonte da Verdade:** MigraÃ§Ã£o total para o portal oficial **Tesouro Transparente (Dados Abertos/CKAN API)**. O site consome dados brutos do governo, garantindo taxas reais e oficiais.
@@ -38,7 +39,8 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 ### 2.5. MÃ³dulo de Mercado Global e Radar de FIIs
 *   **IntegraÃ§Ã£o HG Brasil Finance:** O sistema utiliza um motor centralizado (`MarketGlobalService.js`) para orquestrar dados de moedas, Ã­ndices globais e ativos da B3.
 *   **Arquitetura "Member Mode" (Cache de 10 min):** Para preservar a cota diÃ¡ria de 1.000 requisiÃ§Ãµes do plano do usuÃ¡rio, implementamos um sistema de persistÃªncia em `sessionStorage`. O site consome dados reais da API apenas uma vez a cada 10 minutos, compartilhando essa informaÃ§Ã£o entre o Ticker superior e o Painel de Mercado.
-*   **Terminal de Consulta B3:** ImplementaÃ§Ã£o de um campo de busca dinÃ¢mico que permite ao usuÃ¡rio consultar qualquer ticker da bolsa brasileira (AÃ§Ãµes/FIIs) em tempo real, com carregamento unitÃ¡rio para contornar restriÃ§Ãµes de batch da API.
+*   **Terminal de Consulta B3:** Implementação de um campo de busca dinâmico que permite ao usuário consultar qualquer ticker da bolsa brasileira (Ações/FIIs) em tempo real.
+*   **Nuclear Safety Fallback (FIIs):** Devido à restrição de 1 símbolo por requisição no plano HG Brasil, o sistema adota um modelo híbrido: as GitHub Actions pré-carregam os principais FIIs no arquivo `hg.json` a cada 15 minutos. O frontend prioriza esses dados estáticos, recorrendo à API dinâmica apenas como última instância, garantindo 100% de disponibilidade visual.
 
 ## 3. Fluxo de Vida PrÃ¡tica de Uso
 1.  **A AtraÃ§Ã£o:** UsuÃ¡rio navega pelo celular atrÃ¡s de "Quanto rende R$ 1000 na poupanÃ§a?".
@@ -53,4 +55,6 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 5.  **Painel de Mercado & Radar FIIs:** IntegraÃ§Ã£o HG Brasil com cache inteligente de 10 minutos. **[CONCLUÃ�DO]**
 6. **EstabilizaÃ§Ã£o de Chaves & Sincronia de AutomaÃ§Ã£o:** PadronizaÃ§Ã£o de HG_API_KEY e correÃ§Ã£o de injeÃ§Ã£o de segredos via Dotenv. **[CONCLUÃDO - 27/04/2026]**
 7. **Defesa em Profundidade (Cyber-Defense Stack):** Gitleaks pre-commit hook + GitHub Push Protection + Secret Scanning + Dependabot ativo. **[CONCLUÃDO - 28/04/2026]**
-8. **Blindagem Macroeditorial (IA Hardening):** InjeÃ§Ã£o de "Verdade Absoluta" (Selic/CDI) no motor editorial, resiliÃªncia a atrasos de cron e cache-busting v31 para correÃ§Ã£o instantÃ¢nea de dados macro. **[CONCLUÃDO - 28/04/2026]**
+8. **Blindagem Macroeditorial (IA Hardening):** Injeção de "Verdade Absoluta" (Selic/CDI) no motor editorial, resiliência a atrasos de cron e cache-busting v31 para correção instantânea de dados macro. **[CONCLUÍDO - 28/04/2026]**
+9. **Resiliência de Mercado v32 (Nuclear Fallback):** Implementação de busca individualizada de FIIs via GitHub Actions para contornar limites de API e fallback automático para dados estáticos em caso de erro 500 ou cota esgotada. **[CONCLUÍDO - 29/04/2026]**
+10. **Supremacia de Dados v34 (Macro Overrides):** Criação do `macro_context.json` e lógica de detecção de dados obsoletos no motor editorial para blindagem contra atrasos de APIs em dias de Copom e Feriados. **[CONCLUÍDO - 30/04/2026]**

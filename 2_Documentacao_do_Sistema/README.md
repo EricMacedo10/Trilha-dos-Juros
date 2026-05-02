@@ -17,7 +17,7 @@ O sistema opera com uma arquitetura de IA de alta performance para garantir aná
 - **Motor Exclusivo (DeepSeek):** Utilizado para gerações de alta performance, textos densos e análise profunda, operando via API paga para estabilidade total.
 - **Morning Call, Coffee Break e Resumo do Dia:** Três turnos de análise diária automática, cobrindo abertura, meio-dia e fechamento de mercado.
 - **Compliance CVM:** Todo conteúdo é estritamente informativo, eliminando adjetivos sensacionalistas ou recomendações de compra/venda.
-- **Integridade Macro (Verdade Absoluta):** O motor editorial é alimentado com dados oficiais de Selic/CDI (HG Brasil), garantindo que a IA nunca alucine taxas de juros, mantendo a precisão técnica do terminal.
+- **Integridade Macro (Supremacia de Dados):** O motor editorial é alimentado com dados de Selic/CDI via HG Brasil, mas possui uma camada de proteção superior: o **`macro_context.json`**. Este arquivo permite o override manual imediato de taxas após decisões do Copom ou em feriados, garantindo que a IA nunca alucine taxas de juros mesmo com atrasos de provedores externos.
 
 ### 2. Agenda Econômica com "IA Detetive"
 Uma interface de monitoramento em tempo real centrada no investidor de Renda Fixa:

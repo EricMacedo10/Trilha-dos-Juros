@@ -28,6 +28,7 @@ O "coração" visível da plataforma. Focado em performance e UX.
 O "cérebro" invisível que alimenta o portal.
 
 *   `update_market_data.py`: **[NOVO]** Sincronizador real-time com HG Brasil (Otimizado).
+*   `macro_context.json`: **[NOVO]** Fonte de Verdade Suprema (Manual Overrides para Selic/Feriados).
 *   `editorial_engine.py`: Motor DeepSeek que redige os boletins diários.
 *   `radar_engine.py`: Extrator de eventos econômicos via Firecrawl (Investing.com).
 *   `cabeca_brain.py`: **[NOVO]** Servidor de processamento neural e monitoramento Sentinela.

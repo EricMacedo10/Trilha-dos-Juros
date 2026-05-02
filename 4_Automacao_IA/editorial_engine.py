@@ -96,11 +96,21 @@ def ask_llm(prompt, system_prompt="Você é um assistente especializado em finan
         return None
 
 def load_market_snapshot():
-    """Carrega dados reais do mercado para injetar no contexto da IA."""
+    """Carrega dados reais do mercado para injetar no contexto da IA com suporte a overrides manuais."""
     try:
         script_dir = os.path.dirname(os.path.abspath(__file__))
         hg_path = os.path.abspath(os.path.join(script_dir, "..", "3_Front_End", "hg.json"))
+        macro_path = os.path.abspath(os.path.join(script_dir, "macro_context.json"))
         
+        # 1. Carrega Overrides Manuais (Fonte de Verdade Suprema)
+        overrides = {}
+        if os.path.exists(macro_path):
+            with open(macro_path, "r", encoding="utf-8") as f:
+                overrides = json.load(f)
+
+        snapshot = "DADOS REAIS DE MERCADO AGORA (FONTE: HG BRASIL / OVERRIDES):\n"
+        
+        # 2. Carrega HG Brasil
         if os.path.exists(hg_path):
             with open(hg_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
@@ -115,16 +125,28 @@ def load_market_snapshot():
             taxes = res.get("taxes", [{}])[0]
             selic = taxes.get("selic", "N/A")
             cdi = taxes.get("cdi", "N/A")
+            data_date = taxes.get("date", "N/A")
             
-            snapshot = f"""
-            DADOS REAIS DE MERCADO AGORA (FONTE: HG BRASIL / MERCADO GLOBAL):
-            - Ibovespa: {ibov.get('points', 'N/A')} pts ({ibov.get('variation', '0')}% variação)
-            - Dólar: R$ {usd.get('buy', 'N/A')} ({usd.get('variation', '0')}% variação)
-            - Nasdaq: {nasdaq.get('points', 'N/A')} pts ({nasdaq.get('variation', '0')}% variação)
-            - Taxa SELIC: {selic}%
-            - Taxa CDI: {cdi}%
-            """
+            # Alerta de dados obsoletos
+            today_str = datetime.now().strftime("%Y-%m-%d")
+            if data_date != today_str:
+                snapshot += f"!!! AVISO: Os dados da HG Brasil são de {data_date} e podem estar desatualizados hoje ({today_str}). !!!\n"
+
+            # Aplica Overrides
+            selic = overrides.get("selic_override", selic)
+            cdi = overrides.get("cdi_override", cdi)
             
+            snapshot += f"- Ibovespa: {ibov.get('points', 'N/A')} pts ({ibov.get('variation', '0')}% variação)\n"
+            snapshot += f"- Dólar: R$ {usd.get('buy', 'N/A')} ({usd.get('variation', '0')}% variação)\n"
+            snapshot += f"- Nasdaq: {nasdaq.get('points', 'N/A')} pts ({nasdaq.get('variation', '0')}% variação)\n"
+            snapshot += f"- Taxa SELIC: {selic}%\n"
+            snapshot += f"- Taxa CDI: {cdi}%\n"
+            
+            if "copom_status" in overrides:
+                snapshot += f"- STATUS COPOM: {overrides['copom_status']}\n"
+            if "fed_status" in overrides:
+                snapshot += f"- STATUS FED: {overrides['fed_status']}\n"
+
             # Adiciona Commodities (Brent/Gold)
             global_path = os.path.abspath(os.path.join(script_dir, "..", "3_Front_End", "mercado_global.json"))
             if os.path.exists(global_path):
@@ -134,6 +156,11 @@ def load_market_snapshot():
                 gold = global_data.get("gold", {})
                 snapshot += f"- Petróleo Brent: US$ {oil.get('price', 'N/A')} (Var: {oil.get('variation', '0')}%)\n"
                 snapshot += f"- Ouro: US$ {gold.get('price', 'N/A')} (Var: {gold.get('variation', '0')}%)\n"
+
+            if "additional_facts" in overrides:
+                snapshot += "\nFATOS ADICIONAIS OBRIGATÓRIOS:\n"
+                for fact in overrides["additional_facts"]:
+                    snapshot += f"- {fact}\n"
 
             return snapshot
     except Exception as e:
@@ -188,7 +215,8 @@ def generate_editorial(context, mode="morning"):
     3. NUNCA use palavras como 'Recomendamos', 'Compre', 'Venda', 'Invista'.
     4. Donald Trump É O ATUAL PRESIDENTE dos EUA. Aja sob esta premissa de forma natural.
     5. **PREVALÊNCIA DE DADOS:** Os "DADOS REAIS DE MERCADO" acima são a verdade absoluta sobre preços e pontos. Se uma notícia RSS disser que o Ibovespa bateu recorde, mas os pontos indicarem queda ou estabilidade, ignore a afirmação de recorde da notícia.
-    6. Se o Ibovespa estiver em ~193k a ~196k pontos, ele NÃO está em recorde histórico (que na nossa premissa de 2026 é superior a 210k pontos). Trate o movimento apenas como oscilação diária.
+    6. **VERDADE MONETÁRIA (CRÍTICO):** Se a Taxa SELIC e o CDI forem informados no snapshot acima (ex: 14,50%), use ESSE VALOR. Ignore qualquer notícia RSS que mencione valores diferentes (ex: 14,75% ou 13,75%). Se os dados reais indicarem uma queda, descreva como queda, mesmo que a notícia RSS diga que houve manutenção.
+    7. Se o Ibovespa estiver em ~193k a ~196k pontos, ele NÃO está em recorde histórico (que na nossa premissa de 2026 é superior a 210k pontos). Trate o movimento apenas como oscilação diária.
     
     REQUISITOS DE FORMATAÇÃO:
     - Use HTML básico (<strong>, <p>, <ul>, <li>).
