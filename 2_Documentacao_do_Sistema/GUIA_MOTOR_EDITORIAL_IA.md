@@ -27,6 +27,11 @@ Diferente de agendas econômicas estáticas, o motor editorial agora possui uma 
 ### 📅 Agenda Econômica Inteligente
 O radar prioriza automaticamente eventos de "Hoje em diante", filtrando o lixo de dados passados e focando apenas no que impacta a sessão de mercado atual.
 
+### 🏛️ Macro Context (A Verdade Suprema)
+Para evitar "alucinações" em dias de decisão do Copom ou feriados (onde as APIs podem demorar a atualizar), o motor editorial consulta obrigatoriamente o arquivo `4_Automacao_IA/macro_context.json`. 
+*   **Override de Taxas**: Se a Selic/CDI estiver definida ali, a IA ignora qualquer dado conflitante vindo de fontes externas.
+*   **Fatos Obrigatórios**: Injeção de notícias que a IA *precisa* mencionar (ex: feriados da B3 ou eventos geopolíticos específicos).
+
 ## 🛠️ Resolução de Problemas (FAQ)
 
 ### ❓ Erro 429 ou Falha de IA?
@@ -49,4 +54,4 @@ O motor editorial segue travas de segurança rígidas:
 *   Obrigatória a citação de fontes (Bloomberg, Yahoo, etc).
 
 ---
-*Documentação atualizada em 21/04/2026 - Milestone: Expansão de Fontes Elite & Estabilização de Identidade Actions.*
+*Documentação atualizada em 02/05/2026 - Milestone: Protocolo de Verdade Monetária (Selic 14,50%) e Hardening de Prompt.*

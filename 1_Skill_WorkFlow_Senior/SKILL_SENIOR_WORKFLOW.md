@@ -177,7 +177,15 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     2. **Janela de Tolerância Chronos**: Aumentada a janela de detecção do turno Morning Call para até 14:00 UTC (11:00 BRT). 
     3. **Cache Busting v31**: Bumping forçado para `v=31` e `trilha-juros-v3` para garantir que correções críticas de dados cheguem instantaneamente ao usuário final sem retenção de cache viciado.
 
+### ADR-028: Protocolo de Verdade Monetária (Hardened IA Prompt)
+*   **Data:** 02 de Maio de 2026
+*   **Contexto:** Divergência crítica onde a IA informava Selic de 14,75% em textos editoriais enquanto o ticker exibia 14,50% (valor real). O erro persistia mesmo com o `hg.json` correto, devido a "context leakage" de notícias RSS obsoletas e falta de `macro_context.json` no repositório remoto.
+*   **Decisão Exclusiva:** 
+    1. **Sincronia Total de Overrides**: O arquivo `macro_context.json` passa a ser versionado e obrigatório para todas as execuções de automação (Local e GitHub Actions).
+    2. **Hardening de Prompt**: Implementada a instrução de "Verdade Monetária" no `editorial_engine.py`, forçando a IA a ignorar qualquer dado conflitante de notícias RSS.
+    3. **Prevalência de Snapshot**: Se o Snapshot de Mercado (via override ou API) informar um valor, a IA está proibida de usar outro, sob pena de quebra de compliance. Isso garante que o Hub Editorial e o Ticker falem a mesma língua.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 28/04/2026 — Milestone: Blindagem Macroeditorial e Resiliência Chronos.*
+*Documentação Auditada em 02/05/2026 — Milestone: Protocolo de Verdade Monetária e Supremacia de Contexto.*
