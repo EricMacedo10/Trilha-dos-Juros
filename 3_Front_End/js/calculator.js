@@ -16,6 +16,15 @@ const FinMath = (function () {
      */
     async function fetchRealRates() {
         console.log('[Trilha dos Juros] Sincronizando taxas oficiais com o Banco Central...');
+        try {
+            const endpoints = {
+                selic: 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json',
+                cdi: 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json',
+                ipcaMensal: 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados/ultimos/1?formato=json',
+                ipca12m: 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/1?formato=json',
+                ipcaFocus: "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoInflacao12Meses?$filter=Indicador%20eq%20'IPCA'%20and%20Suavizada%20eq%20'S'&$orderby=Data%20desc&$top=1&$format=json"
+            };
+
             // 1. Tenta carregar o hg.json (Padrão Nuclear Safety - Dados Sincronizados)
             const staticRes = await fetch('./hg.json?v=' + Date.now()).then(r => r.ok ? r.json() : null);
             if (staticRes && staticRes.results && staticRes.results.taxes) {
