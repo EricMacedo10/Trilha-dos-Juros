@@ -30,6 +30,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 TreasuryService.init();
             }
 
+            // Inicializa dados de Dividendos se for o target
+            if (targetId === 'dividend-view' && window.dividendService) {
+                window.dividendService.init();
+            }
+
             setTimeout(() => {
                 targetView.classList.add('active');
             }, 50); // slight delay for CSS animation

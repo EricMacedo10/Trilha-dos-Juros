@@ -1,66 +1,93 @@
 /**
- * DividendService - Gerencia a exibição do Radar de Proventos (Data-COM)
- * Baseado no script de raspagem performado no diretório de automação.
+ * DividendService - Gerenciador da Agenda de Proventos
+ * Padrão Sênior: Nuclear Safety & UI Premium
  */
 class DividendService {
     constructor() {
-        this.container = document.getElementById('dividends-list');
-        this.dataFile = 'proventos_data.json';
+        this.tableBody = document.getElementById('dividend-table-body');
+        this.updateLabel = document.getElementById('dividend-last-update');
+        this.dataUrl = 'dividend_data.json';
         this.init();
     }
 
     async init() {
         try {
-            const data = await this.fetchDividends();
-            if (data && data.length > 0) {
+            const data = await this.fetchData();
+            if (data && data.items) {
                 this.render(data);
             } else {
-                this.renderEmpty();
+                this.renderError("Nenhum dividendo encontrado no momento.");
             }
         } catch (error) {
-            console.warn('[DividendService] Falha ao carregar proventos:', error);
-            this.renderEmpty();
+            console.error('[Dividendos] Erro ao inicializar:', error);
+            this.renderError("Falha ao carregar dados. Tente novamente mais tarde.");
         }
     }
 
-    async fetchDividends() {
-        // Tenta carregar o JSON gerado pelo script de raspagem
-        const response = await fetch(this.dataFile + '?t=' + Date.now());
-        if (!response.ok) return null;
-        return await response.json();
+    async fetchData() {
+        try {
+            // Cache busting v34 conforme ADR-021
+            const response = await fetch(`${this.dataUrl}?v=${Date.now()}`);
+            if (!response.ok) throw new Error('Falha na rede');
+            return await response.json();
+        } catch (error) {
+            console.warn('[Dividendos] Fallback para dados locais falhou:', error);
+            return null;
+        }
     }
 
-    render(dividends) {
-        if (!this.container) return;
+    render(data) {
+        if (!this.tableBody) return;
 
-        // Filtra apenas os 5 mais recentes ou relevantes (Data-COM futura ou presente)
-        const displayData = dividends.slice(0, 6);
+        this.updateLabel.textContent = `Atualizado em: ${data.last_update || 'Hoje'}`;
+        this.tableBody.innerHTML = '';
 
-        this.container.innerHTML = displayData.map(item => `
-            <div class="dividend-item" style="display: flex; align-items: center; justify-content: space-between; padding: 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px; border: 1px solid rgba(255,255,255,0.05); transition: all 0.2s;">
-                <div style="display: flex; flex-direction: column;">
-                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-main); font-family: 'Outfit', sans-serif;">${item.ticker}</span>
-                    <span style="font-size: 0.6rem; color: var(--text-muted);">${item.empresa || 'Provento'}</span>
-                </div>
-                <div style="text-align: right; display: flex; flex-direction: column;">
-                    <span style="font-size: 0.75rem; font-weight: 600; color: #f59e0b;">R$ ${item.valor}</span>
-                    <span style="font-size: 0.55rem; color: var(--text-muted);">COM: ${item.data_com}</span>
-                </div>
-            </div>
-        `).join('');
+        data.items.forEach(item => {
+            const row = document.createElement('tr');
+            row.className = 'dividend-row';
+            row.style.background = 'rgba(255, 255, 255, 0.02)';
+            row.style.transition = 'all 0.2s ease';
+            
+            const cleanValor = item.valor.replace(/\s+/g, ' ');
+            const tipoClass = item.tipo.includes('JCP') ? 'rf' : 'macro';
+            
+            row.innerHTML = `
+                <td style="padding: 15px; border-radius: 8px 0 0 8px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span class="ticker-badge">${item.ticker}</span>
+                    </div>
+                </td>
+                <td style="padding: 15px; color: var(--text-main); font-size: 0.85rem;">${item.empresa}</td>
+                <td style="padding: 15px; color: var(--neon-green); font-weight: 600; font-size: 0.85rem;">${item.data_com}</td>
+                <td style="padding: 15px; color: var(--text-muted); font-size: 0.85rem;">${item.pagamento}</td>
+                <td style="padding: 15px;">
+                    <span class="news-card-tag ${tipoClass}" style="font-size: 0.65rem; padding: 2px 6px; border-radius: 4px;">${item.tipo}</span>
+                </td>
+                <td style="padding: 15px; text-align: right; border-radius: 0 8px 8px 0;">
+                    <strong class="neon-text glow" style="font-size: 1rem;">${cleanValor}</strong>
+                </td>
+            `;
+
+            // Hover effect inline for quick implementation
+            row.onmouseenter = () => { row.style.background = 'rgba(255, 255, 255, 0.05)'; row.style.transform = 'scale(1.01)'; };
+            row.onmouseleave = () => { row.style.background = 'rgba(255, 255, 255, 0.02)'; row.style.transform = 'scale(1)'; };
+
+            this.tableBody.appendChild(row);
+        });
     }
 
-    renderEmpty() {
-        if (!this.container) return;
-        this.container.innerHTML = `
-            <div style="text-align: center; padding: 1rem; color: var(--text-muted); font-size: 0.7rem;">
-                <p>Nenhuma Data-COM próxima encontrada hoje.</p>
-            </div>
+    renderError(msg) {
+        if (!this.tableBody) return;
+        this.tableBody.innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                    <i class="ph ph-warning-circle" style="font-size: 2rem; margin-bottom: 0.5rem; display: block; color: #ef4444;"></i>
+                    ${msg}
+                </td>
+            </tr>
         `;
     }
 }
 
-// Inicialização automática
-document.addEventListener('DOMContentLoaded', () => {
-    window.dividendService = new DividendService();
-});
+// Auto-instanciação
+window.dividendService = new DividendService();

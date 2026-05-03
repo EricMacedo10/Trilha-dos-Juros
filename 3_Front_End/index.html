@@ -283,6 +283,7 @@
                 <button class="nav-btn active" data-target="calculator-view">Simulador</button>
                 <button class="nav-btn" data-target="gamification-view">Depósitos</button>
                 <button class="nav-btn" data-target="treasury-view">Tesouro</button>
+                <button class="nav-btn" data-target="dividend-view">Dividendos</button>
                 <button class="nav-btn" data-target="market-view">Cotações</button>
                 <a href="loja.html" class="nav-btn" style="color: #ffcc00; border: 1px solid rgba(255, 204, 0, 0.3); text-decoration: none; display: flex; align-items: center; gap: 5px;">
                     <i class="ph-fill ph-sketch-logo"></i> <span class="hide-mobile">Arsenal do Conhecimento</span><span class="show-mobile">Loja</span>
@@ -741,7 +742,114 @@
             </div>
         </section>
 
-        <!-- View 3: Títulos Públicos (Tesouro Direto) -->
+        <!-- View 4: Dividendos (Novo) -->
+        <section id="dividend-view" class="view-section" style="display: none;">
+            <div class="glass-panel dividend-panel">
+                <header class="dividend-header" style="text-align: center; margin-bottom: 2rem;">
+                    <h2 style="font-size: 1.8rem; color: var(--text-main); margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
+                        <i class="ph-fill ph-hand-coins" style="color: var(--neon-green);"></i> Próximos Dividendos
+                    </h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 600px; margin: 0 auto;">Agenda consolidada de proventos das principais empresas da B3. Dados capturados via <strong>Fontes de Mercado (Ref: Investidor10)</strong>.</p>
+                    <div style="margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 4px 12px; border-radius: 20px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); font-size: 0.75rem;">
+                        <i class="ph ph-calendar-check" style="color: var(--neon-green);"></i>
+                        <span id="dividend-last-update">Sincronizando agenda...</span>
+                    </div>
+                </header>
+
+                <div class="dividend-grid-container" style="overflow-x: auto; margin-top: 1rem;">
+                    <table class="dividend-table" style="width: 100%; border-collapse: separate; border-spacing: 0 8px;">
+                        <thead>
+                            <tr style="text-align: left; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">
+                                <th style="padding: 10px 15px;">Ativo</th>
+                                <th style="padding: 10px 15px;">Empresa</th>
+                                <th style="padding: 10px 15px;">Data COM</th>
+                                <th style="padding: 10px 15px;">Pagamento</th>
+                                <th style="padding: 10px 15px;">Tipo</th>
+                                <th style="padding: 10px 15px; text-align: right;">Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dividend-table-body">
+                            <!-- Injetado via JS -->
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                                    <i class="ph ph-circle-notch ph-spin" style="font-size: 2rem; margin-bottom: 0.5rem; display: block;"></i>
+                                    Carregando agenda de proventos...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- GUIA EDUCACIONAL DE DIVIDENDOS -->
+                <div class="dividend-education-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem;">
+                    
+                    <!-- Card 1: O que são -->
+                    <div class="glass-panel" style="padding: 1.5rem; border: 1px solid rgba(59, 130, 246, 0.2); background: rgba(59, 130, 246, 0.03);">
+                        <h3 style="color: var(--brand-blue); font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="ph-fill ph-question"></i> O que são Dividendos?
+                        </h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;">
+                            Representam a distribuição de uma parte dos <strong>lucros</strong> de uma empresa aos seus acionistas. Essa prática permite que investidores sejam remunerados regularmente, sem precisar vender suas ações.
+                        </p>
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05);">
+                            <ul style="list-style: none; padding: 0; font-size: 0.8rem; color: var(--text-muted);">
+                                <li style="margin-bottom: 0.5rem;"><i class="ph ph-check-circle" style="color: var(--neon-green);"></i> <strong>Ordinários:</strong> Pagos do lucro acumulado.</li>
+                                <li><i class="ph ph-check-circle" style="color: var(--neon-green);"></i> <strong>Extraordinários:</strong> Resultados excepcionais.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Fluxo de Pagamento -->
+                    <div class="glass-panel" style="padding: 1.5rem; border: 1px solid rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.03);">
+                        <h3 style="color: var(--neon-green); font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="ph-fill ph-path"></i> Processo de Recebimento
+                        </h3>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div style="display: flex; gap: 0.75rem;">
+                                <span style="background: var(--neon-green); color: #000; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: bold; flex-shrink: 0;">1</span>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;"><strong>Comunicado:</strong> A empresa anuncia valor, data-com e data de pagamento.</p>
+                            </div>
+                            <div style="display: flex; gap: 0.75rem;">
+                                <span style="background: var(--neon-green); color: #000; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: bold; flex-shrink: 0;">2</span>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;"><strong>Data-Com:</strong> Prazo final para comprar e garantir o direito ao provento.</p>
+                            </div>
+                            <div style="display: flex; gap: 0.75rem;">
+                                <span style="background: var(--neon-green); color: #000; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: bold; flex-shrink: 0;">3</span>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;"><strong>Crédito:</strong> O valor cai automaticamente na sua conta da corretora.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Como Calcular -->
+                    <div class="glass-panel" style="padding: 1.5rem; border: 1px solid rgba(251, 191, 36, 0.2); background: rgba(251, 191, 36, 0.03);">
+                        <h3 style="color: #fbbf24; font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="ph-fill ph-calculator"></i> Fórmulas de Sucesso
+                        </h3>
+                        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                            <span style="font-size: 0.65rem; color: #fbbf24; text-transform: uppercase; letter-spacing: 1px;">Dividendo por Ação</span>
+                            <p style="font-family: monospace; font-size: 0.85rem; color: var(--text-main); margin: 5px 0 0 0;">Lucro Líquido ÷ Nº de Ações</p>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px;">
+                            <span style="font-size: 0.65rem; color: #fbbf24; text-transform: uppercase; letter-spacing: 1px;">Dividend Yield (DY)</span>
+                            <p style="font-family: monospace; font-size: 0.85rem; color: var(--text-main); margin: 5px 0 0 0;">(Dividendo ÷ Preço) × 100</p>
+                        </div>
+                        <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 1rem; font-style: italic;">Ex: R$ 5,00 pagos por uma ação de R$ 100,00 = 5% de Yield.</p>
+                    </div>
+
+                </div>
+
+                <!-- BOTÃO FONTE OFICIAL B3 -->
+                <div style="margin-top: 2rem; text-align: center;">
+                    <a href="https://b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/acoes/consultas/dividendos-e-outros-eventos-corporativos/" 
+                       target="_blank" 
+                       rel="noopener" 
+                       class="btn-table-action" 
+                       style="padding: 10px 20px; text-decoration: none; display: inline-flex; border-radius: 30px; font-size: 0.8rem; background: rgba(255,255,255,0.05);">
+                        <i class="ph-fill ph-arrow-square-out"></i> Consultar Fonte Oficial (B3)
+                    </a>
+                </div>
+            </div>
+        </section>
         <section id="treasury-view" class="view-section" style="display: none;">
             <div class="glass-panel treasury-panel">
                 <header class="treasury-header" style="text-align: center; margin-bottom: 2rem;">
@@ -1364,6 +1472,7 @@
     <script src="js/ticker.js?v=33"></script>
     <script src="js/calculator.js?v=33"></script>
     <script src="js/gamification.js?v=33"></script>
+    <script src="js/dividend-service.js?v=34"></script>
     <script src="js/treasury-service.js?v=33"></script>
     <script src="js/buying-power.js?v=33"></script>
     <script src="js/ui-controller.js?v=33"></script>
