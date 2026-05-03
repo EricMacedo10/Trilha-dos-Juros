@@ -41,7 +41,16 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 *   **IntegraÃ§Ã£o HG Brasil Finance:** O sistema utiliza um motor centralizado (`MarketGlobalService.js`) para orquestrar dados de moedas, Ã­ndices globais e ativos da B3.
 *   **Arquitetura "Member Mode" (Cache de 10 min):** Para preservar a cota diÃ¡ria de 1.000 requisiÃ§Ãµes do plano do usuÃ¡rio, implementamos um sistema de persistÃªncia em `sessionStorage`. O site consome dados reais da API apenas uma vez a cada 10 minutos, compartilhando essa informaÃ§Ã£o entre o Ticker superior e o Painel de Mercado.
 *   **Terminal de Consulta B3:** Implementação de um campo de busca dinâmico que permite ao usuário consultar qualquer ticker da bolsa brasileira (Ações/FIIs) em tempo real.
-*   **Nuclear Safety Fallback (FIIs):** Devido à restrição de 1 símbolo por requisição no plano HG Brasil, o sistema adota um modelo híbrido: as GitHub Actions pré-carregam os principais FIIs no arquivo `hg.json` a cada 15 minutos. O frontend prioriza esses dados estáticos, recorrendo à API dinâmica apenas como última instância, garantindo 100% de disponibilidade visual.
+*   **Nuclear Safety Fallback (FIIs):** Devido à restrição de 1 símbolo por requisição no plano HG Brasil, o sistema adota um modelo híbrido: as GitHub Actions pré-carregam os principais FIIs no arquivo hg.json a cada 15 minutos. O frontend prioriza esses dados estáticos, recorrendo à API dinâmica apenas como última instância, garantindo 100% de disponibilidade visual.
+
+### 2.6. Módulo Marketplace: Arsenal do Conhecimento (Monetização v2.1)
+*   **Curadoria Inteligente:** Implementação de uma vitrine premium (`loja.html`) com design *Glassmorphism Gold*, focada em conversão de infoprodutos financeiros (Livros e Cursos).
+*   **Integração Monetizze:** Sistema de afiliação blindado. Os links de checkout já carregam o ID de afiliado (`mcr`) na origem, garantindo o rastreamento de comissão em 100% dos cliques.
+*   **Ticker Dourado Dinâmico:** Implementação de uma barra de rolagem horizontal infinita que exibe produtos, preços e avaliações em tempo real, aumentando o CTR (*Click-Through Rate*).
+
+### 2.7. Protocolo Sentinela: Auditoria de Links (Nuclear Safety)
+*   **Monitoramento Ativo (`arsenal_guard.py`):** Script Python que realiza varreduras periódicas (a cada 3 dias) em todos os links de afiliados.
+*   **Mecanismo de Auto-Hide:** Se um link retornar erro 404 ou 500 (página fora do ar pelo produtor), o sistema marca o produto como `Offline` no banco de dados. O front-end oculta automaticamente o card e o item do ticker, preservando a autoridade e credibilidade do site.
 
 ## 3. Fluxo de Vida PrÃ¡tica de Uso
 1.  **A AtraÃ§Ã£o:** UsuÃ¡rio navega pelo celular atrÃ¡s de "Quanto rende R$ 1000 na poupanÃ§a?".

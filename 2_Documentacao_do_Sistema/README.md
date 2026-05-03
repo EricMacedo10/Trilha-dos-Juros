@@ -50,7 +50,10 @@ graph TD
     FF[ForexFactory API] -->|Calendário Real Semanal| B
     B -->|IA Detetive Extraction| C[DeepSeek Chat API]
     C -->|JSON Estruturado| D[editorial_feed.json]
-    D -->|Fetch dinâmico + timestamp| E[Frontend Glassmorphism]
+    M[Monetizze Marketplace] -->|Link Scraper| G(Arsenal Guard)
+    G -->|Validado / Online| H[monetizze_products.json]
+    D -->|Fetch dinâmico| E[Frontend Glassmorphism]
+    H -->|Ticker Dourado| E
     E -->|Interação Usuário| F[Simulador & Insights]
 ```
 
