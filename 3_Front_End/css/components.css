@@ -103,6 +103,17 @@
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
+@media (max-width: 480px) {
+    .radio-pills {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    .radio-pill span {
+        padding: 0.6rem;
+    }
+}
+
+
 /* FGC Badge */
 .fgc-badge {
     display: flex;

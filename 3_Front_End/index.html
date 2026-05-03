@@ -97,6 +97,13 @@
             padding: 0 2rem !important;
         }
 
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem !important;
+            }
+        }
+
+
         @media (min-width: 992px) {
             .grid-layout {
                 grid-template-columns: 360px 1fr !important; /* Sidebar ajustada para 360px */
@@ -274,14 +281,15 @@
             </h1>
             <nav class="pill-nav">
                 <button class="nav-btn active" data-target="calculator-view">Simulador</button>
-                <button class="nav-btn" data-target="gamification-view">Desafio dos Depósitos</button>
-                <button class="nav-btn" data-target="treasury-view">Títulos Públicos</button>
+                <button class="nav-btn" data-target="gamification-view">Depósitos</button>
+                <button class="nav-btn" data-target="treasury-view">Tesouro</button>
                 <button class="nav-btn" data-target="market-view">Cotações</button>
                 <button class="nav-btn" id="btn-open-contact"
                     style="color: var(--neon-green); border: 1px solid rgba(16, 185, 129, 0.3);">
-                    <i class="ph-fill ph-envelope-simple"></i> Fale com Assessor de Investimentos
+                    <i class="ph-fill ph-envelope-simple"></i> <span class="hide-mobile">Fale com Assessor</span><span class="show-mobile">Contato</span>
                 </button>
             </nav>
+
         </div>
     </header>
 
