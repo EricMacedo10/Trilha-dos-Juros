@@ -5,10 +5,10 @@
 
 const FinMath = (function () {
 
-    // Taxas Base Iniciais (Usadas como Fallback se a API falhar ou demorar para responder)
-    let SELIC_ANUAL_DEFAULT = 14.75; // Taxa Selic Atualizada Real de 2026
-    let CDI_ANUAL_DEFAULT = 14.65; // CDI Atualizado Real de 2026
-    let IPCA_PROJETADO_DEFAULT = 4.10; // Expectativa Focus 12m
+    // Taxas Base Iniciais (Sincronizadas com macro_context.json - Maio/2026)
+    let SELIC_ANUAL_DEFAULT = 14.50; 
+    let CDI_ANUAL_DEFAULT = 14.40; 
+    let IPCA_PROJETADO_DEFAULT = 4.10; 
     let POUPANCA_ANUAL = SELIC_ANUAL_DEFAULT > 8.5 ? 6.17 : (SELIC_ANUAL_DEFAULT * 0.7);
 
     /**
@@ -16,17 +16,16 @@ const FinMath = (function () {
      */
     async function fetchRealRates() {
         console.log('[Trilha dos Juros] Sincronizando taxas oficiais com o Banco Central...');
-        try {
-            // Removido o proxy PHP legado que quebrava na Vercel com 404 (O BCB aceita CORS nativo)
-            const endpoints = {
-                selic: 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json',
-                cdi: 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json',
-                ipcaMensal: 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados/ultimos/1?formato=json',
-                ipca12m: 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/1?formato=json',
-                ipcaFocus: "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoInflacao12Meses?$filter=Indicador%20eq%20'IPCA'%20and%20Suavizada%20eq%20'S'&$orderby=Data%20desc&$top=1&$format=json"
-            };
+            // 1. Tenta carregar o hg.json (Padrão Nuclear Safety - Dados Sincronizados)
+            const staticRes = await fetch('./hg.json?v=' + Date.now()).then(r => r.ok ? r.json() : null);
+            if (staticRes && staticRes.results && staticRes.results.taxes) {
+                const taxes = staticRes.results.taxes[0];
+                if (taxes.selic) SELIC_ANUAL_DEFAULT = parseFloat(taxes.selic);
+                if (taxes.cdi) CDI_ANUAL_DEFAULT = parseFloat(taxes.cdi);
+                console.log(`[Trilha] Verdade Monetária carregada via hg.json: Selic ${SELIC_ANUAL_DEFAULT}%`);
+            }
 
-            // Usamos Promise.allSettled para garantir resiliência
+            // 2. Busca indicadores complementares da API do Banco Central (BCB)
             const [selicRes, cdiRes, ipcaMensalRes, ipca12mRes, ipcaFocusRes] = await Promise.allSettled([
                 fetch(endpoints.selic).then(r => r.ok ? r.json() : null),
                 fetch(endpoints.cdi).then(r => r.ok ? r.json() : null),

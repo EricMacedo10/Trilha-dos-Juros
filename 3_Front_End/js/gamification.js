@@ -101,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let somaReal = 0;
         let valorEnvelope = [];
+        let novaCaixaCalculada = 0;
 
         for (let i = 1; i <= N; i++) {
             let val = i * U;
@@ -112,6 +113,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             somaReal += val;
             valorEnvelope.push(val);
+            
+            // Se este envelope estiver completo, somamos à nova caixa
+            if (state.envelopesCompletos.includes(i - 1)) {
+                novaCaixaCalculada += val;
+            }
+        }
+
+        // Atualiza a caixa do estado para manter sincronia com a nova taxa
+        if (state.caixa !== novaCaixaCalculada) {
+            console.log(`[Gamificação] Sincronizando caixa: R$ ${state.caixa.toFixed(2)} -> R$ ${novaCaixaCalculada.toFixed(2)} (Motivo: Atualização de Taxas)`);
+            state.caixa = novaCaixaCalculada;
+            // Não salvamos aqui para evitar loops, o salvarEstado será chamado pelo toggle ou outras ações
         }
 
         for (let i = 0; i < N; i++) {

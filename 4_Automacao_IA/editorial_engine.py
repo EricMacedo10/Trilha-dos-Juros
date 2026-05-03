@@ -292,31 +292,54 @@ def main():
         "last_update": datetime.now().isoformat()
     }
 
+    # Data de hoje para verificação (formato: 02/05/2026)
+    today_date_str = datetime.now().strftime("%d/%m/%Y")
+
+    def should_generate(turn_key):
+        """Verifica se já existe um artigo para o turno hoje."""
+        article = feed_data.get(turn_key)
+        if not article or "date" not in article:
+            return True
+        return today_date_str not in article["date"]
+
     # Turnos baseados em UTC (Ajustados para tolerância de atraso do GitHub Actions)
     if current_utc_hour < 14: # Morning Call (Até 11:00 BRT / 14:00 UTC)
         print("-> Turno Detectado: MATUTINO")
-        call = generate_editorial(news_context, mode="morning")
-        if call:
-            call["date"] = datetime.now().strftime("%d/%m/%Y • 08:30h")
-            feed_data["morning"] = call
+        if should_generate("morning"):
+            call = generate_editorial(news_context, mode="morning")
+            if call:
+                call["date"] = f"{today_date_str} • 08:30h"
+                feed_data["morning"] = call
+        else:
+            print("   [Pulo] Morning Call já existe para hoje.")
             
     elif 14 <= current_utc_hour < 18: # Coffee Break (Até 15:00 BRT / 18:00 UTC)
         print("-> Turno Detectado: INTERMEDIÁRIO")
-        call = generate_editorial(news_context, mode="coffee")
-        if call:
-            call["date"] = datetime.now().strftime("%d/%m/%Y • 12:00h")
-            feed_data["coffee"] = call
+        if should_generate("coffee"):
+            call = generate_editorial(news_context, mode="coffee")
+            if call:
+                call["date"] = f"{today_date_str} • 12:00h"
+                feed_data["coffee"] = call
+        else:
+            print("   [Pulo] Coffee Break já existe para hoje.")
             
     else: # Resumo do Dia
         print("-> Turno Detectado: VESPERTINO")
-        call = generate_editorial(news_context, mode="evening")
-        if call:
-            call["date"] = datetime.now().strftime("%d/%m/%Y • 18:00h")
-            feed_data["evening"] = call
+        if should_generate("evening"):
+            call = generate_editorial(news_context, mode="evening")
+            if call:
+                call["date"] = f"{today_date_str} • 18:00h"
+                feed_data["evening"] = call
+        else:
+            print("   [Pulo] Resumo do Dia já existe para hoje.")
 
-    daily_term = generate_educational_pill(news_context)
-    if daily_term:
-        feed_data["daily_term"] = daily_term
+    # Gera a Pílula de Conhecimento apenas se não houver last_update de hoje ou se for necessário
+    # (Pílula pode ser atualizada em cada turno ou uma vez ao dia, aqui optamos por uma vez ao dia para economizar)
+    if not feed_data["daily_term"] or today_date_str not in feed_data.get("last_update_date", ""):
+        daily_term = generate_educational_pill(news_context)
+        if daily_term:
+            feed_data["daily_term"] = daily_term
+            feed_data["last_update_date"] = today_date_str
 
     
     with open(output_path, "w", encoding="utf-8") as f:

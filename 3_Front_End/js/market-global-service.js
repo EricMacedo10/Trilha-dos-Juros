@@ -41,7 +41,7 @@ class MarketGlobalService {
                 try {
                     // Tenta primeiro o dado que veio no hg.json (via GitHub Action)
                     if (globalData && globalData.results && globalData.results.fii_quotes && globalData.results.fii_quotes[ticker]) {
-                        console.log(`[Market Service] Usando cotação estática para ${ticker}`);
+                        console.log(`[Market Service] Usando cotação estática consolidada para ${ticker}`);
                         this.fiiData.push(globalData.results.fii_quotes[ticker]);
                         this.renderFiis(this.fiiData);
                         continue;
