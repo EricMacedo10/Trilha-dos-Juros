@@ -1292,20 +1292,72 @@
 @media (max-width: 768px) {
     .buying-power-header {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center; /* Centralizado sênior */
+        text-align: center;
         gap: 1.5rem;
     }
 
     .buying-power-stats {
         width: 100%;
-        justify-content: space-between;
-        text-align: left;
+        justify-content: center; /* Centralizado sênior */
+        gap: 3rem;
+        text-align: center;
     }
 
     .buying-power-area {
         padding: 1.5rem;
     }
 }
+
+@media (max-width: 576px) {
+    .buying-power-area {
+        padding: 1rem 0.75rem 2rem;
+    }
+    
+    .buying-power-title h3 {
+        font-size: 1.2rem;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .buying-power-title p {
+        font-size: 0.8rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .buying-power-stats {
+        flex-direction: row; /* Mantém lado a lado mas reduz fonte */
+        gap: 1rem;
+        justify-content: space-around;
+    }
+
+    .bp-stat span {
+        font-size: 0.6rem;
+    }
+
+    .bp-stat strong {
+        font-size: 1.3rem;
+    }
+
+    .chart-wrapper {
+        height: 300px;
+        padding: 0.75rem;
+        margin-top: 1rem;
+    }
+
+    .buying-power-video {
+        width: 180%; /* Aumenta cobertura no mobile */
+        top: 50%;
+        left: 50%;
+        opacity: 0.4;
+    }
+
+    .buying-power-footer {
+        text-align: center !important;
+        font-size: 0.6rem;
+    }
+}
+
 
 /* ========================================================
    RADAR DE EVENTOS (AGENDA ECONÔMICA)
