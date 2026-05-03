@@ -2,11 +2,11 @@ name: Editorial Hub Automation (IA-Driven)
 
 on:
   schedule:
-    # Roda de segunda a sexta às 08:30 (Manhã), 12:00 (Almoço) e 18:00 (Fim do dia) BRT
+    # Roda todos os dias às 08:30 (Manhã), 12:00 (Almoço) e 18:00 (Fim do dia) BRT
     # BRT is UTC-3: 08:30=11:30 UTC / 12:00=15:00 UTC / 18:00=21:00 UTC
-    - cron: '30 11 * * 1-5'
-    - cron: '0 15 * * 1-5'
-    - cron: '0 21 * * 1-5'
+    - cron: '30 11 * * *'
+    - cron: '0 15 * * *'
+    - cron: '0 21 * * *'
   workflow_dispatch: # Permite rodar manualmente no GitHub a qualquer momento
 
 jobs:
@@ -42,4 +42,5 @@ jobs:
           git config --global user.email "ericmacedo10@gmail.com"
           git add 3_Front_End/editorial_feed.json
           git commit -m "🤖 Auto-update: Hub Editorial (Calls do Mercado)" || echo "No changes to commit"
+          git pull --rebase
           git push
