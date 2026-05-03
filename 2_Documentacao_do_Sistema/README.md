@@ -36,6 +36,10 @@ Arquitetura híbrida que garante 99.9% de disponibilidade:
 - **Indicadores Oficiais:** Selic, CDI e IPCA via API do Banco Central.
 - **Ações & Commodities:** Roteamento via Vercel Serverless Function e Python Scrapers persistidos para alta resiliência.
 
+### 5. Blindagem Responsiva v38 (Ultra-Polish Mobile)
+O terminal foi refatorado para oferecer uma experiência "Zero-Overlap" em dispositivos móveis, com navegação fluida via scroll horizontal e monitores de impacto visual (Poder de Compra) otimizados para leitura rápida em telas pequenas.
+
+
 ---
 
 ## 🏗️ Arquitetura de Fluxo de Dados
