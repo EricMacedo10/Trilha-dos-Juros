@@ -1311,52 +1311,67 @@
 
 @media (max-width: 576px) {
     .buying-power-area {
-        padding: 1rem 0.75rem 2rem;
+        padding: 1.5rem 1rem 2rem;
     }
     
     .buying-power-title h3 {
-        font-size: 1.2rem;
+        font-size: 1.25rem;
         flex-direction: column;
-        gap: 0.25rem;
+        gap: 0.4rem;
+        margin-bottom: 0.75rem;
     }
 
     .buying-power-title p {
         font-size: 0.8rem;
         margin-bottom: 1.5rem;
+        line-height: 1.4;
     }
 
     .buying-power-stats {
-        flex-direction: row; /* Mantém lado a lado mas reduz fonte */
-        gap: 1rem;
-        justify-content: space-around;
+        flex-direction: column; /* Stack total no mobile */
+        gap: 1.25rem;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .bp-stat {
+        width: 100%;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .bp-stat:last-child {
+        border-bottom: none;
     }
 
     .bp-stat span {
-        font-size: 0.6rem;
+        font-size: 0.65rem;
+        margin-bottom: 0.25rem;
     }
 
     .bp-stat strong {
-        font-size: 1.3rem;
+        font-size: 1.75rem;
     }
 
     .chart-wrapper {
-        height: 300px;
-        padding: 0.75rem;
+        height: 320px;
+        padding: 0.5rem;
         margin-top: 1rem;
+        background: rgba(0, 0, 0, 0.6); /* Mais escuro no mobile para ler melhor os labels */
     }
 
     .buying-power-video {
-        width: 180%; /* Aumenta cobertura no mobile */
-        top: 50%;
-        left: 50%;
-        opacity: 0.4;
+        width: 250%; /* Ainda mais cobertura */
+        opacity: 0.3;
     }
 
     .buying-power-footer {
         text-align: center !important;
         font-size: 0.6rem;
+        margin-top: 1.5rem;
     }
 }
+
 
 
 /* ========================================================

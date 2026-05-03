@@ -51,8 +51,10 @@ const BuyingPowerMonitor = (function () {
         if (chartInstance) chartInstance.destroy();
 
         const canvasCtx = ctx.getContext('2d');
+        const isMobile = window.innerWidth < 768;
         
         // Gradiente para a área preenchida (Area Fill)
+
         const areaGradient = canvasCtx.createLinearGradient(0, 0, 0, 400);
         areaGradient.addColorStop(0, 'rgba(16, 185, 129, 0.45)');
         areaGradient.addColorStop(0.5, 'rgba(16, 185, 129, 0.1)');
@@ -83,24 +85,37 @@ const BuyingPowerMonitor = (function () {
                 const dataset = data.datasets[0];
                 const meta = chart.getDatasetMeta(0);
 
-                // Intervalo de exibição: Primeiro ponto, Último ponto, e a cada ~4 anos (8 pontos no array filtrado)
-                meta.data.forEach((point, index) => {
-                    const isFirst = index === 0;
-                    const isLast = index === data.length - 1;
-                    const isInterval = index % 8 === 0;
+                // No mobile, ocultamos os labels de "R$ Valor" internos para não poluir
+                if (isMobile) {
+                    // Mostramos apenas o último valor de forma destacada no mobile
+                    const lastIndex = data.datasets[0].data.length - 1;
+                    const point = meta.data[lastIndex];
+                    const value = `R$ ${parseFloat(dataset.data[lastIndex]).toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                    
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = '#34d399';
+                    ctx.fillText(value, point.x, point.y - 12);
+                } else {
+                    // Intervalo de exibição: Primeiro ponto, Último ponto, e a cada ~4 anos (8 pontos no array filtrado)
+                    meta.data.forEach((point, index) => {
+                        const isFirst = index === 0;
+                        const isLast = index === data.length - 1;
+                        const isInterval = index % 8 === 0;
 
-                    if (isFirst || isLast || isInterval) {
-                        const value = `R$ ${parseFloat(dataset.data[index]).toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
-                        
-                        // Alinhamento dinâmico para não cortar nas bordas
-                        ctx.textAlign = isFirst ? 'left' : (isLast ? 'right' : 'center');
-                        ctx.fillStyle = '#34d399';
-                        
-                        // Desenha o texto levemente acima do ponto
-                        ctx.fillText(value, point.x, point.y - 12);
-                    }
-                });
+                        if (isFirst || isLast || isInterval) {
+                            const value = `R$ ${parseFloat(dataset.data[index]).toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                            
+                            // Alinhamento dinâmico para não cortar nas bordas
+                            ctx.textAlign = isFirst ? 'left' : (isLast ? 'right' : 'center');
+                            ctx.fillStyle = '#34d399';
+                            
+                            // Desenha o texto levemente acima do ponto
+                            ctx.fillText(value, point.x, point.y - 12);
+                        }
+                    });
+                }
                 ctx.restore();
+
             }
         };
 
@@ -140,10 +155,11 @@ const BuyingPowerMonitor = (function () {
                 layout: {
                     padding: {
                         top: 40,
-                        right: 45, // Margem de segurança para o valor de 2026
-                        left: 10
+                        right: isMobile ? 20 : 45, // Margem de segurança
+                        left: isMobile ? 5 : 10
                     }
                 },
+
                 animation: {
                     duration: 2000,
                     easing: 'easeOutQuart'
@@ -184,12 +200,13 @@ const BuyingPowerMonitor = (function () {
                         grid: { display: false },
                         ticks: {
                             color: '#94a3b8',
-                            font: { size: 11, weight: '500' },
+                            font: { size: isMobile ? 9 : 11, weight: '500' },
                             maxRotation: 0,
                             autoSkip: true,
-                            maxTicksLimit: 8,
-                            padding: 10,
+                            maxTicksLimit: isMobile ? 5 : 8,
+                            padding: isMobile ? 5 : 10,
                             callback: function(val, index) {
+
                                 const label = this.getLabelForValue(val);
                                 return label ? label.split('/')[2] : '';
                             }
