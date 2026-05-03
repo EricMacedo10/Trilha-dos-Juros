@@ -15,7 +15,7 @@
 ### 1. Hub Editorial Autônomo (DeepSeek Engine v2.0)
 O sistema opera com uma arquitetura de IA de alta performance para garantir análises profundas e estáveis:
 - **Motor Exclusivo (DeepSeek):** Utilizado para gerações de alta performance, textos densos e análise profunda, operando via API paga para estabilidade total.
-- **Morning Call, Coffee Break e Resumo do Dia:** Três turnos de análise diária automática, cobrindo abertura, meio-dia e fechamento de mercado.
+- **Morning Call, Coffee Break e Resumo do Dia:** Cobertura total 7 dias por semana (Seg-Dom), garantindo que o investidor nunca fique desinformado.
 - **Compliance CVM:** Todo conteúdo é estritamente informativo, eliminando adjetivos sensacionalistas ou recomendações de compra/venda.
 - **Integridade Macro (Supremacia de Dados):** O motor editorial é alimentado com dados de Selic/CDI via HG Brasil, mas possui uma camada de proteção superior: o **`macro_context.json`**. Este arquivo permite o override manual imediato de taxas após decisões do Copom ou em feriados, garantindo que a IA nunca alucine taxas de juros mesmo com atrasos de provedores externos.
 
@@ -66,7 +66,8 @@ graph TD
     1. **Local:** Gitleaks v8.30 (Cão de Guarda) via pre-commit hook.
     2. **Remota:** GitHub Push Protection (Bloqueio server-side).
     3. **Monitoramento:** Secret Scanning + Dependabot 24/7.
-    4. **Conformidade:** Arquitetura **Clean-Secret** (GitHub Secrets) e blindagem contra XSS/DDoS via Vercel Edge.
+    4. **Blindagem de Integridade (v42):** Protocolo de "Verdade Monetária" (ADR-028) enforçado diretamente nos robôs de automação, impedindo reversão de taxas e otimizando custos de API.
+    5. **Conformidade:** Arquitetura **Clean-Secret** (GitHub Secrets) e blindagem contra XSS/DDoS via Vercel Edge.
 
 ---
 

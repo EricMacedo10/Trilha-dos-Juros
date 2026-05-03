@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsenal do Investidor | Trilha dos Juros</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="css/style.css?v=33">
+    <link rel="stylesheet" href="css/components.css?v=33">
+    
+    <style>
+        .shop-hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: linear-gradient(180deg, rgba(255, 204, 0, 0.05) 0%, transparent 100%);
+            border-radius: 20px;
+            margin-bottom: 3rem;
+        }
+        .shop-hero h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            color: #ffcc00;
+            margin-bottom: 1rem;
+        }
+        
+        /* Ticker de Produtos Dourado */
+        .product-ticker {
+            background: rgba(255, 204, 0, 0.05);
+            border-top: 1px solid rgba(255, 204, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 204, 0, 0.2);
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        .ticker-track {
+            display: inline-block;
+            animation: scroll-ticker 40s linear infinite;
+        }
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 40px;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+        }
+        .ticker-item b { color: #ffcc00; }
+        .ticker-item .rating { color: #ffcc00; font-size: 0.75rem; }
+        
+        @keyframes scroll-ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        .product-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 204, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .product-content {
+            padding: 1.5rem;
+        }
+        .product-tag {
+            background: rgba(255, 204, 0, 0.1);
+            color: #ffcc00;
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        .product-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+        .product-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .product-price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .buy-btn {
+            background: #ffcc00;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.4);
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        .back-btn:hover {
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body class="dark-theme">
+    <div class="container" style="padding-top: 3rem;">
+        <a href="index.html" class="back-btn">
+            <i class="ph ph-arrow-left"></i> Voltar ao Simulador
+        </a>
+        
+        <header class="shop-hero">
+            <i class="ph-fill ph-sketch-logo" style="font-size: 3rem; color: #ffcc00; margin-bottom: 1rem;"></i>
+            <h2>Arsenal do Conhecimento</h2>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                Seleção exclusiva de ferramentas, livros e treinamentos para acelerar sua jornada rumo à liberdade financeira.
+            </p>
+        </header>
+
+        <!-- Ticker Dourado de Produtos (14 Itens) -->
+        <div class="product-ticker">
+            <div class="ticker-track" id="product-ticker-track">
+                <!-- Inserido via JS -->
+            </div>
+        </div>
+
+        <div class="product-grid" id="main-product-grid">
+            <!-- Produto 1: Tesouro Direto Pro -->
+            <div class="product-card">
+                <div style="height: 200px; background: linear-gradient(45deg, #10b981, #064e3b); display: flex; align-items: center; justify-content: center;">
+                    <i class="ph ph-bank" style="font-size: 4rem; color: #fff;"></i>
+                </div>
+                <div class="product-content">
+                    <span class="product-tag">Treinamento</span>
+                    <h3 class="product-title">Tesouro Direto Pro</h3>
+                    <p class="product-desc">Domine o investimento mais seguro do Brasil e aprenda a lucrar com a marcação a mercado.</p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 97,00</span>
+                        <a href="https://mon.net.br/3v0tug" target="_blank" class="buy-btn">Garantir Acesso</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 2: Educação Financeira -->
+            <div class="product-card">
+                <div style="height: 200px; background: linear-gradient(45deg, #3b82f6, #1e3a8a); display: flex; align-items: center; justify-content: center;">
+                    <i class="ph ph-book-open" style="font-size: 4rem; color: #fff;"></i>
+                </div>
+                <div class="product-content">
+                    <span class="product-tag">E-book</span>
+                    <h3 class="product-title">Gerenciando Finanças</h3>
+                    <p class="product-desc">O guia definitivo para sair das dívidas e começar a poupar todos os meses sem sacrifícios.</p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 29,90</span>
+                        <a href="https://mon.net.br/3v0ttu" target="_blank" class="buy-btn">Quero Ler</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 3: Onde Investir -->
+            <div class="product-card">
+                <div style="height: 200px; background: linear-gradient(45deg, #ffcc00, #856404); display: flex; align-items: center; justify-content: center;">
+                    <i class="ph ph-trend-up" style="font-size: 4rem; color: #000;"></i>
+                </div>
+                <div class="product-content">
+                    <span class="product-tag">E-book</span>
+                    <h3 class="product-title">Investir com Pouco</h3>
+                    <p class="product-desc">Descubra como começar no mercado financeiro mesmo com aportes pequenos e constantes.</p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 97,00</span>
+                        <a href="http://mon.net.br/3v0u5t" target="_blank" class="buy-btn">Ver Detalhes</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 4: Guia Dívida Zero -->
+            <div class="product-card">
+                <div style="height: 200px; background: linear-gradient(45deg, #ef4444, #7f1d1d); display: flex; align-items: center; justify-content: center;">
+                    <i class="ph ph-shield-check" style="font-size: 4rem; color: #fff;"></i>
+                </div>
+                <div class="product-content">
+                    <span class="product-tag">Urgente</span>
+                    <h3 class="product-title">Guia Dívida Zero</h3>
+                    <p class="product-desc">O plano de ação definitivo para quem quer limpar o nome e retomar o controle da vida.</p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 47,00</span>
+                        <a href="https://app.monetizze.com.br/r/AVS25779660" target="_blank" class="buy-btn">Limpar Nome</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 5: Mapa Liberdade -->
+            <div class="product-card">
+                <div style="height: 200px; background: linear-gradient(45deg, #8b5cf6, #4c1d95); display: flex; align-items: center; justify-content: center;">
+                    <i class="ph ph-map-trifold" style="font-size: 4rem; color: #fff;"></i>
+                </div>
+                <div class="product-content">
+                    <span class="product-tag">E-book</span>
+                    <h3 class="product-title">Mapa da Liberdade</h3>
+                    <p class="product-desc">Um guia passo a passo, simples e direto ao ponto para sua independência financeira.</p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 14,90</span>
+                        <a href="https://app.monetizze.com.br/r/AKF25779691" target="_blank" class="buy-btn">Pegar Mapa</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 6: Ganhar com AdSense -->
+            <div class="product-card">
+                <div style="height: 200px; background: linear-gradient(45deg, #f59e0b, #78350f); display: flex; align-items: center; justify-content: center;">
+                    <i class="ph ph-google-logo" style="font-size: 4rem; color: #fff;"></i>
+                </div>
+                <div class="product-content">
+                    <span class="product-tag">Renda Extra</span>
+                    <h3 class="product-title">Renda com AdSense</h3>
+                    <p class="product-desc">Aprenda como criar sites que geram dólares todos os meses com anúncios automáticos.</p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 17,77</span>
+                        <a href="https://app.monetizze.com.br/r/ABJ25779688" target="_blank" class="buy-btn">Aprender Agora</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 7: Milionário com Bitcoin -->
+            <div class="product-card">
+                <div style="height: 200px; background: linear-gradient(45deg, #facc15, #854d0e); display: flex; align-items: center; justify-content: center;">
+                    <i class="ph ph-currency-btc" style="font-size: 4rem; color: #fff;"></i>
+                </div>
+                <div class="product-content">
+                    <span class="product-tag">Cripto</span>
+                    <h3 class="product-title">Milionário com Bitcoin</h3>
+                    <p class="product-desc">O guia definitivo para investir na maior criptomoeda do mundo com segurança e estratégia.</p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 97,00</span>
+                        <a href="https://app.monetizze.com.br/r/AKC25779700" target="_blank" class="buy-btn">Ver Oferta</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 8: B3 Options -->
+            <div class="product-card">
+                <div style="height: 200px; background: linear-gradient(45deg, #1e293b, #0f172a); display: flex; align-items: center; justify-content: center;">
+                    <i class="ph ph-chart-line-up" style="font-size: 4rem; color: #10b981;"></i>
+                </div>
+                <div class="product-content">
+                    <span class="product-tag">Bolsa</span>
+                    <h3 class="product-title">B3 Bull Bear Options</h3>
+                    <p class="product-desc">Aprenda a operar opções na bolsa brasileira e proteja sua carteira em qualquer cenário.</p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 97,00</span>
+                        <a href="https://app.monetizze.com.br/r/AEC25779701" target="_blank" class="buy-btn">Quero Aprender</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 10: IA Lucrativa -->
+            <div class="product-card">
+                <div style="height: 200px; background: linear-gradient(45deg, #2563eb, #7c3aed); display: flex; align-items: center; justify-content: center;">
+                    <i class="ph ph-cpu" style="font-size: 4rem; color: #fff;"></i>
+                </div>
+                <div class="product-content">
+                    <span class="product-tag">Tecnologia</span>
+                    <h3 class="product-title">IA Lucrativa</h3>
+                    <p class="product-desc">Guia prático para dominar ferramentas de IA e gerar renda extra automatizada na internet.</p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 19,90</span>
+                        <a href="https://app.monetizze.com.br/r/ASS25779710" target="_blank" class="buy-btn">Acessar Guia</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem; margin-bottom: 5rem;">
+            <a href="#" class="buy-btn" onclick="alert('Estamos preparando nosso catálogo completo com novos livros e ferramentas de elite. Volte em breve!'); return false;" style="background: transparent; border: 2px solid #ffcc00; color: #ffcc00; padding: 15px 40px; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px;">
+                <i class="ph-bold ph-plus-circle"></i> Explorar Mais Opções no Catálogo
+            </a>
+        </div>
+
+        <footer style="text-align: center; padding: 4rem 0; border-top: 1px solid rgba(255,255,255,0.05);">
+            <p style="color: var(--text-muted); font-size: 0.8rem;">
+                Todos os produtos são processados com segurança via Monetizze.
+                <br>
+                Acesso imediato após a confirmação do pagamento.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        async function loadProductTicker() {
+            try {
+                const response = await fetch('monetizze_products.json');
+                const data = await response.json();
+                const track = document.getElementById('product-ticker-track');
+                
+                const allItems = [...data.books, ...data.courses].filter(item => item.status !== 'Offline');
+                
+                if (allItems.length === 0) {
+                    track.innerHTML = '<span style="color: var(--text-muted);">Arsenal em manutenção. Volte em breve!</span>';
+                    return;
+                }
+
+                // Cria o conteúdo do ticker (duplicado para scroll infinito)
+                let html = '';
+                const renderItems = () => {
+                    return allItems.map(item => `
+                        <a href="${item.link}" target="_blank" class="ticker-item" style="text-decoration: none;">
+                            <i class="ph-fill ph-star rating"></i>
+                            <span>${item.name}</span>
+                            <b>R$ ${item.price}</b>
+                            <span class="rating">(${item.rating} ★)</span>
+                        </a>
+                    `).join('');
+                };
+
+                track.innerHTML = renderItems() + renderItems();
+            } catch (err) {
+                console.error('Erro ao carregar ticker de produtos:', err);
+            }
+        }
+
+        window.onload = loadProductTicker;
+    </script>
+</body>
+</html>

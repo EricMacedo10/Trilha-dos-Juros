@@ -1,0 +1,19 @@
+{
+    "last_update": "2026-05-03T18:10:00",
+    "books": [
+        {"id": 1, "name": "Educação Financeira: Gerenciando Finanças", "price": "29,90", "rating": 4.9, "link": "https://mon.net.br/3v0ttu"},
+        {"id": 2, "name": "Onde Investir com Pouco Dinheiro", "price": "97,00", "rating": 4.8, "link": "http://mon.net.br/3v0u5t"},
+        {"id": 3, "name": "Manual Casamento dos Sonhos", "price": "100,00", "rating": 4.7, "link": "http://mon.net.br/3v0u6n"},
+        {"id": 5, "name": "Guia Dívida Zero", "price": "47,00", "rating": 5.0, "link": "https://app.monetizze.com.br/r/AVS25779660"},
+        {"id": 6, "name": "Aprendendo a Enriquecer", "price": "79,90", "rating": 4.8, "link": "https://app.monetizze.com.br/r/AML25779687"},
+        {"id": 7, "name": "Mapa para Liberdade Financeira", "price": "14,90", "rating": 4.9, "link": "https://app.monetizze.com.br/r/AKF25779691"},
+        {"id": 13, "name": "IA Lucrativa (Guia Prático)", "price": "19,90", "rating": 5.0, "link": "https://app.monetizze.com.br/r/ASS25779710"}
+    ],
+    "courses": [
+        {"id": 4, "name": "Tesouro Direto Pro", "price": "97,00", "rating": 5.0, "link": "https://mon.net.br/3v0tug"},
+        {"id": 8, "name": "Ganhar Dinheiro com AdSense", "price": "17,77", "rating": 4.7, "link": "https://app.monetizze.com.br/r/ABJ25779688"},
+        {"id": 9, "name": "Dinheiro pelo Instagram", "price": "29,90", "rating": 4.8, "link": "https://app.monetizze.com.br/r/ANB25779689"},
+        {"id": 11, "name": "Milionário com Bitcoin", "price": "97,00", "rating": 5.0, "link": "https://app.monetizze.com.br/r/AKC25779700"},
+        {"id": 12, "name": "B3 Bull Bear Options", "price": "97,00", "rating": 4.9, "link": "https://app.monetizze.com.br/r/AEC25779701"}
+    ]
+}
