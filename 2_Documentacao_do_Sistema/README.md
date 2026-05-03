@@ -36,8 +36,12 @@ Arquitetura híbrida que garante 99.9% de disponibilidade:
 - **Indicadores Oficiais:** Selic, CDI e IPCA via API do Banco Central.
 - **Ações & Commodities:** Roteamento via Vercel Serverless Function e Python Scrapers persistidos para alta resiliência.
 
-### 5. Blindagem Responsiva v38 (Ultra-Polish Mobile)
-O terminal foi refatorado para oferecer uma experiência "Zero-Overlap" em dispositivos móveis, com navegação fluida via scroll horizontal e monitores de impacto visual (Poder de Compra) otimizados para leitura rápida em telas pequenas.
+### 6. Radar de Dividendos v43 (Market Intelligence)
+Implementação de um motor de monitoramento de proventos de alta precisão:
+- **Agenda Automática:** Sincronização diária com o calendário de pagamentos da B3.
+- **Painel Educativo:** Ensina o investidor a calcular o *Dividend Yield* real e a identificar a *Data COM*.
+- **Blindagem de Dados:** Tratamento via Regex para garantir que valores financeiros sejam exibidos com precisão cirúrgica, extraídos de fontes de mercado consolidadas.
+- **Referência Oficial:** Link direto para o portal da B3, garantindo transparência total.
 
 
 ---
@@ -46,13 +50,16 @@ O terminal foi refatorado para oferecer uma experiência "Zero-Overlap" em dispo
 
 ```mermaid
 graph TD
-    A[Fontes: RSS, Yahoo Finance, Investing] -->|Scraping / API| B(Motor Python - DeepSeek Engine)
+    A[Fontes: RSS, Yahoo Finance, Investing] -->|Scraping / AI| B(Motor Python - DeepSeek Engine)
+    I[Investidor10 / B3] -->|Dividend Scraper| J(Dividend Engine)
     FF[ForexFactory API] -->|Calendário Real Semanal| B
     B -->|IA Detetive Extraction| C[DeepSeek Chat API]
     C -->|JSON Estruturado| D[editorial_feed.json]
+    J -->|Agenda Consolidada| K[dividend_data.json]
     M[Monetizze Marketplace] -->|Link Scraper| G(Arsenal Guard)
     G -->|Validado / Online| H[monetizze_products.json]
     D -->|Fetch dinâmico| E[Frontend Glassmorphism]
+    K -->|Radar de Dividendos| E
     H -->|Ticker Dourado| E
     E -->|Interação Usuário| F[Simulador & Insights]
 ```

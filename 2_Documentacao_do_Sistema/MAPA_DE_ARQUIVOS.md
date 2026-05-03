@@ -14,6 +14,7 @@ O "coração" visível da plataforma. Focado em performance e UX.
     *   `ticker.js`: Motor da barra flutuante (60fps).
     *   `market-global-service.js`: Consumo e renderização de dados HG Brasil.
     *   `news-service.js`: Integrador de notícias RSS.
+    *   `dividend-service.js`: **[NOVO]** Gerenciador de agenda de proventos e Yield.
     *   `sw.js`: Service Worker (PWA) para cache offline e performance.
 *   **`/api`**: Endpoints Serverless (Vercel Functions).
     *   `tesouro.js`: Ponte oficial para o Tesouro Transparente (D-1 Detection).
@@ -32,6 +33,7 @@ O "cérebro" invisível que alimenta o portal.
 *   `editorial_engine.py`: Motor DeepSeek que redige os boletins diários.
 *   `radar_engine.py`: Extrator de eventos econômicos via Firecrawl (Investing.com).
 *   `cabeca_brain.py`: **[NOVO]** Servidor de processamento neural e monitoramento Sentinela.
+*   `dividend_engine.py`: **[NOVO]** Motor de raspagem de proventos B3 (Investidor10).
 *   `requirements.txt`: Dependências Python (requests, python-dotenv, flask/http).
 
 ## 3. Infraestrutura CI/CD (`/.github/workflows`)
@@ -40,6 +42,7 @@ Orquestração de nuvem e robôs de manutenção.
 *   `atualizar_mercado_hg.yml`: **[NOVO]** Robô que atualiza o mercado a cada 15m.
 *   `editorial-automation.yml`: Publicador automático dos boletins de IA.
 *   `radar-automation.yml`: Extrator automático de eventos macro.
+*   `dividend-automation.yml`: **[NOVO]** Robô de atualização diária da agenda de dividendos.
 *   `update_prices.yml`: Scraper de commodities (Ouro/Petróleo).
 
 ## 4. Documentação (`/2_Documentacao_do_Sistema`)
@@ -65,5 +68,5 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 02 de Maio de 2026.
-*Status: Sistema Blindado, Defesa em Profundidade Ativa, 100% Sincronizado, Verdade Monetária (14,50%) Consolidada e Blindagem Responsiva v38 (Mobile Ultra-Polish) Aplicada.*
+**Última Auditoria:** 03 de Maio de 2026.
+*Status: Sistema Blindado, Radar de Dividendos v43 Ativo, 100% Sincronizado, Verdade Monetária (14,50%) Consolidada e Blindagem Responsiva v38 Aplicada.*

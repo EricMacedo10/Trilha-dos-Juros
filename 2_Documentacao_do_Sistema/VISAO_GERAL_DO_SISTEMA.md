@@ -52,7 +52,13 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 *   **Monitoramento Ativo (`arsenal_guard.py`):** Script Python que realiza varreduras periódicas (a cada 3 dias) em todos os links de afiliados.
 *   **Mecanismo de Auto-Hide:** Se um link retornar erro 404 ou 500 (página fora do ar pelo produtor), o sistema marca o produto como `Offline` no banco de dados. O front-end oculta automaticamente o card e o item do ticker, preservando a autoridade e credibilidade do site.
 
-## 3. Fluxo de Vida PrÃ¡tica de Uso
+### 2.8. Radar de Dividendos e Agenda de Proventos (v43)
+*   **Inteligência de Raspagem:** Motor Python (`dividend_engine.py`) que realiza a extração diária de proventos (Dividendos/JCP) a partir de fontes de mercado consolidadas.
+*   **Automação Diária:** Integrado ao GitHub Actions para atualização automática da agenda às 04:00 BRT, garantindo dados frescos todas as manhãs sem intervenção manual.
+*   **Painel Educativo:** View dedicada com design *Glassmorphism* que não apenas exibe datas e valores, mas educa o usuário sobre o ciclo de vida dos proventos (Data COM, Pagamento e Cálculo de Yield).
+*   **Blindagem de Dados:** Lógica de Regex para tratamento de dados ruidosos e normalização de tipos, garantindo que valores financeiros sejam extraídos com precisão de centavos.
+
+## 3. Fluxo de Vida Prática de Uso
 1.  **A AtraÃ§Ã£o:** UsuÃ¡rio navega pelo celular atrÃ¡s de "Quanto rende R$ 1000 na poupanÃ§a?".
 2.  **O Choque de UI:** Encontra o Painel do Tesouro com disclaimers claros sobre a fonte oficial e dados D-1, elevando a percepÃ§Ã£o de seguranÃ§a.
 3.  **A RetenÃ§Ã£o AdSense:** Descobre a ferramenta mÃ¡gica de gamificaÃ§Ã£o e retorna com frequÃªncia para preencher os *envelopes virtuais*.
@@ -64,10 +70,22 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 4.  **ResiliÃªncia PWA:** Cache-busting (`v=30`) e Service Worker otimizado para mÃ­dia externa. **[CONCLUÃ�DO]**
 5.  **Painel de Mercado & Radar FIIs:** IntegraÃ§Ã£o HG Brasil com cache inteligente de 10 minutos. **[CONCLUÃ�DO]**
 6. **EstabilizaÃ§Ã£o de Chaves & Sincronia de AutomaÃ§Ã£o:** PadronizaÃ§Ã£o de HG_API_KEY e correÃ§Ã£o de injeÃ§Ã£o de segredos via Dotenv. **[CONCLUÃDO - 27/04/2026]**
-7. **Defesa em Profundidade (Cyber-Defense Stack):** Gitleaks pre-commit hook + GitHub Push Protection + Secret Scanning + Dependabot ativo. **[CONCLUÃDO - 28/04/2026]**
+1.  **A Atração:** Usuário navega pelo celular atrás de "Quanto rende R$ 1000 na poupança?".
+2.  **O Choque de UI:** Encontra o Painel do Tesouro com disclaimers claros sobre a fonte oficial e dados D-1, elevando a percepção de segurança.
+3.  **A Retenção AdSense:** Descobre a ferramenta mágica de gamificação e retorna com frequência para preencher os *envelopes virtuais*.
+
+## 4. O Marco de Evolução (Abr/2026)
+1.  **Estabilização Tesouro 2.0:** Transição para API CKAN do governo e lógica de D-1. **[CONCLUÍDO]**
+2.  **Proxy de Notícias Local:** Eliminação do AllOrigins em favor de `/api/news`. **[CONCLUÍDO]**
+3.  **Transparência AdSense:** Injeção de disclaimers oficiais e conformidade de dados governamentais. **[CONCLUÍDO]**
+4.  **Resiliência PWA:** Cache-busting (`v=30`) e Service Worker otimizado para mídia externa. **[CONCLUÍDO]**
+5.  **Painel de Mercado & Radar FIIs:** Integração HG Brasil com cache inteligente de 10 minutos. **[CONCLUÍDO]**
+6. **Estabilização de Chaves & Sincronia de Automação:** Padronização de HG_API_KEY e correção de injeção de segredos via Dotenv. **[CONCLUÍDO - 27/04/2026]**
+7. **Defesa em Profundidade (Cyber-Defense Stack):** Gitleaks pre-commit hook + GitHub Push Protection + Secret Scanning + Dependabot ativo. **[CONCLUÍDO - 28/04/2026]**
 8. **Blindagem Macroeditorial (IA Hardening):** Injeção de "Verdade Absoluta" (Selic/CDI) no motor editorial, resiliência a atrasos de cron e cache-busting v31 para correção instantânea de dados macro. **[CONCLUÍDO - 28/04/2026]**
 9. **Resiliência de Mercado v32 (Nuclear Fallback):** Implementação de busca individualizada de FIIs via GitHub Actions para contornar limites de API e fallback automático para dados estáticos em caso de erro 500 ou cota esgotada. **[CONCLUÍDO - 29/04/2026]**
 10. **Supremacia de Dados v34 (Macro Overrides):** Criação do `macro_context.json` e lógica de detecção de dados obsoletos no motor editorial para blindagem contra atrasos de APIs em dias de Copom e Feriados. **[CONCLUÍDO - 30/04/2026]**
 11. **Resolução de Divergência Selic v35 (Hardened IA):** Implementação do protocolo de "Verdade Monetária" para forçar a IA a ignorar ruídos de RSS/API e obedecer ao override de 14,50% em todos os turnos editoriais. **[CONCLUÍDO - 02/05/2026]**
 12. **Blindagem Responsiva v38 (Ultra-Polish Mobile):** Refatoração completa do header, navegação e monitor de poder de compra para eliminação de sobreposições e otimização de legibilidade em dispositivos móveis. **[CONCLUÍDO - 02/05/2026]**
 13. **Auditoria de Integridade e Blindagem v42 (System Hardening):** Varredura completa de segurança e performance. Implementação de trava de custos na IA (skip de chamadas redundantes), sincronização de "Verdade Monetária" nos robôs de mercado e ativação do Hub Editorial aos finais de semana. Sincronização automática da Jornada de Depósitos para preservar progresso sob novas taxas. **[CONCLUÍDO - 03/05/2026]**
+14. **Radar de Dividendos v43 (Market Intelligence):** Implementação de motor de raspagem diária, agenda de proventos automatizada via GitHub Actions e painel educativo de Yield. Blindagem contra dados ruidosos via Regex e inclusão de link para fonte oficial B3. **[CONCLUÍDO - 03/05/2026]**
