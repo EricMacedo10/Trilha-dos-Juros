@@ -1,0 +1,248 @@
+{
+    "last_update": "2026-05-04T17:53:50.630775",
+    "total_active": 22,
+    "products": [
+        {
+            "id": 1,
+            "name": "Educação Financeira: Gerenciando Finanças",
+            "price": "29,90",
+            "rating": 4.9,
+            "link": "https://mon.net.br/3v0ttu",
+            "platform": "Monetizze",
+            "category": "E-book",
+            "icon": "ph-book-open",
+            "status": "Online"
+        },
+        {
+            "id": 2,
+            "name": "Onde Investir com Pouco Dinheiro",
+            "price": "97,00",
+            "rating": 4.8,
+            "link": "http://mon.net.br/3v0u5t",
+            "platform": "Monetizze",
+            "category": "E-book",
+            "icon": "ph-book-open",
+            "status": "Online"
+        },
+        {
+            "id": 3,
+            "name": "Manual Casamento dos Sonhos",
+            "price": "100,00",
+            "rating": 4.7,
+            "link": "http://mon.net.br/3v0u6n",
+            "platform": "Monetizze",
+            "category": "E-book",
+            "icon": "ph-book-open",
+            "status": "Online"
+        },
+        {
+            "id": 5,
+            "name": "Guia Dívida Zero",
+            "price": "47,00",
+            "rating": 5.0,
+            "link": "https://app.monetizze.com.br/r/AVS25779660",
+            "platform": "Monetizze",
+            "category": "E-book",
+            "icon": "ph-book-open",
+            "status": "Online"
+        },
+        {
+            "id": 6,
+            "name": "Aprendendo a Enriquecer",
+            "price": "79,90",
+            "rating": 4.8,
+            "link": "https://app.monetizze.com.br/r/AML25779687",
+            "platform": "Monetizze",
+            "category": "E-book",
+            "icon": "ph-book-open",
+            "status": "Online"
+        },
+        {
+            "id": 7,
+            "name": "Mapa para Liberdade Financeira",
+            "price": "14,90",
+            "rating": 4.9,
+            "link": "https://app.monetizze.com.br/r/AKF25779691",
+            "platform": "Monetizze",
+            "category": "E-book",
+            "icon": "ph-book-open",
+            "status": "Online"
+        },
+        {
+            "id": 13,
+            "name": "IA Lucrativa (Guia Prático)",
+            "price": "19,90",
+            "rating": 5.0,
+            "link": "https://app.monetizze.com.br/r/ASS25779710",
+            "platform": "Monetizze",
+            "category": "E-book",
+            "icon": "ph-book-open",
+            "status": "Online"
+        },
+        {
+            "id": 4,
+            "name": "Tesouro Direto Pro",
+            "price": "97,00",
+            "rating": 5.0,
+            "link": "https://mon.net.br/3v0tug",
+            "platform": "Monetizze",
+            "category": "Treinamento",
+            "icon": "ph-graduation-cap",
+            "status": "Online"
+        },
+        {
+            "id": 8,
+            "name": "Ganhar Dinheiro com AdSense",
+            "price": "17,77",
+            "rating": 4.7,
+            "link": "https://app.monetizze.com.br/r/ABJ25779688",
+            "platform": "Monetizze",
+            "category": "Treinamento",
+            "icon": "ph-graduation-cap",
+            "status": "Online"
+        },
+        {
+            "id": 9,
+            "name": "Dinheiro pelo Instagram",
+            "price": "29,90",
+            "rating": 4.8,
+            "link": "https://app.monetizze.com.br/r/ANB25779689",
+            "platform": "Monetizze",
+            "category": "Treinamento",
+            "icon": "ph-graduation-cap",
+            "status": "Online"
+        },
+        {
+            "id": 11,
+            "name": "Milionário com Bitcoin",
+            "price": "97,00",
+            "rating": 5.0,
+            "link": "https://app.monetizze.com.br/r/AKC25779700",
+            "platform": "Monetizze",
+            "category": "Treinamento",
+            "icon": "ph-graduation-cap",
+            "status": "Online"
+        },
+        {
+            "id": 12,
+            "name": "B3 Bull Bear Options",
+            "price": "97,00",
+            "rating": 4.9,
+            "link": "https://app.monetizze.com.br/r/AEC25779701",
+            "platform": "Monetizze",
+            "category": "Treinamento",
+            "icon": "ph-graduation-cap",
+            "status": "Online"
+        },
+        {
+            "id": "T105686369H",
+            "name": "Educação Financeira na Prática",
+            "price": "Consultar",
+            "rating": 5.0,
+            "link": "https://go.hotmart.com/T105686369H",
+            "platform": "Hotmart",
+            "category": "Treinamento",
+            "icon": "ph-chart-line-up",
+            "status": "Online"
+        },
+        {
+            "id": "L105686428U",
+            "name": "Seu 1º Dólar na Prática",
+            "price": "Consultar",
+            "rating": 5.0,
+            "link": "https://go.hotmart.com/L105686428U",
+            "platform": "Hotmart",
+            "category": "Oportunidade",
+            "icon": "ph-currency-dollar",
+            "status": "Online"
+        },
+        {
+            "id": "H105686448D",
+            "name": "Vendendo + Imóveis em 30 Dias",
+            "price": "Consultar",
+            "rating": 5.0,
+            "link": "https://go.hotmart.com/H105686448D",
+            "platform": "Hotmart",
+            "category": "Estratégia",
+            "icon": "ph-handshake",
+            "status": "Online"
+        },
+        {
+            "id": "Q105686529F",
+            "name": "Do Caos à Prosperidade",
+            "price": "Consultar",
+            "rating": 5.0,
+            "link": "https://go.hotmart.com/Q105686529F",
+            "platform": "Hotmart",
+            "category": "Treinamento",
+            "icon": "ph-chart-line-up",
+            "status": "Online"
+        },
+        {
+            "id": "E105686547Q",
+            "name": "Viva sempre COM Dinheiro",
+            "price": "Consultar",
+            "rating": 5.0,
+            "link": "https://go.hotmart.com/E105686547Q",
+            "platform": "Hotmart",
+            "category": "Treinamento",
+            "icon": "ph-chart-line-up",
+            "status": "Online"
+        },
+        {
+            "id": "L105686579L",
+            "name": "Educação Financeira de Forma Legal",
+            "price": "Consultar",
+            "rating": 5.0,
+            "link": "https://go.hotmart.com/L105686579L",
+            "platform": "Hotmart",
+            "category": "Treinamento",
+            "icon": "ph-chart-line-up",
+            "status": "Online"
+        },
+        {
+            "id": "B105686637E",
+            "name": "Como Tirar Seu Nome da Restrição Interna",
+            "price": "Consultar",
+            "rating": 5.0,
+            "link": "https://go.hotmart.com/B105686637E",
+            "platform": "Hotmart",
+            "category": "Urgente",
+            "icon": "ph-shield-check",
+            "status": "Online"
+        },
+        {
+            "id": "T105686874L",
+            "name": "Planilha Completa de Investimentos",
+            "price": "Consultar",
+            "rating": 5.0,
+            "link": "https://go.hotmart.com/T105686874L",
+            "platform": "Hotmart",
+            "category": "Ferramenta",
+            "icon": "ph-wrench",
+            "status": "Online"
+        },
+        {
+            "id": "M105686888V",
+            "name": "Guia Prático: Renda com IA",
+            "price": "Consultar",
+            "rating": 5.0,
+            "link": "https://go.hotmart.com/M105686888V",
+            "platform": "Hotmart",
+            "category": "Oportunidade",
+            "icon": "ph-currency-dollar",
+            "status": "Online"
+        },
+        {
+            "id": "X105686900B",
+            "name": "Renda Extra com Celular + Prompts IA",
+            "price": "Consultar",
+            "rating": 5.0,
+            "link": "https://go.hotmart.com/X105686900B",
+            "platform": "Hotmart",
+            "category": "Oportunidade",
+            "icon": "ph-currency-dollar",
+            "status": "Online"
+        }
+    ]
+}
