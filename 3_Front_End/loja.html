@@ -205,7 +205,8 @@
             const ticker = document.getElementById('product-ticker-track');
             
             try {
-                const response = await fetch('arsenal_products.json');
+                // Cache-busting para garantir que novos produtos apareçam na hora
+                const response = await fetch('arsenal_products.json?v=' + Date.now());
                 const data = await response.json();
                 const products = data.products || [];
                 
