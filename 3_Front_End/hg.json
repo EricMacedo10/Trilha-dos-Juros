@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 413472.884,
-                "sell": 413472.884,
-                "variation": 0.907
+                "buy": 422149.876,
+                "sell": 422149.876,
+                "variation": 3.024
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 78690.49,
-                "buy": 78690.49,
-                "sell": 78690.49,
-                "variation": 0.907
+                "last": 80341.86,
+                "buy": 80341.86,
+                "sell": 80341.86,
+                "variation": 3.024
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 78694.0,
-                "buy": 78694.0,
-                "sell": 78693.0,
-                "variation": 0.903
+                "last": 80357.0,
+                "buy": 80362.0,
+                "sell": 80361.0,
+                "variation": 3.035
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 390828.0,
-                "variation": 1.026
+                "last": 398140.0,
+                "variation": 2.917
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 390693.0,
-                "buy": 390285.0,
-                "sell": 390567.0,
-                "variation": 0.978
+                "last": 398166.0,
+                "buy": 397652.0,
+                "sell": 397963.0,
+                "variation": 2.909
             }
         },
         "taxes": [
@@ -180,8 +180,8 @@
                     "equity_per_share": 9.379,
                     "price_to_book_ratio": 1.058,
                     "dividends": {
-                        "yield_12m": 11.038,
-                        "yield_12m_sum": 1.095,
+                        "yield_12m": 12.046,
+                        "yield_12m_sum": 1.195,
                         "last_payment": 0.095
                     }
                 },
@@ -285,7 +285,7 @@
                 "change_percent": 0.76,
                 "change_price": 0.84,
                 "volume": 160817,
-                "updated_at": "2026-04-30 17:05:00"
+                "updated_at": "2026-05-03 17:00:25"
             },
             "BTLG11": {
                 "kind": "fii",
@@ -356,8 +356,8 @@
                     "equity_per_share": 102.365,
                     "price_to_book_ratio": 1.041,
                     "dividends": {
-                        "yield_12m": 12.703,
-                        "yield_12m_sum": 13.54,
+                        "yield_12m": 13.735,
+                        "yield_12m_sum": 14.64,
                         "last_payment": 1.15
                     }
                 },
