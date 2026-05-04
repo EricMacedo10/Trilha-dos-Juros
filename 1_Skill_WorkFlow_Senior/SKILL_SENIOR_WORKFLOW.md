@@ -207,7 +207,15 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     2. **Segurança Anti-Estacionado**: O motor de validação agora detecta se o link redireciona para GoDaddy/Auction ou domínios estacionados, bloqueando o produto antes do deploy.
     3. **Frontend Zero-Maintenance**: Refatoração da `loja.html` para carregar dados via JS com Cache-Busting (`?v=Date.now()`), garantindo que novos produtos apareçam instantaneamente sem intervenção manual no HTML.
 
+### ADR-035: Blindagem Editorial 2.0 (Zero Alucinação & Gist Sync)
+*   **Data:** 04/Maio/2026
+*   **Problema:** A IA apresentava alucinações persistentes sobre o cenário político americano (Donald Trump como presidente em 2026) e reportava preços de commodities obsoletos devido à leitura de arquivos locais estáticos.
+*   **Decisão Exclusiva:** 
+    1. **Conexão Gist Direta**: O motor editorial foi refatorado para buscar preços de Petróleo e Ouro diretamente da URL bruta do Gist (ADR-001), eliminando a dependência de arquivos no repositório.
+    2. **Veto Político no Prompt**: Implementação de regra de veto absoluto para nomes políticos ruidosos. O foco do sistema é 100% financeiro.
+    3. **Sanitização de Contexto**: Remoção de redundâncias em `macro_context.json` que forçavam a menção a nomes presidenciais, focando apenas em overrides de taxas e preços.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 04/05/2026 — Milestone: Hotmart Integration & Dynamic Arsenal.*
+*Documentação Auditada em 04/05/2026 — Milestone: Zero-Hallucination Hardening.*
