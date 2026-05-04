@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 422149.876,
-                "sell": 422149.876,
-                "variation": 3.024
+                "buy": 414744.349,
+                "sell": 414744.349,
+                "variation": 1.217
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 80341.86,
-                "buy": 80341.86,
-                "sell": 80341.86,
-                "variation": 3.024
+                "last": 78932.47,
+                "buy": 78932.47,
+                "sell": 78932.47,
+                "variation": 1.217
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 80357.0,
-                "buy": 80362.0,
-                "sell": 80361.0,
-                "variation": 3.035
+                "last": 78913.0,
+                "buy": 78923.0,
+                "sell": 78922.0,
+                "variation": 1.183
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 398140.0,
-                "variation": 2.917
+                "last": 392108.0,
+                "variation": 1.357
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 398166.0,
-                "buy": 397652.0,
-                "sell": 397963.0,
-                "variation": 2.909
+                "last": 392136.0,
+                "buy": 391807.0,
+                "sell": 392052.0,
+                "variation": 1.351
             }
         },
         "taxes": [
@@ -224,8 +224,8 @@
                     "equity_per_share": 165.713,
                     "price_to_book_ratio": 0.944,
                     "dividends": {
-                        "yield_12m": 7.737,
-                        "yield_12m_sum": 12.1,
+                        "yield_12m": 8.44,
+                        "yield_12m_sum": 13.2,
                         "last_payment": 1.1
                     }
                 },
@@ -263,10 +263,10 @@
                 "bookkeeper": "BTG PACTUAL SERVIÇOS FINANC. S.A. DTVM",
                 "logo": null,
                 "financials": {
-                    "equity": 6468497036,
+                    "equity": 7090332563,
                     "quota_count": 64308055,
-                    "equity_per_share": 100.586,
-                    "price_to_book_ratio": 1.106,
+                    "equity_per_share": 110.256,
+                    "price_to_book_ratio": 1.009,
                     "dividends": {
                         "yield_12m": 9.923,
                         "yield_12m_sum": 11.04,
