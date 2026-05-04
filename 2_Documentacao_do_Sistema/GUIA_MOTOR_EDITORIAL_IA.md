@@ -7,8 +7,8 @@ O sistema utiliza Inteligência Artificial de ponta para coletar notícias de fo
 
 ## 🛰️ Arquitetura de Dados
 1.  **Fontes**: InfoMoney, Valor Econômico, MoneyTimes, Bloomberg Línea, InvestNews, Forbes Brasil, Investing.com, Yahoo Finance.
-2.  **Motor (Python)**: `4_Automacao_IA/editorial_engine.py` (v2.2 - Abril/26).
-3.  **Inteligência**: **DeepSeek API** (`deepseek-reasoner` / R1).
+2.  **Motor (Python)**: `4_Automacao_IA/editorial_engine.py` (v2.5 - Maio/26).
+3.  **Inteligência**: **DeepSeek API** (`deepseek-chat`).
 4.  **Entrega**: Gerador de arquivo `3_Front_End/editorial_feed.json`.
 5.  **Apresentação**: `3_Front_End/js/editorial-service.js`.
 
@@ -32,6 +32,12 @@ Para evitar "alucinações" em dias de decisão do Copom ou feriados (onde as AP
 *   **Override de Taxas**: Se a Selic/CDI estiver definida ali, a IA ignora qualquer dado conflitante vindo de fontes externas.
 *   **Fatos Obrigatórios**: Injeção de notícias que a IA *precisa* mencionar (ex: feriados da B3 ou eventos geopolíticos específicos).
 
+### 🔄 Modo Catch-up (Zero Buracos)
+Se o robô atrasar ou falhar, a próxima execução verificará quais turnos do dia (Morning Call, Coffee Break) estão faltando e irá gerá-los retroativamente. Isso garante que o usuário sempre encontre o histórico completo do dia, independente de falhas na nuvem.
+
+### 🧪 Fórmula de Verificação Temporal (Anti-Zumbi)
+Implementação de lógica no prompt que força a IA a comparar a data da notícia com a data do sistema. Notícias antigas (como feriados passados ou decisões de dias atrás) são marcadas como "Históricas" e não podem ser noticiadas como se estivessem acontecendo hoje. O sistema também limpa automaticamente notícias de dias anteriores ao iniciar o ciclo diário.
+
 ## 🛠️ Resolução de Problemas (FAQ)
 
 ### ❓ Erro 429 ou Falha de IA?
@@ -54,4 +60,4 @@ O motor editorial segue travas de segurança rígidas:
 *   Obrigatória a citação de fontes (Bloomberg, Yahoo, etc).
 
 ---
-*Documentação atualizada em 02/05/2026 - Milestone: Protocolo de Verdade Monetária (Selic 14,50%) e Hardening de Prompt.*
+*Documentação atualizada em 04/05/2026 - Milestone: Catch-up Mode e Temporal Verification Formula.*

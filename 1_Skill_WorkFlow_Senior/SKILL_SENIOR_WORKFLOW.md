@@ -186,12 +186,20 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     2. **Hardening de Prompt**: Implementada a instrução de "Verdade Monetária" no `editorial_engine.py`, forçando a IA a ignorar qualquer dado conflitante de notícias RSS.
     3. **Prevalência de Snapshot**: Se o Snapshot de Mercado (via override ou API) informar um valor, a IA está proibida de usar outro, sob pena de quebra de compliance. Isso garante que o Hub Editorial e o Ticker falem a mesma língua.
 
-### ADR-031: Padrão "Intelligence Scraping" e Normalização via Regex
-*   **Data:** 03 de Maio de 2026
-*   **Problema:** Fontes de mercado (agregadores) frequentemente apresentam dados ruidosos ou concatenados (ex: "DividendosR$ 0,07"), o que causa falhas na extração de valores financeiros puros para cálculos e exibição.
-*   **Decisão Exclusiva:** Adoção obrigatória de motores de limpeza baseados em Expressões Regulares (Regex) em todos os scrapers de Python. O sistema deve separar atomicamente a **Natureza do Ativo** (Tipo) do **Montante Financeiro** (Valor). Adicionalmente, todo dado capturado de terceiros deve incluir uma citação de fonte clara ("Ref: X") e, quando possível, um link para a **Fonte Primária Oficial** (B3/Tesouro/CVM), garantindo transparência total e mitigação de riscos de copyright.
+### ADR-032: Blindagem de Radar v44 (Nuclear Fallback AI)
+*   **Data:** 04/Maio/2026
+*   **Problema:** O serviço Firecrawl (extrator primário do calendário econômico) apresenta interrupções frequentes por esgotamento de créditos ou instabilidade de rede.
+*   **Decisão Exclusiva:** Implementação de fallback automático para a API do **DeepSeek**. O sistema tenta o Firecrawl; em caso de falha (`Payment Required`), ativa uma rotina de raspagem via `requests` e utiliza o DeepSeek para extrair os 4 eventos de alto impacto a partir do HTML bruto. A continuidade dos dados é garantida pelo protocolo de preservação do arquivo `radar_data.json` anterior.
+
+### ADR-033: Editorial Catch-up e Fórmula Temporal (v45)
+*   **Data:** 04/Maio/2026
+*   **Problema:** Alucinações de datas em notícias RSS obsoletas (ex: feriados já passados) e "buracos" no feed quando a automação atrasa.
+*   **Decisão Exclusiva:** 
+    1. **Fórmula Temporal**: Injeção obrigatória de contexto de comparação de data no prompt. A IA agora valida se o feriado citado é passado ou futuro baseando-se no `today_date` do sistema.
+    2. **Modo Catch-up**: O motor editorial agora gera turnos perdidos retroativamente (ex: gera o Morning Call mesmo se for 11h).
+    3. **Protocolo Anti-Zumbi**: O cache de notícias é limpo no início de cada dia para evitar que manchetes de ontem apareçam no dashboard de hoje.
 
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 03/05/2026 — Milestone: Radar de Dividendos e Intelligence Scraping.*
+*Documentação Auditada em 04/05/2026 — Milestone: Catch-up Mode e Radar Fallback.*
