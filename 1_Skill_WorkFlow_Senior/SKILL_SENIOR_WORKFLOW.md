@@ -199,7 +199,15 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     2. **Modo Catch-up**: O motor editorial agora gera turnos perdidos retroativamente (ex: gera o Morning Call mesmo se for 11h).
     3. **Protocolo Anti-Zumbi**: O cache de notícias é limpo no início de cada dia para evitar que manchetes de ontem apareçam no dashboard de hoje.
 
+### ADR-034: Marketplace Dinâmico e Segurança Hotmart (v46)
+*   **Data:** 04/Maio/2026
+*   **Problema:** O marketplace era estático, exigindo edições de HTML para cada novo produto, e links de afiliados expirados (domínios à venda) geravam quebra de confiança e perda de vendas.
+*   **Decisão Exclusiva:** 
+    1. **Unificação de Banco de Dados**: Criação do `arsenal_products.json` como fonte única da verdade para Monetizze e Hotmart.
+    2. **Segurança Anti-Estacionado**: O motor de validação agora detecta se o link redireciona para GoDaddy/Auction ou domínios estacionados, bloqueando o produto antes do deploy.
+    3. **Frontend Zero-Maintenance**: Refatoração da `loja.html` para carregar dados via JS com Cache-Busting (`?v=Date.now()`), garantindo que novos produtos apareçam instantaneamente sem intervenção manual no HTML.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 04/05/2026 — Milestone: Catch-up Mode e Radar Fallback.*
+*Documentação Auditada em 04/05/2026 — Milestone: Hotmart Integration & Dynamic Arsenal.*

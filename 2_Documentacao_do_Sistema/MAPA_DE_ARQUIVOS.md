@@ -10,6 +10,9 @@ O "coração" visível da plataforma. Focado em performance e UX.
 *   `hg.json`: Backup local de dados de mercado (Sync automático via GitHub Actions).
 *   `editorial_feed.json`: Conteúdo dinâmico gerado por IA (Calls de Mercado).
 *   `radar_data.json`: Calendário econômico extraído por IA.
+*   `monetizze_products.json`: Legado de produtos Monetizze.
+*   `hotmart_products.json`: **[NOVO]** Curadoria validada de produtos Hotmart.
+*   `arsenal_products.json`: **[NOVO]** Banco de dados UNIFICADO e dinâmico do Marketplace.
 *   **`/js`**: Camada de lógica.
     *   `ticker.js`: Motor da barra flutuante (60fps).
     *   `market-global-service.js`: Consumo e renderização de dados HG Brasil.
@@ -28,8 +31,10 @@ O "coração" visível da plataforma. Focado em performance e UX.
 ## 2. Automação e Inteligência (`/4_Automacao_IA`)
 O "cérebro" invisível que alimenta o portal.
 
-*   `update_market_data.py`: **[NOVO]** Sincronizador real-time com HG Brasil (Otimizado).
-*   `macro_context.json`: **[NOVO]** Fonte de Verdade Suprema (Manual Overrides para Selic/Feriados).
+*   `update_market_data.py`: Sincronizador real-time com HG Brasil (Otimizado).
+*   `hotmart_engine.py`: **[NOVO]** Motor de sincronização e segurança para produtos Hotmart.
+*   `migrate_arsenal.py`: **[NOVO]** Script de unificação e migração do banco de dados do Marketplace.
+*   `macro_context.json`: Fonte de Verdade Suprema (Manual Overrides para Selic/Feriados).
 *   `editorial_engine.py`: Motor DeepSeek que redige os boletins diários.
 *   `radar_engine.py`: Extrator de eventos econômicos via Firecrawl (Investing.com).
 *   `cabeca_brain.py`: **[NOVO]** Servidor de processamento neural e monitoramento Sentinela.
@@ -39,10 +44,10 @@ O "cérebro" invisível que alimenta o portal.
 ## 3. Infraestrutura CI/CD (`/.github/workflows`)
 Orquestração de nuvem e robôs de manutenção.
 
-*   `atualizar_mercado_hg.yml`: **[NOVO]** Robô que atualiza o mercado a cada 15m.
+*   `atualizar_mercado_hg.yml`: Robô que atualiza o mercado a cada 15m.
 *   `editorial-automation.yml`: Publicador automático dos boletins de IA.
 *   `radar-automation.yml`: Extrator automático de eventos macro.
-*   `dividend-automation.yml`: **[NOVO]** Robô de atualização diária da agenda de dividendos.
+*   `dividend-automation.yml`: Robô de atualização diária da agenda de dividendos.
 *   `update_prices.yml`: Scraper de commodities (Ouro/Petróleo).
 
 ## 4. Documentação (`/2_Documentacao_do_Sistema`)
@@ -68,5 +73,5 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 03 de Maio de 2026.
-*Status: Sistema Blindado, Radar de Dividendos v43 Ativo, 100% Sincronizado, Verdade Monetária (14,50%) Consolidada e Blindagem Responsiva v38 Aplicada.*
+**Última Auditoria:** 04 de Maio de 2026.
+*Status: Sistema Blindado, Arsenal Dinâmico v46 (22+ produtos) Ativo, Segurança Hotmart Consolidada e 100% Sincronizado.*
