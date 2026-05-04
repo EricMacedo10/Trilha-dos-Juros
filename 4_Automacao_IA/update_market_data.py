@@ -37,6 +37,7 @@ def update_hg_data():
         print(f"[Trilha dos Juros] Total de {len(data['results']['fii_quotes'])} FIIs sincronizados.")
 
         # --- APLICAÇÃO DO PROTOCOLO DE VERDADE MONETÁRIA (ADR-028) ---
+        # --- APLICAÇÃO DO PROTOCOLO DE VERDADE MONETÁRIA (ADR-028) ---
         script_dir = os.path.dirname(os.path.abspath(__file__))
         macro_path = os.path.join(script_dir, "macro_context.json")
         
@@ -44,18 +45,19 @@ def update_hg_data():
             try:
                 with open(macro_path, "r", encoding="utf-8") as f:
                     macro = json.load(f)
-                    overrides = macro.get("manual_overrides", {})
                     
-                    # Se houver override no macro_context, forçamos no hg.json
-                    if overrides.get("selic"):
-                        new_selic = float(overrides["selic"])
-                        # HG Brasil coloca taxas em results -> taxes (lista)
+                    # --- NOVO PADRÃO: CHAVES NA RAIZ (Sincronizado com macro_context.json) ---
+                    selic_override = macro.get("selic_override")
+                    cdi_override = macro.get("cdi_override")
+                    
+                    if selic_override is not None:
+                        new_selic = float(selic_override)
                         if "taxes" in data["results"]:
                             data["results"]["taxes"][0]["selic"] = new_selic
                             print(f"   [OVERRIDE] Selic forçada para {new_selic}% conforme macro_context.")
                     
-                    if overrides.get("cdi"):
-                        new_cdi = float(overrides["cdi"])
+                    if cdi_override is not None:
+                        new_cdi = float(cdi_override)
                         if "taxes" in data["results"]:
                             data["results"]["taxes"][0]["cdi"] = new_cdi
                             print(f"   [OVERRIDE] CDI forçado para {new_cdi}% conforme macro_context.")

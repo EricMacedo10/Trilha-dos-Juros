@@ -38,17 +38,20 @@ NEWS_SOURCES = {
 }
 
 def fetch_top_news():
-    """Busca as principais notícias de cada fonte."""
+    """Busca as principais notícias de cada fonte com filtragem temporal."""
     context = []
     print(f"-> Coletando notícias de {len(NEWS_SOURCES)} fontes...")
+    now = datetime.now()
+    
     for category, url in NEWS_SOURCES.items():
         try:
             print(f"   - Buscando: {category}")
             feed = feedparser.parse(url)
-            # Pega os 5 primeiros itens de cada fonte
             if feed.entries:
                 for entry in feed.entries[:5]:
-                    context.append(f"[{category}] {entry.title}: {entry.description if 'description' in entry else ''}")
+                    # Tenta extrair a data da notícia para alertar a IA se for velha
+                    pub_date = entry.get('published', 'Data desconhecida')
+                    context.append(f"[{category}] DATA: {pub_date} | TÍTULO: {entry.title}: {entry.description if 'description' in entry else ''}")
             else:
                 print(f"     ! Feed vazio: {category}")
         except Exception as e:
@@ -198,24 +201,25 @@ def generate_editorial(context, mode="morning"):
     prompt = f"""
     Sua missão é escrever um { tipo } ({subtitulo}) baseado nas notícias coletadas agora e nos dados reais do mercado.
     
-    CONTEXTO TEMPORAL OBRIGATÓRIO (VERDADE ABSOLUTA):
-    - HOJE É: {weekday_pt}, dia {date_full}.
-    - TODA a sua análise deve ser baseada no dia de HOJE. 
-    - IGNORE notícias que se refiram a dias passados ou que mencionem datas anteriores a {date_full} como "hoje" (comum em resumos semanais de RSS).
-    - Verifique se hoje é feriado no Brasil (ex: 21 de Abril - Tiradentes) e considere o fechamento da B3.
+    --- FÓRMULA DE VERIFICAÇÃO TEMPORAL (CRÍTICO) ---
+    - DATA DO SISTEMA: {date_full}
+    - DIA DA SEMANA: {weekday_pt}
+    - REGRA DE OURO: Se uma notícia coletada abaixo mencionar datas anteriores a {date_full} como 'hoje', 'amanhã' ou 'ontem', ela deve ser tratada como CONTEXTO HISTÓRICO e não como fato atual.
+    - Se a notícia mencionar feriados (como 1º de Maio), verifique na linha do tempo se já passou. Hoje é {date_full}, logo o feriado de 1º de Maio já é PASSADO.
+    - IGNORE notícias sobre a decisão do Copom de 29/04 como se estivesse acontecendo hoje. O evento foi há 5 dias.
     
     {market_snapshot}
     
-    FONTES DE NOTÍCIAS COLETADAS (USE PARA CONTEXTO POLÍTICO/ECONÔMICO):
+    FONTES DE NOTÍCIAS COLETADAS (COM TIMESTAMP):
     {context}
     
     REGRAS CRÍTICAS DE COMPLIANCE E PRECISÃO FATUAL:
-    1. Seja estritamente INFORMATIVO. 
-    2. NUNCA erre o dia da semana ou a data.
+    1. Seja estritamente INFORMATIVO e ATUALIZADO. 
+    2. NUNCA erre o dia da semana ou a data. Se hoje é segunda-feira {date_full}, aja como tal.
     3. NUNCA use palavras como 'Recomendamos', 'Compre', 'Venda', 'Invista'.
-    4. Donald Trump É O ATUAL PRESIDENTE dos EUA. Aja sob esta premissa de forma natural.
-    5. **PREVALÊNCIA DE DADOS:** Os "DADOS REAIS DE MERCADO" acima são a verdade absoluta sobre preços e pontos. Se uma notícia RSS disser que o Ibovespa bateu recorde, mas os pontos indicarem queda ou estabilidade, ignore a afirmação de recorde da notícia.
-    6. **VERDADE MONETÁRIA (CRÍTICO):** Se a Taxa SELIC e o CDI forem informados no snapshot acima (ex: 14,50%), use ESSE VALOR. Ignore qualquer notícia RSS que mencione valores diferentes (ex: 14,75% ou 13,75%). Se os dados reais indicarem uma queda, descreva como queda, mesmo que a notícia RSS diga que houve manutenção.
+    4. Donald Trump É O ATUAL PRESIDENTE dos EUA.
+    5. **PREVALÊNCIA DE DADOS:** Os 'DADOS REAIS DE MERCADO' acima são a verdade absoluta sobre preços e pontos.
+    6. **VERDADE MONETÁRIA (CRÍTICO):** Se a Taxa SELIC e o CDI forem informados no snapshot acima (ex: 14,50%), use ESSE VALOR. O delta real da última reunião foi de -0,25 p.p. (de 14,75% para 14,50%). Qualquer notícia RSS que mencione 0,75 p.p. de queda ou taxas de 13,75% é ruído e deve ser IGNORADA.
     7. Se o Ibovespa estiver em ~193k a ~196k pontos, ele NÃO está em recorde histórico (que na nossa premissa de 2026 é superior a 210k pontos). Trate o movimento apenas como oscilação diária.
     
     REQUISITOS DE FORMATAÇÃO:
@@ -268,11 +272,26 @@ def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     output_path = os.path.abspath(os.path.join(script_dir, "..", "3_Front_End", "editorial_feed.json"))
     
-    existing_data = {}
+    # --- CARREGA FEED EXISTENTE ---
+    feed_data = {"morning": None, "coffee": None, "evening": None, "daily_term": None}
     if os.path.exists(output_path):
         try:
             with open(output_path, "r", encoding="utf-8") as f:
-                existing_data = json.load(f)
+                feed_data = json.load(f)
+            
+            # --- PROTOCOLO DE LIMPEZA DE DADOS OBSOLETOS (ANTI-ZOMBIE) ---
+            today_date_str = datetime.now().strftime("%d/%m/%Y")
+            stale_found = False
+            for turn in ["morning", "coffee", "evening"]:
+                article = feed_data.get(turn)
+                if article and "date" in article and today_date_str not in article["date"]:
+                    print(f"   [Limpeza] Removendo artigo obsoleto de {turn} ({article['date']})")
+                    feed_data[turn] = None
+                    stale_found = True
+            
+            if stale_found:
+                print("-> Cache de notícias limpo para o novo dia.")
+
             print("-> Feed existente carregado.")
         except Exception as e:
             print(f"-> Aviso: Erro ao carregar feed anterior: {e}")
@@ -283,14 +302,7 @@ def main():
         return
 
     current_utc_hour = datetime.now(timezone.utc).hour
-    
-    feed_data = {
-        "morning": existing_data.get("morning"),
-        "coffee": existing_data.get("coffee"),
-        "evening": existing_data.get("evening"),
-        "daily_term": existing_data.get("daily_term"),
-        "last_update": datetime.now().isoformat()
-    }
+    feed_data["last_update"] = datetime.now().isoformat()
 
     # Data de hoje para verificação (formato: 02/05/2026)
     today_date_str = datetime.now().strftime("%d/%m/%Y")
@@ -302,36 +314,30 @@ def main():
             return True
         return today_date_str not in article["date"]
 
-    # Turnos baseados em UTC (Ajustados para tolerância de atraso do GitHub Actions)
-    if current_utc_hour < 14: # Morning Call (Até 11:00 BRT / 14:00 UTC)
-        print("-> Turno Detectado: MATUTINO")
-        if should_generate("morning"):
-            call = generate_editorial(news_context, mode="morning")
-            if call:
-                call["date"] = f"{today_date_str} • 08:30h"
-                feed_data["morning"] = call
-        else:
-            print("   [Pulo] Morning Call já existe para hoje.")
+    # --- GERAÇÃO POR PREENCHIMENTO DE LACUNAS (SENIOR CATCH-UP) ---
+    # Morning Call: Se não existe hoje, gera (independente da hora, para não ficar buraco)
+    if should_generate("morning"):
+        print("-> Turno Detectado: MATUTINO (Catch-up)")
+        call = generate_editorial(news_context, mode="morning")
+        if call:
+            call["date"] = f"{today_date_str} • 08:30h"
+            feed_data["morning"] = call
             
-    elif 14 <= current_utc_hour < 18: # Coffee Break (Até 15:00 BRT / 18:00 UTC)
+    # Coffee Break: Se já passou das 14h UTC (11h BRT) e não existe hoje, gera
+    if current_utc_hour >= 14 and should_generate("coffee"):
         print("-> Turno Detectado: INTERMEDIÁRIO")
-        if should_generate("coffee"):
-            call = generate_editorial(news_context, mode="coffee")
-            if call:
-                call["date"] = f"{today_date_str} • 12:00h"
-                feed_data["coffee"] = call
-        else:
-            print("   [Pulo] Coffee Break já existe para hoje.")
-            
-    else: # Resumo do Dia
+        call = generate_editorial(news_context, mode="coffee")
+        if call:
+            call["date"] = f"{today_date_str} • 12:00h"
+            feed_data["coffee"] = call
+
+    # Resumo do Dia: Se já passou das 18h UTC (15h BRT) e não existe hoje, gera
+    if current_utc_hour >= 18 and should_generate("evening"):
         print("-> Turno Detectado: VESPERTINO")
-        if should_generate("evening"):
-            call = generate_editorial(news_context, mode="evening")
-            if call:
-                call["date"] = f"{today_date_str} • 18:00h"
-                feed_data["evening"] = call
-        else:
-            print("   [Pulo] Resumo do Dia já existe para hoje.")
+        call = generate_editorial(news_context, mode="evening")
+        if call:
+            call["date"] = f"{today_date_str} • 18:00h"
+            feed_data["evening"] = call
 
     # Gera a Pílula de Conhecimento apenas se não houver last_update de hoje ou se for necessário
     # (Pílula pode ser atualizada em cada turno ou uma vez ao dia, aqui optamos por uma vez ao dia para economizar)
