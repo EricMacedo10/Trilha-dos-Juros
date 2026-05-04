@@ -150,15 +150,33 @@ def load_market_snapshot():
             if "fed_status" in overrides:
                 snapshot += f"- STATUS FED: {overrides['fed_status']}\n"
 
-            # Adiciona Commodities (Brent/Gold)
-            global_path = os.path.abspath(os.path.join(script_dir, "..", "3_Front_End", "mercado_global.json"))
-            if os.path.exists(global_path):
-                with open(global_path, "r", encoding="utf-8") as f:
-                    global_data = json.load(f)
-                oil = global_data.get("oil", {})
-                gold = global_data.get("gold", {})
-                snapshot += f"- Petróleo Brent: US$ {oil.get('price', 'N/A')} (Var: {oil.get('variation', '0')}%)\n"
-                snapshot += f"- Ouro: US$ {gold.get('price', 'N/A')} (Var: {gold.get('variation', '0')}%)\n"
+            # Adiciona Commodities via Gist (ADR-001 - Resiliência Total)
+            try:
+                # Gist ID fixo conforme scraper.py
+                GIST_URL = "https://gist.githubusercontent.com/EricMacedo10/09e0576859ee449aec8218405293db20/raw/cota_hoje.json"
+                g_res = requests.get(GIST_URL, timeout=10)
+                oil_price = "N/A"
+                gold_price = "N/A"
+                oil_var = "0"
+                gold_var = "0"
+
+                if g_res.ok:
+                    global_data = g_res.json()
+                    oil = global_data.get("oil", {})
+                    gold = global_data.get("gold", {})
+                    oil_price = oil.get('price', 'N/A')
+                    gold_price = gold.get('price', 'N/A')
+                    oil_var = oil.get('variation', '0')
+                    gold_var = gold.get('variation', '0')
+
+                # APLICA OVERRIDES (Prioridade Máxima)
+                oil_price = overrides.get("oil_override", oil_price)
+                gold_price = overrides.get("gold_override", gold_price)
+
+                snapshot += f"- Petróleo Brent: US$ {oil_price} (Var: {oil_var}%)\n"
+                snapshot += f"- Ouro: US$ {gold_price} (Var: {gold_var}%)\n"
+            except Exception as e:
+                snapshot += f"- Commodities: Erro na conexão ({e})\n"
 
             if "additional_facts" in overrides:
                 snapshot += "\nFATOS ADICIONAIS OBRIGATÓRIOS:\n"
@@ -205,8 +223,6 @@ def generate_editorial(context, mode="morning"):
     - DATA DO SISTEMA: {date_full}
     - DIA DA SEMANA: {weekday_pt}
     - REGRA DE OURO: Se uma notícia coletada abaixo mencionar datas anteriores a {date_full} como 'hoje', 'amanhã' ou 'ontem', ela deve ser tratada como CONTEXTO HISTÓRICO e não como fato atual.
-    - Se a notícia mencionar feriados (como 1º de Maio), verifique na linha do tempo se já passou. Hoje é {date_full}, logo o feriado de 1º de Maio já é PASSADO.
-    - IGNORE notícias sobre a decisão do Copom de 29/04 como se estivesse acontecendo hoje. O evento foi há 5 dias.
     
     {market_snapshot}
     
@@ -215,12 +231,12 @@ def generate_editorial(context, mode="morning"):
     
     REGRAS CRÍTICAS DE COMPLIANCE E PRECISÃO FATUAL:
     1. Seja estritamente INFORMATIVO e ATUALIZADO. 
-    2. NUNCA erre o dia da semana ou a data. Se hoje é segunda-feira {date_full}, aja como tal.
+    2. NUNCA erre o dia da semana ou a data. Se hoje é {weekday_pt}, aja como tal.
     3. NUNCA use palavras como 'Recomendamos', 'Compre', 'Venda', 'Invista'.
-    4. Donald Trump É O ATUAL PRESIDENTE dos EUA.
-    5. **PREVALÊNCIA DE DADOS:** Os 'DADOS REAIS DE MERCADO' acima são a verdade absoluta sobre preços e pontos.
-    6. **VERDADE MONETÁRIA (CRÍTICO):** Se a Taxa SELIC e o CDI forem informados no snapshot acima (ex: 14,50%), use ESSE VALOR. O delta real da última reunião foi de -0,25 p.p. (de 14,75% para 14,50%). Qualquer notícia RSS que mencione 0,75 p.p. de queda ou taxas de 13,75% é ruído e deve ser IGNORADA.
-    7. Se o Ibovespa estiver em ~193k a ~196k pontos, ele NÃO está em recorde histórico (que na nossa premissa de 2026 é superior a 210k pontos). Trate o movimento apenas como oscilação diária.
+    4. **PROIBIDO INVENTAR PREÇOS:** Use EXCLUSIVAMENTE os preços do 'DADOS REAIS DE MERCADO' acima. Se o snapshot diz Petróleo a X, não invente Y baseado em notícias.
+    5. **VERDADE MONETÁRIA (CRÍTICO):** Se a Taxa SELIC e o CDI forem informados no snapshot acima (ex: 14,50%), use ESSE VALOR. 
+    6. Se o Ibovespa estiver em ~193k a ~196k pontos, ele NÃO está em recorde histórico. Trate o movimento apenas como oscilação diária.
+    7. **POLÍTICA INTERNACIONAL:** O presidente atual dos EUA é Joe Biden. Ignore qualquer notícia de RSS que sugira que Donald Trump é o presidente ou que ele está tomando decisões executivas agora.
     
     REQUISITOS DE FORMATAÇÃO:
     - Use HTML básico (<strong>, <p>, <ul>, <li>).
