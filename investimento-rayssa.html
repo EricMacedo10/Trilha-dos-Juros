@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório Estratégico de Investimentos | Rayssa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <style>
+        :root {
+            --primary: #0a192f;
+            --accent: #c5a059;
+            --text-main: #1a1a1a;
+            --text-muted: #555;
+            --bg-light: #f4f7f9;
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-main); line-height: 1.6; background: #cbd5e1; padding: 40px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        
+        /* Proteção de Tela */
+        #security-gate {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 9999; color: var(--white); text-align: center;
+            flex-direction: column; padding: 20px;
+        }
+        .gate-box {
+            background: rgba(255,255,255,0.05);
+            padding: 40px; border-radius: 20px;
+            border: 1px solid var(--accent);
+            backdrop-filter: blur(10px);
+            max-width: 400px; width: 100%;
+        }
+        .gate-box h2 { font-family: 'Outfit', sans-serif; color: var(--accent); margin-bottom: 10px; }
+        .gate-box p { font-size: 14px; margin-bottom: 25px; opacity: 0.8; }
+        .gate-box input {
+            width: 100%; padding: 12px; border-radius: 8px; border: none;
+            background: rgba(255,255,255,0.9); margin-bottom: 15px;
+            text-align: center; font-size: 18px; font-weight: 700; color: var(--primary);
+        }
+        .gate-box button {
+            width: 100%; padding: 12px; border-radius: 8px; border: none;
+            background: var(--accent); color: var(--primary);
+            font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .gate-box button:hover { opacity: 0.8; transform: scale(1.02); }
+        .error-msg { color: #ff6b6b; font-size: 12px; margin-top: 10px; display: none; }
+
+        .report-content { display: none; }
+
+        /* Estilos do Relatório */
+        .a4-page {
+            width: 210mm; min-height: 297mm;
+            padding: 22mm 20mm; margin: 0 auto 30px auto;
+            background: var(--white); box-shadow: 0 0 30px rgba(0,0,0,0.15);
+            position: relative; overflow: hidden; page-break-after: always;
+        }
+        .header-bar {
+            width: calc(100% + 40mm); height: 60px;
+            margin: -22mm -20mm 22mm -20mm; background: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent); text-transform: uppercase;
+            letter-spacing: 4px; font-family: 'Outfit', sans-serif;
+            font-weight: 700; font-size: 16px;
+        }
+        h1 { font-family: 'Outfit', sans-serif; font-size: 26px; color: var(--primary); margin-bottom: 10px; }
+        h2 { font-family: 'Outfit', sans-serif; font-size: 20px; color: var(--primary); margin: 30px 0 20px 0; border-bottom: 2px solid var(--accent); display: inline-block; padding-right: 20px; }
+        h3 { font-family: 'Outfit', sans-serif; font-size: 15px; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; }
+
+        .top-meta { margin-bottom: 30px; font-size: 13.5px; color: var(--text-muted); display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 18px; }
+        .perfil-badge { background: var(--primary); color: var(--accent); padding: 5px 14px; border-radius: 20px; font-weight: 700; font-size: 11px; display: inline-block; margin-top: 5px; }
+        .intro-box { background: var(--bg-light); border-left: 5px solid var(--accent); padding: 25px; margin-bottom: 35px; font-size: 15.5px; border-radius: 0 8px 8px 0; }
+        .allocation-layout { display: flex; gap: 40px; margin: 30px 0; align-items: center; }
+        .chart-box { width: 220px; height: 220px; }
+        .legend-grid { flex: 1; display: grid; grid-template-columns: auto 1fr; gap: 14px 25px; align-items: start; font-size: 12px; }
+        .legend-category { display: flex; align-items: center; gap: 8px; font-weight: 700; white-space: nowrap; }
+        .legend-desc { color: var(--text-muted); }
+        .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+        table { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 11px; }
+        th { background: #f1f5f9; color: var(--primary); text-align: left; padding: 14px; border: 1px solid var(--border); }
+        td { padding: 12px 14px; border: 1px solid var(--border); }
+        .fw-bold { font-weight: 700; }
+        .text-right { text-align: right; }
+        .bg-net { background-color: #f0fdf4; }
+
+        .asset-block { margin-bottom: 45px; padding: 25px; border: 1px solid var(--border); border-radius: 12px; background: #fff; box-shadow: 3px 3px 10px rgba(0,0,0,0.03); }
+        .asset-block p { font-size: 14.5px; color: var(--text-muted); margin-top: 12px; text-align: justify; line-height: 1.8; }
+        .asset-block b { color: var(--primary); }
+
+        .scenario-card { padding: 25px; background: #fafafa; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px; }
+        .scenario-card h4 { font-size: 16px; color: var(--primary); margin-bottom: 12px; border-left: 4px solid var(--accent); padding-left: 12px; }
+        .scenario-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; text-align: justify; }
+
+        .sources-section { margin-top: 40px; padding: 20px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; }
+        .sources-section h4 { font-size: 14px; color: var(--primary); margin-bottom: 12px; text-transform: uppercase; border-bottom: 1px solid var(--accent); display: inline-block; }
+        .sources-list { font-size: 11.5px; color: var(--text-muted); display: grid; grid-template-columns: 1fr 1fr; gap: 8px 25px; }
+
+        .footer-compliance { margin-top: 40px; font-size: 10px; color: #888; border-top: 1px solid var(--border); padding-top: 20px; text-align: justify; line-height: 1.4; }
+        .evolution-table { margin-top: 40px; font-size: 12px; }
+        .evolution-table th { background: var(--primary); color: var(--white); text-align: center; padding: 15px; }
+        .evolution-table td { text-align: center; padding: 20px; }
+
+        @media print {
+            #security-gate { display: none !important; }
+            .report-content { display: block !important; }
+            @page { size: A4; margin: 0; }
+            body { padding: 0; margin: 0; background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .a4-page { box-shadow: none; margin: 0; width: 210mm; height: 297mm; padding: 22mm 20mm; border: none; page-break-after: always; }
+            .a4-page:last-child { page-break-after: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GATE DE SEGURANÇA -->
+    <div id="security-gate">
+        <div class="gate-box">
+            <h2>🔐 Acesso Restrito</h2>
+            <p>Por favor, insira a senha de acesso para visualizar o relatório de <strong>Rayssa</strong>.</p>
+            <input type="password" id="passInput" placeholder="Sua senha">
+            <button onclick="checkPass()">Entrar no Relatório</button>
+            <div id="error" class="error-msg">Senha incorreta. Tente novamente.</div>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO DO RELATÓRIO -->
+    <div class="report-content" id="mainContent">
+        <!-- PÁGINA 1 -->
+        <div class="a4-page">
+            <div class="header-bar">Proposta de Alocação Estratégica</div>
+            <div class="top-meta">
+                <div><strong>Estrategista:</strong> Eric Macedo - Trilha dos Juros<br><strong>Preparado para:</strong> <span style="color: var(--primary); font-weight: 700;">Rayssa</span><br><strong>Perfil:</strong> <span class="perfil-badge">MODERADO ESTRATÉGICO</span></div>
+                <div style="text-align: right;"><strong>Montante Inicial:</strong> R$ 50.000,00<br><strong>Data de Emissão:</strong> 05 de Maio de 2026<br><strong>Horizonte:</strong> 5 Anos</div>
+            </div>
+            <h1>Parecer Executivo de Investimentos</h1>
+            <div class="intro-box">Prezada <strong>Rayssa</strong>, esta proposta foi desenhada exclusivamente para você, priorizando a segurança do seu capital principal e a proteção contra a inflação, mas com o objetivo claro de superar a rentabilidade de mercado através de uma diversificação inteligente em ativos reais e geração de renda passiva.</div>
+            <h2>Distribuição de Patrimônio (Asset Allocation)</h2>
+            <div class="allocation-layout">
+                <div class="chart-box"><canvas id="allocChart"></canvas></div>
+                <div class="legend-grid">
+                    <div class="legend-category"><span class="dot" style="background:#0a192f"></span> Renda Fixa e Liquidez (34%):</div><div class="legend-desc">CDB e LCI para segurança e reserva de oportunidade.</div>
+                    <div class="legend-category"><span class="dot" style="background:#c5a059"></span> Proteção Inflacionária (26%):</div><div class="legend-desc">Tesouro e Debêntures focados em Ganho Real (IPCA+).</div>
+                    <div class="legend-category"><span class="dot" style="background:#4bc0c0"></span> Proteção Cambial e Ouro (24%):</div><div class="legend-desc">Reserva de valor e proteção contra desvalorização do Real.</div>
+                    <div class="legend-category"><span class="dot" style="background:#ff6384"></span> Renda Variável (16%):</div><div class="legend-desc">Ações de empresas sólidas com foco em dividendos.</div>
+                </div>
+            </div>
+            <h2>Tabela de Ativos e Rentabilidade Projetada</h2>
+            <table>
+                <thead><tr><th>Ativo Selecionado</th><th>Prazo</th><th>Taxa/Yield</th><th class="text-right">Aporte (R$)</th><th class="text-right">Proj. Bruta**</th><th class="text-right bg-net">Proj. Líquida**</th></tr></thead>
+                <tbody>
+                    <tr><td>CDB Liquidez Diária</td><td>5 Anos</td><td>100% do CDI</td><td class="text-right">10.000,00</td><td class="text-right">19.680,00**</td><td class="text-right fw-bold bg-net">18.228,00**</td></tr>
+                    <tr><td>LCI (Isento de IR)</td><td>3 Anos</td><td>11,60% a.a.</td><td class="text-right">7.000,00</td><td class="text-right">9.723,00**</td><td class="text-right fw-bold bg-net">9.723,00**</td></tr>
+                    <tr><td>Tesouro IPCA+</td><td>6 Anos</td><td>IPCA + 7,70%</td><td class="text-right">7.000,00</td><td class="text-right">13.860,00**</td><td class="text-right fw-bold bg-net">12.831,00**</td></tr>
+                    <tr><td>Debênture Eletrobrás</td><td>5 Anos</td><td>IPCA + 7,13%</td><td class="text-right">6.000,00</td><td class="text-right">10.380,00**</td><td class="text-right fw-bold bg-net">10.380,00**</td></tr>
+                    <tr><td>Fundo Ouro Bradesco</td><td>Indet.</td><td>Var. Mercado</td><td class="text-right">7.000,00</td><td class="text-right">10.283,00**</td><td class="text-right fw-bold bg-net">9.790,00**</td></tr>
+                    <tr><td>Fundo Cambial (Dólar)</td><td>5 Anos</td><td>Var. Câmbio</td><td class="text-right">5.000,00</td><td class="text-right">6.690,00**</td><td class="text-right fw-bold bg-net">6.436,00**</td></tr>
+                    <tr><td>Ações (Vale, Itaú, ISA, Comgás)</td><td>Indet.</td><td>~12,0% (Total)</td><td class="text-right">8.000,00</td><td class="text-right">14.080,00**</td><td class="text-right fw-bold bg-net">14.080,00**</td></tr>
+                </tbody>
+                <tfoot><tr style="background:#f1f5f9; font-weight:700;"><td colspan="3">TOTAIS CONSOLIDADOS</td><td class="text-right">50.000,00</td><td class="text-right">84.696,00**</td><td class="text-right bg-net">81.468,00**</td></tr></tfoot>
+            </table>
+            <p style="font-size: 10px; color: #d97706; margin-top: 5px; font-weight: 600;">** Estimativas baseadas em expectativas de mercado; não representam garantia de rentabilidade futura.</p>
+        </div>
+
+        <!-- PÁGINA 2 -->
+        <div class="a4-page">
+            <h2>Parecer Técnico: Estratégias de Proteção</h2>
+            <div class="asset-block"><h3>🏛️ Renda Fixa e Liquidez (LCI & CDB)</h3><p><b>Análise Sênior:</b> O CDB garante acesso imediato e a LCI oferece isenção de IR. Segurança máxima com liquidez estratégica.</p></div>
+            <div class="asset-block"><h3>🛡️ Ouro: A Reserva de Valor Suprema</h3><p><b>Análise Sênior:</b> O ouro é a Âncora de Segurança da carteira. Proteção contra crises sistêmicas e desvalorização cambial.</p></div>
+            <div class="asset-block"><h3>💵 Câmbio: O Seguro Global</h3><p><b>Análise Sênior:</b> Dólar como seguro patrimonial. Ter 10% da carteira dolarizada estabiliza o patrimônio total.</p></div>
+            <div class="asset-block" style="margin-bottom: 0;"><h3>⚡ Infraestrutura e Inflação</h3><p><b>Análise Sênior:</b> Spread de +7% acima da inflação é uma oportunidade histórica para travar rentabilidade real.</p></div>
+        </div>
+
+        <!-- PÁGINA 3 -->
+        <div class="a4-page">
+            <h2>Parecer Técnico: Tese de Investimento em Ações</h2>
+            <div class="asset-block"><h3>💎 VALE3: Commodities</h3><p>Líder global, receita dolarizada e dividend yields elevados.</p></div>
+            <div class="asset-block"><h3>🏦 ITUB4: Fortaleza Financeira</h3><p>Banco mais lucrativo da AL, dividendos mensais e estabilidade.</p></div>
+            <div class="asset-block"><h3>🔌 TRPL4: Renda Passiva</h3><p>Setor de transmissão, receita corrigida pela inflação e previsível.</p></div>
+            <div class="asset-block" style="margin-bottom: 0;"><h3>🔥 CGAS5: Monopólio Estratégico</h3><p>Resiliência extrema e dividendos consistentes.</p></div>
+        </div>
+
+        <!-- PÁGINA 4 -->
+        <div class="a4-page">
+            <h2>Projeção de Evolução Patrimonial (2026-2031)</h2>
+            <div style="height: 420px; margin-bottom: 40px;"><canvas id="projChartFull"></canvas></div>
+            <table class="evolution-table">
+                <thead><tr><th>Evolução Financeira</th><th>Hoje</th><th>Ano 1</th><th>Ano 2</th><th>Ano 3</th><th>Ano 4</th><th>Ano 5</th></tr></thead>
+                <tbody>
+                    <tr><td class="fw-bold">Saldo Total Acumulado</td><td>R$ 50.000</td><td>R$ 55.200</td><td>R$ 60.800</td><td>R$ 67.100</td><td>R$ 73.900</td><td class="fw-bold" style="color:#10b981">R$ 81.468</td></tr>
+                    <tr style="color:var(--text-muted)"><td>Crescimento do Lucro</td><td>-</td><td>+ R$ 5.200</td><td>+ R$ 10.800</td><td>+ R$ 17.100</td><td>+ R$ 23.900</td><td>+ R$ 31.468</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PÁGINA 5 -->
+        <div class="a4-page">
+            <h2>Análise Detalhada de Cenários</h2>
+            <div class="scenario-card"><h4>⚖️ Cenário 1: Crescimento</h4><p>Selic 10%, Inflação 4,5%. Ganho estimado de R$ 78.843 líquidos.</p></div>
+            <div class="scenario-card"><h4>🔥 Cenário 2: Juros Altos</h4><p>Selic 14,5%. Patrimônio nominal chega a R$ 82.218 líquidos.</p></div>
+            <div class="scenario-card"><h4>⚠️ Cenário 3: Estresse</h4><p>Queda de 20% na bolsa absorvida pelo Ouro e Dólar.</p></div>
+            <div class="sources-section">
+                <h4>Fontes de Dados</h4>
+                <div class="sources-list"><div>• Banco Central (Focus)</div><div>• B3 e Tesouro Direto</div><div>• Relatórios de RI</div><div>• Monitor de Commodities</div></div>
+            </div>
+            <div class="footer-compliance"><strong>AVISO LEGAL:</strong> Relatório produzido exclusivamente para <strong>Rayssa</strong>. Rentabilidade passada não é garantia de resultados futuros.</div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de Segurança
+        function checkPass() {
+            const pass = document.getElementById('passInput').value;
+            if (pass === 'trilhaeric1401') {
+                document.getElementById('security-gate').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                renderCharts();
+            } else {
+                document.getElementById('error').style.display = 'block';
+            }
+        }
+        // Enter para validar
+        document.getElementById('passInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkPass(); });
+
+        function renderCharts() {
+            Chart.register(ChartDataLabels);
+            const ctxA = document.getElementById('allocChart').getContext('2d');
+            new Chart(ctxA, {
+                type: 'doughnut',
+                data: { labels: ['Renda Fixa', 'Proteção Inflação', 'Ouro/Câmbio', 'Ações'], datasets: [{ data: [17000, 13000, 12000, 8000], backgroundColor: ['#0a192f', '#c5a059', '#4bc0c0', '#ff6384'], borderWidth: 1 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { display: false } } }
+            });
+
+            const ctxP = document.getElementById('projChartFull').getContext('2d');
+            new Chart(ctxP, {
+                type: 'bar',
+                data: {
+                    labels: ['Hoje', 'Ano 1', 'Ano 2', 'Ano 3', 'Ano 4', 'Ano 5'],
+                    datasets: [
+                        { label: 'Capital Inicial', data: [50000, 50000, 50000, 50000, 50000, 50000], backgroundColor: '#0a192f', stack: 'Stack 0' },
+                        { label: 'Lucro Acumulado', data: [0, 5200, 10800, 17100, 23900, 31468], backgroundColor: '#c5a059', stack: 'Stack 0' }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    scales: { y: { stacked: true, ticks: { display: false }, grid: { display: false } }, x: { stacked: true, ticks: { font: { size: 14, weight: 'bold' } } } },
+                    plugins: { 
+                        legend: { position: 'bottom', labels: { font: { size: 14, weight: 'bold' } } },
+                        datalabels: {
+                            anchor: 'end', align: 'top',
+                            formatter: (val, ctx) => { if (ctx.datasetIndex === 1) { let total = ctx.chart.data.datasets[0].data[ctx.dataIndex] + val; return 'R$ ' + total.toLocaleString(); } return null; },
+                            font: { weight: 'bold', size: 14 }, color: '#0a192f', offset: 8
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
