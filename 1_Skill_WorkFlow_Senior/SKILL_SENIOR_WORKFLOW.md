@@ -224,8 +224,15 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
 *   **Data:** 05/Maio/2026
 *   **Problema:** Presença de pastas legadas e redundantes (`4_Back_End`, `API_Investimento`, `hq` root) que causavam confusão arquitetural e riscos de deploy em caminhos errados.
 *   **Decisão Exclusiva:** Erradicação total de estruturas obsoletas. Todos os motores de automação foram unificados em `4_Automacao_IA`. Workflows do GitHub Actions foram remapeados para esta nova estrutura, garantindo um repositório limpo, focado e 100% aderente ao MAPA_DE_ARQUIVOS.md.
+### ADR-038: Motor de Relatórios Sênior e Estratégia "High-End"
+*   **Data:** 05/Maio/2026
+*   **Contexto:** Necessidade de profissionalizar a entrega de consultorias, saindo de simples simuladores para relatórios executivos estruturados (PDF/Web).
+*   **Decisão Exclusiva:** 
+    1. **Framework A4 Pure CSS:** Desenvolvimento de um sistema de 5 páginas HTML/CSS otimizado para impressão (`media print`), garantindo que o PDF gerado seja idêntico à visualização web.
+    2. **Gate de Segurança (Gatekeeper):** Implementação de tela de autenticação JavaScript (senha `trilhaeric1401`) para proteger dados patrimoniais em links públicos (GitHub Pages).
+    3. **Persistência Global:** Hospedagem via GitHub Pages com HTTPS automático, garantindo acesso 24/7 de qualquer dispositivo sem dependência do servidor local.
 
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 05/05/2026 — Milestone: System Hardening & Auto-Cache.*
+*Documentação Auditada em 05/05/2026 — Milestone: Senior Wealth Reporting.*

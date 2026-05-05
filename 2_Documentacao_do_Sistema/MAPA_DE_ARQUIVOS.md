@@ -17,9 +17,9 @@ O "coração" visível da plataforma. Focado em performance e UX.
     *   `ticker.js`: Motor da barra flutuante (60fps).
     *   `market-global-service.js`: Consumo e renderização de dados HG Brasil.
     *   `news-service.js`: Integrador de notícias RSS.
-    *   `relatorio_investimento_senior.html`: Relatório personalizado da cliente Rayssa.
+    *   `investimento-rayssa.html`: Relatório oficial e público da cliente Rayssa.
     *   `TEMPLATE_RELATORIO_SENIOR.html`: Base mestre para futuros relatórios de alta performance.
-    *   `1_Skill_WorkFlow_Senior/SKILL_SENIOR_REPORT_WORKFLOW.md`: Metodologia documentada do "Cérebro" para consultorias.
+    *   `1_Skill_WorkFlow_Senior/SKILL_SENIOR_REPORT_WORKFLOW.md`: Metodologia documentada de consultoria.
     *   `dividend-service.js`: **[NOVO]** Gerenciador de agenda de proventos e Yield.
     *   `sw.js`: Service Worker (PWA) para cache offline e performance.
 *   **`/api`**: Endpoints Serverless (Vercel Functions).

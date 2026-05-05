@@ -22,9 +22,14 @@ Para carteiras equilibradas (Moderado Estratégico), seguimos a divisão:
     *   *Stacked Bars* (Barras Empilhadas) para Projeção Patrimonial, mostrando Capital Base vs. Lucro Acumulado.
 *   **Compliance:** Inclusão obrigatória de avisos legais, fontes de pesquisa e perfil do investidor.
 
+## 🔐 Segurança e Entrega Digital
+*   **Gate de Segurança:** Implementação opcional de proteção por senha (JavaScript Gate) para URLs públicas.
+*   **Deploy:** Hospedagem via GitHub Pages com certificado SSL (HTTPS) para acesso mobile e desktop 24/7.
+*   **Privacidade:** Uso de links ofuscados ou proteção por senha para dados sensíveis.
+
 ## 📁 Ativos de Referência
 *   **Template:** `TEMPLATE_RELATORIO_SENIOR.html`
-*   **Base Histórica:** Caso Rayssa (Maio/2026).
+*   **Link de Exemplo:** `investimento-rayssa.html` (Caso Rayssa - Maio/2026).
 
 ---
 **Documentado em:** 05/05/2026
