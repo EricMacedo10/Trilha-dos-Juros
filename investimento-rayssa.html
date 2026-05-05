@@ -20,7 +20,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Inter', sans-serif; color: var(--text-main); line-height: 1.6; background: #cbd5e1; padding: 40px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         
-        /* Proteção de Tela */
+        /* Gate de Segurança */
         #security-gate {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: var(--primary);
@@ -32,27 +32,30 @@
             background: rgba(255,255,255,0.05);
             padding: 40px; border-radius: 20px;
             border: 1px solid var(--accent);
-            backdrop-filter: blur(10px);
-            max-width: 400px; width: 100%;
+            backdrop-filter: blur(15px);
+            max-width: 450px; width: 100%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
         }
-        .gate-box h2 { font-family: 'Outfit', sans-serif; color: var(--accent); margin-bottom: 10px; }
-        .gate-box p { font-size: 14px; margin-bottom: 25px; opacity: 0.8; }
+        .gate-box h2 { font-family: 'Outfit', sans-serif; color: var(--accent); margin-bottom: 15px; letter-spacing: 1px; }
+        .gate-box p { font-size: 14.5px; margin-bottom: 30px; opacity: 0.8; line-height: 1.5; }
         .gate-box input {
-            width: 100%; padding: 12px; border-radius: 8px; border: none;
-            background: rgba(255,255,255,0.9); margin-bottom: 15px;
-            text-align: center; font-size: 18px; font-weight: 700; color: var(--primary);
+            width: 100%; padding: 15px; border-radius: 10px; border: none;
+            background: rgba(255,255,255,0.95); margin-bottom: 20px;
+            text-align: center; font-size: 20px; font-weight: 700; color: var(--primary);
+            letter-spacing: 2px;
         }
         .gate-box button {
-            width: 100%; padding: 12px; border-radius: 8px; border: none;
+            width: 100%; padding: 15px; border-radius: 10px; border: none;
             background: var(--accent); color: var(--primary);
-            font-weight: 700; cursor: pointer; transition: 0.3s;
+            font-weight: 800; cursor: pointer; transition: 0.3s;
+            text-transform: uppercase; letter-spacing: 1px;
         }
-        .gate-box button:hover { opacity: 0.8; transform: scale(1.02); }
-        .error-msg { color: #ff6b6b; font-size: 12px; margin-top: 10px; display: none; }
+        .gate-box button:hover { background: #d4b47a; transform: translateY(-2px); }
+        .error-msg { color: #ff6b6b; font-size: 13px; margin-top: 15px; display: none; font-weight: 600; }
 
         .report-content { display: none; }
 
-        /* Estilos do Relatório */
+        /* Estilos do Relatório (Template Mestre) */
         .a4-page {
             width: 210mm; min-height: 297mm;
             padding: 22mm 20mm; margin: 0 auto 30px auto;
@@ -92,7 +95,8 @@
         .asset-block p { font-size: 14.5px; color: var(--text-muted); margin-top: 12px; text-align: justify; line-height: 1.8; }
         .asset-block b { color: var(--primary); }
 
-        .scenario-card { padding: 25px; background: #fafafa; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px; }
+        .scenario-layout { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
+        .scenario-card { padding: 25px; background: #fafafa; border: 1px solid var(--border); border-radius: 12px; }
         .scenario-card h4 { font-size: 16px; color: var(--primary); margin-bottom: 12px; border-left: 4px solid var(--accent); padding-left: 12px; }
         .scenario-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; text-align: justify; }
 
@@ -128,9 +132,9 @@
         </div>
     </div>
 
-    <!-- CONTEÚDO DO RELATÓRIO -->
+    <!-- CONTEÚDO DO RELATÓRIO COMPLETO -->
     <div class="report-content" id="mainContent">
-        <!-- PÁGINA 1 -->
+        <!-- PÁGINA 1: RESUMO E ALOCAÇÃO -->
         <div class="a4-page">
             <div class="header-bar">Proposta de Alocação Estratégica</div>
             <div class="top-meta">
@@ -166,25 +170,53 @@
             <p style="font-size: 10px; color: #d97706; margin-top: 5px; font-weight: 600;">** Estimativas baseadas em expectativas de mercado; não representam garantia de rentabilidade futura.</p>
         </div>
 
-        <!-- PÁGINA 2 -->
+        <!-- PÁGINA 2: PARECER TÉCNICO - DEFESA -->
         <div class="a4-page">
             <h2>Parecer Técnico: Estratégias de Proteção</h2>
-            <div class="asset-block"><h3>🏛️ Renda Fixa e Liquidez (LCI & CDB)</h3><p><b>Análise Sênior:</b> O CDB garante acesso imediato e a LCI oferece isenção de IR. Segurança máxima com liquidez estratégica.</p></div>
-            <div class="asset-block"><h3>🛡️ Ouro: A Reserva de Valor Suprema</h3><p><b>Análise Sênior:</b> O ouro é a Âncora de Segurança da carteira. Proteção contra crises sistêmicas e desvalorização cambial.</p></div>
-            <div class="asset-block"><h3>💵 Câmbio: O Seguro Global</h3><p><b>Análise Sênior:</b> Dólar como seguro patrimonial. Ter 10% da carteira dolarizada estabiliza o patrimônio total.</p></div>
-            <div class="asset-block" style="margin-bottom: 0;"><h3>⚡ Infraestrutura e Inflação</h3><p><b>Análise Sênior:</b> Spread de +7% acima da inflação é uma oportunidade histórica para travar rentabilidade real.</p></div>
+            <div class="parecer-section">
+                <div class="asset-block">
+                    <h3>🏛️ Renda Fixa e Liquidez (LCI & CDB)</h3>
+                    <p><b>Análise Sênior:</b> O CDB de liquidez diária garante que a cliente tenha acesso imediato a R$ 10.000,00 para qualquer oportunidade ou emergência, rendendo 100% do CDI (hoje em 14,50%). Já a LCI de 3 anos oferece o benefício da isenção total de Imposto de Renda. Com uma taxa de 11,60% ao ano líquida, ela equivale a um investimento comum de 14,05% ao ano, superando a grande maioria das opções de varejo com risco FGC.</p>
+                </div>
+                <div class="asset-block">
+                    <h3>🛡️ Ouro: A Reserva de Valor Suprema</h3>
+                    <p><b>Análise Sênior:</b> O ouro é a Âncora de Segurança da carteira. Beneficia-se da demanda recorde de Bancos Centrais e do movimento global de desdolarização. Para a cliente no Brasil, o ouro oferece proteção dupla: valorização do metal e do dólar frente ao Real. Analistas projetam US$ 5.000+ a onça até 2030, reforçando seu papel como o único ativo imune a crises sistêmicas.</p>
+                </div>
+                <div class="asset-block">
+                    <h3>💵 Câmbio: O Seguro de Poder de Compra Global</h3>
+                    <p><b>Análise Sênior:</b> O investimento em dólar não é uma "aposta", mas um seguro patrimonial indispensável. Projeções indicam dólar em torno de R$ 5,25 - R$ 5,30, mas com viés de alta em anos eleitorais (2026). Ter 10% da carteira dolarizada estabiliza o patrimônio total, agindo como proteção contra o risco-país e garantindo que o poder de compra global da cliente seja preservado.</p>
+                </div>
+                <div class="asset-block" style="margin-bottom: 0;">
+                    <h3>⚡ Infraestrutura e Inflação (Tesouro & Eletrobrás)</h3>
+                    <p><b>Análise Sênior:</b> Spread de +7% acima da inflação é uma oportunidade histórica para travar rentabilidade real. A Eletrobrás e o Tesouro IPCA+ garantem que o patrimônio nunca perca poder de compra real, independentemente da variação dos preços na economia brasileira. Este pilar é fundamental para a manutenção da riqueza em horizontes de médio e longo prazo.</p>
+                </div>
+            </div>
         </div>
 
-        <!-- PÁGINA 3 -->
+        <!-- PÁGINA 3: PARECER TÉCNICO - RENDA VARIÁVEL -->
         <div class="a4-page">
             <h2>Parecer Técnico: Tese de Investimento em Ações</h2>
-            <div class="asset-block"><h3>💎 VALE3: Commodities</h3><p>Líder global, receita dolarizada e dividend yields elevados.</p></div>
-            <div class="asset-block"><h3>🏦 ITUB4: Fortaleza Financeira</h3><p>Banco mais lucrativo da AL, dividendos mensais e estabilidade.</p></div>
-            <div class="asset-block"><h3>🔌 TRPL4: Renda Passiva</h3><p>Setor de transmissão, receita corrigida pela inflação e previsível.</p></div>
-            <div class="asset-block" style="margin-bottom: 0;"><h3>🔥 CGAS5: Monopólio Estratégico</h3><p>Resiliência extrema e dividendos consistentes.</p></div>
+            <div class="parecer-section">
+                <div class="asset-block">
+                    <h3>💎 VALE3: Potência Global em Commodities</h3>
+                    <p><b>Análise Sênior:</b> A Vale é líder global em minério de ferro e está expandindo agressivamente para metais de transição energética (Cobre/Níquel). Possui receita dolarizada e um dos maiores dividend yields do mercado, sendo uma proteção natural contra crises domésticas e uma excelente fonte de geração de caixa em moeda forte.</p>
+                </div>
+                <div class="asset-block">
+                    <h3>🏦 ITUB4: Fortaleza Financeira e Eficiência</h3>
+                    <p><b>Análise Sênior:</b> O Itaú é o banco mais lucrativo da América Latina, com ROE acima de 20%. Oferece previsibilidade com pagamentos mensais de dividendos e recompras de ações, agindo como o estabilizador de volatilidade da carteira de ações e capturando ganhos tanto em ciclos de alta quanto de baixa de juros.</p>
+                </div>
+                <div class="asset-block">
+                    <h3>🔌 TRPL4 (ISA CTEEP): Renda Passiva Previsível</h3>
+                    <p><b>Análise Sênior:</b> Transmissão de energia é o segmento mais seguro do setor elétrico brasileiro. Receita baseada na disponibilidade das linhas e totalmente corrigida pela inflação. É uma geradora de caixa pura, projetada para entregar dividendos consistentes que retroalimentam o portfólio.</p>
+                </div>
+                <div class="asset-block" style="margin-bottom: 0;">
+                    <h3>🔥 CGAS5 (Comgás): Monopólio Estratégico</h3>
+                    <p><b>Análise Sênior:</b> Detém a concessão de gás natural na região mais rica do Brasil. Com modelo de negócio de utilidade pública e margens reguladas, oferece uma proteção ímpar contra a inflação e crises no mercado interno, sendo um dos ativos mais resilientes do mercado de capitais para investidores focados em renda.</p>
+                </div>
+            </div>
         </div>
 
-        <!-- PÁGINA 4 -->
+        <!-- PÁGINA 4: GRÁFICO E EVOLUÇÃO -->
         <div class="a4-page">
             <h2>Projeção de Evolução Patrimonial (2026-2031)</h2>
             <div style="height: 420px; margin-bottom: 40px;"><canvas id="projChartFull"></canvas></div>
@@ -195,27 +227,42 @@
                     <tr style="color:var(--text-muted)"><td>Crescimento do Lucro</td><td>-</td><td>+ R$ 5.200</td><td>+ R$ 10.800</td><td>+ R$ 17.100</td><td>+ R$ 23.900</td><td>+ R$ 31.468</td></tr>
                 </tbody>
             </table>
+            <p style="font-size: 11px; text-align: center; margin-top: 40px; font-style: italic;">Valores líquidos estimados considerando a alíquota regressiva de IR e isenções vigentes.</p>
         </div>
 
-        <!-- PÁGINA 5 -->
+        <!-- PÁGINA 5: CENÁRIOS E FONTES -->
         <div class="a4-page">
-            <h2>Análise Detalhada de Cenários</h2>
-            <div class="scenario-card"><h4>⚖️ Cenário 1: Crescimento</h4><p>Selic 10%, Inflação 4,5%. Ganho estimado de R$ 78.843 líquidos.</p></div>
-            <div class="scenario-card"><h4>🔥 Cenário 2: Juros Altos</h4><p>Selic 14,5%. Patrimônio nominal chega a R$ 82.218 líquidos.</p></div>
-            <div class="scenario-card"><h4>⚠️ Cenário 3: Estresse</h4><p>Queda de 20% na bolsa absorvida pelo Ouro e Dólar.</p></div>
-            <div class="sources-section">
-                <h4>Fontes de Dados</h4>
-                <div class="sources-list"><div>• Banco Central (Focus)</div><div>• B3 e Tesouro Direto</div><div>• Relatórios de RI</div><div>• Monitor de Commodities</div></div>
+            <h2>Análise Detalhada de Cenários Macroeconômicos</h2>
+            <div class="scenario-layout">
+                <div class="scenario-card">
+                    <h4>⚖️ Cenário 1: Equilíbrio e Crescimento (Provável)</h4>
+                    <p>Neste cenário, a taxa Selic cai gradualmente para a casa dos 10,0% e a inflação se estabiliza em 4,5%. Os juros compostos agem com força máxima. O patrimônio estimado salta para <strong>R$ 78.843</strong> líquidos, representando um ganho real de aproximadamente 28% acima da inflação acumulada.</p>
+                </div>
+                <div class="scenario-card">
+                    <h4>🔥 Cenário 2: Juros Altos e Inflação Persistente</h4>
+                    <p>Caso o Banco Central mantenha a Selic em patamares elevados (14,5%) devido a pressões fiscais ou inflação resiliente (5,5%), o patrimônio nominal final chega a <strong>R$ 82.218</strong> líquidos. A blindagem é garantida via ativos indexados ao IPCA.</p>
+                </div>
+                <div class="scenario-card" style="margin-bottom: 0;">
+                    <h4>⚠️ Cenário 3: Estresse de Mercado e "Cisne Negro"</h4>
+                    <p>Em um cenário de crise, o pilar de defesa (**Ouro e Dólar**) entra em ação como colchão financeiro, preservando o capital de 50 mil e recuperando oscilações em tempo recorde através da descorrelação dos ativos.</p>
+                </div>
             </div>
-            <div class="footer-compliance"><strong>AVISO LEGAL:</strong> Relatório produzido exclusivamente para <strong>Rayssa</strong>. Rentabilidade passada não é garantia de resultados futuros.</div>
+            <div class="sources-section">
+                <h4>Fontes de Dados e Referências Técnicas</h4>
+                <div class="sources-list">
+                    <div>• Banco Central do Brasil (Relatório Focus)</div><div>• B3 (Brasil, Bolsa, Balcão) - Dados Históricos</div>
+                    <div>• Tesouro Nacional Transparente</div><div>• Consenso Refinitiv / Bloomberg (Projeções)</div>
+                    <div>• Itaú BBA, Bradesco e Goldman Sachs</div><div>• Monitor de Commodities (LME & COMEX)</div>
+                    <div>• Indicadores HG Brasil e Investidor10</div><div>• Relatórios de RI: Vale, Itaú, ISA e Comgás</div>
+                </div>
+            </div>
+            <div class="footer-compliance"><strong>AVISO LEGAL:</strong> Relatório produzido exclusivamente para <strong>Rayssa</strong>. Projeções baseadas em expectativas de mercado. Rentabilidade passada não é garantia de resultados futuros. Recomenda-se revisão semestral do portfólio.</div>
         </div>
     </div>
 
     <script>
-        // Lógica de Segurança
         function checkPass() {
-            const pass = document.getElementById('passInput').value;
-            if (pass === 'trilhaeric1401') {
+            if (document.getElementById('passInput').value === 'trilhaeric1401') {
                 document.getElementById('security-gate').style.display = 'none';
                 document.getElementById('mainContent').style.display = 'block';
                 renderCharts();
@@ -223,7 +270,6 @@
                 document.getElementById('error').style.display = 'block';
             }
         }
-        // Enter para validar
         document.getElementById('passInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkPass(); });
 
         function renderCharts() {
