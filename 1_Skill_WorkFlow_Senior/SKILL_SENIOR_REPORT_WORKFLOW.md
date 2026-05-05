@@ -1,0 +1,31 @@
+# 🧠 Skill Workflow: Consultoria de Investimentos Sênior
+
+## 📝 Visão Geral
+Este workflow define o padrão de excelência para a criação de relatórios de investimentos personalizados para clientes de alta renda (High Net Worth). A metodologia foca em **Blindagem Patrimonial**, **Proteção Inflacionária** e **Geração de Renda Passiva**.
+
+## 🏗️ Pilares da Alocação (Estratégia Rayssa)
+Para carteiras equilibradas (Moderado Estratégico), seguimos a divisão:
+1.  **Liquidez e Oportunidade (30-35%):** CDB 100% CDI e LCI/LCA (Isentos).
+2.  **Proteção de Ganho Real (25-30%):** Tesouro IPCA+ e Debêntures de Infraestrutura.
+3.  **Seguro Global (20-25%):** Ouro (Reserva de Valor) e Câmbio (Dólar/Moeda Forte).
+4.  **Motor de Renda (15-20%):** Ações pagadoras de dividendos (Setores Perenes: Energia, Bancos, Commodities).
+
+## 🖋️ Tom de Voz e Persona
+*   **Persona:** Consultor Private Bank / Estrategista Sênior.
+*   **Linguagem:** Executiva, técnica mas acessível, em português (evitar anglicismos desnecessários).
+*   **Diferenciais:** Focar sempre no "porquê" (tese) e não apenas no "quê" (ativo).
+
+## 🎨 Diretrizes Visuais (Padrão A4)
+*   **Estrutura:** 5 páginas bem definidas.
+*   **Gráficos:** 
+    *   *Doughnut* para Alocação Inicial.
+    *   *Stacked Bars* (Barras Empilhadas) para Projeção Patrimonial, mostrando Capital Base vs. Lucro Acumulado.
+*   **Compliance:** Inclusão obrigatória de avisos legais, fontes de pesquisa e perfil do investidor.
+
+## 📁 Ativos de Referência
+*   **Template:** `TEMPLATE_RELATORIO_SENIOR.html`
+*   **Base Histórica:** Caso Rayssa (Maio/2026).
+
+---
+**Documentado em:** 05/05/2026
+**Responsável:** Eric Macedo - Trilha dos Juros
