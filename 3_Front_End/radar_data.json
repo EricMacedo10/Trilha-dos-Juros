@@ -1,9 +1,9 @@
 {
   "events": [
     {
-      "time": "04:30",
+      "time": "00:00",
       "country": "Austrália",
-      "event": "Decisão da Taxa de Juros do RBA",
+      "event": "Decisão de Taxa de Juros do RBA",
       "atual": "4.35%",
       "proj": "4.35%",
       "prev": "4.10%",
@@ -11,7 +11,7 @@
       "impact": "High"
     },
     {
-      "time": "13:45",
+      "time": "09:45",
       "country": "Estados Unidos",
       "event": "PMI de Serviços S&P Global",
       "atual": "51.0",
@@ -21,25 +21,25 @@
       "impact": "High"
     },
     {
-      "time": "13:59",
+      "time": "10:00",
       "country": "Estados Unidos",
-      "event": "Vendas de Novas Moradias",
-      "atual": "635K",
-      "proj": "---",
-      "prev": "587K",
+      "event": "Vendas de Novas Casas",
+      "atual": "682K",
+      "proj": "652K",
+      "prev": "635K",
       "date": "05/05",
       "impact": "High"
     },
     {
-      "time": "14:00",
+      "time": "10:00",
       "country": "Estados Unidos",
-      "event": "Vendas de Novas Moradias",
-      "atual": "682K",
-      "proj": "652K",
-      "prev": "583K",
+      "event": "Ofertas de Emprego JOLTS",
+      "atual": "6.866M",
+      "proj": "6.860M",
+      "prev": "6.922M",
       "date": "05/05",
       "impact": "High"
     }
   ],
-  "last_update": "05/05/2026 20:12:17"
+  "last_update": "05/05/2026 22:05:02"
 }
