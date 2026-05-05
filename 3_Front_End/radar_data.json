@@ -3,7 +3,7 @@
     {
       "time": "04:30",
       "country": "Austrália",
-      "event": "Decisão de Taxa de Juros do RBA (Maio)",
+      "event": "Decisão da Taxa de Juros do RBA",
       "atual": "4.35%",
       "proj": "4.35%",
       "prev": "4.10%",
@@ -13,7 +13,7 @@
     {
       "time": "13:45",
       "country": "Estados Unidos",
-      "event": "PMI de Serviços S&P Global (Abr)",
+      "event": "PMI de Serviços S&P Global",
       "atual": "51.0",
       "proj": "51.3",
       "prev": "49.8",
@@ -21,25 +21,25 @@
       "impact": "High"
     },
     {
-      "time": "14:00",
+      "time": "13:59",
       "country": "Estados Unidos",
-      "event": "PMI Não-Manufatura ISM (Abr)",
-      "atual": "53.6",
-      "proj": "53.7",
-      "prev": "54.0",
+      "event": "Vendas de Novas Moradias",
+      "atual": "635K",
+      "proj": "---",
+      "prev": "587K",
       "date": "05/05",
       "impact": "High"
     },
     {
       "time": "14:00",
       "country": "Estados Unidos",
-      "event": "Índice de Preços Não-Manufatura ISM (Abr)",
-      "atual": "70.7",
-      "proj": "73.7",
-      "prev": "70.7",
+      "event": "Vendas de Novas Moradias",
+      "atual": "682K",
+      "proj": "652K",
+      "prev": "583K",
       "date": "05/05",
       "impact": "High"
     }
   ],
-  "last_update": "05/05/2026 18:17:33"
+  "last_update": "05/05/2026 20:12:17"
 }
