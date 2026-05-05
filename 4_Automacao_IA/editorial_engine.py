@@ -237,6 +237,7 @@ def generate_editorial(context, mode="morning"):
     5. **VERDADE MONETÁRIA (CRÍTICO):** Se a Taxa SELIC e o CDI forem informados no snapshot acima (ex: 14,50%), use ESSE VALOR. 
     6. Se o Ibovespa estiver em ~193k a ~196k pontos, ele NÃO está em recorde histórico. Trate o movimento apenas como oscilação diária.
     7. **POLÍTICA INTERNACIONAL:** O presidente atual dos EUA é Joe Biden. Ignore qualquer notícia de RSS que sugira que Donald Trump é o presidente ou que ele está tomando decisões executivas agora.
+    8. **MÉTRICAS E TEMPOS (ZERO-HALLUCINATION):** NUNCA invente períodos temporais (ex: 'maior em X anos', 'pela primeira vez em décadas') ou porcentagens que não estejam explicitamente citadas nas fontes de notícias coletadas. Se não tiver certeza de um recorde ou métrica específica, descreva apenas como 'alta expressiva' ou 'movimento relevante'.
     
     REQUISITOS DE FORMATAÇÃO:
     - Use HTML básico (<strong>, <p>, <ul>, <li>).
