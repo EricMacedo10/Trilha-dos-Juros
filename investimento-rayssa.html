@@ -18,65 +18,43 @@
             --border: #e2e8f0;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Inter', sans-serif; color: var(--text-main); line-height: 1.6; background: #cbd5e1; padding: 40px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-main); line-height: 1.6; background: #cbd5e1; padding: 40px 0; }
         
-        /* Gate de Segurança */
-        #security-gate {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--primary);
-            display: flex; align-items: center; justify-content: center;
-            z-index: 9999; color: var(--white); text-align: center;
-            flex-direction: column; padding: 20px;
-        }
-        .gate-box {
-            background: rgba(255,255,255,0.05);
-            padding: 40px; border-radius: 20px;
-            border: 1px solid var(--accent);
-            backdrop-filter: blur(15px);
-            max-width: 450px; width: 100%;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-        }
-        .gate-box h2 { font-family: 'Outfit', sans-serif; color: var(--accent); margin-bottom: 15px; letter-spacing: 1px; }
-        .gate-box p { font-size: 14.5px; margin-bottom: 30px; opacity: 0.8; line-height: 1.5; }
-        .gate-box input {
-            width: 100%; padding: 15px; border-radius: 10px; border: none;
-            background: rgba(255,255,255,0.95); margin-bottom: 20px;
-            text-align: center; font-size: 20px; font-weight: 700; color: var(--primary);
-            letter-spacing: 2px;
-        }
-        .gate-box button {
-            width: 100%; padding: 15px; border-radius: 10px; border: none;
-            background: var(--accent); color: var(--primary);
-            font-weight: 800; cursor: pointer; transition: 0.3s;
-            text-transform: uppercase; letter-spacing: 1px;
-        }
-        .gate-box button:hover { background: #d4b47a; transform: translateY(-2px); }
-        .error-msg { color: #ff6b6b; font-size: 13px; margin-top: 15px; display: none; font-weight: 600; }
-
-        .report-content { display: none; }
-
-        /* Estilos do Relatório (Template Mestre) */
         .a4-page {
-            width: 210mm; min-height: 297mm;
-            padding: 22mm 20mm; margin: 0 auto 30px auto;
-            background: var(--white); box-shadow: 0 0 30px rgba(0,0,0,0.15);
-            position: relative; overflow: hidden; page-break-after: always;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 22mm 20mm;
+            margin: 0 auto 30px auto;
+            background: var(--white);
+            box-shadow: 0 0 30px rgba(0,0,0,0.15);
+            position: relative;
         }
+
         .header-bar {
-            width: calc(100% + 40mm); height: 60px;
-            margin: -22mm -20mm 22mm -20mm; background: var(--primary);
-            display: flex; align-items: center; justify-content: center;
-            color: var(--accent); text-transform: uppercase;
-            letter-spacing: 4px; font-family: 'Outfit', sans-serif;
-            font-weight: 700; font-size: 16px;
+            width: calc(100% + 40mm);
+            height: 60px;
+            margin: -22mm -20mm 22mm -20mm;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
         }
+
         h1 { font-family: 'Outfit', sans-serif; font-size: 26px; color: var(--primary); margin-bottom: 10px; }
         h2 { font-family: 'Outfit', sans-serif; font-size: 20px; color: var(--primary); margin: 30px 0 20px 0; border-bottom: 2px solid var(--accent); display: inline-block; padding-right: 20px; }
         h3 { font-family: 'Outfit', sans-serif; font-size: 15px; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; }
 
         .top-meta { margin-bottom: 30px; font-size: 13.5px; color: var(--text-muted); display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 18px; }
         .perfil-badge { background: var(--primary); color: var(--accent); padding: 5px 14px; border-radius: 20px; font-weight: 700; font-size: 11px; display: inline-block; margin-top: 5px; }
+
         .intro-box { background: var(--bg-light); border-left: 5px solid var(--accent); padding: 25px; margin-bottom: 35px; font-size: 15.5px; border-radius: 0 8px 8px 0; }
+
         .allocation-layout { display: flex; gap: 40px; margin: 30px 0; align-items: center; }
         .chart-box { width: 220px; height: 220px; }
         .legend-grid { flex: 1; display: grid; grid-template-columns: auto 1fr; gap: 14px 25px; align-items: start; font-size: 12px; }
@@ -91,6 +69,7 @@
         .text-right { text-align: right; }
         .bg-net { background-color: #f0fdf4; }
 
+        /* Ajuste de Espaçamento das Teses (Pag 2 e 3) */
         .asset-block { margin-bottom: 45px; padding: 25px; border: 1px solid var(--border); border-radius: 12px; background: #fff; box-shadow: 3px 3px 10px rgba(0,0,0,0.03); }
         .asset-block p { font-size: 14.5px; color: var(--text-muted); margin-top: 12px; text-align: justify; line-height: 1.8; }
         .asset-block b { color: var(--primary); }
@@ -105,206 +84,282 @@
         .sources-list { font-size: 11.5px; color: var(--text-muted); display: grid; grid-template-columns: 1fr 1fr; gap: 8px 25px; }
 
         .footer-compliance { margin-top: 40px; font-size: 10px; color: #888; border-top: 1px solid var(--border); padding-top: 20px; text-align: justify; line-height: 1.4; }
+
         .evolution-table { margin-top: 40px; font-size: 12px; }
         .evolution-table th { background: var(--primary); color: var(--white); text-align: center; padding: 15px; }
         .evolution-table td { text-align: center; padding: 20px; }
 
         @media print {
-            #security-gate { display: none !important; }
-            .report-content { display: block !important; }
-            @page { size: A4; margin: 0; }
-            body { padding: 0; margin: 0; background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .a4-page { box-shadow: none; margin: 0; width: 210mm; height: 297mm; padding: 22mm 20mm; border: none; page-break-after: always; }
+            body { padding: 0; background: none; }
+            .a4-page { box-shadow: none; margin: 0; width: 100%; page-break-after: always; border: none; min-height: 296mm; }
             .a4-page:last-child { page-break-after: auto; }
         }
     </style>
 </head>
 <body>
 
-    <!-- GATE DE SEGURANÇA -->
-    <div id="security-gate">
-        <div class="gate-box">
-            <h2>🔐 Acesso Restrito</h2>
-            <p>Por favor, insira a senha de acesso para visualizar o relatório de <strong>Rayssa</strong>.</p>
-            <input type="password" id="passInput" placeholder="Sua senha">
-            <button onclick="checkPass()">Entrar no Relatório</button>
-            <div id="error" class="error-msg">Senha incorreta. Tente novamente.</div>
+    <!-- PÁGINA 1: RESUMO E ALOCAÇÃO -->
+    <div class="a4-page">
+        <div class="header-bar">
+            Proposta de Alocação Estratégica
+        </div>
+
+        <div class="top-meta">
+            <div>
+                <strong>Estrategista:</strong> Eric Macedo - Trilha dos Juros<br>
+                <strong>Preparado para:</strong> <span style="color: var(--primary); font-weight: 700;">Rayssa</span><br>
+                <strong>Perfil:</strong> <span class="perfil-badge">MODERADO ESTRATÉGICO</span>
+            </div>
+            <div style="text-align: right;">
+                <strong>Montante Inicial:</strong> R$ 50.000,00<br>
+                <strong>Data de Emissão:</strong> 05 de Maio de 2026<br>
+                <strong>Horizonte:</strong> 5 Anos
+            </div>
+        </div>
+
+        <h1>Parecer Executivo de Investimentos</h1>
+        <div class="intro-box">
+            Prezada <strong>Rayssa</strong>, esta proposta foi desenhada exclusivamente para você, priorizando a segurança do seu capital principal e a proteção contra a inflação, mas com o objetivo claro de superar a rentabilidade de mercado através de uma diversificação inteligente em ativos reais e geração de renda passiva.
+        </div>
+
+        <h2>Distribuição de Patrimônio (Asset Allocation)</h2>
+        <div class="allocation-layout">
+            <div class="chart-box">
+                <canvas id="allocChart"></canvas>
+            </div>
+            <div class="legend-grid">
+                <div class="legend-category"><span class="dot" style="background:#0a192f"></span> Renda Fixa e Liquidez (34%):</div>
+                <div class="legend-desc">CDB e LCI para segurança e reserva de oportunidade.</div>
+
+                <div class="legend-category"><span class="dot" style="background:#c5a059"></span> Proteção Inflacionária (26%):</div>
+                <div class="legend-desc">Tesouro e Debêntures focados em Ganho Real (IPCA+).</div>
+
+                <div class="legend-category"><span class="dot" style="background:#4bc0c0"></span> Proteção Cambial e Ouro (24%):</div>
+                <div class="legend-desc">Reserva de valor e proteção contra desvalorização do Real.</div>
+
+                <div class="legend-category"><span class="dot" style="background:#ff6384"></span> Renda Variável (16%):</div>
+                <div class="legend-desc">Ações de empresas sólidas com foco em dividendos.</div>
+            </div>
+        </div>
+
+        <h2>Tabela de Ativos e Rentabilidade Projetada</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ativo Selecionado</th>
+                    <th>Prazo</th>
+                    <th>Taxa/Yield</th>
+                    <th class="text-right">Aporte (R$)</th>
+                    <th class="text-right">Proj. Bruta**</th>
+                    <th class="text-right bg-net">Proj. Líquida**</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>CDB Liquidez Diária</td><td>5 Anos</td><td>100% do CDI</td><td class="text-right">10.000,00</td><td class="text-right">19.680,00**</td><td class="text-right fw-bold bg-net">18.228,00**</td></tr>
+                <tr><td>LCI (Isento de IR)</td><td>3 Anos</td><td>11,60% a.a.</td><td class="text-right">7.000,00</td><td class="text-right">9.723,00**</td><td class="text-right fw-bold bg-net">9.723,00**</td></tr>
+                <tr><td>Tesouro IPCA+</td><td>6 Anos</td><td>IPCA + 7,70%</td><td class="text-right">7.000,00</td><td class="text-right">13.860,00**</td><td class="text-right fw-bold bg-net">12.831,00**</td></tr>
+                <tr><td>Debênture Eletrobrás</td><td>5 Anos</td><td>IPCA + 7,13%</td><td class="text-right">6.000,00</td><td class="text-right">10.380,00**</td><td class="text-right fw-bold bg-net">10.380,00**</td></tr>
+                <tr><td>Fundo Ouro Bradesco</td><td>Indet.</td><td>Var. Mercado</td><td class="text-right">7.000,00</td><td class="text-right">10.283,00**</td><td class="text-right fw-bold bg-net">9.790,00**</td></tr>
+                <tr><td>Fundo Cambial (Dólar)</td><td>5 Anos</td><td>Var. Câmbio</td><td class="text-right">5.000,00</td><td class="text-right">6.690,00**</td><td class="text-right fw-bold bg-net">6.436,00**</td></tr>
+                <tr><td>Ações (Vale, Itaú, ISA, Comgás)</td><td>Indet.</td><td>~12,0% (Total)</td><td class="text-right">8.000,00</td><td class="text-right">14.080,00**</td><td class="text-right fw-bold bg-net">14.080,00**</td></tr>
+            </tbody>
+            <tfoot>
+                <tr style="background:#f1f5f9; font-weight:700;">
+                    <td colspan="3">TOTAIS CONSOLIDADOS</td>
+                    <td class="text-right">50.000,00</td>
+                    <td class="text-right">84.696,00**</td>
+                    <td class="text-right bg-net">81.468,00**</td>
+                </tr>
+            </tfoot>
+        </table>
+        <p style="font-size: 10px; color: #d97706; margin-top: 5px; font-weight: 600;">** Estimativas baseadas em expectativas de mercado; não representam garantia de rentabilidade futura.</p>
+    </div>
+
+    <!-- PÁGINA 2: PARECER TÉCNICO - DEFESA -->
+    <div class="a4-page">
+        <h2>Parecer Técnico: Estratégias de Proteção</h2>
+        <div class="parecer-section">
+            <div class="asset-block">
+                <h3>🏛️ Renda Fixa e Liquidez (LCI & CDB)</h3>
+                <p><b>Análise Sênior:</b> O CDB de liquidez diária garante que a cliente tenha acesso imediato a R$ 10.000,00 para qualquer oportunidade ou emergência, rendendo 100% do CDI (hoje em 14,50%). Já a LCI de 3 anos oferece o benefício da isenção total de Imposto de Renda. Com uma taxa de 11,60% ao ano líquida, ela equivale a um investimento comum de 14,05% ao ano.</p>
+            </div>
+            
+            <div class="asset-block">
+                <h3>🛡️ Ouro: A Reserva de Valor Suprema</h3>
+                <p><b>Análise Sênior:</b> O ouro é a Âncora de Segurança da carteira. Beneficia-se da demanda recorde de Bancos Centrais e do movimento global de desdolarização. Para a cliente no Brasil, o ouro oferece proteção dupla: valorização do metal e do dólar frente ao Real. Analistas projetam US$ 5.000+ a onça até 2030.</p>
+            </div>
+
+            <div class="asset-block">
+                <h3>💵 Câmbio: O Seguro de Poder de Compra Global</h3>
+                <p><b>Análise Sênior:</b> O investimento em dólar não é uma "aposta", mas um seguro patrimonial indispensável. Projeções indicam dólar em torno de R$ 5,25 - R$ 5,30, mas com viés de alta em anos eleitorais (2026). Ter 10% da carteira dolarizada estabiliza o patrimônio total e garante poder de compra global.</p>
+            </div>
+
+            <div class="asset-block" style="margin-bottom: 0;">
+                <h3>⚡ Infraestrutura e Inflação (Tesouro & Eletrobrás)</h3>
+                <p><b>Análise Sênior:</b> Spread de +7% acima da inflação é uma oportunidade histórica para travar rentabilidade real. A Eletrobrás e o Tesouro IPCA+ garantem que o patrimônio nunca perca poder de compra real, independentemente da variação dos preços. Este pilar é fundamental para a manutenção da riqueza.</p>
+            </div>
         </div>
     </div>
 
-    <!-- CONTEÚDO DO RELATÓRIO COMPLETO -->
-    <div class="report-content" id="mainContent">
-        <!-- PÁGINA 1: RESUMO E ALOCAÇÃO -->
-        <div class="a4-page">
-            <div class="header-bar">Proposta de Alocação Estratégica</div>
-            <div class="top-meta">
-                <div><strong>Estrategista:</strong> Eric Macedo - Trilha dos Juros<br><strong>Preparado para:</strong> <span style="color: var(--primary); font-weight: 700;">Rayssa</span><br><strong>Perfil:</strong> <span class="perfil-badge">MODERADO ESTRATÉGICO</span></div>
-                <div style="text-align: right;"><strong>Montante Inicial:</strong> R$ 50.000,00<br><strong>Data de Emissão:</strong> 05 de Maio de 2026<br><strong>Horizonte:</strong> 5 Anos</div>
+    <!-- PÁGINA 3: PARECER TÉCNICO - RENDA VARIÁVEL -->
+    <div class="a4-page">
+        <h2>Parecer Técnico: Tese de Investimento em Ações</h2>
+        <div class="parecer-section">
+            <div class="asset-block">
+                <h3>💎 VALE3: Potência Global em Commodities</h3>
+                <p><b>Análise Sênior:</b> A Vale é líder global em minério de ferro e está expandindo agressivamente para metais de transição energética (Cobre/Níquel). Possui receita dolarizada e um dos maiores dividend yields do mercado, sendo uma proteção natural contra crises domésticas e uma fonte de geração de caixa em moeda forte.</p>
             </div>
-            <h1>Parecer Executivo de Investimentos</h1>
-            <div class="intro-box">Prezada <strong>Rayssa</strong>, esta proposta foi desenhada exclusivamente para você, priorizando a segurança do seu capital principal e a proteção contra a inflação, mas com o objetivo claro de superar a rentabilidade de mercado através de uma diversificação inteligente em ativos reais e geração de renda passiva.</div>
-            <h2>Distribuição de Patrimônio (Asset Allocation)</h2>
-            <div class="allocation-layout">
-                <div class="chart-box"><canvas id="allocChart"></canvas></div>
-                <div class="legend-grid">
-                    <div class="legend-category"><span class="dot" style="background:#0a192f"></span> Renda Fixa e Liquidez (34%):</div><div class="legend-desc">CDB e LCI para segurança e reserva de oportunidade.</div>
-                    <div class="legend-category"><span class="dot" style="background:#c5a059"></span> Proteção Inflacionária (26%):</div><div class="legend-desc">Tesouro e Debêntures focados em Ganho Real (IPCA+).</div>
-                    <div class="legend-category"><span class="dot" style="background:#4bc0c0"></span> Proteção Cambial e Ouro (24%):</div><div class="legend-desc">Reserva de valor e proteção contra desvalorização do Real.</div>
-                    <div class="legend-category"><span class="dot" style="background:#ff6384"></span> Renda Variável (16%):</div><div class="legend-desc">Ações de empresas sólidas com foco em dividendos.</div>
-                </div>
-            </div>
-            <h2>Tabela de Ativos e Rentabilidade Projetada</h2>
-            <table>
-                <thead><tr><th>Ativo Selecionado</th><th>Prazo</th><th>Taxa/Yield</th><th class="text-right">Aporte (R$)</th><th class="text-right">Proj. Bruta**</th><th class="text-right bg-net">Proj. Líquida**</th></tr></thead>
-                <tbody>
-                    <tr><td>CDB Liquidez Diária</td><td>5 Anos</td><td>100% do CDI</td><td class="text-right">10.000,00</td><td class="text-right">19.680,00**</td><td class="text-right fw-bold bg-net">18.228,00**</td></tr>
-                    <tr><td>LCI (Isento de IR)</td><td>3 Anos</td><td>11,60% a.a.</td><td class="text-right">7.000,00</td><td class="text-right">9.723,00**</td><td class="text-right fw-bold bg-net">9.723,00**</td></tr>
-                    <tr><td>Tesouro IPCA+</td><td>6 Anos</td><td>IPCA + 7,70%</td><td class="text-right">7.000,00</td><td class="text-right">13.860,00**</td><td class="text-right fw-bold bg-net">12.831,00**</td></tr>
-                    <tr><td>Debênture Eletrobrás</td><td>5 Anos</td><td>IPCA + 7,13%</td><td class="text-right">6.000,00</td><td class="text-right">10.380,00**</td><td class="text-right fw-bold bg-net">10.380,00**</td></tr>
-                    <tr><td>Fundo Ouro Bradesco</td><td>Indet.</td><td>Var. Mercado</td><td class="text-right">7.000,00</td><td class="text-right">10.283,00**</td><td class="text-right fw-bold bg-net">9.790,00**</td></tr>
-                    <tr><td>Fundo Cambial (Dólar)</td><td>5 Anos</td><td>Var. Câmbio</td><td class="text-right">5.000,00</td><td class="text-right">6.690,00**</td><td class="text-right fw-bold bg-net">6.436,00**</td></tr>
-                    <tr><td>Ações (Vale, Itaú, ISA, Comgás)</td><td>Indet.</td><td>~12,0% (Total)</td><td class="text-right">8.000,00</td><td class="text-right">14.080,00**</td><td class="text-right fw-bold bg-net">14.080,00**</td></tr>
-                </tbody>
-                <tfoot><tr style="background:#f1f5f9; font-weight:700;"><td colspan="3">TOTAIS CONSOLIDADOS</td><td class="text-right">50.000,00</td><td class="text-right">84.696,00**</td><td class="text-right bg-net">81.468,00**</td></tr></tfoot>
-            </table>
-            <p style="font-size: 10px; color: #d97706; margin-top: 5px; font-weight: 600;">** Estimativas baseadas em expectativas de mercado; não representam garantia de rentabilidade futura.</p>
-        </div>
 
-        <!-- PÁGINA 2: PARECER TÉCNICO - DEFESA -->
-        <div class="a4-page">
-            <h2>Parecer Técnico: Estratégias de Proteção</h2>
-            <div class="parecer-section">
-                <div class="asset-block">
-                    <h3>🏛️ Renda Fixa e Liquidez (LCI & CDB)</h3>
-                    <p><b>Análise Sênior:</b> O CDB de liquidez diária garante que a cliente tenha acesso imediato a R$ 10.000,00 para qualquer oportunidade ou emergência, rendendo 100% do CDI (hoje em 14,50%). Já a LCI de 3 anos oferece o benefício da isenção total de Imposto de Renda. Com uma taxa de 11,60% ao ano líquida, ela equivale a um investimento comum de 14,05% ao ano, superando a grande maioria das opções de varejo com risco FGC.</p>
-                </div>
-                <div class="asset-block">
-                    <h3>🛡️ Ouro: A Reserva de Valor Suprema</h3>
-                    <p><b>Análise Sênior:</b> O ouro é a Âncora de Segurança da carteira. Beneficia-se da demanda recorde de Bancos Centrais e do movimento global de desdolarização. Para a cliente no Brasil, o ouro oferece proteção dupla: valorização do metal e do dólar frente ao Real. Analistas projetam US$ 5.000+ a onça até 2030, reforçando seu papel como o único ativo imune a crises sistêmicas.</p>
-                </div>
-                <div class="asset-block">
-                    <h3>💵 Câmbio: O Seguro de Poder de Compra Global</h3>
-                    <p><b>Análise Sênior:</b> O investimento em dólar não é uma "aposta", mas um seguro patrimonial indispensável. Projeções indicam dólar em torno de R$ 5,25 - R$ 5,30, mas com viés de alta em anos eleitorais (2026). Ter 10% da carteira dolarizada estabiliza o patrimônio total, agindo como proteção contra o risco-país e garantindo que o poder de compra global da cliente seja preservado.</p>
-                </div>
-                <div class="asset-block" style="margin-bottom: 0;">
-                    <h3>⚡ Infraestrutura e Inflação (Tesouro & Eletrobrás)</h3>
-                    <p><b>Análise Sênior:</b> Spread de +7% acima da inflação é uma oportunidade histórica para travar rentabilidade real. A Eletrobrás e o Tesouro IPCA+ garantem que o patrimônio nunca perca poder de compra real, independentemente da variação dos preços na economia brasileira. Este pilar é fundamental para a manutenção da riqueza em horizontes de médio e longo prazo.</p>
-                </div>
+            <div class="asset-block">
+                <h3>🏦 ITUB4: Fortaleza Financeira e Eficiência</h3>
+                <p><b>Análise Sênior:</b> O Itaú é o banco mais lucrativo da América Latina, com ROE acima de 20%. Oferece previsibilidade com pagamentos mensais de dividendos e recompras de ações, agindo como o estabilizador de volatilidade da carteira e capturando ganhos em diversos ciclos econômicos.</p>
+            </div>
+
+            <div class="asset-block">
+                <h3>🔌 TRPL4 (ISA CTEEP): Renda Passiva Previsível</h3>
+                <p><b>Análise Sênior:</b> Transmissão de energia é o segmento mais seguro do setor elétrico brasileiro. Receita baseada na disponibilidade das linhas e totalmente corrigida pela inflação. É uma geradora de caixa pura, projetada para entregar dividendos consistentes que retroalimentam o portfólio.</p>
+            </div>
+
+            <div class="asset-block" style="margin-bottom: 0;">
+                <h3>🔥 CGAS5 (Comgás): Monopólio Estratégico</h3>
+                <p><b>Análise Sênior:</b> Detém a concessão de gás natural na região mais rica do Brasil. Com modelo de negócio de utilidade pública e margens reguladas, oferece uma proteção ímpar contra a inflação e crises no mercado interno, sendo um dos ativos mais resilientes do mercado de capitais.</p>
             </div>
         </div>
+    </div>
 
-        <!-- PÁGINA 3: PARECER TÉCNICO - RENDA VARIÁVEL -->
-        <div class="a4-page">
-            <h2>Parecer Técnico: Tese de Investimento em Ações</h2>
-            <div class="parecer-section">
-                <div class="asset-block">
-                    <h3>💎 VALE3: Potência Global em Commodities</h3>
-                    <p><b>Análise Sênior:</b> A Vale é líder global em minério de ferro e está expandindo agressivamente para metais de transição energética (Cobre/Níquel). Possui receita dolarizada e um dos maiores dividend yields do mercado, sendo uma proteção natural contra crises domésticas e uma excelente fonte de geração de caixa em moeda forte.</p>
-                </div>
-                <div class="asset-block">
-                    <h3>🏦 ITUB4: Fortaleza Financeira e Eficiência</h3>
-                    <p><b>Análise Sênior:</b> O Itaú é o banco mais lucrativo da América Latina, com ROE acima de 20%. Oferece previsibilidade com pagamentos mensais de dividendos e recompras de ações, agindo como o estabilizador de volatilidade da carteira de ações e capturando ganhos tanto em ciclos de alta quanto de baixa de juros.</p>
-                </div>
-                <div class="asset-block">
-                    <h3>🔌 TRPL4 (ISA CTEEP): Renda Passiva Previsível</h3>
-                    <p><b>Análise Sênior:</b> Transmissão de energia é o segmento mais seguro do setor elétrico brasileiro. Receita baseada na disponibilidade das linhas e totalmente corrigida pela inflação. É uma geradora de caixa pura, projetada para entregar dividendos consistentes que retroalimentam o portfólio.</p>
-                </div>
-                <div class="asset-block" style="margin-bottom: 0;">
-                    <h3>🔥 CGAS5 (Comgás): Monopólio Estratégico</h3>
-                    <p><b>Análise Sênior:</b> Detém a concessão de gás natural na região mais rica do Brasil. Com modelo de negócio de utilidade pública e margens reguladas, oferece uma proteção ímpar contra a inflação e crises no mercado interno, sendo um dos ativos mais resilientes do mercado de capitais para investidores focados em renda.</p>
-                </div>
+    <!-- PÁGINA 4: GRÁFICO E EVOLUÇÃO -->
+    <div class="a4-page">
+        <h2>Projeção de Evolução Patrimonial (2026-2031)</h2>
+        <div style="height: 420px; margin-bottom: 40px;">
+            <canvas id="projChartFull"></canvas>
+        </div>
+
+        <table class="evolution-table">
+            <thead>
+                <tr>
+                    <th>Evolução Financeira</th>
+                    <th>Hoje</th>
+                    <th>Ano 1</th>
+                    <th>Ano 2</th>
+                    <th>Ano 3</th>
+                    <th>Ano 4</th>
+                    <th>Ano 5</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="fw-bold">Saldo Total Acumulado</td>
+                    <td>R$ 50.000</td>
+                    <td>R$ 55.200</td>
+                    <td>R$ 60.800</td>
+                    <td>R$ 67.100</td>
+                    <td>R$ 73.900</td>
+                    <td class="fw-bold" style="color:#10b981">R$ 81.468</td>
+                </tr>
+                <tr style="color:var(--text-muted)">
+                    <td>Crescimento do Lucro</td>
+                    <td>-</td>
+                    <td>+ R$ 5.200</td>
+                    <td>+ R$ 10.800</td>
+                    <td>+ R$ 17.100</td>
+                    <td>+ R$ 23.900</td>
+                    <td>+ R$ 31.468</td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="font-size: 11px; text-align: center; margin-top: 40px; font-style: italic;">Valores líquidos estimados considerando a alíquota regressiva de IR e isenções vigentes.</p>
+    </div>
+
+    <!-- PÁGINA 5: CENÁRIOS E FONTES -->
+    <div class="a4-page">
+        <h2>Análise Detalhada de Cenários Macroeconômicos</h2>
+        <div class="scenario-layout">
+            <div class="scenario-card">
+                <h4>⚖️ Cenário 1: Equilíbrio e Crescimento (Provável)</h4>
+                <p>Neste cenário, a taxa Selic cai gradualmente para a casa dos 10,0% e a inflação se estabiliza em 4,5%. Os juros compostos agem com força máxima. O patrimônio estimado salta para <strong>R$ 78.843</strong> líquidos, representando um ganho real de aproximadamente 28% acima da inflação acumulada.</p>
+            </div>
+
+            <div class="scenario-card">
+                <h4>🔥 Cenário 2: Juros Altos e Inflação Persistente</h4>
+                <p>Caso o Banco Central mantenha a Selic em patamares elevados (14,5%) devido a pressões fiscais ou inflação resiliente (5,5%), o patrimônio nominal final chega a <strong>R$ 82.218</strong> líquidos. A blindagem é garantida via ativos indexados ao IPCA.</p>
+            </div>
+
+            <div class="scenario-card" style="margin-bottom: 0;">
+                <h4>⚠️ Cenário 3: Estresse de Mercado e "Cisne Negro"</h4>
+                <p>Em um cenário de crise, o pilar de defesa (**Ouro e Dólar**) entra em ação como colchão financeiro, preservando o capital de 50 mil e recuperando oscilações em tempo recorde através da descorrelação dos ativos.</p>
             </div>
         </div>
 
-        <!-- PÁGINA 4: GRÁFICO E EVOLUÇÃO -->
-        <div class="a4-page">
-            <h2>Projeção de Evolução Patrimonial (2026-2031)</h2>
-            <div style="height: 420px; margin-bottom: 40px;"><canvas id="projChartFull"></canvas></div>
-            <table class="evolution-table">
-                <thead><tr><th>Evolução Financeira</th><th>Hoje</th><th>Ano 1</th><th>Ano 2</th><th>Ano 3</th><th>Ano 4</th><th>Ano 5</th></tr></thead>
-                <tbody>
-                    <tr><td class="fw-bold">Saldo Total Acumulado</td><td>R$ 50.000</td><td>R$ 55.200</td><td>R$ 60.800</td><td>R$ 67.100</td><td>R$ 73.900</td><td class="fw-bold" style="color:#10b981">R$ 81.468</td></tr>
-                    <tr style="color:var(--text-muted)"><td>Crescimento do Lucro</td><td>-</td><td>+ R$ 5.200</td><td>+ R$ 10.800</td><td>+ R$ 17.100</td><td>+ R$ 23.900</td><td>+ R$ 31.468</td></tr>
-                </tbody>
-            </table>
-            <p style="font-size: 11px; text-align: center; margin-top: 40px; font-style: italic;">Valores líquidos estimados considerando a alíquota regressiva de IR e isenções vigentes.</p>
+        <div class="sources-section">
+            <h4>Fontes de Dados e Referências Técnicas</h4>
+            <div class="sources-list">
+                <div>• Banco Central do Brasil (Relatório Focus)</div>
+                <div>• B3 (Brasil, Bolsa, Balcão) - Dados Históricos</div>
+                <div>• Tesouro Nacional Transparente</div>
+                <div>• Consenso Refinitiv / Bloomberg (Projeções)</div>
+                <div>• Itaú BBA, Bradesco e Goldman Sachs</div>
+                <div>• Monitor de Commodities (LME & COMEX)</div>
+                <div>• Indicadores HG Brasil e Investidor10</div>
+                <div>• Relatórios de RI: Vale, Itaú, ISA e Comgás</div>
+            </div>
         </div>
 
-        <!-- PÁGINA 5: CENÁRIOS E FONTES -->
-        <div class="a4-page">
-            <h2>Análise Detalhada de Cenários Macroeconômicos</h2>
-            <div class="scenario-layout">
-                <div class="scenario-card">
-                    <h4>⚖️ Cenário 1: Equilíbrio e Crescimento (Provável)</h4>
-                    <p>Neste cenário, a taxa Selic cai gradualmente para a casa dos 10,0% e a inflação se estabiliza em 4,5%. Os juros compostos agem com força máxima. O patrimônio estimado salta para <strong>R$ 78.843</strong> líquidos, representando um ganho real de aproximadamente 28% acima da inflação acumulada.</p>
-                </div>
-                <div class="scenario-card">
-                    <h4>🔥 Cenário 2: Juros Altos e Inflação Persistente</h4>
-                    <p>Caso o Banco Central mantenha a Selic em patamares elevados (14,5%) devido a pressões fiscais ou inflação resiliente (5,5%), o patrimônio nominal final chega a <strong>R$ 82.218</strong> líquidos. A blindagem é garantida via ativos indexados ao IPCA.</p>
-                </div>
-                <div class="scenario-card" style="margin-bottom: 0;">
-                    <h4>⚠️ Cenário 3: Estresse de Mercado e "Cisne Negro"</h4>
-                    <p>Em um cenário de crise, o pilar de defesa (**Ouro e Dólar**) entra em ação como colchão financeiro, preservando o capital de 50 mil e recuperando oscilações em tempo recorde através da descorrelação dos ativos.</p>
-                </div>
-            </div>
-            <div class="sources-section">
-                <h4>Fontes de Dados e Referências Técnicas</h4>
-                <div class="sources-list">
-                    <div>• Banco Central do Brasil (Relatório Focus)</div><div>• B3 (Brasil, Bolsa, Balcão) - Dados Históricos</div>
-                    <div>• Tesouro Nacional Transparente</div><div>• Consenso Refinitiv / Bloomberg (Projeções)</div>
-                    <div>• Itaú BBA, Bradesco e Goldman Sachs</div><div>• Monitor de Commodities (LME & COMEX)</div>
-                    <div>• Indicadores HG Brasil e Investidor10</div><div>• Relatórios de RI: Vale, Itaú, ISA e Comgás</div>
-                </div>
-            </div>
-            <div class="footer-compliance"><strong>AVISO LEGAL:</strong> Relatório produzido exclusivamente para <strong>Rayssa</strong>. Projeções baseadas em expectativas de mercado. Rentabilidade passada não é garantia de resultados futuros. Recomenda-se revisão semestral do portfólio.</div>
+        <div class="footer-compliance">
+            <strong>AVISO LEGAL:</strong> Relatório produzido exclusivamente para <strong>Rayssa</strong>. Projeções baseadas em expectativas de mercado. Rentabilidade passada não é garantia de resultados futuros. Recomenda-se revisão semestral do portfólio.
         </div>
     </div>
 
     <script>
-        function checkPass() {
-            if (document.getElementById('passInput').value === 'trilhaeric1401') {
-                document.getElementById('security-gate').style.display = 'none';
-                document.getElementById('mainContent').style.display = 'block';
-                renderCharts();
-            } else {
-                document.getElementById('error').style.display = 'block';
-            }
-        }
-        document.getElementById('passInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkPass(); });
+        Chart.register(ChartDataLabels);
 
-        function renderCharts() {
-            Chart.register(ChartDataLabels);
-            const ctxA = document.getElementById('allocChart').getContext('2d');
-            new Chart(ctxA, {
-                type: 'doughnut',
-                data: { labels: ['Renda Fixa', 'Proteção Inflação', 'Ouro/Câmbio', 'Ações'], datasets: [{ data: [17000, 13000, 12000, 8000], backgroundColor: ['#0a192f', '#c5a059', '#4bc0c0', '#ff6384'], borderWidth: 1 }] },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { display: false } } }
-            });
+        const ctxA = document.getElementById('allocChart').getContext('2d');
+        new Chart(ctxA, {
+            type: 'doughnut',
+            data: {
+                labels: ['Renda Fixa', 'Proteção Inflação', 'Ouro/Câmbio', 'Ações'],
+                datasets: [{
+                    data: [17000, 13000, 12000, 8000],
+                    backgroundColor: ['#0a192f', '#c5a059', '#4bc0c0', '#ff6384'],
+                    borderWidth: 1
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { display: false } } }
+        });
 
-            const ctxP = document.getElementById('projChartFull').getContext('2d');
-            new Chart(ctxP, {
-                type: 'bar',
-                data: {
-                    labels: ['Hoje', 'Ano 1', 'Ano 2', 'Ano 3', 'Ano 4', 'Ano 5'],
-                    datasets: [
-                        { label: 'Capital Inicial', data: [50000, 50000, 50000, 50000, 50000, 50000], backgroundColor: '#0a192f', stack: 'Stack 0' },
-                        { label: 'Lucro Acumulado', data: [0, 5200, 10800, 17100, 23900, 31468], backgroundColor: '#c5a059', stack: 'Stack 0' }
-                    ]
+        const ctxP = document.getElementById('projChartFull').getContext('2d');
+        new Chart(ctxP, {
+            type: 'bar',
+            data: {
+                labels: ['Hoje', 'Ano 1', 'Ano 2', 'Ano 3', 'Ano 4', 'Ano 5'],
+                datasets: [
+                    { label: 'Capital Inicial', data: [50000, 50000, 50000, 50000, 50000, 50000], backgroundColor: '#0a192f', stack: 'Stack 0' },
+                    { label: 'Lucro Acumulado', data: [0, 5200, 10800, 17100, 23900, 31468], backgroundColor: '#c5a059', stack: 'Stack 0' }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { stacked: true, ticks: { display: false }, grid: { display: false } },
+                    x: { stacked: true, ticks: { font: { size: 14, weight: 'bold' } } }
                 },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    scales: { y: { stacked: true, ticks: { display: false }, grid: { display: false } }, x: { stacked: true, ticks: { font: { size: 14, weight: 'bold' } } } },
-                    plugins: { 
-                        legend: { position: 'bottom', labels: { font: { size: 14, weight: 'bold' } } },
-                        datalabels: {
-                            anchor: 'end', align: 'top',
-                            formatter: (val, ctx) => { if (ctx.datasetIndex === 1) { let total = ctx.chart.data.datasets[0].data[ctx.dataIndex] + val; return 'R$ ' + total.toLocaleString(); } return null; },
-                            font: { weight: 'bold', size: 14 }, color: '#0a192f', offset: 8
-                        }
+                plugins: { 
+                    legend: { position: 'bottom', labels: { font: { size: 14, weight: 'bold' } } },
+                    datalabels: {
+                        anchor: 'end', align: 'top',
+                        formatter: (val, ctx) => {
+                            if (ctx.datasetIndex === 1) {
+                                let total = ctx.chart.data.datasets[0].data[ctx.dataIndex] + val;
+                                return 'R$ ' + total.toLocaleString();
+                            }
+                            return null;
+                        },
+                        font: { weight: 'bold', size: 14 },
+                        color: '#0a192f', offset: 8
                     }
                 }
-            });
-        }
+            }
+        });
     </script>
 </body>
 </html>
