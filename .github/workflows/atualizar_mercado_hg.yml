@@ -40,14 +40,16 @@ jobs:
       - name: Run Market Update Script
         env:
           HG_API_KEY: ${{ secrets.HG_API_KEY }}
-        run: python 4_Automacao_IA/update_market_data.py
+        run: |
+          python 4_Automacao_IA/update_market_data.py
+          python 4_Automacao_IA/auto_versioning.py
         # Nota: Agora o script usa a chave via variável de ambiente.
 
       - name: Commit and Push Changes
         run: |
           git config --global user.name "EricMacedo10"
           git config --global user.email "ericmacedo10@gmail.com"
-          git add 3_Front_End/hg.json
+          git add 3_Front_End/hg.json 3_Front_End/*.html 3_Front_End/sw.js
           git commit -m "📊 🤖 Auto-update: Market Data (Quotes Sincronized)" || echo "No changes to commit"
           git pull --rebase
           git push

@@ -1,45 +1,4 @@
 {
-  "events": [
-    {
-      "time": "07:15",
-      "country": "Espanha",
-      "event": "PMI Industrial HCOB da Espanha",
-      "atual": "51.7",
-      "proj": "49.5",
-      "prev": "48.7",
-      "date": "04/05",
-      "impact": "High"
-    },
-    {
-      "time": "07:30",
-      "country": "Suíça",
-      "event": "PMI Industrial procure.ch",
-      "atual": "54.5",
-      "proj": "52.0",
-      "prev": "53.3",
-      "date": "04/05",
-      "impact": "High"
-    },
-    {
-      "time": "14:00",
-      "country": "Estados Unidos",
-      "event": "Pedidos às Fábricas",
-      "atual": "---",
-      "proj": "0.5%",
-      "prev": "0.0%",
-      "date": "04/05",
-      "impact": "High"
-    },
-    {
-      "time": "16:50",
-      "country": "Estados Unidos",
-      "event": "Membro do FOMC Williams Discursa",
-      "atual": "---",
-      "proj": "---",
-      "prev": "---",
-      "date": "04/05",
-      "impact": "High"
-    }
-  ],
-  "last_update": "04/05/2026 09:57:18"
+  "events": [],
+  "last_update": "05/05/2026 09:06:46"
 }

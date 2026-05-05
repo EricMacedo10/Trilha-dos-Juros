@@ -215,7 +215,17 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     2. **Veto Político no Prompt**: Implementação de regra de veto absoluto para nomes políticos ruidosos. O foco do sistema é 100% financeiro.
     3. **Sanitização de Contexto**: Remoção de redundâncias em `macro_context.json` que forçavam a menção a nomes presidenciais, focando apenas em overrides de taxas e preços.
 
+### ADR-036: Motor de Sincronização de Cache "Anti-Zombie" (Auto-Versioning)
+*   **Data:** 05/Maio/2026
+*   **Problema:** Usuários frequentemente visualizavam dados defasados (Selic de ontem) devido à retenção agressiva de cache dos navegadores e do Service Worker, mesmo após atualizações no backend.
+*   **Decisão Exclusiva:** Implementação do script `auto_versioning.py`. O sistema agora detecta a versão atual no HTML e incrementa o parâmetro `?v=XX` em todas as chamadas de CSS/JS e no `sw.js` a cada ciclo de automação. Isso garante que a "Verdade Monetária" seja propagada instantaneamente para todos os dispositivos.
+
+### ADR-037: Workspace Hardening e Unificação de Motores
+*   **Data:** 05/Maio/2026
+*   **Problema:** Presença de pastas legadas e redundantes (`4_Back_End`, `API_Investimento`, `hq` root) que causavam confusão arquitetural e riscos de deploy em caminhos errados.
+*   **Decisão Exclusiva:** Erradicação total de estruturas obsoletas. Todos os motores de automação foram unificados em `4_Automacao_IA`. Workflows do GitHub Actions foram remapeados para esta nova estrutura, garantindo um repositório limpo, focado e 100% aderente ao MAPA_DE_ARQUIVOS.md.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 04/05/2026 — Milestone: Zero-Hallucination Hardening.*
+*Documentação Auditada em 05/05/2026 — Milestone: System Hardening & Auto-Cache.*

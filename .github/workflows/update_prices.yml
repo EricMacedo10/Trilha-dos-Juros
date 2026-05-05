@@ -21,7 +21,7 @@ jobs:
       - name: Checkout do Repositório
         uses: actions/checkout@v4
         with:
-          sparse-checkout: API_Investimento  # Faz checkout apenas da pasta necessária
+          sparse-checkout: 4_Automacao_IA  # Faz checkout apenas da pasta necessária
           sparse-checkout-cone-mode: true
 
       - name: Configurar Python
@@ -38,5 +38,5 @@ jobs:
         env:
           COMMODITY_API_KEY: ${{ secrets.COMMODITY_API_KEY }}
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
-        run: python API_Investimento/scraper.py
+        run: python 4_Automacao_IA/scraper.py
         continue-on-error: true  # Falha de API externa não deve travar o pipeline

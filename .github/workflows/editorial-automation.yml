@@ -35,12 +35,13 @@ jobs:
         run: |
           cd 4_Automacao_IA
           python editorial_engine.py
+          python auto_versioning.py
 
       - name: Commit and Push Changes
         run: |
           git config --global user.name "EricMacedo10"
           git config --global user.email "ericmacedo10@gmail.com"
-          git add 3_Front_End/editorial_feed.json
+          git add 3_Front_End/editorial_feed.json 3_Front_End/*.html 3_Front_End/sw.js
           git commit -m "🤖 Auto-update: Hub Editorial (Calls do Mercado)" || echo "No changes to commit"
           git pull --rebase
           git push

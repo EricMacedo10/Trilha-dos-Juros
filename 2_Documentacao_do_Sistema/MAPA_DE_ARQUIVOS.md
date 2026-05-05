@@ -39,6 +39,7 @@ O "cérebro" invisível que alimenta o portal.
 *   `radar_engine.py`: Extrator de eventos econômicos via Firecrawl (Investing.com).
 *   `cabeca_brain.py`: **[NOVO]** Servidor de processamento neural e monitoramento Sentinela.
 *   `dividend_engine.py`: **[NOVO]** Motor de raspagem de proventos B3 (Investidor10).
+*   `auto_versioning.py`: **[NOVO]** Script sênior de sincronização de cache-busting (v=XX).
 *   `requirements.txt`: Dependências Python (requests, python-dotenv, flask/http).
 
 ## 3. Infraestrutura CI/CD (`/.github/workflows`)
@@ -54,6 +55,7 @@ Orquestração de nuvem e robôs de manutenção.
 *   `VISAO_GERAL_DO_SISTEMA.md`: Manual de arquitetura e propósitos.
 *   `GUIA_CABECA_IA_JARVIS.md`: **[NOVO]** Manual de uso da interface de voz e monitoramento.
 *   `MAPA_DE_ARQUIVOS.md`: Este guia de referência.
+*   **`/Arquivo_Historico_e_Propostas`**: **[NOVO]** Repositório de ideias legadas, pendências antigas e propostas de módulos.
 
 ## 5. Protocolos de Segurança Sênior (`Cyber-Defense`)
 *   **Identidade em Nuvem**: Commits assinados exclusivamente pelo `EricMacedo10` para garantir validação de deploy Vercel e integridade de autoria.
