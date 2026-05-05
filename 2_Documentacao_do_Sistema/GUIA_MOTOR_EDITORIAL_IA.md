@@ -14,9 +14,9 @@ O sistema utiliza Inteligência Artificial de ponta para coletar notícias de fo
 
 ## 🤖 Regras de Automação (GitHub Actions)
 O robô está configurado em `.github/workflows/editorial-automation.yml`:
-*   **⏰ 08:30 BRT (Matutino)**: Gera o **Morning Call**.
-*   **☕ 12:00 BRT (Intermediário)**: Gera o **Coffee Break** (Relatório de Meio de Dia).
-*   **🌆 18:00 BRT (Vespertino)**: Gera o **Resumo do Dia**.
+*   **⏰ 09:47 BRT (Matutino)**: Gera o **Morning Call**.
+*   **☕ 13:37 BRT (Intermediário)**: Gera o **Coffee Break** (Relatório de Meio de Dia).
+*   **🌆 19:22 BRT (Vespertino)**: Gera o **Resumo do Dia**.
 *   **Manual**: Permite execução manual via *GitHub Actions -> Run Workflow*.
 *   **⚠️ Nota de Deploy**: O gatilho `on: push` foi desativado para evitar sobrescritas acidentais e loops de deploy na Vercel.
 
@@ -37,6 +37,9 @@ Se o robô atrasar ou falhar, a próxima execução verificará quais turnos do 
 
 ### 🧪 Fórmula de Verificação Temporal (Anti-Zumbi)
 Implementação de lógica no prompt que força a IA a comparar a data da notícia com a data do sistema. Notícias antigas (como feriados passados ou decisões de dias atrás) são marcadas como "Históricas" e não podem ser noticiadas como se estivessem acontecendo hoje. O sistema também limpa automaticamente notícias de dias anteriores ao iniciar o ciclo diário.
+
+### 🛡️ Trava Zero-Hallucination (Métricas e Tempos)
+O motor possui uma diretiva rígida que proíbe a invenção de períodos temporais (ex: "maior em 27 anos") ou porcentagens que não estejam explicitamente citadas nas fontes de notícias. Na ausência de dados exatos, a IA é instruída a usar termos qualitativos como "alta expressiva" para preservar a autoridade técnica do portal.
 
 ## 🛠️ Resolução de Problemas (FAQ)
 
@@ -60,4 +63,4 @@ O motor editorial segue travas de segurança rígidas:
 *   Obrigatória a citação de fontes (Bloomberg, Yahoo, etc).
 
 ---
-*Documentação atualizada em 04/05/2026 - Milestone: Catch-up Mode e Temporal Verification Formula.*
+*Documentação atualizada em 05/05/2026 - Milestone: Senior Editorial Hardening.*

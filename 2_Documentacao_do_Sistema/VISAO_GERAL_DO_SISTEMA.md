@@ -96,6 +96,7 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 19. **Motor de Versionamento Automático v48 (Cache Control):** Implementação do `auto_versioning.py` integrado ao GitHub Actions. O sistema agora incrementa o parâmetro `?v=XX` globalmente em cada atualização de dados, garantindo que o usuário final nunca visualize dados obsoletos por retenção de cache do navegador. **[CONCLUÍDO - 05/05/2026]**
 20. **Workspace Hardening e Limpeza Sênior:** Erradicação total de pastas legadas (`4_Back_End`, `API_Investimento`, `hq` root). Centralização de todos os motores em `4_Automacao_IA` e migração de documentos históricos para `Arquivo_Historico_e_Propostas`. **[CONCLUÍDO - 05/05/2026]**
 21. **Motor de Relatórios Sênior v49 (Wealth Management):** Implementação do ecossistema de geração de propostas A4 (5 páginas). Entrega do relatório personalizado "Rayssa" com alocação defensiva (IPCA+), proteção cambial (Ouro/USD) e tese de dividendos. Criação do template mestre para escala comercial. **[CONCLUÍDO - 05/05/2026]**
+22. **Blindagem Editorial e Concorrência v50 (Senior Hardening):** Otimização dos horários de disparo (09:47, 13:37, 19:22 BRT) para eliminar conflitos de concorrência com robôs de mercado. Implementação da trava "Zero-Hallucination" no motor editorial para impedir a invenção de métricas, períodos temporais ou recordes sem base factual. **[CONCLUÍDO - 05/05/2026]**
 
 ---
-*Documentação atualizada em 05/05/2026 — Milestone: Senior Wealth Reporting.*
+*Documentação atualizada em 05/05/2026 — Milestone: Senior Editorial Hardening.*
