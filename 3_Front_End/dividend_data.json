@@ -1,5 +1,5 @@
 {
-    "last_update": "04/05/2026 09:14",
+    "last_update": "05/05/2026 09:05",
     "items": [
         {
             "ticker": "BBDC3",
@@ -66,22 +66,6 @@
             "valor": "R$   0,49"
         },
         {
-            "ticker": "JOPA3",
-            "empresa": "Josapar",
-            "data_com": "04/05/26",
-            "pagamento": "Provisionado",
-            "tipo": "Dividendos",
-            "valor": "R$   0,32"
-        },
-        {
-            "ticker": "JOPA4",
-            "empresa": "Josapar",
-            "data_com": "04/05/26",
-            "pagamento": "Provisionado",
-            "tipo": "Dividendos",
-            "valor": "R$   0,35"
-        },
-        {
             "ticker": "BPAR3",
             "empresa": "Banco Banpara",
             "data_com": "05/05/26",
@@ -104,6 +88,14 @@
             "pagamento": "Provisionado",
             "tipo": "Dividendos",
             "valor": "R$   0,04"
+        },
+        {
+            "ticker": "RANI3",
+            "empresa": "Irani",
+            "data_com": "07/05/26",
+            "pagamento": "20/05/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,02"
         },
         {
             "ticker": "EMBJ3",
@@ -144,6 +136,14 @@
             "pagamento": "20/05/26",
             "tipo": "JCP",
             "valor": "R$   0,20"
+        },
+        {
+            "ticker": "LOGG3",
+            "empresa": "Log",
+            "data_com": "13/05/26",
+            "pagamento": "30/06/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,36"
         },
         {
             "ticker": "ALOS3",
