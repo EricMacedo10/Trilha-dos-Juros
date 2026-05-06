@@ -4,8 +4,15 @@ import feedparser
 import requests
 from openai import OpenAI
 import socket
+import re
 from datetime import datetime, timezone
 from dotenv import load_dotenv
+
+# Constantes Temporais Globais (Anti-Alucinação)
+DIAS_SEMANA = {
+    'Monday': 'Segunda-feira', 'Tuesday': 'Terça-feira', 'Wednesday': 'Quarta-feira',
+    'Thursday': 'Quinta-feira', 'Friday': 'Sexta-feira', 'Saturday': 'Sábado', 'Sunday': 'Domingo'
+}
 
 # Configuração de timeout global para evitar travamentos em feeds lentos
 socket.setdefaulttimeout(10)
@@ -179,9 +186,18 @@ def load_market_snapshot():
                 snapshot += f"- Commodities: Erro na conexão ({e})\n"
 
             if "additional_facts" in overrides:
-                snapshot += "\nFATOS ADICIONAIS OBRIGATÓRIOS:\n"
+                snapshot += "\nFATOS ADICIONAIS OBRIGATÓRIOS (CONTEXTO ATUALIZADO):\n"
+                today_str_pt = datetime.now().strftime("%d/%m/%Y")
+                weekday_pt = DIAS_SEMANA.get(datetime.now().strftime("%A"), "")
+                
                 for fact in overrides["additional_facts"]:
-                    snapshot += f"- {fact}\n"
+                    # Sanitização Temporal: Remove menções a datas antigas e injeta a atual
+                    sanitized_fact = re.sub(r'(\d{2}/\d{2}/\d{4})', today_str_pt, fact)
+                    # Remove menções a dias da semana específicos para evitar conflito
+                    for day in DIAS_SEMANA.values():
+                        sanitized_fact = sanitized_fact.replace(day, weekday_pt)
+                    
+                    snapshot += f"- {sanitized_fact}\n"
 
             return snapshot
     except Exception as e:
@@ -208,12 +224,7 @@ def generate_editorial(context, mode="morning"):
     system_prompt = "Você é um Editor Sênior de Finanças para a plataforma 'Trilha dos Juros'. Seu tom é sóbrio, analítico e profissional."
     
     # Informações Temporais Precisas (Anti-Alucinação)
-    dias_semana = {
-        'Monday': 'Segunda-feira', 'Tuesday': 'Terça-feira', 'Wednesday': 'Quarta-feira',
-        'Thursday': 'Quinta-feira', 'Friday': 'Sexta-feira', 'Saturday': 'Sábado', 'Sunday': 'Domingo'
-    }
-    now = datetime.now()
-    weekday_pt = dias_semana.get(now.strftime("%A"), "Data Indefinida")
+    weekday_pt = DIAS_SEMANA.get(now.strftime("%A"), "Data Indefinida")
     date_full = now.strftime("%d/%m/%Y")
     
     prompt = f"""
