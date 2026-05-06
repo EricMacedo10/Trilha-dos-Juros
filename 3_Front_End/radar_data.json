@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "04:30",
-      "country": "Austrália",
-      "event": "Decisão da Taxa de Juros do RBA",
-      "atual": "4.35%",
-      "proj": "4.35%",
-      "prev": "4.10%",
-      "date": "05/05",
+      "time": "12:15",
+      "country": "Estados Unidos",
+      "event": "Mudança no Emprego Não Agrícola ADP",
+      "atual": "109K",
+      "proj": "118K",
+      "prev": "61K",
+      "date": "06/05",
       "impact": "High"
     },
     {
-      "time": "13:45",
+      "time": "14:30",
       "country": "Estados Unidos",
-      "event": "PMI de Serviços S&P Global",
-      "atual": "51.0",
-      "proj": "51.3",
-      "prev": "49.8",
-      "date": "05/05",
+      "event": "Estoques de Petróleo Bruto",
+      "atual": "---",
+      "proj": "-3.400M",
+      "prev": "-6.234M",
+      "date": "06/05",
       "impact": "High"
     },
     {
-      "time": "14:00",
+      "time": "14:30",
       "country": "Estados Unidos",
-      "event": "Novas Vendas de Imóveis Residenciais",
-      "atual": "682K",
-      "proj": "652K",
-      "prev": "635K",
-      "date": "05/05",
+      "event": "Estoques de Gasolina",
+      "atual": "---",
+      "proj": "-1.700M",
+      "prev": "-6.075M",
+      "date": "06/05",
       "impact": "High"
     },
     {
-      "time": "14:00",
+      "time": "14:30",
       "country": "Estados Unidos",
-      "event": "Índice de Gerentes de Compras (PMI) do Setor de Serviços ISM",
-      "atual": "53.6",
-      "proj": "53.7",
-      "prev": "54.0",
-      "date": "05/05",
+      "event": "Estoques Semanais de Destilados do EIA",
+      "atual": "---",
+      "proj": "-2.000M",
+      "prev": "-4.494M",
+      "date": "06/05",
       "impact": "High"
     }
   ],
-  "last_update": "05/05/2026 23:54:30"
+  "last_update": "06/05/2026 12:58:26"
 }
