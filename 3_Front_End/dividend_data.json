@@ -1,5 +1,5 @@
 {
-    "last_update": "05/05/2026 09:05",
+    "last_update": "06/05/2026 09:21",
     "items": [
         {
             "ticker": "BBDC3",
@@ -64,6 +64,38 @@
             "pagamento": "20/05/26",
             "tipo": "Dividendos",
             "valor": "R$   0,49"
+        },
+        {
+            "ticker": "ESPA3",
+            "empresa": "Espaçolaser",
+            "data_com": "04/05/26",
+            "pagamento": "31/12/26",
+            "tipo": "Dividendos",
+            "valor": "R$   -"
+        },
+        {
+            "ticker": "JOPA3",
+            "empresa": "Josapar",
+            "data_com": "04/05/26",
+            "pagamento": "31/12/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,32"
+        },
+        {
+            "ticker": "JOPA4",
+            "empresa": "Josapar",
+            "data_com": "04/05/26",
+            "pagamento": "31/12/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,35"
+        },
+        {
+            "ticker": "PASS3",
+            "empresa": "Compass",
+            "data_com": "04/05/26",
+            "pagamento": "31/12/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,57"
         },
         {
             "ticker": "BPAR3",
