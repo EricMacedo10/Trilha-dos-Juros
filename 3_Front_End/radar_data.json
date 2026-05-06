@@ -3,7 +3,7 @@
     {
       "time": "12:15",
       "country": "Estados Unidos",
-      "event": "Variação do Emprego não Agrícola ADP",
+      "event": "Mudança no Emprego Não Agrícola ADP",
       "atual": "109K",
       "proj": "118K",
       "prev": "61K",
@@ -31,15 +31,15 @@
       "impact": "High"
     },
     {
-      "time": "12:15",
-      "country": "Estados Unidos",
-      "event": "Variação do Emprego não Agrícola ADP (Apr)",
-      "atual": "109K",
-      "proj": "118K",
-      "prev": "62K",
+      "time": "14:00",
+      "country": "Canadá",
+      "event": "PMI Ivey",
+      "atual": "57.7",
+      "proj": "49.9",
+      "prev": "49.7",
       "date": "06/05",
       "impact": "High"
     }
   ],
-  "last_update": "06/05/2026 11:40:40"
+  "last_update": "06/05/2026 15:29:55"
 }
