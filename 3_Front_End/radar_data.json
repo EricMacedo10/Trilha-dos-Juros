@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "12:15",
-      "country": "Estados Unidos",
-      "event": "Mudança no Emprego Não Agrícola ADP",
+      "time": "07:00",
+      "country": "US",
+      "event": "Taxa de Juros de 30 Anos MBA",
+      "impact": "High",
+      "atual": "6.45%",
+      "proj": "-",
+      "prev": "6.37%",
+      "date": "06/05"
+    },
+    {
+      "time": "07:00",
+      "country": "US",
+      "event": "Índice de Compras MBA",
+      "impact": "High",
+      "atual": "-4.4%",
+      "proj": "-",
+      "prev": "-1.6%",
+      "date": "06/05"
+    },
+    {
+      "time": "08:15",
+      "country": "US",
+      "event": "Alteração no Emprego Não Agrícola ADP (Abr)",
+      "impact": "High",
       "atual": "109K",
       "proj": "118K",
       "prev": "61K",
-      "date": "06/05",
-      "impact": "High"
+      "date": "06/05"
     },
     {
-      "time": "14:30",
-      "country": "Estados Unidos",
-      "event": "Estoques de Petróleo Bruto",
+      "time": "10:30",
+      "country": "US",
+      "event": "Inventários de Petróleo Bruto",
+      "impact": "High",
       "atual": "-2.313M",
       "proj": "-3.400M",
       "prev": "-6.234M",
-      "date": "06/05",
-      "impact": "High"
-    },
-    {
-      "time": "01:45",
-      "country": "China",
-      "event": "PMI de Serviços RatingDog",
-      "atual": "52.6",
-      "proj": "52.0",
-      "prev": "52.1",
-      "date": "06/05",
-      "impact": "High"
-    },
-    {
-      "time": "14:00",
-      "country": "Canadá",
-      "event": "PMI Ivey",
-      "atual": "57.7",
-      "proj": "49.9",
-      "prev": "49.7",
-      "date": "06/05",
-      "impact": "High"
+      "date": "06/05"
     }
   ],
-  "last_update": "06/05/2026 15:29:55"
+  "last_update": "06/05/2026 18:22:02"
 }
