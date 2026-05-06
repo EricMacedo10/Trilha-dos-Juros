@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "07:00",
-      "country": "US",
-      "event": "Taxa de Juros de 30 Anos MBA",
+      "time": "01:00",
+      "country": "IN",
+      "event": "HSBC Manufacturing & Services PMI (Abr)",
       "impact": "High",
-      "atual": "6.45%",
-      "proj": "-",
-      "prev": "6.37%",
+      "atual": "58.20",
+      "proj": "58.30",
+      "prev": "57.00",
       "date": "06/05"
     },
     {
-      "time": "08:15",
-      "country": "US",
-      "event": "Mudança do Emprego Não Agrícola ADP (Abr)",
+      "time": "01:00",
+      "country": "IN",
+      "event": "HSBC India Services PMI (Abr)",
       "impact": "High",
-      "atual": "109K",
-      "proj": "118K",
-      "prev": "61K",
+      "atual": "58.8",
+      "proj": "57.9",
+      "prev": "57.5",
       "date": "06/05"
     },
     {
-      "time": "09:00",
-      "country": "BR",
-      "event": "PMI de Serviços S&P Global (Abr)",
+      "time": "05:00",
+      "country": "EU",
+      "event": "PPI (YoY) (Mar)",
       "impact": "High",
-      "atual": "52.3",
-      "proj": "-",
-      "prev": "50.1",
+      "atual": "2.1%",
+      "proj": "1.8%",
+      "prev": "-3.0%",
       "date": "06/05"
     },
     {
-      "time": "09:00",
-      "country": "BR",
-      "event": "PMI Composto S&P Global (Abr)",
+      "time": "05:00",
+      "country": "EU",
+      "event": "PPI (MoM) (Mar)",
       "impact": "High",
-      "atual": "52.4",
-      "proj": "-",
-      "prev": "49.9",
+      "atual": "3.4%",
+      "proj": "3.3%",
+      "prev": "-0.6%",
       "date": "06/05"
     }
   ],
-  "last_update": "06/05/2026 22:01:52"
+  "last_update": "06/05/2026 23:55:40"
 }
