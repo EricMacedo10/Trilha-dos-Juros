@@ -23,14 +23,40 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 ### 2.3. Cibersegurança e Infraestrutura (A Nuvem Vercel Edge)
 *   **Hospedagem Zero-Config Integrada (Vercel):** Frontend servido via CDN Global ultra-rápida. Subverte atritos antigos do FTP legados trazendo deploy em segundos sob Criptografia TLS padrão de fábrica.
 *   **Backend Proxy First (API Functions):** O sistema isola chamadas propensas a falhas de CORS através de funções Node.js (`/api/tesouro`, `/api/news`, `/api/hg`). Isso blinda as chaves de API, garante estabilidade contra bloqueios de origem e permite processamento de dados brutos (como CSV do Tesouro) antes de chegar ao cliente.
+# VisÃ£o Geral do Sistema: Trilha dos Juros
+
+## 1. O PropÃ³sito e a Identidade ("A MissÃ£o")
+O projeto **"Trilha dos Juros"** Ã© uma plataforma financeira estratÃ©gica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
+*   **MatemÃ¡tica Financeira ImpecÃ¡vel ("Resgate Exato"):** Oferecer aos usuÃ¡rios o valor real e lÃ­quido de seus investimentos, cravando as projeÃ§Ãµes de juros compostos, abatendo IOF e a Tabela Regressiva Tradicional de IR, com precisÃ£o absoluta nos rendimentos como CDI (base em 252 dias Ãºteis).
+*   **Design Premium ("Faria Lima" / Fintech):** Distanciar-se dos velhos formulÃ¡rios estÃ¡ticos e aborrecidos e da UI engessada institucional, utilizando *Dark Mode* sofisticado, sliders intuitivos de neon, Ã¡reas analÃ­ticas e *Glassmorphism* moderno, gerando a sensaÃ§Ã£o de "terminal de investimentos de elite".
+*   **MÃ¡quina de RetenÃ§Ã£o e MonetizaÃ§Ã£o (AdSense):** Estruturado logicamente via SEO extremo e "TrÃ¡fego Recorrente". A grande revoluÃ§Ã£o da "Trilha dos Juros" Ã© gamificar a rotina financeira do brasileiro por meio de uma "**Jornada de DepÃ³sitos DinÃ¢mica**" â€” onde o prÃ³prio usuÃ¡rio define sua Meta e Quantidade de Etapas, instigando-o a retornar religiosamente para bater metas personalizadas e garantindo um engajamento estrondoso nas visualizaÃ§Ãµes (RPM/CPC).
+*   **Autonomia com IA (OperaÃ§Ãµes Zero-Toque):** Arquitetura "Self-Driving". O front-end puxa dados via orquestraÃ§Ã£o de APIs (Yahoo Finance Proxy, Banco Central SGS), atualizando Tickers e indicadores financeiros (Selic, CDI, IPCA) de forma sÃ­ncrona e resiliente, anulando a necessidade de manutenÃ§Ã£o manual.
+*   **Hub Editorial IA Intraday:** Motor Python (Gemini/DeepSeek) gera 3 turnos editoriais autÃ´nomos (Morning Call â†’ Coffee Break â†’ Resumo do Dia) e um CalendÃ¡rio EconÃ´mico alimentado por dados reais. O sistema utiliza um **Proxy Local Server-side (`/api/news`)** para feeds RSS, eliminando dependÃªncias de proxies de terceiros instÃ¡veis.
+
+## 2. A Arquitetura do Sistema
+O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unicamente para velocidade (Vitals) e escalabilidade.
+
+### 2.1. O Front-end ("O Palco Principal")
+*   **A "Interface Fintech":** SPA/PWA responsiva projetada Mobile-First. ConstruÃ­da para deslizar perfeitamente no toque do dedo do celular.
+*   **MÃ³dulos de CÃ¡lculos:** O motor javascript nativo, isolado para proteger e executar centenas de iteraÃ§Ãµes do simulador temporal de juros, com alternÃ¢ncia de modelo PÃ³s-Fixado (% CDI) e PrÃ©-Fixado (% a.a.). 
+*   **Motor Fantasma de Contraste:** O simulador roda uma via invisÃ­vel permanente da PoupanÃ§a para plotar o benchmark no GrÃ¡fico `Chart.js`, esfregando na cara do usuÃ¡rio (contraste visual) a ineficiÃªncia daquele modelo arcaico em contraponto ao CDB/LCI.
+
+### 2.2. A MatemÃ¡tica (O Motor de Juros Compostos)
+*   **Algoritmo de ConversÃ£o de Taxa Equivalente:** ConversÃ£o matemÃ¡tica exata (ao Ano <> ao MÃªs, e ao Dia Ãštil para CDI).
+*   **Regras do Imposto de Renda AutomÃ¡ticas:** ParametrizaÃ§Ã£o estrita. Prazo selecionado => Gatilho imediato do desconto condicional correspondente (22.5%, 20%, 17.5%, 15%) em cima unicamente da variÃ¡vel de *Lucro LÃ­quido*, ou anulaÃ§Ã£o para Cestas Isentas.
+
+### 2.3. Cibersegurança e Infraestrutura (A Nuvem Vercel Edge)
+*   **Hospedagem Zero-Config Integrada (Vercel):** Frontend servido via CDN Global ultra-rápida. Subverte atritos antigos do FTP legados trazendo deploy em segundos sob Criptografia TLS padrão de fábrica.
+*   **Backend Proxy First (API Functions):** O sistema isola chamadas propensas a falhas de CORS através de funções Node.js (`/api/tesouro`, `/api/news`, `/api/hg`). Isso blinda as chaves de API, garante estabilidade contra bloqueios de origem e permite processamento de dados brutos (como CSV do Tesouro) antes de chegar ao cliente.
 *   **Serviço de Notícias Resiliente:** Módulo `news-service.js` busca RSS através de um **Backend Proxy Próprio (`api/news.js`)**. Isso blinda a aplicação contra o bloqueio de origens externas e garante que o *Service Worker* não interfira em requisições de mídia externas (YouTube), eliminando erros de rede.
 *   **Gestão de Cache PWA (Service Worker v2):** Implementação de um Service Worker otimizado com estratégia *Stale-While-Revalidate* e mecanismo de força-refresh (v2) para garantir que correções críticas no front-end sejam propagadas instantaneamente a todos os usuários, resolvendo conflitos de "cache trap".
 *   **Defesa em Profundidade contra Vazamento de Credenciais (ADR-014):** Arquitetura de 3 camadas de proteção em série:
     1.  **Camada Local — Gitleaks v8.30 (Cão de Guarda):** Pre-commit hook que escaneia automaticamente cada `git commit` procurando padrões de API keys (DeepSeek, Firecrawl, Gemini, GitHub PAT, HG Brasil, FTP, Instagram). Se detectar uma credencial, o commit é **bloqueado na hora**. Configuração em `.gitleaks.toml` (versionado) com 11 regras customizadas e allowlist de falsos positivos.
     2.  **Camada Remota — GitHub Push Protection:** O GitHub bloqueia qualquer `git push` que contenha segredos reconhecidos por padrões de provedores (segunda barreira caso o hook local seja bypassado).
     3.  **Camada de Monitoramento — GitHub Secret Scanning + Dependabot:** Vigilância contínua 24/7 sobre o repositório e o histórico. Dependabot alerta automaticamente sobre vulnerabilidades conhecidas em dependências Python/Node.
-    4.  **Camada de Integridade Editorial — Macro Context Override (ADR-028):** Uso de `macro_context.json` para injetar fatos imutáveis (como Selic real após Copom ou Feriados) que sobrepõem qualquer dado de API externa, eliminando "erros bobos" por delay de provedores.
-    5.  **Camada de Blindagem de Automação (v42):** Reengenharia dos scripts de back-end (`update_market_data.py`) para que os robôs do GitHub Actions consultem o `macro_context.json` antes de atualizar o site. Isso garante que a automação nunca reverta decisões manuais de taxas e mantém o "Protocolo de Verdade Monetária" 100% íntegro.
+    4.  **Camada de Integridade Editorial — Macro Context Override (ADR-028):** Uso de `macro_context.json` para injetar fatos imutáveis (como Selic real após Copom ou Feriados) que sobrepõem qualquer dado de API externa.
+    5.  **Camada de Blindagem de Automação (v42):** Reengenharia dos scripts de back-end para consulta obrigatória ao `macro_context.json` antes de atualizar o site.
+    6.  **Escudo Temporal Dinâmico (ADR-036 - v52):** Implementação de sanitização por Regex que intercepta o `macro_context.json` e substitui automaticamente datas e dias da semana obsoletos pela data real do sistema, eliminando a necessidade de manutenção manual da cronologia e erradicando alucinações temporais da IA.
 
 ### 2.4. Arquitetura de Dados Oficiais (Tesouro Direto)
 *   **Fonte da Verdade:** MigraÃ§Ã£o total para o portal oficial **Tesouro Transparente (Dados Abertos/CKAN API)**. O site consome dados brutos do governo, garantindo taxas reais e oficiais.
@@ -64,23 +90,12 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 3.  **A RetenÃ§Ã£o AdSense:** Descobre a ferramenta mÃ¡gica de gamificaÃ§Ã£o e retorna com frequÃªncia para preencher os *envelopes virtuais*.
 
 ## 4. O Marco de EvoluÃ§Ã£o (Abr/2026)
-1.  **EstabilizaÃ§Ã£o Tesouro 2.0:** TransiÃ§Ã£o para API CKAN do governo e lÃ³gica de D-1. **[CONCLUÃ�DO]**
-2.  **Proxy de NotÃ­cias Local:** EliminaÃ§Ã£o do AllOrigins em favor de `/api/news`. **[CONCLUÃ�DO]**
-3.  **TransparÃªncia AdSense:** InjeÃ§Ã£o de disclaimers oficiais e conformidade de dados governamentais. **[CONCLUÃ�DO]**
-4.  **ResiliÃªncia PWA:** Cache-busting (`v=30`) e Service Worker otimizado para mÃ­dia externa. **[CONCLUÃ�DO]**
-5.  **Painel de Mercado & Radar FIIs:** IntegraÃ§Ã£o HG Brasil com cache inteligente de 10 minutos. **[CONCLUÃ�DO]**
+1.  **EstabilizaÃ§Ã£o Tesouro 2.0:** TransiÃ§Ã£o para API CKAN do governo e lÃ³gica de D-1. **[CONCLUÃDO]**
+2.  **Proxy de NotÃ­cias Local:** EliminaÃ§Ã£o do AllOrigins em favor de `/api/news`. **[CONCLUÃDO]**
+3.  **TransparÃªncia AdSense:** InjeÃ§Ã£o de disclaimers oficiais e conformidade de dados governamentais. **[CONCLUÃDO]**
+4.  **ResiliÃªncia PWA:** Cache-busting (`v=30`) e Service Worker otimizado para mÃ­dia externa. **[CONCLUÃDO]**
+5.  **Painel de Mercado & Radar FIIs:** IntegraÃ§Ã£o HG Brasil com cache inteligente de 10 minutos. **[CONCLUÃDO]**
 6. **EstabilizaÃ§Ã£o de Chaves & Sincronia de AutomaÃ§Ã£o:** PadronizaÃ§Ã£o de HG_API_KEY e correÃ§Ã£o de injeÃ§Ã£o de segredos via Dotenv. **[CONCLUÃDO - 27/04/2026]**
-1.  **A Atração:** Usuário navega pelo celular atrás de "Quanto rende R$ 1000 na poupança?".
-2.  **O Choque de UI:** Encontra o Painel do Tesouro com disclaimers claros sobre a fonte oficial e dados D-1, elevando a percepção de segurança.
-3.  **A Retenção AdSense:** Descobre a ferramenta mágica de gamificação e retorna com frequência para preencher os *envelopes virtuais*.
-
-## 4. O Marco de Evolução (Abr/2026)
-1.  **Estabilização Tesouro 2.0:** Transição para API CKAN do governo e lógica de D-1. **[CONCLUÍDO]**
-2.  **Proxy de Notícias Local:** Eliminação do AllOrigins em favor de `/api/news`. **[CONCLUÍDO]**
-3.  **Transparência AdSense:** Injeção de disclaimers oficiais e conformidade de dados governamentais. **[CONCLUÍDO]**
-4.  **Resiliência PWA:** Cache-busting (`v=30`) e Service Worker otimizado para mídia externa. **[CONCLUÍDO]**
-5.  **Painel de Mercado & Radar FIIs:** Integração HG Brasil com cache inteligente de 10 minutos. **[CONCLUÍDO]**
-6. **Estabilização de Chaves & Sincronia de Automação:** Padronização de HG_API_KEY e correção de injeção de segredos via Dotenv. **[CONCLUÍDO - 27/04/2026]**
 7. **Defesa em Profundidade (Cyber-Defense Stack):** Gitleaks pre-commit hook + GitHub Push Protection + Secret Scanning + Dependabot ativo. **[CONCLUÍDO - 28/04/2026]**
 8. **Blindagem Macroeditorial (IA Hardening):** Injeção de "Verdade Absoluta" (Selic/CDI) no motor editorial, resiliência a atrasos de cron e cache-busting v31 para correção instantânea de dados macro. **[CONCLUÍDO - 28/04/2026]**
 9. **Resiliência de Mercado v32 (Nuclear Fallback):** Implementação de busca individualizada de FIIs via GitHub Actions para contornar limites de API e fallback automático para dados estáticos em caso de erro 500 ou cota esgotada. **[CONCLUÍDO - 29/04/2026]**
@@ -97,6 +112,8 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 20. **Workspace Hardening e Limpeza Sênior:** Erradicação total de pastas legadas (`4_Back_End`, `API_Investimento`, `hq` root). Centralização de todos os motores em `4_Automacao_IA` e migração de documentos históricos para `Arquivo_Historico_e_Propostas`. **[CONCLUÍDO - 05/05/2026]**
 21. **Motor de Relatórios Sênior v49 (Wealth Management):** Implementação do ecossistema de geração de propostas A4 (5 páginas). Entrega do relatório personalizado "Rayssa" com alocação defensiva (IPCA+), proteção cambial (Ouro/USD) e tese de dividendos. Criação do template mestre para escala comercial. **[CONCLUÍDO - 05/05/2026]**
 22. **Blindagem Editorial e Concorrência v50 (Senior Hardening):** Otimização dos horários de disparo (09:47, 13:37, 19:22 BRT) para eliminar conflitos de concorrência com robôs de mercado. Implementação da trava "Zero-Hallucination" no motor editorial para impedir a invenção de métricas, períodos temporais ou recordes sem base factual. **[CONCLUÍDO - 05/05/2026]**
+23. **Resolução de Conflitos e Sincronização v51:** Intervenção tática para resolver divergências de branch que bloqueavam as automações de mercado e editorial. Sincronização manual de todos os motores e limpeza de cache para normalização da produção em 06/05/2026. **[CONCLUÍDO - 06/05/2026]**
+24. **Escudo Temporal Dinâmico v52 (Autonomia Temporal):** Implementação de sanitização automatizada via Regex no motor editorial para erradicar definitivamente alucinações de datas. O sistema agora desacopla a cronologia do `macro_context.json`, injetando a data real do sistema de forma invisível para a IA. **[CONCLUÍDO - 06/05/2026]**
 
 ---
-*Documentação atualizada em 05/05/2026 — Milestone: Senior Editorial Hardening.*
+*Documentação atualizada em 06/05/2026 — Milestone: Dynamic Temporal Shielding Implementation.*
