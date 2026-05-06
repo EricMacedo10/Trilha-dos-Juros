@@ -1,14 +1,14 @@
 # Guia do Motor Editorial IA-Driven (Trilha dos Juros - v2.0)
 
-Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura 100% DeepSeek em 10/04/2026.
+Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura 100% DeepSeek em 10/04/2026. Última revisão técnica: 06/05/2026 (v53 - NameError Hotfix).
 
 ## 🏁 Visão Geral
 O sistema utiliza Inteligência Artificial de ponta para coletar notícias de fontes financeiras reais (RSS), processá-las sob a ótica de compliance CVM e gerar um feed JSON que alimenta o front-end automaticamente em três turnos diários.
 
 ## 🛰️ Arquitetura de Dados
 1.  **Fontes**: InfoMoney, Valor Econômico, MoneyTimes, Bloomberg Línea, InvestNews, Forbes Brasil, Investing.com, Yahoo Finance.
-2.  **Motor (Python)**: `4_Automacao_IA/editorial_engine.py` (v2.5 - Maio/26).
-3.  **Inteligência**: **DeepSeek API** (`deepseek-chat`).
+2.  **Motor (Python)**: `4_Automacao_IA/editorial_engine.py` (v2.6 - Maio/26).
+3.  **Inteligência**: **DeepSeek API** (`deepseek-reasoner`).
 4.  **Entrega**: Gerador de arquivo `3_Front_End/editorial_feed.json`.
 5.  **Apresentação**: `3_Front_End/js/editorial-service.js`.
 
@@ -41,6 +41,12 @@ Implementação de lógica no prompt que força a IA a comparar a data da notíc
 ### 🛡️ Trava Zero-Hallucination (Métricas e Tempos)
 O motor possui uma diretiva rígida que proíbe a invenção de períodos temporais (ex: "maior em 27 anos") ou porcentagens que não estejam explicitamente citadas nas fontes de notícias. Na ausência de dados exatos, a IA é instruída a usar termos qualitativos como "alta expressiva" para preservar a autoridade técnica do portal.
 
+### 🕰️ Escudo Temporal Dinâmico (v52)
+O motor sanitiza automaticamente o `macro_context.json` via Regex, substituindo datas e dias da semana obsoletos pela data real do sistema (`datetime.now()`). Isso elimina a necessidade de manutenção manual da cronologia e garante que a IA opere sempre no tempo presente.
+
+### 🔧 Hotfix v53: Centralização da Variável Temporal
+Em 06/05/2026 foi identificado um bug fatal (`NameError: name 'now' is not defined`) na função `generate_editorial()`. A variável `now` era usada para construir o contexto anti-alucinação (dia da semana e data), mas nunca foi declarada no escopo. A correção centraliza `now = datetime.now()` no início da função, reutilizando-a para `current_time`, `weekday_pt` e `date_full`.
+
 ## 🛠️ Resolução de Problemas (FAQ)
 
 ### ❓ Erro 429 ou Falha de IA?
@@ -63,4 +69,4 @@ O motor editorial segue travas de segurança rígidas:
 *   Obrigatória a citação de fontes (Bloomberg, Yahoo, etc).
 
 ---
-*Documentação atualizada em 05/05/2026 - Milestone: Senior Editorial Hardening.*
+*Documentação atualizada em 06/05/2026 - Milestone: Editorial Engine NameError Hotfix (v53).*

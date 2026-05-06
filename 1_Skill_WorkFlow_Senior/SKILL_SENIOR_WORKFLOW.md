@@ -229,7 +229,12 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
 *   **Problema:** A dependência de edição manual do `macro_context.json` para atualizar a data de "Hoje" causava alucinações temporais na IA e exigia intervenção humana diária para não "envelhecer" o contexto.
 *   **Decisão Exclusiva:** Implementação de um sistema de sanitização automatizada via Regex no `editorial_engine.py`. O motor agora intercepta strings no formato `DD/MM/YYYY` e nomes de dias da semana dentro do contexto de fatos adicionais, substituindo-os dinamicamente pelo tempo real do sistema. Isso desacopla a veracidade dos fatos de mercado da necessidade de manutenção cronológica manual, garantindo que a IA sempre opere no tempo presente com 100% de precisão.
 
+### ADR-040: Hotfix de Escopo Temporal no Motor Editorial (v53)
+*   **Data:** 06 de Maio de 2026
+*   **Problema:** O pipeline de automação editorial (`editorial-automation.yml`) falhava com `NameError: name 'now' is not defined` na função `generate_editorial()` do `editorial_engine.py`. A variável `now` era referenciada nas linhas de construção do contexto temporal anti-alucinação (`weekday_pt` e `date_full`), mas nunca foi declarada no escopo local da função — apenas existia em `fetch_top_news()` e `load_market_snapshot()`.
+*   **Decisão Exclusiva:** Centralização de `now = datetime.now()` como primeira instrução da função `generate_editorial()`. A variável é reutilizada para `current_time`, `weekday_pt` e `date_full`, eliminando chamadas redundantes a `datetime.now()` e garantindo consistência temporal absoluta dentro de uma mesma execução. Este ADR reforça a regra de que toda função que manipula datas deve declarar explicitamente sua referência temporal no escopo local.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 06/05/2026 — Milestone: Dynamic Temporal Shielding.*
+*Documentação Auditada em 06/05/2026 — Milestone: Editorial Engine NameError Hotfix (v53).*

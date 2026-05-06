@@ -38,7 +38,7 @@ O "cérebro" invisível que alimenta o portal.
 *   `hotmart_engine.py`: **[NOVO]** Motor de sincronização e segurança para produtos Hotmart.
 *   `migrate_arsenal.py`: **[NOVO]** Script de unificação e migração do banco de dados do Marketplace.
 *   `macro_context.json`: Fonte de Verdade Suprema (Manual Overrides para Selic/Feriados).
-*   `editorial_engine.py`: Motor DeepSeek que redige os boletins diários.
+*   `editorial_engine.py`: Motor DeepSeek (Reasoner) que redige os boletins diários (v2.6 - Hotfix v53).
 *   `radar_engine.py`: Extrator de eventos econômicos via Firecrawl (Investing.com).
 *   `cabeca_brain.py`: **[NOVO]** Servidor de processamento neural e monitoramento Sentinela.
 *   `dividend_engine.py`: **[NOVO]** Motor de raspagem de proventos B3 (Investidor10).
@@ -78,5 +78,5 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 05 de Maio de 2026.
-*Status: Sistema Blindado (v50), Editorial IA Hardened, Horários Sincronizados e 100% Auditado.*
+**Última Auditoria:** 06 de Maio de 2026.
+*Status: Sistema Blindado (v53), Editorial IA Hardened (NameError Hotfix), Horários Sincronizados e 100% Auditado.*

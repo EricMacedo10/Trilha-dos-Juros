@@ -206,7 +206,8 @@ def load_market_snapshot():
 
 def generate_editorial(context, mode="morning"):
     """Gera o texto editorial respeitando as regras da CVM."""
-    current_time = datetime.now().strftime("%d de %B, %Y • %H:%Mh")
+    now = datetime.now()
+    current_time = now.strftime("%d de %B, %Y • %H:%Mh")
     market_snapshot = load_market_snapshot()
     
     if mode == "morning":
