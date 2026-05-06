@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "00:00",
-      "country": "Austrália",
-      "event": "Decisão de Taxa de Juros do RBA",
-      "atual": "4.35%",
-      "proj": "4.35%",
-      "prev": "4.10%",
-      "date": "05/05",
+      "time": "12:15",
+      "country": "Estados Unidos",
+      "event": "Variação do Emprego não Agrícola ADP",
+      "atual": "109K",
+      "proj": "118K",
+      "prev": "61K",
+      "date": "06/05",
       "impact": "High"
     },
     {
-      "time": "09:45",
+      "time": "14:30",
       "country": "Estados Unidos",
-      "event": "PMI de Serviços S&P Global",
-      "atual": "51.0",
-      "proj": "51.3",
-      "prev": "49.8",
-      "date": "05/05",
+      "event": "Estoques de Petróleo Bruto",
+      "atual": "-2.313M",
+      "proj": "-3.400M",
+      "prev": "-6.234M",
+      "date": "06/05",
       "impact": "High"
     },
     {
-      "time": "10:00",
-      "country": "Estados Unidos",
-      "event": "Vendas de Novas Casas",
-      "atual": "682K",
-      "proj": "652K",
-      "prev": "635K",
-      "date": "05/05",
+      "time": "01:45",
+      "country": "China",
+      "event": "PMI de Serviços RatingDog",
+      "atual": "52.6",
+      "proj": "52.0",
+      "prev": "52.1",
+      "date": "06/05",
       "impact": "High"
     },
     {
-      "time": "10:00",
+      "time": "12:15",
       "country": "Estados Unidos",
-      "event": "Ofertas de Emprego JOLTS",
-      "atual": "6.866M",
-      "proj": "6.860M",
-      "prev": "6.922M",
-      "date": "05/05",
+      "event": "Variação do Emprego não Agrícola ADP (Apr)",
+      "atual": "109K",
+      "proj": "118K",
+      "prev": "62K",
+      "date": "06/05",
       "impact": "High"
     }
   ],
-  "last_update": "05/05/2026 22:05:02"
+  "last_update": "06/05/2026 11:40:40"
 }
