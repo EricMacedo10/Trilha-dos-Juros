@@ -53,6 +53,9 @@ Em 07/05/2026, foi detectado o "Efeito Zumbi Temporal". O uso de `datetime.now()
 ### 💎 Motor Editorial Faria Lima (v54.1)
 Upgrade no prompt da IA para o papel de "Editor Chefe Sênior (Padrão Bloomberg)". A IA agora é instruída a realizar Storytelling Financeiro, estruturar obrigatoriamente os textos em (Macro -> Brasil -> Corporativo) e aplicar formatação dinâmica com `<strong>`, eliminando o tom robótico e priorizando a retenção do leitor.
 
+### 🛡️ Reality Check e Filtro Anti-Viés (v54.2)
+Implementação de regras de **Ceticismo Analítico**. O robô agora compara o Ibovespa com o exterior: se houver divergência (Brasil cai / Mundo sobe), o texto é obrigado a abrir com o conceito de **Descolamento (Decoupling)**. Proibido o uso de termos de otimismo genérico quando o índice local está negativo. Inserida também a **Regra de Peso do Índice**, que vincula quedas de commodities (Petróleo) diretamente ao arraste do Ibovespa.
+
 ## 🛠️ Resolução de Problemas (FAQ)
 
 ### ❓ Erro 429 ou Falha de IA?
@@ -75,4 +78,4 @@ O motor editorial segue travas de segurança rígidas:
 *   Obrigatória a citação de fontes (Bloomberg, Yahoo, etc).
 
 ---
-*Documentação atualizada em 07/05/2026 - Milestone: Autonomia Temporal Definitiva e Motor Faria Lima (v54.1).*
+*Documentação atualizada em 07/05/2026 - Milestone: Filtro Anti-Viés Macro e Reality Check (v54.2).*

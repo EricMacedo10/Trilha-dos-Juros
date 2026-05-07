@@ -244,7 +244,12 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
 *   **Problema:** Os textos editoriais da IA estavam corretos, mas engessados e mecânicos (estilo "bullet points"), não condizentes com a estética e proposta de alto nível do projeto.
 *   **Decisão Exclusiva:** Reescrita profunda do `system_prompt`. A IA foi elevada ao papel de "Editor Chefe Sênior (Padrão Bloomberg)". A diretriz passou a exigir **Storytelling Financeiro**, conectando macroeconomia a impactos locais (Bolsa/Juros), aplicando estruturação lógica obrigatória (Cenário Global -> Brasil -> Corporativo) e forçando a marcação escaneável com `<strong>` em ativos e taxas, elevando drasticamente o engajamento e qualidade da leitura.
 
+### ADR-043: Filtro de Descolamento de Mercado e Reality Check (v54.2)
+*   **Data:** 07 de Maio de 2026
+*   **Problema:** A IA apresentava "viés de narrativa macro", iniciando textos com tom de otimismo baseado no cenário global, mesmo quando o Ibovespa (mercado local) apresentava queda, criando contradições lógicas inaceitáveis.
+*   **Decisão Exclusiva:** Implementação de um "Reality Check" mandatório no prompt. Antes de definir o humor do texto, a IA deve comparar o Snapshot de preços com as notícias RSS. Se houver descorrelação (Mundo sobe / Brasil cai), o robô é obrigado a adotar o tom de **Descolamento (Decoupling)** logo no Lide (primeiro parágrafo), proibindo termos de euforia e vinculando quedas de commodities diretamente ao arraste do índice local.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 07/05/2026 — Milestone: Autonomia Temporal Definitiva e Motor Faria Lima (v54.1).*
+*Documentação Auditada em 07/05/2026 — Milestone: Filtro Anti-Viés Macro e Reality Check (v54.2).*

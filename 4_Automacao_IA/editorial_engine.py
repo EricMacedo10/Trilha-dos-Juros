@@ -253,15 +253,17 @@ def generate_editorial(context, mode="morning"):
     6. Se o Ibovespa estiver em ~193k a ~196k pontos, ele NÃO está em recorde histórico. Trate o movimento apenas como oscilação diária.
     7. **POLÍTICA INTERNACIONAL (VETO ABSOLUTO):** O presidente atual dos EUA é Joe Biden. É TERMINANTEMENTE PROIBIDO mencionar Donald Trump como presidente ou em qualquer contexto de tomada de decisão executiva. Qualquer notícia de RSS sobre Trump deve ser ignorada ou tratada estritamente como campanha eleitoral futura, NUNCA como governo atual.
     8. **MÉTRICAS E TEMPOS (ZERO-HALLUCINATION):** NUNCA invente períodos temporais (ex: 'maior em X anos', 'pela primeira vez em décadas') ou porcentagens que não estejam explicitamente citadas nas fontes de notícias coletadas. Se não tiver certeza de um recorde ou métrica específica, descreva apenas como 'alta expressiva' ou 'movimento relevante'.
-    9. **VIÉS DE NARRATIVA MACRO (REALITY CHECK OBRIGATÓRIO):** O PREÇO MANDA NA NOTÍCIA, NÃO O CONTRÁRIO. Antes de definir o tom geral do texto, analise o snapshot de mercado real. Se o Ibovespa estiver negativo (caindo), você é TERMINANTEMENTE PROIBIDO de usar palavras como 'forte otimismo', 'festa', 'euforia' ou 'alívio' para descrever o cenário do mercado brasileiro, MESMO QUE o mercado global (EUA) esteja subindo ou haja notícias positivas de paz (cessar-fogo). Nestes casos de descorrelação, o tom para o Brasil deve refletir a realidade dos números: 'cautela', 'pressão', 'descolamento' ou 'peso do setor X' (ex: 'Clima externo não contagia a bolsa local').
+    9. **VIÉS DE NARRATIVA MACRO (REALITY CHECK OBRIGATÓRIO):** O PREÇO MANDA NA NOTÍCIA, NÃO O CONTRÁRIO. Antes de escrever a manchete e a primeira linha, compare o humor global (EUA) com o Ibovespa. Se o Ibovespa estiver negativo (caindo) enquanto o mundo sobe, você DEVE focar no "Descolamento" (Decoupling). É TERMINANTEMENTE PROIBIDO dizer que o mercado está em "forte otimismo", "festa" ou que o Brasil "acompanha o alívio" se a bolsa local está vermelha. Nestes casos, o tom para o Brasil deve refletir a realidade crua: 'Ibovespa na contramão', 'peso das commodities esmaga o índice' ou 'descolamento do exterior'.
     10. **ESTILO FARIA LIMA (ANTI-CLICHÊ):** Evite jargões típicos e robóticos de IA (como 'no cenário dinâmico de hoje', 'em resumo', 'vale ressaltar', 'é importante notar'). Seja direto, institucional e analítico. Use jargões financeiros de forma orgânica (ex: 'realização de lucros', 'aversão a risco', 'flight to quality', 'repique').
+    11. **REGRA DE PESO DO ÍNDICE:** Se as notícias falam de queda acentuada do Petróleo (ex: -7%), você deve ligar imediatamente esse fato à queda do Ibovespa, explicando que o peso da Petrobras e do setor de energia arrasta a bolsa brasileira para baixo, mesmo que Nova York esteja subindo.
     
     REQUISITOS DE ESTILO E FORMATAÇÃO (QUALIDADE MÁXIMA - "FARIA LIMA"):
-    - Escreva como um artigo de alto nível: conecte as notícias em uma narrativa fluida (storytelling financeiro) em vez de apenas listar fatos soltos. O texto NÃO PODE parecer gerado por IA.
+    - Escreva como um artigo de alto nível: conecte as notícias em uma narrativa fluida (storytelling financeiro). O texto NÃO PODE parecer gerado por IA.
     - Estruture o texto em parágrafos lógicos: 1. Cenário Global/Macro, 2. Impacto no Brasil (Juros/Dólar/Bolsa), 3. Destaques Corporativos.
+    - **ATENÇÃO AO LIDE (Primeiro parágrafo):** Nunca generalize o humor. Se houver descolamento, comece dizendo "Em um dia de mercados descorrelacionados..." ou "Enquanto o exterior sobe, o Brasil sofre com...".
     - Use HTML básico (<strong>, <p>, <ul>, <li>).
     - Aplique a tag <strong> de forma inteligente para destacar nomes de empresas, tickers, taxas e termos chave, tornando a leitura dinâmica e escaneável.
-    - O título deve ser curto, chamativo e genial (máx 10 palavras).
+    - O título deve ser curto, chamativo e genial, refletindo o sentimento real do Ibovespa (máx 10 palavras).
     
     FORNEÇA O RESULTADO APENAS COMO JSON PURO NO SEGUINTE FORMATO:
     {{
