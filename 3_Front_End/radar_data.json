@@ -8,7 +8,7 @@
       "atual": "58.20",
       "proj": "58.30",
       "prev": "57.00",
-      "date": "06/05"
+      "date": "07/05"
     },
     {
       "time": "01:00",
@@ -18,28 +18,28 @@
       "atual": "58.8",
       "proj": "57.9",
       "prev": "57.5",
-      "date": "06/05"
+      "date": "07/05"
     },
     {
-      "time": "05:00",
-      "country": "EU",
-      "event": "PPI (YoY) (Mar)",
+      "time": "10:00",
+      "country": "CA",
+      "event": "Ivey PMI (Abr)",
       "impact": "High",
-      "atual": "2.1%",
-      "proj": "1.8%",
-      "prev": "-3.0%",
-      "date": "06/05"
+      "atual": "57.7",
+      "proj": "49.9",
+      "prev": "49.7",
+      "date": "07/05"
     },
     {
-      "time": "05:00",
-      "country": "EU",
-      "event": "PPI (MoM) (Mar)",
+      "time": "04:30",
+      "country": "UK",
+      "event": "S&P Global Composite PMI (Abr)",
       "impact": "High",
-      "atual": "3.4%",
-      "proj": "3.3%",
-      "prev": "-0.6%",
-      "date": "06/05"
+      "atual": "52.6",
+      "proj": "52.0",
+      "prev": "50.3",
+      "date": "07/05"
     }
   ],
-  "last_update": "06/05/2026 23:55:40"
+  "last_update": "07/05/2026 12:59:55"
 }
