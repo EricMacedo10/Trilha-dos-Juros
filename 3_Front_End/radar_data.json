@@ -3,7 +3,7 @@
     {
       "time": "02:00",
       "country": "DE",
-      "event": "Pedidos de Fábrica da Alemanha (MoM) (Mar)",
+      "event": "Pedidos da Indústria Alemã (MoM) (Mar)",
       "impact": "High",
       "atual": "5.0%",
       "proj": "1.0%",
@@ -11,35 +11,35 @@
       "date": "07/05"
     },
     {
-      "time": "03:30",
-      "country": "EU",
-      "event": "HCOB PMI de Construção da Eurozona (MoM) (Abr)",
+      "time": "03:00",
+      "country": "CH",
+      "event": "Taxa de Desemprego n.s.a. (Abr)",
       "impact": "High",
-      "atual": "41.7",
+      "atual": "3.0%",
       "proj": "-",
-      "prev": "44.6",
-      "date": "07/05"
-    },
-    {
-      "time": "04:00",
-      "country": "CN",
-      "event": "Reservas FX (USD) (Abr)",
-      "impact": "High",
-      "atual": "3.411T",
-      "proj": "-",
-      "prev": "3.342T",
+      "prev": "3.1%",
       "date": "07/05"
     },
     {
       "time": "05:30",
       "country": "US",
-      "event": "Cortes de Emprego do Challenger (Abr)",
+      "event": "Cortes de Empregos (Abr)",
       "impact": "High",
       "atual": "83.387K",
       "proj": "-",
       "prev": "60.620K",
       "date": "07/05"
+    },
+    {
+      "time": "11:00",
+      "country": "US",
+      "event": "Expectativas de Inflação ao Consumidor do NY Fed (Abr)",
+      "impact": "High",
+      "atual": "3.6%",
+      "proj": "-",
+      "prev": "3.4%",
+      "date": "07/05"
     }
   ],
-  "last_update": "07/05/2026 18:48:26"
+  "last_update": "07/05/2026 20:18:54"
 }
