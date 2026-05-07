@@ -1,5 +1,5 @@
 {
-    "last_update": "06/05/2026 09:21",
+    "last_update": "07/05/2026 09:28",
     "items": [
         {
             "ticker": "BBDC3",
@@ -106,6 +106,22 @@
             "valor": "R$   3,61"
         },
         {
+            "ticker": "LTEL3B",
+            "empresa": "Litel",
+            "data_com": "05/05/26",
+            "pagamento": "06/05/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,36"
+        },
+        {
+            "ticker": "LTEL3B",
+            "empresa": "Litel",
+            "data_com": "05/05/26",
+            "pagamento": "06/05/26",
+            "tipo": "JCP",
+            "valor": "R$   0,29"
+        },
+        {
             "ticker": "DOHL3",
             "empresa": "Dohler",
             "data_com": "06/05/26",
@@ -168,6 +184,30 @@
             "pagamento": "20/05/26",
             "tipo": "JCP",
             "valor": "R$   0,20"
+        },
+        {
+            "ticker": "TAEE11",
+            "empresa": "Taesa",
+            "data_com": "11/05/26",
+            "pagamento": "26/08/26",
+            "tipo": "JCP",
+            "valor": "R$   0,56"
+        },
+        {
+            "ticker": "TAEE3",
+            "empresa": "Taesa",
+            "data_com": "11/05/26",
+            "pagamento": "26/08/26",
+            "tipo": "JCP",
+            "valor": "R$   0,19"
+        },
+        {
+            "ticker": "TAEE4",
+            "empresa": "Taesa",
+            "data_com": "11/05/26",
+            "pagamento": "26/08/26",
+            "tipo": "JCP",
+            "valor": "R$   0,19"
         },
         {
             "ticker": "LOGG3",
