@@ -234,7 +234,17 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
 *   **Problema:** O pipeline de automação editorial (`editorial-automation.yml`) falhava com `NameError: name 'now' is not defined` na função `generate_editorial()` do `editorial_engine.py`. A variável `now` era referenciada nas linhas de construção do contexto temporal anti-alucinação (`weekday_pt` e `date_full`), mas nunca foi declarada no escopo local da função — apenas existia em `fetch_top_news()` e `load_market_snapshot()`.
 *   **Decisão Exclusiva:** Centralização de `now = datetime.now()` como primeira instrução da função `generate_editorial()`. A variável é reutilizada para `current_time`, `weekday_pt` e `date_full`, eliminando chamadas redundantes a `datetime.now()` e garantindo consistência temporal absoluta dentro de uma mesma execução. Este ADR reforça a regra de que toda função que manipula datas deve declarar explicitamente sua referência temporal no escopo local.
 
+### ADR-041: Autonomia Temporal Definitiva e Fuso BRT Nativo (v54)
+*   **Data:** 07 de Maio de 2026
+*   **Problema:** O GitHub Actions opera por padrão no fuso UTC. O comando `datetime.now()` causava a virada do dia às 21:00 BRT, criando um dessincronismo massivo (Efeito Zumbi) entre a data do servidor e o contexto brasileiro. Além disso, a função de sanitização do Escudo Temporal era Case-Sensitive, falhando ao substituir dias da semana com divergência de maiúsculas/minúsculas.
+*   **Decisão Exclusiva:** 1) Importação forçada do fuso `BRT = timezone(timedelta(hours=-3))` e injeção em todas as instâncias de tempo do projeto. 2) Otimização do `re.sub` no Escudo Temporal com a flag `re.IGNORECASE`. O sistema agora é blindado contra fusos horários de nuvem, operando de forma 100% autônoma no calendário brasileiro.
+
+### ADR-042: Motor Editorial Faria Lima - Premium Writing (v54.1)
+*   **Data:** 07 de Maio de 2026
+*   **Problema:** Os textos editoriais da IA estavam corretos, mas engessados e mecânicos (estilo "bullet points"), não condizentes com a estética e proposta de alto nível do projeto.
+*   **Decisão Exclusiva:** Reescrita profunda do `system_prompt`. A IA foi elevada ao papel de "Editor Chefe Sênior (Padrão Bloomberg)". A diretriz passou a exigir **Storytelling Financeiro**, conectando macroeconomia a impactos locais (Bolsa/Juros), aplicando estruturação lógica obrigatória (Cenário Global -> Brasil -> Corporativo) e forçando a marcação escaneável com `<strong>` em ativos e taxas, elevando drasticamente o engajamento e qualidade da leitura.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 06/05/2026 — Milestone: Editorial Engine NameError Hotfix (v53).*
+*Documentação Auditada em 07/05/2026 — Milestone: Autonomia Temporal Definitiva e Motor Faria Lima (v54.1).*

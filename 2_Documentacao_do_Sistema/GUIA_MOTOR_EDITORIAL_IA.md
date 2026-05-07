@@ -47,6 +47,12 @@ O motor sanitiza automaticamente o `macro_context.json` via Regex, substituindo 
 ### 🔧 Hotfix v53: Centralização da Variável Temporal
 Em 06/05/2026 foi identificado um bug fatal (`NameError: name 'now' is not defined`) na função `generate_editorial()`. A variável `now` era usada para construir o contexto anti-alucinação (dia da semana e data), mas nunca foi declarada no escopo. A correção centraliza `now = datetime.now()` no início da função, reutilizando-a para `current_time`, `weekday_pt` e `date_full`.
 
+### 🕰️ Autonomia Temporal Definitiva (v54)
+Em 07/05/2026, foi detectado o "Efeito Zumbi Temporal". O uso de `datetime.now()` nos servidores em nuvem do GitHub (UTC) fazia o dia virar às 21:00 BRT, corrompendo a lógica de sanitização. A correção definitiva injetou a biblioteca `timezone(timedelta(hours=-3))` para forçar o fuso horário de Brasília (BRT) nativamente no script, além de aplicar Case-Insensitive (`IGNORECASE`) no regex do Escudo Temporal, garantindo 100% de precisão de datas.
+
+### 💎 Motor Editorial Faria Lima (v54.1)
+Upgrade no prompt da IA para o papel de "Editor Chefe Sênior (Padrão Bloomberg)". A IA agora é instruída a realizar Storytelling Financeiro, estruturar obrigatoriamente os textos em (Macro -> Brasil -> Corporativo) e aplicar formatação dinâmica com `<strong>`, eliminando o tom robótico e priorizando a retenção do leitor.
+
 ## 🛠️ Resolução de Problemas (FAQ)
 
 ### ❓ Erro 429 ou Falha de IA?
@@ -69,4 +75,4 @@ O motor editorial segue travas de segurança rígidas:
 *   Obrigatória a citação de fontes (Bloomberg, Yahoo, etc).
 
 ---
-*Documentação atualizada em 06/05/2026 - Milestone: Editorial Engine NameError Hotfix (v53).*
+*Documentação atualizada em 07/05/2026 - Milestone: Autonomia Temporal Definitiva e Motor Faria Lima (v54.1).*

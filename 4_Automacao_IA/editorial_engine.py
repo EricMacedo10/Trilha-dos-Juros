@@ -5,8 +5,11 @@ import requests
 from openai import OpenAI
 import socket
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from dotenv import load_dotenv
+
+# Fuso Horário BRT (Brasília)
+BRT = timezone(timedelta(hours=-3))
 
 # Constantes Temporais Globais (Anti-Alucinação)
 DIAS_SEMANA = {
@@ -48,7 +51,7 @@ def fetch_top_news():
     """Busca as principais notícias de cada fonte com filtragem temporal."""
     context = []
     print(f"-> Coletando notícias de {len(NEWS_SOURCES)} fontes...")
-    now = datetime.now()
+    now = datetime.now(BRT)
     
     for category, url in NEWS_SOURCES.items():
         try:
@@ -138,7 +141,7 @@ def load_market_snapshot():
             data_date = taxes.get("date", "N/A")
             
             # Alerta de dados obsoletos
-            today_str = datetime.now().strftime("%Y-%m-%d")
+            today_str = datetime.now(BRT).strftime("%Y-%m-%d")
             if data_date != today_str:
                 snapshot += f"!!! AVISO: Os dados da HG Brasil são de {data_date} e podem estar desatualizados hoje ({today_str}). !!!\n"
 
@@ -187,15 +190,15 @@ def load_market_snapshot():
 
             if "additional_facts" in overrides:
                 snapshot += "\nFATOS ADICIONAIS OBRIGATÓRIOS (CONTEXTO ATUALIZADO):\n"
-                today_str_pt = datetime.now().strftime("%d/%m/%Y")
-                weekday_pt = DIAS_SEMANA.get(datetime.now().strftime("%A"), "")
+                today_str_pt = datetime.now(BRT).strftime("%d/%m/%Y")
+                weekday_pt = DIAS_SEMANA.get(datetime.now(BRT).strftime("%A"), "")
                 
                 for fact in overrides["additional_facts"]:
                     # Sanitização Temporal: Remove menções a datas antigas e injeta a atual
                     sanitized_fact = re.sub(r'(\d{2}/\d{2}/\d{4})', today_str_pt, fact)
-                    # Remove menções a dias da semana específicos para evitar conflito
+                    # Remove menções a dias da semana específicos para evitar conflito (Case Insensitive)
                     for day in DIAS_SEMANA.values():
-                        sanitized_fact = sanitized_fact.replace(day, weekday_pt)
+                        sanitized_fact = re.sub(day, weekday_pt, sanitized_fact, flags=re.IGNORECASE)
                     
                     snapshot += f"- {sanitized_fact}\n"
 
@@ -206,7 +209,7 @@ def load_market_snapshot():
 
 def generate_editorial(context, mode="morning"):
     """Gera o texto editorial respeitando as regras da CVM."""
-    now = datetime.now()
+    now = datetime.now(BRT)
     current_time = now.strftime("%d de %B, %Y • %H:%Mh")
     market_snapshot = load_market_snapshot()
     
@@ -222,7 +225,7 @@ def generate_editorial(context, mode="morning"):
     
     print(f"-> Gerando {tipo}...")
     
-    system_prompt = "Você é um Editor Sênior de Finanças para a plataforma 'Trilha dos Juros'. Seu tom é sóbrio, analítico e profissional."
+    system_prompt = "Você é um Editor Chefe Sênior de Finanças (estilo Bloomberg/Brazil Journal) para a plataforma 'Trilha dos Juros'. Seu texto é brilhante, fluido, usa vocabulário premium e conecta eventos macroeconômicos de forma envolvente e inteligente, fugindo do tom robótico."
     
     # Informações Temporais Precisas (Anti-Alucinação)
     weekday_pt = DIAS_SEMANA.get(now.strftime("%A"), "Data Indefinida")
@@ -245,15 +248,18 @@ def generate_editorial(context, mode="morning"):
     1. Seja estritamente INFORMATIVO e ATUALIZADO. 
     2. NUNCA erre o dia da semana ou a data. Se hoje é {weekday_pt}, aja como tal.
     3. NUNCA use palavras como 'Recomendamos', 'Compre', 'Venda', 'Invista'.
-    4. **PROIBIDO INVENTAR PREÇOS:** Use EXCLUSIVAMENTE os preços do 'DADOS REAIS DE MERCADO' acima. Se o snapshot diz Petróleo a X, não invente Y baseado em notícias.
+    4. **PROIBIDO INVENTAR PREÇOS (MANDATÓRIO):** Use EXCLUSIVAMENTE os preços do 'DADOS REAIS DE MERCADO' acima. Se o snapshot diz Petróleo a US$ 106, você ESTÁ PROIBIDO de escrever US$ 114, mesmo que as notícias digam isso. Os dados do Snapshot são a VERDADE ABSOLUTA sobre os preços.
     5. **VERDADE MONETÁRIA (CRÍTICO):** Se a Taxa SELIC e o CDI forem informados no snapshot acima (ex: 14,50%), use ESSE VALOR. 
     6. Se o Ibovespa estiver em ~193k a ~196k pontos, ele NÃO está em recorde histórico. Trate o movimento apenas como oscilação diária.
-    7. **POLÍTICA INTERNACIONAL:** O presidente atual dos EUA é Joe Biden. Ignore qualquer notícia de RSS que sugira que Donald Trump é o presidente ou que ele está tomando decisões executivas agora.
+    7. **POLÍTICA INTERNACIONAL (VETO ABSOLUTO):** O presidente atual dos EUA é Joe Biden. É TERMINANTEMENTE PROIBIDO mencionar Donald Trump como presidente ou em qualquer contexto de tomada de decisão executiva. Qualquer notícia de RSS sobre Trump deve ser ignorada ou tratada estritamente como campanha eleitoral futura, NUNCA como governo atual.
     8. **MÉTRICAS E TEMPOS (ZERO-HALLUCINATION):** NUNCA invente períodos temporais (ex: 'maior em X anos', 'pela primeira vez em décadas') ou porcentagens que não estejam explicitamente citadas nas fontes de notícias coletadas. Se não tiver certeza de um recorde ou métrica específica, descreva apenas como 'alta expressiva' ou 'movimento relevante'.
     
-    REQUISITOS DE FORMATAÇÃO:
+    REQUISITOS DE ESTILO E FORMATAÇÃO (QUALIDADE MÁXIMA - "FARIA LIMA"):
+    - Escreva como um artigo de alto nível: conecte as notícias em uma narrativa fluida (storytelling financeiro) em vez de apenas listar fatos soltos. O texto NÃO PODE parecer gerado por IA.
+    - Estruture o texto em parágrafos lógicos: 1. Cenário Global/Macro, 2. Impacto no Brasil (Juros/Dólar/Bolsa), 3. Destaques Corporativos.
     - Use HTML básico (<strong>, <p>, <ul>, <li>).
-    - O título deve ser curto e impactante (máx 10 palavras).
+    - Aplique a tag <strong> de forma inteligente para destacar nomes de empresas, tickers, taxas e termos chave, tornando a leitura dinâmica e escaneável.
+    - O título deve ser curto, chamativo e genial (máx 10 palavras).
     
     FORNEÇA O RESULTADO APENAS COMO JSON PURO NO SEGUINTE FORMATO:
     {{
@@ -309,7 +315,7 @@ def main():
                 feed_data = json.load(f)
             
             # --- PROTOCOLO DE LIMPEZA DE DADOS OBSOLETOS (ANTI-ZOMBIE) ---
-            today_date_str = datetime.now().strftime("%d/%m/%Y")
+            today_date_str = datetime.now(BRT).strftime("%d/%m/%Y")
             stale_found = False
             for turn in ["morning", "coffee", "evening"]:
                 article = feed_data.get(turn)
@@ -331,10 +337,10 @@ def main():
         return
 
     current_utc_hour = datetime.now(timezone.utc).hour
-    feed_data["last_update"] = datetime.now().isoformat()
+    feed_data["last_update"] = datetime.now(BRT).isoformat()
 
     # Data de hoje para verificação (formato: 02/05/2026)
-    today_date_str = datetime.now().strftime("%d/%m/%Y")
+    today_date_str = datetime.now(BRT).strftime("%d/%m/%Y")
 
     def should_generate(turn_key):
         """Verifica se já existe um artigo para o turno hoje."""
