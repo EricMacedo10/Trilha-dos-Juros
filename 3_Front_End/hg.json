@@ -6,21 +6,21 @@
             "source": "BRL",
             "USD": {
                 "name": "Dollar",
-                "buy": 4.9227,
+                "buy": 4.9232,
                 "sell": 4.9391,
-                "variation": 0.285
+                "variation": 0.061
             },
             "EUR": {
                 "name": "Euro",
                 "buy": 5.7844,
                 "sell": 5.8038,
-                "variation": 0.828
+                "variation": 0.057
             },
             "GBP": {
                 "name": "Pound Sterling",
-                "buy": 6.692,
+                "buy": 6.6923,
                 "sell": null,
-                "variation": 0.718
+                "variation": 0.039
             },
             "ARS": {
                 "name": "Argentine Peso",
@@ -30,33 +30,33 @@
             },
             "CAD": {
                 "name": "Canadian Dollar",
-                "buy": 3.611,
+                "buy": 3.6103,
                 "sell": null,
-                "variation": 0.261
+                "variation": 0.014
             },
             "AUD": {
                 "name": "Australian Dollar",
-                "buy": 3.5624,
+                "buy": 3.5609,
                 "sell": null,
-                "variation": 1.173
+                "variation": 0.09
             },
             "JPY": {
                 "name": "Japanese Yen",
                 "buy": 0.0314,
                 "sell": null,
-                "variation": 1.29
+                "variation": 0.0
             },
             "CNY": {
                 "name": "Renminbi",
-                "buy": 0.7231,
+                "buy": 0.7226,
                 "sell": null,
-                "variation": 0.682
+                "variation": -0.069
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 425824.02,
-                "sell": 425824.02,
-                "variation": 0.028
+                "buy": 422302.346,
+                "sell": 422302.346,
+                "variation": -0.645
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 81573.3,
-                "buy": 81573.3,
-                "sell": 81573.3,
-                "variation": -0.011
+                "last": 80922.66,
+                "buy": 80922.66,
+                "sell": 80922.66,
+                "variation": -0.645
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 81541.0,
-                "buy": 81523.0,
-                "sell": 81522.0,
-                "variation": 0.038
+                "last": 80926.0,
+                "buy": 80923.0,
+                "sell": 80922.0,
+                "variation": -0.627
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 401711.0,
-                "variation": 0.334
+                "last": 399753.0,
+                "variation": -0.333
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 401988.0,
-                "buy": 401767.0,
-                "sell": 401988.0,
-                "variation": 0.356
+                "last": 399526.0,
+                "buy": 399136.0,
+                "sell": 399297.0,
+                "variation": -0.348
             }
         },
         "taxes": [
@@ -178,9 +178,9 @@
                     "equity": 4316720449,
                     "quota_count": 460269531,
                     "equity_per_share": 9.379,
-                    "price_to_book_ratio": 1.054,
+                    "price_to_book_ratio": 1.061,
                     "dividends": {
-                        "yield_12m": 12.083,
+                        "yield_12m": 12.01,
                         "yield_12m_sum": 1.195,
                         "last_payment": 0.095
                     }
@@ -222,9 +222,9 @@
                     "equity": 7026989403,
                     "quota_count": 42404675,
                     "equity_per_share": 165.713,
-                    "price_to_book_ratio": 0.941,
+                    "price_to_book_ratio": 0.943,
                     "dividends": {
-                        "yield_12m": 8.462,
+                        "yield_12m": 8.45,
                         "yield_12m_sum": 13.2,
                         "last_payment": 1.1
                     }
@@ -268,7 +268,7 @@
                     "equity_per_share": 110.256,
                     "price_to_book_ratio": 1.007,
                     "dividends": {
-                        "yield_12m": 9.947,
+                        "yield_12m": 9.941,
                         "yield_12m_sum": 11.04,
                         "last_payment": 0.92
                     }
@@ -310,9 +310,9 @@
                     "equity": 5464841772,
                     "quota_count": 53310352,
                     "equity_per_share": 102.51,
-                    "price_to_book_ratio": 1.009,
+                    "price_to_book_ratio": 1.011,
                     "dividends": {
-                        "yield_12m": 9.161,
+                        "yield_12m": 9.151,
                         "yield_12m_sum": 9.48,
                         "last_payment": 0.81
                     }
@@ -354,9 +354,9 @@
                     "equity": 10962220583,
                     "quota_count": 107089622,
                     "equity_per_share": 102.365,
-                    "price_to_book_ratio": 1.033,
+                    "price_to_book_ratio": 1.036,
                     "dividends": {
-                        "yield_12m": 13.848,
+                        "yield_12m": 13.806,
                         "yield_12m_sum": 14.64,
                         "last_payment": 1.15
                     }
