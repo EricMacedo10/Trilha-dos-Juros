@@ -3,7 +3,7 @@
     {
       "time": "02:00",
       "country": "DE",
-      "event": "Balança Comercial Alemã (Mar)",
+      "event": "Balança comercial da Alemanha (Mar)",
       "impact": "High",
       "atual": "14.3B",
       "proj": "17.8B",
@@ -12,18 +12,8 @@
     },
     {
       "time": "02:00",
-      "country": "UK",
-      "event": "Índice de Preços de Casas Halifax (MoM) (Abr)",
-      "impact": "High",
-      "atual": "-0.1%",
-      "proj": "0.0%",
-      "prev": "-0.5%",
-      "date": "08/05"
-    },
-    {
-      "time": "02:00",
       "country": "DE",
-      "event": "Produção Industrial Alemã (MoM) (Mar)",
+      "event": "Produção industrial da Alemanha (MoM) (Mar)",
       "impact": "High",
       "atual": "-0.7%",
       "proj": "0.4%",
@@ -31,15 +21,25 @@
       "date": "08/05"
     },
     {
-      "time": "08:30",
-      "country": "US",
-      "event": "Taxa de Desemprego (Abr)",
+      "time": "02:00",
+      "country": "ZA",
+      "event": "Reservas externas (USD) (Abr)",
       "impact": "High",
-      "atual": "4.3%",
-      "proj": "4.3%",
-      "prev": "4.3%",
+      "atual": "77.09B",
+      "proj": "-",
+      "prev": "77.76B",
+      "date": "08/05"
+    },
+    {
+      "time": "07:30",
+      "country": "IN",
+      "event": "Reservas de FX, USD",
+      "impact": "High",
+      "atual": "690.69B",
+      "proj": "-",
+      "prev": "698.49B",
       "date": "08/05"
     }
   ],
-  "last_update": "08/05/2026 22:02:27"
+  "last_update": "08/05/2026 23:59:56"
 }
