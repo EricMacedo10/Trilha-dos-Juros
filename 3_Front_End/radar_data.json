@@ -3,43 +3,43 @@
     {
       "time": "02:00",
       "country": "DE",
-      "event": "Pedidos de Fábrica Alemães (MoM) (Mar)",
+      "event": "Balança Comercial Alemã (Mar)",
       "impact": "High",
-      "atual": "5.0%",
-      "proj": "1.0%",
-      "prev": "1.4%",
-      "date": "07/05"
+      "atual": "14.3B",
+      "proj": "17.8B",
+      "prev": "19.5B",
+      "date": "08/05"
     },
     {
-      "time": "03:15",
+      "time": "02:00",
+      "country": "DE",
+      "event": "Produção Industrial Alemã (MoM) (Mar)",
+      "impact": "High",
+      "atual": "-0.7%",
+      "proj": "0.4%",
+      "prev": "-0.5%",
+      "date": "08/05"
+    },
+    {
+      "time": "03:00",
       "country": "EU",
-      "event": "Discurso de De Guindos do BCE",
+      "event": "Discurso do Presidente do BCE Lagarde",
       "impact": "High",
       "atual": "---",
       "proj": "---",
       "prev": "---",
-      "date": "07/05"
+      "date": "08/05"
     },
     {
-      "time": "04:00",
-      "country": "CN",
-      "event": "Reservas FX (USD) (Abr)",
+      "time": "05:45",
+      "country": "US",
+      "event": "Discurso do Governador do Fed Cook",
       "impact": "High",
-      "atual": "3.411T",
+      "atual": "---",
       "proj": "---",
-      "prev": "3.342T",
-      "date": "07/05"
-    },
-    {
-      "time": "14:00",
-      "country": "BR",
-      "event": "Balança Comercial (Abr)",
-      "impact": "High",
-      "atual": "10.54B",
-      "proj": "10.90B",
-      "prev": "6.41B",
-      "date": "07/05"
+      "prev": "---",
+      "date": "08/05"
     }
   ],
-  "last_update": "07/05/2026 23:58:32"
+  "last_update": "08/05/2026 12:12:17"
 }
