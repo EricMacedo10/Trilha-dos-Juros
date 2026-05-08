@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "07:30",
-      "country": "IN",
-      "event": "Crescimento do Crédito Bancário",
+      "time": "02:00",
+      "country": "DE",
+      "event": "Balança Comercial Alemã (Mar)",
       "impact": "High",
-      "atual": "16.0%",
-      "proj": "-",
-      "prev": "15.0%",
+      "atual": "14.3B",
+      "proj": "17.8B",
+      "prev": "19.5B",
       "date": "08/05"
     },
     {
-      "time": "07:30",
-      "country": "IN",
-      "event": "Crescimento de Depósitos",
+      "time": "02:00",
+      "country": "UK",
+      "event": "Índice de Preços de Casas Halifax (MoM) (Abr)",
       "impact": "High",
-      "atual": "12.3%",
-      "proj": "-",
-      "prev": "12.2%",
+      "atual": "-0.1%",
+      "proj": "0.0%",
+      "prev": "-0.5%",
+      "date": "08/05"
+    },
+    {
+      "time": "02:00",
+      "country": "DE",
+      "event": "Produção Industrial Alemã (MoM) (Mar)",
+      "impact": "High",
+      "atual": "-0.7%",
+      "proj": "0.4%",
+      "prev": "-0.5%",
       "date": "08/05"
     },
     {
       "time": "08:30",
       "country": "US",
-      "event": "Folha de Pagamentos Não Agrícolas",
+      "event": "Taxa de Desemprego (Abr)",
       "impact": "High",
-      "atual": "115K",
-      "proj": "65K",
-      "prev": "185K",
-      "date": "08/05"
-    },
-    {
-      "time": "08:30",
-      "country": "US",
-      "event": "Mudança no Emprego Privado",
-      "impact": "High",
-      "atual": "123K",
-      "proj": "75K",
-      "prev": "190K",
+      "atual": "4.3%",
+      "proj": "4.3%",
+      "prev": "4.3%",
       "date": "08/05"
     }
   ],
-  "last_update": "08/05/2026 20:12:17"
+  "last_update": "08/05/2026 22:02:27"
 }
