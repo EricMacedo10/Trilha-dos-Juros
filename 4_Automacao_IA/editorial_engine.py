@@ -202,18 +202,29 @@ def load_market_snapshot():
             cdi = taxes.get("cdi", "N/A")
             data_date = taxes.get("date", "N/A")
             
-            # Alerta de dados obsoletos
+            # Alerta de dados obsoletos e Reset de Variações (Anti-Alucinação Temporal)
             today_str = datetime.now(BRT).strftime("%Y-%m-%d")
-            if data_date != today_str:
-                snapshot += f"!!! AVISO: Os dados da HG Brasil são de {data_date} e podem estar desatualizados hoje ({today_str}). !!!\n"
+            is_stale = data_date != today_str
+            
+            if is_stale:
+                snapshot += f"!!! ALERTA CRÍTICO: Os dados numéricos abaixo são de {data_date} (ONTEM/PASSADO). !!!\n"
+                snapshot += f"!!! HOJE É {today_str}. NÃO CITE AS VARIAÇÕES ABAIXO COMO SE FOSSEM DE HOJE. !!!\n"
+                # Se os dados são velhos, resetamos as variações para 0 no contexto da IA para evitar erros
+                ibov_var = "0.00 (DADO OBSOLETO)"
+                usd_var = "0.00 (DADO OBSOLETO)"
+                nasdaq_var = "0.00 (DADO OBSOLETO)"
+            else:
+                ibov_var = f"{ibov.get('variation', '0')}%"
+                usd_var = f"{usd.get('variation', '0')}%"
+                nasdaq_var = f"{nasdaq.get('variation', '0')}%"
 
             # Aplica Overrides
             selic = overrides.get("selic_override", selic)
             cdi = overrides.get("cdi_override", cdi)
             
-            snapshot += f"- Ibovespa: {ibov.get('points', 'N/A')} pts ({ibov.get('variation', '0')}% variação)\n"
-            snapshot += f"- Dólar: R$ {usd.get('buy', 'N/A')} ({usd.get('variation', '0')}% variação)\n"
-            snapshot += f"- Nasdaq: {nasdaq.get('points', 'N/A')} pts ({nasdaq.get('variation', '0')}% variação)\n"
+            snapshot += f"- Ibovespa: {ibov.get('points', 'N/A')} pts (Variação: {ibov_var})\n"
+            snapshot += f"- Dólar: R$ {usd.get('buy', 'N/A')} (Variação: {usd_var})\n"
+            snapshot += f"- Nasdaq: {nasdaq.get('points', 'N/A')} pts (Variação: {nasdaq_var})\n"
             snapshot += f"- Taxa SELIC: {selic}%\n"
             snapshot += f"- Taxa CDI: {cdi}%\n"
             
@@ -319,6 +330,8 @@ def generate_editorial(context, mode="morning"):
     9. **VIÉS DE NARRATIVA MACRO (REALITY CHECK OBRIGATÓRIO):** O PREÇO MANDA NA NOTÍCIA, NÃO O CONTRÁRIO. Antes de escrever a manchete e a primeira linha, compare o humor global (EUA) com o Ibovespa. Se o Ibovespa estiver negativo (caindo) enquanto o mundo sobe, você DEVE focar no "Descolamento" (Decoupling). É TERMINANTEMENTE PROIBIDO dizer que o mercado está em "forte otimismo", "festa" ou que o Brasil "acompanha o alívio" se a bolsa local está vermelha. Nestes casos, o tom para o Brasil deve refletir a realidade crua: 'Ibovespa na contramão', 'peso das commodities esmaga o índice' ou 'descolamento do exterior'.
     10. **ESTILO FARIA LIMA (ANTI-CLICHÊ):** Evite jargões típicos e robóticos de IA (como 'no cenário dinâmico de hoje', 'em resumo', 'vale ressaltar', 'é importante notar'). Seja direto, institucional e analítico. Use jargões financeiros de forma orgânica (ex: 'realização de lucros', 'aversão a risco', 'flight to quality', 'repique').
     11. **REGRA DE PESO DO ÍNDICE:** Se as notícias falam de queda acentuada do Petróleo (ex: -7%), você deve ligar imediatamente esse fato à queda do Ibovespa, explicando que o peso da Petrobras e do setor de energia arrasta a bolsa brasileira para baixo, mesmo que Nova York esteja subindo.
+    12. **REGRA DO SNAPSHOT OBSOLETO (CRÍTICO):** Se o snapshot acima contiver o aviso 'DADO OBSOLETO' ou a data for anterior a {date_full}, você está PROIBIDO de citar as variações numéricas (ex: -2,38%) como se fossem de hoje. Nesses casos, descreva o mercado baseado no sentimento das notícias mais recentes (RSS) e use termos como 'mercado busca direção', 'investidores digerem dados' ou 'expectativa para a abertura', sem cravar a porcentagem de variação da bolsa.
+    13. **PRIORIDADE DA VERDADE REAL:** Se o snapshot indicar Ibovespa em ALTA (variação positiva), mas as notícias de RSS (que podem ter sido escritas horas antes ou ontem) falarem em queda, a VERDADE é o snapshot. O preço manda no texto. No caso de conflito, ignore a narrativa da notícia e crie uma nova narrativa que justifique o preço atual (ex: 'apesar do mau humor matutino, a bolsa virou para o campo positivo').
     
     REQUISITOS DE ESTILO E FORMATAÇÃO (QUALIDADE MÁXIMA - "FARIA LIMA"):
     - Escreva como um artigo de alto nível: conecte as notícias em uma narrativa fluida (storytelling financeiro). O texto NÃO PODE parecer gerado por IA.

@@ -32,8 +32,11 @@ jobs:
       - name: Run Editorial Engine (DeepSeek IA)
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          HG_API_KEY: ${{ secrets.HG_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
           cd 4_Automacao_IA
+          python update_market_data.py
           python editorial_engine.py
           python auto_versioning.py
 
