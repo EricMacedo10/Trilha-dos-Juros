@@ -1,9 +1,29 @@
 {
   "events": [
     {
+      "time": "02:00",
+      "country": "DE",
+      "event": "Balanço Comercial Alemão (Mar)",
+      "impact": "High",
+      "atual": "14.3B",
+      "proj": "17.8B",
+      "prev": "19.5B",
+      "date": "08/05"
+    },
+    {
+      "time": "02:00",
+      "country": "DE",
+      "event": "Produção Industrial Alemã (MoM) (Mar)",
+      "impact": "High",
+      "atual": "-0.7%",
+      "proj": "0.4%",
+      "prev": "-0.5%",
+      "date": "08/05"
+    },
+    {
       "time": "08:30",
       "country": "US",
-      "event": "Taxas de emprego por conta própria (Abr)",
+      "event": "Mudança no Emprego (Abr)",
       "impact": "High",
       "atual": "-17.7K",
       "proj": "12.9K",
@@ -13,33 +33,13 @@
     {
       "time": "08:30",
       "country": "US",
-      "event": "Mudança nas vagas de emprego (Abr)",
+      "event": "Taxa de Desemprego (Abr)",
       "impact": "High",
-      "atual": "123K",
-      "proj": "75K",
-      "prev": "190K",
-      "date": "08/05"
-    },
-    {
-      "time": "09:00",
-      "country": "BR",
-      "event": "Vendas de automóveis (MoM) (Abr)",
-      "impact": "High",
-      "atual": "-7.8%",
-      "proj": "-",
-      "prev": "45.5%",
-      "date": "08/05"
-    },
-    {
-      "time": "10:00",
-      "country": "US",
-      "event": "Expectativas de inflação de 1 ano Michigan (Maio)",
-      "impact": "High",
-      "atual": "4.5%",
-      "proj": "4.8%",
-      "prev": "4.7%",
+      "atual": "6.9%",
+      "proj": "6.7%",
+      "prev": "6.7%",
       "date": "08/05"
     }
   ],
-  "last_update": "08/05/2026 16:20:07"
+  "last_update": "08/05/2026 18:13:48"
 }
