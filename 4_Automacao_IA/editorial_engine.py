@@ -3,6 +3,7 @@ import json
 import feedparser
 import requests
 from openai import OpenAI
+from firecrawl import FirecrawlApp
 import socket
 import re
 from datetime import datetime, timezone, timedelta
@@ -25,6 +26,7 @@ load_dotenv()
 
 # Inicializa cliente DeepSeek (Provedor Único)
 DEEPSEEK_KEY = os.getenv("DEEPSEEK_API_KEY")
+FIRECRAWL_KEY = os.getenv("FIRECRAWL_API_KEY")
 
 deepseek_client = None
 if DEEPSEEK_KEY:
@@ -32,6 +34,9 @@ if DEEPSEEK_KEY:
     print("-> DeepSeek configurado com sucesso.")
 else:
     print("ERRO CRÍTICO: DEEPSEEK_API_KEY não encontrada! O motor editorial não funcionará.")
+
+if not FIRECRAWL_KEY:
+    print("AVISO: FIRECRAWL_API_KEY não encontrada. A 'Sabedoria Premium' da Ágora será ignorada.")
 
 # Fontes de Notícias RSS (Foco em Portais Financeiros de Elite)
 NEWS_SOURCES = {
@@ -45,6 +50,12 @@ NEWS_SOURCES = {
     "Forbes_Brasil": "https://forbes.com.br/feed/",
     "Bloomberg_Linea": "https://www.bloomberglinea.com.br/arc/outboundfeeds/rss/?outputType=xml",
     "BMC_News": "https://bmcnews.com.br/feed/"
+}
+
+# Canais de Sabedoria Premium (Extract via Firecrawl)
+PREMIUM_SOURCES = {
+    "morning": "https://insights.agorainvestimentos.com.br/play/conteudo/92798536/arquivo",
+    "evening": "https://insights.agorainvestimentos.com.br/play/pdf/76923048/detalhe?institution=agorainsights&school=insights"
 }
 
 def fetch_top_news():
@@ -67,6 +78,57 @@ def fetch_top_news():
         except Exception as e:
             print(f"     ! Erro em {category}: {e}")
     return "\n".join(context)
+
+def fetch_premium_wisdom(mode):
+    """
+    Busca a 'Sabedoria Premium' da Ágora Investimentos usando Firecrawl.
+    Extrai o link do PDF e depois o texto do PDF.
+    """
+    if not FIRECRAWL_KEY or mode not in PREMIUM_SOURCES:
+        return ""
+
+    url = PREMIUM_SOURCES[mode]
+    print(f"-> Buscando Sabedoria Premium ({mode}): {url}")
+    
+    app = FirecrawlApp(api_key=FIRECRAWL_KEY)
+    try:
+        # 1. Scrape do Wrapper para achar o PDF
+        print("   [Premium] Extraindo link do PDF...")
+        res = app.scrape_url(url, params={
+            'formats': ['extract'],
+            'extract': {
+                'prompt': "Extraia o link direto do arquivo PDF (assets.lms.toolzz.media) e o título do relatório.",
+                'schema': {
+                    'type': 'object',
+                    'properties': {
+                        'title': {'type': 'string'},
+                        'pdf_url': {'type': 'string'}
+                    }
+                }
+            }
+        })
+        
+        extract = res.get('extract', {})
+        pdf_url = extract.get('pdf_url')
+        title = extract.get('title', 'Relatório Ágora')
+        
+        if not pdf_url:
+            print("   [Premium] PDF não encontrado no wrapper.")
+            return ""
+            
+        # 2. Scrape do PDF diretamente para pegar o texto
+        print(f"   [Premium] Lendo PDF: {pdf_url}")
+        pdf_res = app.scrape_url(pdf_url, params={'formats': ['markdown']})
+        markdown = pdf_res.get('markdown', '')
+        
+        if markdown:
+            print(f"   [Premium] Sucesso! ({len(markdown)} caracteres extraídos)")
+            return f"\n--- SABEDORIA PREMIUM ÁGORA ({title}) ---\n{markdown}\n"
+            
+    except Exception as e:
+        print(f"   [Premium] Erro ao buscar sabedoria: {e}")
+        
+    return ""
 
 def clean_json_response(text):
     """Extrai e limpa o JSON da resposta da IA de forma robusta."""
@@ -248,7 +310,8 @@ def generate_editorial(context, mode="morning"):
     1. Seja estritamente INFORMATIVO e ATUALIZADO. 
     2. NUNCA erre o dia da semana ou a data. Se hoje é {weekday_pt}, aja como tal.
     3. NUNCA use palavras como 'Recomendamos', 'Compre', 'Venda', 'Invista'.
-    4. **PROIBIDO INVENTAR PREÇOS (MANDATÓRIO):** Use EXCLUSIVAMENTE os preços do 'DADOS REAIS DE MERCADO' acima. Se o snapshot diz Petróleo a US$ 106, você ESTÁ PROIBIDO de escrever US$ 114, mesmo que as notícias digam isso. Os dados do Snapshot são a VERDADE ABSOLUTA sobre os preços.
+    4. **SABEDORIA PREMIUM (PRIORIDADE NARRATIVA):** Se houver uma seção 'SABEDORIA PREMIUM ÁGORA' acima, utilize as análises e o tom desse relatório para guiar sua narrativa. Ele contém a visão institucional sênior da Ágora Investimentos.
+    5. **PROIBIDO INVENTAR PREÇOS (MANDATÓRIO):** Use EXCLUSIVAMENTE os preços do 'DADOS REAIS DE MERCADO' acima. Se o snapshot diz Petróleo a US$ 106, você ESTÁ PROIBIDO de escrever US$ 114, mesmo que as notícias digam isso. Os dados do Snapshot são a VERDADE ABSOLUTA sobre os preços.
     5. **VERDADE MONETÁRIA (CRÍTICO):** Se a Taxa SELIC e o CDI forem informados no snapshot acima (ex: 14,50%), use ESSE VALOR. 
     6. Se o Ibovespa estiver em ~193k a ~196k pontos, ele NÃO está em recorde histórico. Trate o movimento apenas como oscilação diária.
     7. **POLÍTICA INTERNACIONAL (VETO ABSOLUTO):** O presidente atual dos EUA é Joe Biden. É TERMINANTEMENTE PROIBIDO mencionar Donald Trump como presidente ou em qualquer contexto de tomada de decisão executiva. Qualquer notícia de RSS sobre Trump deve ser ignorada ou tratada estritamente como campanha eleitoral futura, NUNCA como governo atual.
@@ -357,7 +420,8 @@ def main():
     # Morning Call: Se não existe hoje, gera (independente da hora, para não ficar buraco)
     if should_generate("morning"):
         print("-> Turno Detectado: MATUTINO (Catch-up)")
-        call = generate_editorial(news_context, mode="morning")
+        premium_wisdom = fetch_premium_wisdom("morning")
+        call = generate_editorial(news_context + premium_wisdom, mode="morning")
         if call:
             call["date"] = f"{today_date_str} • 08:30h"
             feed_data["morning"] = call
@@ -373,7 +437,8 @@ def main():
     # Resumo do Dia: Se já passou das 18h UTC (15h BRT) e não existe hoje, gera
     if current_utc_hour >= 18 and should_generate("evening"):
         print("-> Turno Detectado: VESPERTINO")
-        call = generate_editorial(news_context, mode="evening")
+        premium_wisdom = fetch_premium_wisdom("evening")
+        call = generate_editorial(news_context + premium_wisdom, mode="evening")
         if call:
             call["date"] = f"{today_date_str} • 18:00h"
             feed_data["evening"] = call

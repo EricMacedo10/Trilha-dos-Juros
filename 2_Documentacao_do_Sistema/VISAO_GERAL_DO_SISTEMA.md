@@ -1,6 +1,6 @@
-# VisÃ£o Geral do Sistema: Trilha dos Juros
+# Visão Geral do Sistema: Trilha dos Juros (v55.0)
 
-## 1. O PropÃ³sito e a Identidade ("A MissÃ£o")
+## 1. O Propósito e a Identidade ("A Missão")
 O projeto **"Trilha dos Juros"** Ã© uma plataforma financeira estratÃ©gica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
 *   **MatemÃ¡tica Financeira ImpecÃ¡vel ("Resgate Exato"):** Oferecer aos usuÃ¡rios o valor real e lÃ­quido de seus investimentos, cravando as projeÃ§Ãµes de juros compostos, abatendo IOF e a Tabela Regressiva Tradicional de IR, com precisÃ£o absoluta nos rendimentos como CDI (base em 252 dias Ãºteis).
 *   **Design Premium ("Faria Lima" / Fintech):** Distanciar-se dos velhos formulÃ¡rios estÃ¡ticos e aborrecidos e da UI engessada institucional, utilizando *Dark Mode* sofisticado, sliders intuitivos de neon, Ã¡reas analÃ­ticas e *Glassmorphism* moderno, gerando a sensaÃ§Ã£o de "terminal de investimentos de elite".
@@ -78,11 +78,12 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 *   **Monitoramento Ativo (`arsenal_guard.py`):** Script Python que realiza varreduras periódicas (a cada 3 dias) em todos os links de afiliados.
 *   **Mecanismo de Auto-Hide:** Se um link retornar erro 404 ou 500 (página fora do ar pelo produtor), o sistema marca o produto como `Offline` no banco de dados. O front-end oculta automaticamente o card e o item do ticker, preservando a autoridade e credibilidade do site.
 
-### 2.8. Radar de Dividendos e Agenda de Proventos (v43)
-*   **Inteligência de Raspagem:** Motor Python (`dividend_engine.py`) que realiza a extração diária de proventos (Dividendos/JCP) a partir de fontes de mercado consolidadas.
-*   **Automação Diária:** Integrado ao GitHub Actions para atualização automática da agenda às 04:00 BRT, garantindo dados frescos todas as manhãs sem intervenção manual.
-*   **Painel Educativo:** View dedicada com design *Glassmorphism* que não apenas exibe datas e valores, mas educa o usuário sobre o ciclo de vida dos proventos (Data COM, Pagamento e Cálculo de Yield).
-*   **Blindagem de Dados:** Lógica de Regex para tratamento de dados ruidosos e normalização de tipos, garantindo que valores financeiros sejam extraídos com precisão de centavos.
+#*   **Blindagem de Dados:** Lógica de Regex para tratamento de dados ruidosos e normalização de tipos, garantindo que valores financeiros sejam extraídos com precisão de centavos.
+86: 
+87: ### 2.9. Hub de Sabedoria Premium: Ágora Investimentos (v55.0)
+88: *   **Inteligência Institucional:** Integração direta com os portais de insights da Ágora Investimentos para extração de Morning Call e Resumo de Fechamento.
+89: *   **Extração de PDFs via Firecrawl:** O sistema utiliza o modo `extract` do Firecrawl para navegar em wrappers de PDF (Toolzz), identificar o link direto do documento e realizar a leitura completa do texto (markdown) via IA.
+90: *   **Fusão Narrativa:** A "Sabedoria Premium" extraída é injetada como prioridade máxima no prompt do motor editorial, garantindo que o conteúdo da plataforma tenha a mesma profundidade e viés analítico das maiores corretoras do país.
 
 ## 3. Fluxo de Vida Prática de Uso
 1.  **A AtraÃ§Ã£o:** UsuÃ¡rio navega pelo celular atrÃ¡s de "Quanto rende R$ 1000 na poupanÃ§a?".
@@ -117,7 +118,8 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 25. **Correção Crítica do Motor Editorial v53 (NameError Hotfix):** Identificação e correção de bug fatal (`NameError: name 'now' is not defined`) na função `generate_editorial()` do `editorial_engine.py`. A variável `now` era referenciada para construção do contexto temporal anti-alucinação (dia da semana e data completa), mas nunca havia sido declarada no escopo da função. O hotfix centraliza `now = datetime.now()` no início da função, restaurando o pipeline de automação editorial no GitHub Actions. **[CONCLUÍDO - 06/05/2026]**
 26. **Autonomia Temporal Definitiva v54 (Fuso BRT):** Resolução de erro crônico onde o GitHub Actions executava em UTC, causando rollover de data às 21h no Brasil e conflitos na sanitização (Case-Sensitive). Implementação nativa do fuso UTC-3 (`BRT = timezone(timedelta(hours=-3))`) e regex `IGNORECASE` no `editorial_engine.py`, erradicando definitivamente o efeito "Zumbi Temporal". **[CONCLUÍDO - 07/05/2026]**
 27. **Motor Editorial Faria Lima v54.1 (Premium Writing):** Reestruturação profunda do prompt editorial para instruir a IA a assumir o papel de Editor Chefe. Implementação de "Storytelling Financeiro", estruturação lógica obrigatória (Cenário Global -> Impacto Brasil -> Corporativo) e uso de formatação escaneável com tags `<strong>`. Elevação drástica da qualidade narrativa para o padrão "Brazil Journal/Bloomberg". **[CONCLUÍDO - 07/05/2026]**
-28. **Filtro Anti-Viés Macro e Reality Check v54.2:** Implementação de travas de segurança analítica para impedir contradições narrativas. O robô agora compara o Ibovespa com o cenário global antes de definir o tom do texto. Criada a "Regra de Descolamento" (Decoupling) que força a IA a admitir quedas locais mesmo com euforia externa, eliminando o falso otimismo e priorizando o resultado matemático do índice sobre o ruído das notícias. **[CONCLUÍDO - 07/05/2026]**
-
----
-*Documentação atualizada em 07/05/2026 — Milestone: Filtro Anti-Viés Macro e Reality Check (v54.2).*
+120: 28. **Filtro Anti-Viés Macro e Reality Check v54.2:** Implementação de travas de segurança analítica para impedir contradições narrativas. O robô agora compara o Ibovespa com o cenário global antes de definir o tom do texto. Criada a "Regra de Descolamento" (Decoupling) que força a IA a admitir quedas locais mesmo com euforia externa, eliminando o falso otimismo e priorizando o resultado matemático do índice sobre o ruído das notícias. **[CONCLUÍDO - 07/05/2026]**
+121: 29. **Sabedoria Premium e Integração Ágora Insights v55.0:** Implementação do motor de extração de PDFs via Firecrawl Extract. O sistema agora lê os relatórios institucionais da Ágora Investimentos (Morning Call e Fechamento) e utiliza essas análises sêniores para compor a narrativa editorial, elevando o patamar técnico das publicações para nível de corretora. **[CONCLUÍDO - 08/05/2026]**
+122: 
+123: ---
+124: *Documentação atualizada em 08/05/2026 — Milestone: Sabedoria Premium e Integração Ágora Insights (v55.0).*

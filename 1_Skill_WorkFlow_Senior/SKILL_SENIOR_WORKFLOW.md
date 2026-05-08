@@ -249,7 +249,12 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
 *   **Problema:** A IA apresentava "viés de narrativa macro", iniciando textos com tom de otimismo baseado no cenário global, mesmo quando o Ibovespa (mercado local) apresentava queda, criando contradições lógicas inaceitáveis.
 *   **Decisão Exclusiva:** Implementação de um "Reality Check" mandatório no prompt. Antes de definir o humor do texto, a IA deve comparar o Snapshot de preços com as notícias RSS. Se houver descorrelação (Mundo sobe / Brasil cai), o robô é obrigado a adotar o tom de **Descolamento (Decoupling)** logo no Lide (primeiro parágrafo), proibindo termos de euforia e vinculando quedas de commodities diretamente ao arraste do índice local.
 
+### ADR-044: Integração de Sabedoria Premium (Ágora Investimentos)
+*   **Data:** 08 de Maio de 2026
+*   **Problema:** Dependência exclusiva de feeds RSS genéricos, que carecem de profundidade analítica institucional e visões sêniores de mercado para compor um Morning Call de elite.
+*   **Decisão Exclusiva:** Implementação de um motor de extração híbrido via Firecrawl. O sistema agora navega em portais de insights institucionais, identifica links dinâmicos de PDFs e realiza a extração do conteúdo bruto para servir de base prioritária para a IA. Esta decisão eleva o nível intelectual do Editorial Hub, garantindo que a plataforma fale a mesma língua das grandes mesas de operação.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 07/05/2026 — Milestone: Filtro Anti-Viés Macro e Reality Check (v54.2).*
+*Documentação Auditada em 08/05/2026 — Milestone: Sabedoria Premium e Integração Ágora Insights (v55.0).*
