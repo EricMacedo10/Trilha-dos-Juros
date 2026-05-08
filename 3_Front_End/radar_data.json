@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "02:00",
-      "country": "DE",
-      "event": "Balança Comercial Alemã (Mar)",
-      "impact": "High",
-      "atual": "14.3B",
-      "proj": "17.8B",
-      "prev": "19.5B",
-      "date": "08/05"
-    },
-    {
-      "time": "02:00",
-      "country": "DE",
-      "event": "Produção Industrial Alemã (MoM) (Mar)",
-      "impact": "High",
-      "atual": "-0.7%",
-      "proj": "0.4%",
-      "prev": "-0.5%",
-      "date": "08/05"
-    },
-    {
-      "time": "03:00",
+      "time": "08:30",
       "country": "US",
-      "event": "Média de Salários por Hora (MoM) (Abr)",
+      "event": "Taxas de emprego por conta própria (Abr)",
       "impact": "High",
-      "atual": "---",
-      "proj": "0.3%",
-      "prev": "0.2%",
+      "atual": "-17.7K",
+      "proj": "12.9K",
+      "prev": "14.1K",
       "date": "08/05"
     },
     {
       "time": "08:30",
       "country": "US",
-      "event": "Não-Fazendo-Papel (Abr)",
+      "event": "Mudança nas vagas de emprego (Abr)",
       "impact": "High",
-      "atual": "---",
-      "proj": "65K",
-      "prev": "178K",
+      "atual": "123K",
+      "proj": "75K",
+      "prev": "190K",
+      "date": "08/05"
+    },
+    {
+      "time": "09:00",
+      "country": "BR",
+      "event": "Vendas de automóveis (MoM) (Abr)",
+      "impact": "High",
+      "atual": "-7.8%",
+      "proj": "-",
+      "prev": "45.5%",
+      "date": "08/05"
+    },
+    {
+      "time": "10:00",
+      "country": "US",
+      "event": "Expectativas de inflação de 1 ano Michigan (Maio)",
+      "impact": "High",
+      "atual": "4.5%",
+      "proj": "4.8%",
+      "prev": "4.7%",
       "date": "08/05"
     }
   ],
-  "last_update": "08/05/2026 14:55:45"
+  "last_update": "08/05/2026 16:20:07"
 }
