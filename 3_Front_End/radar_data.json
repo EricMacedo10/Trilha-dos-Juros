@@ -22,24 +22,24 @@
     },
     {
       "time": "03:00",
-      "country": "EU",
-      "event": "Discurso do Presidente do BCE Lagarde",
+      "country": "US",
+      "event": "Média de Salários por Hora (MoM) (Abr)",
       "impact": "High",
       "atual": "---",
-      "proj": "---",
-      "prev": "---",
+      "proj": "0.3%",
+      "prev": "0.2%",
       "date": "08/05"
     },
     {
-      "time": "05:45",
+      "time": "08:30",
       "country": "US",
-      "event": "Discurso do Governador do Fed Cook",
+      "event": "Não-Fazendo-Papel (Abr)",
       "impact": "High",
       "atual": "---",
-      "proj": "---",
-      "prev": "---",
+      "proj": "65K",
+      "prev": "178K",
       "date": "08/05"
     }
   ],
-  "last_update": "08/05/2026 12:12:17"
+  "last_update": "08/05/2026 14:55:45"
 }
