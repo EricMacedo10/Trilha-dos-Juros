@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 415811.644,
-                "sell": 415811.644,
-                "variation": -0.052
+                "buy": 415753.951,
+                "sell": 415753.951,
+                "variation": -0.066
             }
         },
         "stocks": {
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 80141.0,
-                "buy": 80142.0,
-                "sell": 80141.0,
-                "variation": -0.057
+                "last": 80187.0,
+                "buy": 80200.0,
+                "sell": 80199.0,
+                "variation": 0.0
             },
             "foxbit": {
                 "name": "FoxBit",
