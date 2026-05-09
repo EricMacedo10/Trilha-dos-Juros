@@ -1,5 +1,5 @@
 {
-    "last_update": "08/05/2026 08:19",
+    "last_update": "09/05/2026 08:24",
     "items": [
         {
             "ticker": "BBDC3",
@@ -125,7 +125,7 @@
             "ticker": "DOHL3",
             "empresa": "Dohler",
             "data_com": "06/05/26",
-            "pagamento": "Provisionado",
+            "pagamento": "27/05/26",
             "tipo": "Dividendos",
             "valor": "R$   0,03"
         },
@@ -133,9 +133,33 @@
             "ticker": "DOHL4",
             "empresa": "Dohler",
             "data_com": "06/05/26",
-            "pagamento": "Provisionado",
+            "pagamento": "27/05/26",
             "tipo": "Dividendos",
             "valor": "R$   0,04"
+        },
+        {
+            "ticker": "ODER3",
+            "empresa": "Conservas Oderich...Conservas Oderich",
+            "data_com": "07/05/26",
+            "pagamento": "29/05/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,02"
+        },
+        {
+            "ticker": "ODER4",
+            "empresa": "Conservas Oderich...Conservas Oderich",
+            "data_com": "07/05/26",
+            "pagamento": "29/05/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,02"
+        },
+        {
+            "ticker": "ODER4",
+            "empresa": "Conservas Oderich...Conservas Oderich",
+            "data_com": "07/05/26",
+            "pagamento": "29/05/26",
+            "tipo": "Dividendos",
+            "valor": "R$   -"
         },
         {
             "ticker": "RANI3",
@@ -226,6 +250,14 @@
             "valor": "R$   0,36"
         },
         {
+            "ticker": "RIAA3",
+            "empresa": "Riachuelo",
+            "data_com": "13/05/26",
+            "pagamento": "28/12/26",
+            "tipo": "JCP",
+            "valor": "R$   0,08"
+        },
+        {
             "ticker": "CAMB3",
             "empresa": "Cambuci",
             "data_com": "14/05/26",
@@ -288,38 +320,6 @@
             "pagamento": "29/05/26",
             "tipo": "Dividendos",
             "valor": "R$   0,06"
-        },
-        {
-            "ticker": "RECV3",
-            "empresa": "Petrorecôncavo...Petrorecôncavo",
-            "data_com": "18/05/26",
-            "pagamento": "28/05/26",
-            "tipo": "JCP",
-            "valor": "R$   0,34"
-        },
-        {
-            "ticker": "ALOS3",
-            "empresa": "Allos",
-            "data_com": "19/05/26",
-            "pagamento": "02/06/26",
-            "tipo": "Dividendos",
-            "valor": "R$   0,29"
-        },
-        {
-            "ticker": "GRND3",
-            "empresa": "Grendene",
-            "data_com": "21/05/26",
-            "pagamento": "10/06/26",
-            "tipo": "Dividendos",
-            "valor": "R$   0,03"
-        },
-        {
-            "ticker": "GRND3",
-            "empresa": "Grendene",
-            "data_com": "21/05/26",
-            "pagamento": "10/06/26",
-            "tipo": "JCP",
-            "valor": "R$   0,03"
         }
     ]
 }
