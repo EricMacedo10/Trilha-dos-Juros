@@ -416,7 +416,7 @@ def main():
         print("Aviso: Nenhuma notícia encontrada.")
         return
 
-    current_utc_hour = datetime.now(timezone.utc).hour
+    current_brt_hour = datetime.now(BRT).hour
     feed_data["last_update"] = datetime.now(BRT).isoformat()
 
     # Data de hoje para verificação (formato: 02/05/2026)
@@ -439,16 +439,16 @@ def main():
             call["date"] = f"{today_date_str} • 08:30h"
             feed_data["morning"] = call
             
-    # Coffee Break: Se já passou das 14h UTC (11h BRT) e não existe hoje, gera
-    if current_utc_hour >= 14 and should_generate("coffee"):
+    # Coffee Break: Se já passou das 11h BRT e não existe hoje, gera
+    if current_brt_hour >= 11 and should_generate("coffee"):
         print("-> Turno Detectado: INTERMEDIÁRIO")
         call = generate_editorial(news_context, mode="coffee")
         if call:
             call["date"] = f"{today_date_str} • 12:00h"
             feed_data["coffee"] = call
 
-    # Resumo do Dia: Se já passou das 18h UTC (15h BRT) e não existe hoje, gera
-    if current_utc_hour >= 18 and should_generate("evening"):
+    # Resumo do Dia: Se já passou das 15h BRT e não existe hoje, gera
+    if current_brt_hour >= 15 and should_generate("evening"):
         print("-> Turno Detectado: VESPERTINO")
         premium_wisdom = fetch_premium_wisdom("evening")
         call = generate_editorial(news_context + premium_wisdom, mode="evening")
