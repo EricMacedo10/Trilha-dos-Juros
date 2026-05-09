@@ -249,12 +249,17 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
 *   **Problema:** A IA apresentava "viés de narrativa macro", iniciando textos com tom de otimismo baseado no cenário global, mesmo quando o Ibovespa (mercado local) apresentava queda, criando contradições lógicas inaceitáveis.
 *   **Decisão Exclusiva:** Implementação de um "Reality Check" mandatório no prompt. Antes de definir o humor do texto, a IA deve comparar o Snapshot de preços com as notícias RSS. Se houver descorrelação (Mundo sobe / Brasil cai), o robô é obrigado a adotar o tom de **Descolamento (Decoupling)** logo no Lide (primeiro parágrafo), proibindo termos de euforia e vinculando quedas de commodities diretamente ao arraste do índice local.
 
-### ADR-044: Integração de Sabedoria Premium (Ágora Investimentos)
+### ADR-045: Blindagem de Staging em Automação (CI/CD Integrity)
 *   **Data:** 08 de Maio de 2026
-*   **Problema:** Dependência exclusiva de feeds RSS genéricos, que carecem de profundidade analítica institucional e visões sêniores de mercado para compor um Morning Call de elite.
-*   **Decisão Exclusiva:** Implementação de um motor de extração híbrido via Firecrawl. O sistema agora navega em portais de insights institucionais, identifica links dinâmicos de PDFs e realiza a extração do conteúdo bruto para servir de base prioritária para a IA. Esta decisão eleva o nível intelectual do Editorial Hub, garantindo que a plataforma fale a mesma língua das grandes mesas de operação.
+*   **Problema:** Falhas no `git pull --rebase` durante execuções automáticas do GitHub Actions devido a arquivos de dados (`hg.json`) modificados mas não rastreados pelo `git add`.
+*   **Decisão Exclusiva:** Padronização de um `git add` abrangente para todos os workflows de dados. O uso de `git add 3_Front_End/*.json` torna-se obrigatório para garantir que a árvore de trabalho esteja sempre limpa antes de operações de sincronização remota, erradicando o erro de "unstaged changes".
+
+### ADR-046: Autonomia Temporal BRT Nativa (Zero UTC Dependence)
+*   **Data:** 08 de Maio de 2026
+*   **Problema:** O uso da hora UTC no servidor causava o "reset" de turnos editoriais prematuramente às 21h BRT, impedindo a geração de resumos e catch-ups noturnos.
+*   **Decisão Exclusiva:** Abandono total de dependência de horas UTC para lógica de negócio. A detecção de janelas editoriais passa a ser regida estritamente pela hora local de Brasília (`current_brt_hour`). Isso blinda o sistema contra rollovers de data de servidores globais e garante a persistência da jornada editorial brasileira.
 
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 08/05/2026 — Milestone: Sabedoria Premium e Integração Ágora Insights (v55.0).*
+*Documentação Auditada em 08/05/2026 — Milestone: Sincronia Temporal BRT e Blindagem CI/CD (v55.2).*
