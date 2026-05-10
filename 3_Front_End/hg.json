@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 419945.266,
-                "sell": 419945.266,
-                "variation": 0.941
+                "buy": 422041.546,
+                "sell": 422041.546,
+                "variation": 1.445
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 80942.85,
-                "buy": 80942.85,
-                "sell": 80942.85,
-                "variation": 0.941
+                "last": 81356.67,
+                "buy": 81356.67,
+                "sell": 81356.67,
+                "variation": 1.457
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 80939.0,
-                "buy": 80940.0,
-                "sell": 80939.0,
-                "variation": 0.938
+                "last": 81355.0,
+                "buy": 81355.0,
+                "sell": 81354.0,
+                "variation": 1.457
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 397390.0,
-                "variation": 1.059
+                "last": 399366.0,
+                "variation": 1.562
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 397407.0,
-                "buy": 397424.0,
-                "sell": 397553.0,
-                "variation": 1.032
+                "last": 399598.0,
+                "buy": 399328.0,
+                "sell": 399598.0,
+                "variation": 1.589
             }
         },
         "taxes": [
@@ -377,6 +377,6 @@
             }
         }
     },
-    "execution_time": 0.0,
-    "from_cache": true
+    "execution_time": 0.02,
+    "from_cache": false
 }
