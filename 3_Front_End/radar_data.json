@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "02:00",
-      "country": "DE",
-      "event": "Balança comercial da Alemanha (Mar)",
+      "time": "03:45",
+      "country": "FR",
+      "event": "Ativos de Reserva da França Total (Abr)",
       "impact": "High",
-      "atual": "14.3B",
-      "proj": "17.8B",
-      "prev": "19.5B",
-      "date": "08/05"
+      "atual": "386.898,0M",
+      "proj": "---",
+      "prev": "390.629,0M",
+      "date": "11/05"
     },
     {
-      "time": "02:00",
-      "country": "DE",
-      "event": "Produção industrial da Alemanha (MoM) (Mar)",
+      "time": "09:00",
+      "country": "FR",
+      "event": "Leilão de BTF de 12 Meses da França",
       "impact": "High",
-      "atual": "-0.7%",
-      "proj": "0.4%",
-      "prev": "-0.5%",
-      "date": "08/05"
+      "atual": "2.613%",
+      "proj": "---",
+      "prev": "2.670%",
+      "date": "11/05"
     },
     {
-      "time": "02:00",
-      "country": "ZA",
-      "event": "Reservas externas (USD) (Abr)",
+      "time": "09:00",
+      "country": "FR",
+      "event": "Leilão de BTF de 3 Meses da França",
       "impact": "High",
-      "atual": "77.09B",
-      "proj": "-",
-      "prev": "77.76B",
-      "date": "08/05"
+      "atual": "2.234%",
+      "proj": "---",
+      "prev": "2.219%",
+      "date": "11/05"
     },
     {
-      "time": "07:30",
-      "country": "IN",
-      "event": "Reservas de FX, USD",
+      "time": "09:24",
+      "country": "FR",
+      "event": "Leilão de BTF de 6 Meses da França",
       "impact": "High",
-      "atual": "690.69B",
-      "proj": "-",
-      "prev": "698.49B",
-      "date": "08/05"
+      "atual": "2.421%",
+      "proj": "---",
+      "prev": "2.476%",
+      "date": "11/05"
     }
   ],
-  "last_update": "08/05/2026 23:59:56"
+  "last_update": "11/05/2026 13:49:55"
 }
