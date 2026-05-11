@@ -155,18 +155,29 @@ class MarketGlobalService {
         
         container.innerHTML = targets.map(key => {
             const coin = currencies[key];
-            if (!coin) return '';
-            const buyPrice = typeof coin.buy === 'number' ? coin.buy.toFixed(2) : '0.00';
-            const variation = typeof coin.variation === 'number' ? coin.variation.toFixed(2) : '0.00';
-            const isUp = (coin.variation || 0) >= 0;
+            const id = `coin-${key.toLowerCase()}`;
+            
+            // Blindagem Sênior: Tratamento de nulos com fallback (ADR-028)
+            let buyPrice = '---';
+            let variation = '0.00%';
+            let isUp = true;
+
+            if (coin && typeof coin.buy === 'number' && coin.buy > 0) {
+                buyPrice = coin.buy.toFixed(2);
+                variation = (coin.variation || 0).toFixed(2);
+                isUp = (coin.variation || 0) >= 0;
+            } else {
+                // Dispara busca de redundância para moedas via AwesomeAPI (Gratuita e sem chave)
+                this.fetchCurrencyFallback(key, id);
+            }
 
             return `
                 <div class="market-item" style="display: flex; align-items: center; justify-content: space-between; padding: 0.8rem; background: rgba(255,255,255,0.03); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);">
                     <div style="display: flex; align-items: center; gap: 0.75rem;">
                         <div style="font-weight: 700; color: var(--brand-blue);">${key}</div>
-                        <span style="font-size: 0.85rem; color: var(--text-main);">${coin.name || '---'}</span>
+                        <span style="font-size: 0.85rem; color: var(--text-main);">${coin?.name || '---'}</span>
                     </div>
-                    <div style="text-align: right;">
+                    <div style="text-align: right;" id="${id}">
                         <div style="font-weight: 700;">R$ ${buyPrice}</div>
                         <div style="font-size: 0.7rem; color: ${isUp ? '#10b981' : '#ef4444'};">
                             ${isUp ? '▲' : '▼'} ${variation}%
@@ -232,8 +243,45 @@ class MarketGlobalService {
         }).join('');
     }
 
+    async fetchCurrencyFallback(key, elementId) {
+        if (key === 'BTC') {
+            // Para BTC usamos o Yahoo que já temos mapeado no outro fallback
+            return this.fetchStockFallback('BTC-USD', elementId); // Ajuste simples
+        }
+
+        try {
+            const response = await fetch(`https://economia.awesomeapi.com.br/last/${key}-BRL`);
+            const data = await response.json();
+            const pair = `${key}BRL`;
+            
+            if (data && data[pair]) {
+                const price = parseFloat(data[pair].bid);
+                const variation = parseFloat(data[pair].pctChange);
+                const isUp = variation >= 0;
+
+                const valEl = document.getElementById(elementId);
+                if (valEl) {
+                    valEl.innerHTML = `
+                        <div style="font-weight: 700;">R$ ${price.toFixed(2)}</div>
+                        <div style="font-size: 0.7rem; color: ${isUp ? '#10b981' : '#ef4444'};">
+                            ${isUp ? '▲' : '▼'} ${variation.toFixed(2)}%
+                        </div>
+                    `;
+                }
+            }
+        } catch (e) {
+            console.warn(`[Market Service] Falha no fallback AwesomeAPI para ${key}`);
+        }
+    }
+
     async fetchStockFallback(key, elementId) {
-        const mapping = { 'IBOVESPA': '^BVSP', 'NASDAQ': '^IXIC', 'DOWJONES': '^DJI', 'NIKKEI': '^N225' };
+        const mapping = { 
+            'IBOVESPA': '^BVSP', 
+            'NASDAQ': '^IXIC', 
+            'DOWJONES': '^DJI', 
+            'NIKKEI': '^N225',
+            'BTC-USD': 'BTC-USD'
+        };
         const symbol = mapping[key];
         if (!symbol) return;
 
