@@ -35,9 +35,12 @@ Para carteiras equilibradas (Moderado Estratégico), seguimos a divisão:
 **Documentado em:** 11/05/2026
 **Responsável:** Eric Macedo - Trilha dos Juros
 
-## 🚨 Log de Incidentes e Resiliência
-### Caso: HG Brasil Sync Loop (11/05/2026)
-*   **Sintoma:** Frontend travado em "Sincronizando ativos...".
-*   **Causa Raiz:** API HG Brasil retornando valores nulos (`null`) em campos de preço (pré-abertura de mercado). O frontend não possuía tratamento de erro para valores não-numéricos em funções de formatação (`.toFixed`).
-*   **Ação Sênior:** Implementação de "Blindagem de Nulos" (Null Safety) nos módulos `MarketGlobalService` e `ticker.js`. Atualização de segredos na Vercel e GitHub.
-*   **Lição Aprendida:** Nunca confiar na integridade total de APIs externas; o frontend deve ser resiliente e possuir fallbacks visuais para cada campo de dado.
+### Caso: Redundância Multi-Fonte v57.0 (11/05/2026)
+*   **Sintoma:** Valores exibindo `0 pts` durante a pré-abertura (08h-10h).
+*   **Causa Raiz:** HG Brasil reseta dados matinais. A blindagem anterior exibia o fallback seguro (0), mas o usuário percebia como erro.
+*   **Ação Sênior:** Implementação de Failover Dinâmico. Agora o sistema aciona Yahoo Finance e AwesomeAPI automaticamente se a HG falhar.
+*   **Status:** Resolvido / Arquitetura Bulletproof.
+
+---
+**Documentado em:** 11/05/2026
+**Responsável:** Eric Macedo - Trilha dos Juros (Antigravity AI)
