@@ -22,13 +22,13 @@
                 "name": "CAC 40",
                 "location": "Paris, French",
                 "points": null,
-                "variation": -1.0913
+                "variation": -1.011
             },
             "NIKKEI": {
                 "name": "Nikkei 225",
                 "location": "Tokyo, Japan",
                 "points": null,
-                "variation": -0.3617
+                "variation": -0.4716
             }
         },
         "available_sources": [
@@ -41,10 +41,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 80837.13,
-                "buy": 80837.13,
-                "sell": 80837.13,
-                "variation": 0.809
+                "last": 80962.0,
+                "buy": 80962.0,
+                "sell": 80962.0,
+                "variation": 0.965
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -52,10 +52,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 80822.0,
-                "buy": 80823.0,
-                "sell": 80822.0,
-                "variation": 0.792
+                "last": 80947.0,
+                "buy": 80931.0,
+                "sell": 80930.0,
+                "variation": 0.948
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -63,8 +63,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 397533.0,
-                "variation": 1.096
+                "last": 397443.0,
+                "variation": 1.073
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -72,10 +72,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 397731.0,
-                "buy": 397453.0,
-                "sell": 397774.0,
-                "variation": 1.115
+                "last": 397270.0,
+                "buy": 397274.0,
+                "sell": 397634.0,
+                "variation": 0.998
             }
         },
         "taxes": [
