@@ -22,7 +22,7 @@
                 "name": "CAC 40",
                 "location": "Paris, French",
                 "points": null,
-                "variation": -1.011
+                "variation": -1.119
             },
             "NIKKEI": {
                 "name": "Nikkei 225",
@@ -41,10 +41,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 80962.0,
-                "buy": 80962.0,
-                "sell": 80962.0,
-                "variation": 0.965
+                "last": 81139.39,
+                "buy": 81139.39,
+                "sell": 81139.39,
+                "variation": 1.186
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -52,10 +52,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 80947.0,
-                "buy": 80931.0,
-                "sell": 80930.0,
-                "variation": 0.948
+                "last": 81147.0,
+                "buy": 81142.0,
+                "sell": 81141.0,
+                "variation": 1.197
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -63,8 +63,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 397443.0,
-                "variation": 1.073
+                "last": 398779.0,
+                "variation": 1.413
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -72,10 +72,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 397270.0,
-                "buy": 397274.0,
-                "sell": 397634.0,
-                "variation": 0.998
+                "last": 398953.0,
+                "buy": 398527.0,
+                "sell": 398852.0,
+                "variation": 1.425
             }
         },
         "taxes": [
@@ -308,6 +308,147 @@
                 "change_price": 0.51,
                 "volume": 209780,
                 "updated_at": "2026-05-08 17:07:32"
+            },
+            "PETR4": {
+                "kind": "stock",
+                "symbol": "PETR4",
+                "name": "Petrobras",
+                "company_name": "Petroleo Brasileiro S.A. Petrobras",
+                "document": "33.000.167/0001-01",
+                "description": "Pesquisa. Lavra. Refinação. Processamento. Comércio E Transporte de Petróleo. de Seus Derivados. de Gás Natural E de Outros Hidrocarbonetos Fluidos. Além Das Atividades Vinculadas à Energia.",
+                "ai_description": "A Petrobras, uma das maiores empresas do setor de energia da América Latina, é líder na exploração, produção e refino de petróleo e gás natural. Com um core business focado na energia, a companhia se destaca pela vasta experiência na operação de plataformas offshore e tecnologia avançada em exploração de reservatórios. Seus principais diferenciais competitivos incluem um portfólio diversificado de ativos, forte presença nacional e internacional e um compromisso com a sustentabilidade e as práticas de ESG. A relevância da Petrobras no mercado de energia é incontestável, e sua robustez financeira, sustentada por receitas constantes e controle de custos, a posiciona como um elemento essencial para o desenvolvimento econômico do Brasil.",
+                "website": "http://www.petrobras.com.br/",
+                "sector": "Petróleo, Gás e Biocombustíveis",
+                "related": [
+                    "VBBR3",
+                    "PRIO3",
+                    "RECV3",
+                    "UGPA3",
+                    "SBSP3"
+                ],
+                "bookkeeper": "BRADESCO",
+                "logo": {
+                    "small": "https://assets.hgbrasil.com/finance/companies/small/petrobras.png",
+                    "big": "https://assets.hgbrasil.com/finance/companies/big/petrobras.png"
+                },
+                "financials": {
+                    "equity": 422934000000,
+                    "quota_count": 12888732761,
+                    "equity_per_share": 32.814,
+                    "price_to_book_ratio": 1.392,
+                    "dividends": {
+                        "yield_12m": 6.956,
+                        "yield_12m_sum": 3.177,
+                        "last_payment": 0.4716
+                    }
+                },
+                "region": "Brazil/Sao Paulo",
+                "currency": "BRL",
+                "market_time": {
+                    "open": "10:00",
+                    "close": "17:30",
+                    "timezone": -3
+                },
+                "market_cap": 620469.0,
+                "price": 45.67,
+                "change_percent": -1.19,
+                "change_price": -0.55,
+                "volume": 32914200,
+                "updated_at": "2026-05-08 17:07:31"
+            },
+            "VALE3": {
+                "kind": "stock",
+                "symbol": "VALE3",
+                "name": "Vale",
+                "company_name": "Vale S.A.",
+                "document": "33.592.510/0001-54",
+                "description": "Mineração",
+                "ai_description": "A Vale S.A. é uma das maiores empresas de mineração do mundo, focada na extração e comercialização de minério de ferro, níquel e cobre, além de possuir um forte portfólio em energia e logística. Com operações robustas e uma presença global, a Vale se destaca pela sua eficiência operacional e compromisso com a sustentabilidade, investindo em tecnologias inovadoras para reduzir o impacto ambiental. Sua sólida posição financeira é reforçada pela diversificação de produtos e pela demanda crescente por minério de ferro, essencial na produção de aço. A Vale se posiciona como um player estratégico em um setor vital para o desenvolvimento econômico e industrial, garantindo retorno consistente aos seus acionistas.",
+                "website": "http://www.vale.com/",
+                "sector": "Mineração",
+                "related": [
+                    "CSNA3",
+                    "GGBR4",
+                    "USIM5",
+                    "GOAU4",
+                    "BRAP4"
+                ],
+                "bookkeeper": "BRADESCO",
+                "logo": {
+                    "small": "https://assets.hgbrasil.com/finance/companies/small/vale.png",
+                    "big": "https://assets.hgbrasil.com/finance/companies/big/vale.png"
+                },
+                "financials": {
+                    "equity": 218127000000,
+                    "quota_count": 4439159764,
+                    "equity_per_share": 49.137,
+                    "price_to_book_ratio": 1.644,
+                    "dividends": {
+                        "yield_12m": 6.778,
+                        "yield_12m_sum": 5.477,
+                        "last_payment": 2.3377
+                    }
+                },
+                "region": "Brazil/Sao Paulo",
+                "currency": "BRL",
+                "market_time": {
+                    "open": "10:00",
+                    "close": "17:30",
+                    "timezone": -3
+                },
+                "market_cap": 358684.0,
+                "price": 80.8,
+                "change_percent": 0.91,
+                "change_price": 0.73,
+                "volume": 16782600,
+                "updated_at": "2026-05-08 17:07:31"
+            },
+            "ITUB4": {
+                "kind": "stock",
+                "symbol": "ITUB4",
+                "name": "Banco Itaú Unibanco",
+                "company_name": "Itau Unibanco Holding S.A.",
+                "document": "60.872.504/0001-23",
+                "description": "A Sociedade Tem Por Objeto A Atividade Bancária em Todas As Modalidades Autorizadas. Inclusive A de Operações de Câmbio.",
+                "ai_description": "Banco Itaú Unibanco, um dos principais protagonistas do setor financeiro brasileiro, é reconhecido por sua sólida atuação em serviços bancários e financeiros, abrangendo desde a concessão de crédito até a gestão de investimentos. Com uma robusta estrutura tecnológica, o banco se destaca pela inovação e pela eficiência em suas operações, garantindo uma experiência diferenciada aos seus clientes. Seus principais diferenciais incluem uma extensa rede de agências, um portfólio diversificado de produtos e um forte compromisso com a sustentabilidade. A relevância do Itaú Unibanco no setor bancário é evidenciada por sua sólida posição no mercado, associada a resultados financeiros consistentes e uma gestão prudente, que reforçam sua reputação de confiança e estabilidade entre investidores e clientes.",
+                "website": "http://www.itau-unibanco.com.br/relacoes-com-investidores/",
+                "sector": "Bancos",
+                "related": [
+                    "ITUB4",
+                    "BBDC4",
+                    "BBAS3",
+                    "SANB11",
+                    "BPAC11"
+                ],
+                "bookkeeper": "ITAU CORRETORA ACOES",
+                "logo": {
+                    "small": "https://assets.hgbrasil.com/finance/companies/small/itauunibanco.png",
+                    "big": "https://assets.hgbrasil.com/finance/companies/big/itauunibanco.png"
+                },
+                "financials": {
+                    "equity": 207181000000,
+                    "quota_count": 11026869192,
+                    "equity_per_share": 18.789,
+                    "price_to_book_ratio": 2.196,
+                    "dividends": {
+                        "yield_12m": 8.48,
+                        "yield_12m_sum": 3.499,
+                        "last_payment": 0.0182
+                    }
+                },
+                "region": "Brazil/Sao Paulo",
+                "currency": "BRL",
+                "market_time": {
+                    "open": "10:00",
+                    "close": "17:30",
+                    "timezone": -3
+                },
+                "market_cap": 454912.0,
+                "price": 41.26,
+                "change_percent": 1.15,
+                "change_price": 0.47,
+                "volume": 35920000,
+                "updated_at": "2026-05-08 17:07:31"
             }
         }
     },

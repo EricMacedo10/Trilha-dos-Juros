@@ -18,8 +18,9 @@ def update_hg_data():
         response.raise_for_status()
         data = response.json()
 
-        # Busca de FIIs Individuais (Plano restrito a 1 símbolo por requisição)
-        tickers = ["MXRF11", "HGLG11", "XPML11", "BTLG11", "KNCR11"]
+        # Busca de Ativos Estratégicos (FIIs e Blue Chips)
+        # O plano Member permite busca individualizada. Incluindo PETR4, VALE3 e ITUB4 para unificar preços.
+        tickers = ["MXRF11", "HGLG11", "XPML11", "BTLG11", "KNCR11", "PETR4", "VALE3", "ITUB4"]
         data["results"]["fii_quotes"] = {}
         
         for ticker in tickers:

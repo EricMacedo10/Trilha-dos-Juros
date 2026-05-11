@@ -104,6 +104,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     const price = typeof eur.buy === 'number' ? eur.buy.toFixed(2) : '0.00';
                     updateTickerNode("EURO", `R$ ${price}`, (eur.variation || 0) >= 0 ? "up" : "down");
                 }
+
+                // Blue Chips e FIIs do Cache HG (PETR4, VALE3, ITUB4, etc.)
+                if (results.fii_quotes) {
+                    Object.keys(results.fii_quotes).forEach(ticker => {
+                        const asset = results.fii_quotes[ticker];
+                        const price = typeof asset.price === 'number' ? asset.price.toFixed(2) : '0.00';
+                        const status = (asset.change_percent || 0) >= 0 ? "up" : "down";
+                        updateTickerNode(ticker, `R$ ${price}`, status);
+                    });
+                }
             }
         } catch (e) {
             console.warn('[Trilha dos Juros] Falha ao sincronizar Ticker com Serviço Central:', e);
