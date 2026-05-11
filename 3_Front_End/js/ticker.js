@@ -84,11 +84,17 @@ document.addEventListener('DOMContentLoaded', () => {
             if (hgData && hgData.results) {
                 const results = hgData.results;
                 
-                // IBOVESPA
+                // IBOVESPA com Fallback Inteligente
                 if (results.stocks && results.stocks.IBOVESPA) {
                     const ibov = results.stocks.IBOVESPA;
-                    const points = typeof ibov.points === 'number' ? ibov.points.toLocaleString('pt-BR', { maximumFractionDigits: 0 }) : '0';
-                    updateTickerNode("IBOVESPA", `${points} pts`, (ibov.variation || 0) >= 0 ? "up" : "down");
+                    if (typeof ibov.points === 'number' && ibov.points > 0) {
+                        const points = ibov.points.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+                        updateTickerNode("IBOVESPA", `${points} pts`, (ibov.variation || 0) >= 0 ? "up" : "down");
+                        window._ibovUpdatedByHG = true;
+                    } else {
+                        window._ibovUpdatedByHG = false;
+                        console.log('[Trilha dos Juros] Ibovespa nulo na HG, ativando fallback Yahoo...');
+                    }
                 }
 
                 // Dólar
@@ -163,6 +169,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const promessas = assetsToFetch.map(async (sym) => {
+                // Fallback: Se for Ibovespa e já tiver sido atualizado corretamente pela HG, ignoramos o Yahoo
+                if (sym === '^BVSP' && window._ibovUpdatedByHG) return;
+                
                 const urlBackend = `/api/yahoo?symbol=${sym}`;
                 try {
                     const res = await fetch(urlBackend, { signal: AbortSignal.timeout(5000) });
