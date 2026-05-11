@@ -31,7 +31,6 @@ class MarketGlobalService {
             }
 
             // 2. FIIs Individuais (Para contornar o limite de 1 por req)
-            // Vamos carregar os Top 5 iniciais para não estourar a cota no boot
             const initialTickers = ['MXRF11', 'HGLG11', 'XPML11', 'BTLG11', 'KNCR11'];
             this.fiiData = [];
             
@@ -47,7 +46,7 @@ class MarketGlobalService {
                         continue;
                     }
 
-                    // Fallback para fetch individual (Caso o usuário busque um ticker novo ou o hg.json esteja desatualizado)
+                    // Fallback para fetch individual
                     const data = await this.getBatchAssets(ticker);
                     if (data && data.results && data.results[ticker]) {
                         this.fiiData.push(data.results[ticker]);
@@ -72,12 +71,9 @@ class MarketGlobalService {
 
         try {
             const response = await fetch('/api/hg');
-            
             if (!response.ok) throw new Error('API offline');
-            
             const data = await response.json();
             
-            // Verifica se a chave é válida ou se houve erro de cota
             if (data.results && data.valid_key !== false) {
                 sessionStorage.setItem(this.cacheKey, JSON.stringify(data));
                 sessionStorage.setItem(this.cacheTimeKey, now.toString());
@@ -86,9 +82,8 @@ class MarketGlobalService {
                 throw new Error('API key limit or invalid');
             }
         } catch (error) {
-            console.warn('[Market Service] Fallback para hg.json estático devido a falha na API:', error.message);
+            console.warn('[Market Service] Fallback para hg.json estático:', error.message);
             try {
-                // FALLBACK NUCLEAR: Busca o JSON estático atualizado pelo GitHub Actions
                 const responseStatic = await fetch('./hg.json?v=' + Date.now());
                 const dataStatic = await responseStatic.json();
                 return dataStatic;
@@ -111,10 +106,8 @@ class MarketGlobalService {
     async searchAsset() {
         const input = document.getElementById('asset-search-input');
         const symbol = input.value.trim().toUpperCase();
-        
         if (!symbol) return;
         
-        // Verifica se já está na lista para não gastar API
         const exists = this.fiiData.find(f => f.symbol === symbol);
         if (exists) {
             input.value = '';
@@ -132,16 +125,14 @@ class MarketGlobalService {
             if (data && data.results && data.results[symbol]) {
                 const asset = data.results[symbol];
                 if (asset.error) throw new Error('Ativo não encontrado');
-                
-                // Adiciona ao topo da lista
                 this.fiiData.unshift(asset);
                 this.renderFiis(this.fiiData);
                 input.value = '';
             } else {
-                alert('Ativo não encontrado na B3. Verifique o ticker (Ex: PETR4).');
+                alert('Ativo não encontrado na B3.');
             }
         } catch (error) {
-            alert('Erro ao buscar ativo. Verifique se o código está correto.');
+            alert('Erro ao buscar ativo.');
         } finally {
             document.querySelector('.search-asset-box button').innerHTML = '<i class="ph ph-magnifying-glass"></i>';
         }
@@ -165,8 +156,6 @@ class MarketGlobalService {
         container.innerHTML = targets.map(key => {
             const coin = currencies[key];
             if (!coin) return '';
-            
-            // Blindagem Sênior: Tratamento de nulos para evitar crash de renderização
             const buyPrice = typeof coin.buy === 'number' ? coin.buy.toFixed(2) : '0.00';
             const variation = typeof coin.variation === 'number' ? coin.variation.toFixed(2) : '0.00';
             const isUp = (coin.variation || 0) >= 0;
@@ -196,19 +185,13 @@ class MarketGlobalService {
             const stock = stocks[key];
             const id = key.toLowerCase().replace(/\s+/g, '-');
 
-            // Proteção contra valores nulos (Blindagem Sênior v56.0)
-            let pointsDisplay = '---';
-            let variationDisplay = '0.00%';
-            let colorClass = 'neutral';
+            let pointsDisplay = '--- pts';
+            let variationDisplay = typeof stock?.variation === 'number' ? `${stock.variation.toFixed(2)}%` : '0.00%';
+            let colorClass = (stock?.variation || 0) >= 0 ? 'up' : 'down';
 
             if (stock && typeof stock.points === 'number' && stock.points > 0) {
                 pointsDisplay = `${stock.points.toLocaleString('pt-BR')} pts`;
-                variationDisplay = `${(stock.variation || 0).toFixed(2)}%`;
-                colorClass = (stock.variation || 0) >= 0 ? 'up' : 'down';
             } else {
-                // Tenta buscar do cache do Ticker ou Yahoo se disponível (Fallback)
-                pointsDisplay = 'Sincronizando...';
-                // Dispara busca assíncrona para atualizar este elemento específico via Yahoo
                 this.fetchStockFallback(key, id);
             }
 
@@ -220,8 +203,8 @@ class MarketGlobalService {
                     </div>
                     <div style="text-align: right;" id="val-${id}">
                         <div style="font-weight: 700;">${pointsDisplay}</div>
-                        <div style="font-size: 0.7rem; color: ${colorClass === 'up' ? '#10b981' : (colorClass === 'down' ? '#ef4444' : 'var(--text-muted))'};" id="var-${id}">
-                            ${colorClass !== 'neutral' ? (colorClass === 'up' ? '▲' : '▼') : ''} ${variationDisplay}
+                        <div style="font-size: 0.7rem; color: ${colorClass === 'up' ? '#10b981' : '#ef4444'};" id="var-${id}">
+                            ${colorClass === 'up' ? '▲' : '▼'} ${variationDisplay}
                         </div>
                     </div>
                 </div>
@@ -231,9 +214,7 @@ class MarketGlobalService {
 
     renderFiis(assets) {
         if (!this.viewFiis) return;
-        
         this.viewFiis.innerHTML = assets.map(f => {
-            // Blindagem Sênior: Tratamento de nulos em FIIs/Ações
             const price = typeof f.price === 'number' ? f.price.toFixed(2) : '0.00';
             const change = typeof f.change_percent === 'number' ? f.change_percent.toFixed(2) : '0.00';
             const isUp = (f.change_percent || 0) >= 0;
@@ -251,27 +232,18 @@ class MarketGlobalService {
         }).join('');
     }
 
-    // Método Sênior de Fallback para Redundância de Dados (ADR-028)
     async fetchStockFallback(key, elementId) {
-        const mapping = {
-            'IBOVESPA': '^BVSP',
-            'NASDAQ': '^IXIC',
-            'DOWJONES': '^DJI',
-            'NIKKEI': '^N225'
-        };
-
+        const mapping = { 'IBOVESPA': '^BVSP', 'NASDAQ': '^IXIC', 'DOWJONES': '^DJI', 'NIKKEI': '^N225' };
         const symbol = mapping[key];
         if (!symbol) return;
 
         try {
             const response = await fetch(`/api/yahoo?symbol=${symbol}`);
             const data = await response.json();
-            
             if (data && data.meta && data.meta.regularMarketPrice) {
                 const price = data.meta.regularMarketPrice;
                 const variation = data.meta.regularMarketChangePercent || 0;
                 const isUp = variation >= 0;
-
                 const valEl = document.getElementById(`val-${elementId}`);
                 if (valEl) {
                     valEl.innerHTML = `
@@ -281,15 +253,11 @@ class MarketGlobalService {
                         </div>
                     `;
                 }
-                console.log(`[Market Service] Fallback Yahoo aplicado para ${key}: ${price}`);
             }
         } catch (e) {
             console.warn(`[Market Service] Falha no fallback Yahoo para ${key}`);
-            const valEl = document.getElementById(`val-${elementId}`);
-            if (valEl) valEl.innerHTML = '<div style="font-weight: 700;">Indisponível</div>';
         }
     }
 }
 
-// Singleton para acesso global
 window.marketService = new MarketGlobalService();
