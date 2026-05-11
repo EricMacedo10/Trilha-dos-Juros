@@ -87,19 +87,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 // IBOVESPA
                 if (results.stocks && results.stocks.IBOVESPA) {
                     const ibov = results.stocks.IBOVESPA;
-                    updateTickerNode("IBOVESPA", `${ibov.points.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} pts`, ibov.variation >= 0 ? "up" : "down");
+                    const points = typeof ibov.points === 'number' ? ibov.points.toLocaleString('pt-BR', { maximumFractionDigits: 0 }) : '0';
+                    updateTickerNode("IBOVESPA", `${points} pts`, (ibov.variation || 0) >= 0 ? "up" : "down");
                 }
 
                 // Dólar
                 if (results.currencies && results.currencies.USD) {
                     const usd = results.currencies.USD;
-                    updateTickerNode("DÓLAR", `R$ ${usd.buy.toFixed(2)}`, usd.variation >= 0 ? "up" : "down");
+                    const price = typeof usd.buy === 'number' ? usd.buy.toFixed(2) : '0.00';
+                    updateTickerNode("DÓLAR", `R$ ${price}`, (usd.variation || 0) >= 0 ? "up" : "down");
                 }
 
                 // Euro
                 if (results.currencies && results.currencies.EUR) {
                     const eur = results.currencies.EUR;
-                    updateTickerNode("EURO", `R$ ${eur.buy.toFixed(2)}`, eur.variation >= 0 ? "up" : "down");
+                    const price = typeof eur.buy === 'number' ? eur.buy.toFixed(2) : '0.00';
+                    updateTickerNode("EURO", `R$ ${price}`, (eur.variation || 0) >= 0 ? "up" : "down");
                 }
             }
         } catch (e) {

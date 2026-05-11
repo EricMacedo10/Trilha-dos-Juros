@@ -165,17 +165,22 @@ class MarketGlobalService {
         container.innerHTML = targets.map(key => {
             const coin = currencies[key];
             if (!coin) return '';
-            const isUp = coin.variation >= 0;
+            
+            // Blindagem Sênior: Tratamento de nulos para evitar crash de renderização
+            const buyPrice = typeof coin.buy === 'number' ? coin.buy.toFixed(2) : '0.00';
+            const variation = typeof coin.variation === 'number' ? coin.variation.toFixed(2) : '0.00';
+            const isUp = (coin.variation || 0) >= 0;
+
             return `
                 <div class="market-item" style="display: flex; align-items: center; justify-content: space-between; padding: 0.8rem; background: rgba(255,255,255,0.03); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);">
                     <div style="display: flex; align-items: center; gap: 0.75rem;">
                         <div style="font-weight: 700; color: var(--brand-blue);">${key}</div>
-                        <span style="font-size: 0.85rem; color: var(--text-main);">${coin.name}</span>
+                        <span style="font-size: 0.85rem; color: var(--text-main);">${coin.name || '---'}</span>
                     </div>
                     <div style="text-align: right;">
-                        <div style="font-weight: 700;">R$ ${coin.buy.toFixed(2)}</div>
+                        <div style="font-weight: 700;">R$ ${buyPrice}</div>
                         <div style="font-size: 0.7rem; color: ${isUp ? '#10b981' : '#ef4444'};">
-                            ${isUp ? '▲' : '▼'} ${coin.variation}%
+                            ${isUp ? '▲' : '▼'} ${variation}%
                         </div>
                     </div>
                 </div>
@@ -190,17 +195,22 @@ class MarketGlobalService {
         container.innerHTML = targets.map(key => {
             const stock = stocks[key];
             if (!stock) return '';
-            const isUp = stock.variation >= 0;
+
+            // Blindagem Sênior: Garantindo que .toLocaleString não receba null
+            const points = typeof stock.points === 'number' ? stock.points.toLocaleString('pt-BR') : '0';
+            const variation = typeof stock.variation === 'number' ? stock.variation.toFixed(2) : '0.00';
+            const isUp = (stock.variation || 0) >= 0;
+
             return `
                 <div class="market-item" style="display: flex; align-items: center; justify-content: space-between; padding: 0.8rem; background: rgba(255,255,255,0.03); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);">
                     <div style="display: flex; align-items: center; gap: 0.75rem;">
                         <div style="font-weight: 700; color: #8b5cf6;">${key.substring(0,4)}</div>
-                        <span style="font-size: 0.85rem; color: var(--text-main);">${stock.name}</span>
+                        <span style="font-size: 0.85rem; color: var(--text-main);">${stock.name || '---'}</span>
                     </div>
                     <div style="text-align: right;">
-                        <div style="font-weight: 700;">${stock.points.toLocaleString('pt-BR')} pts</div>
+                        <div style="font-weight: 700;">${points} pts</div>
                         <div style="font-size: 0.7rem; color: ${isUp ? '#10b981' : '#ef4444'};">
-                            ${isUp ? '▲' : '▼'} ${stock.variation}%
+                            ${isUp ? '▲' : '▼'} ${variation}%
                         </div>
                     </div>
                 </div>
@@ -211,16 +221,23 @@ class MarketGlobalService {
     renderFiis(assets) {
         if (!this.viewFiis) return;
         
-        this.viewFiis.innerHTML = assets.map(f => `
-            <tr>
-                <td style="font-weight: 700; color: var(--neon-green);">${f.symbol}</td>
-                <td style="text-align: left; font-size: 0.8rem;">${f.name || f.company_name}</td>
-                <td style="font-weight: 600;">R$ ${f.price.toFixed(2)}</td>
-                <td style="color: ${f.change_percent >= 0 ? '#10b981' : '#ef4444'}; font-weight: 600;">
-                    ${f.change_percent >= 0 ? '▲' : '▼'} ${f.change_percent.toFixed(2)}%
-                </td>
-            </tr>
-        `).join('');
+        this.viewFiis.innerHTML = assets.map(f => {
+            // Blindagem Sênior: Tratamento de nulos em FIIs/Ações
+            const price = typeof f.price === 'number' ? f.price.toFixed(2) : '0.00';
+            const change = typeof f.change_percent === 'number' ? f.change_percent.toFixed(2) : '0.00';
+            const isUp = (f.change_percent || 0) >= 0;
+
+            return `
+                <tr>
+                    <td style="font-weight: 700; color: var(--neon-green);">${f.symbol}</td>
+                    <td style="text-align: left; font-size: 0.8rem;">${f.name || f.company_name || '---'}</td>
+                    <td style="font-weight: 600;">R$ ${price}</td>
+                    <td style="color: ${isUp ? '#10b981' : '#ef4444'}; font-weight: 600;">
+                        ${isUp ? '▲' : '▼'} ${change}%
+                    </td>
+                </tr>
+            `;
+        }).join('');
     }
 }
 

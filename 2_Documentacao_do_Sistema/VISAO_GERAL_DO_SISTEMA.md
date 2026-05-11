@@ -1,4 +1,4 @@
-# Visão Geral do Sistema: Trilha dos Juros (v55.0)
+# Visão Geral do Sistema: Trilha dos Juros (v56.0)
 
 ## 1. O Propósito e a Identidade ("A Missão")
 O projeto **"Trilha dos Juros"** Ã© uma plataforma financeira estratÃ©gica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
@@ -122,6 +122,7 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 29. **Sabedoria Premium e Integração Ágora Insights v55.0:** Implementação do motor de extração de PDFs via Firecrawl Extract. O sistema agora lê os relatórios institucionais da Ágora Investimentos (Morning Call e Fechamento) e utiliza essas análises sêniores para compor a narrativa editorial, elevando o patamar técnico das publicações para nível de corretora. **[CONCLUÍDO - 08/05/2026]**
 30. **Blindagem de Git Stage v55.1 (CI/CD Hardening):** Correção crítica no workflow de automação editorial. Implementação de `git add` abrangente (`*.json`) para incluir o `hg.json` e outros arquivos de dados modificados durante a execução, eliminando o erro de "unstaged changes" durante o pull/rebase. **[CONCLUÍDO - 08/05/2026]**
 31. **Sincronia Temporal BRT v55.2 (Anti-Rollover):** Refatoração do motor editorial para utilizar o fuso horário de Brasília (BRT) na detecção de turnos. Erradicação do bug de "meia-noite UTC", garantindo que o Resumo do Dia e o Catch-up funcionem corretamente mesmo após o rollover de data no servidor. **[CONCLUÍDO - 08/05/2026]**
+32. **Blindagem Sênior v56.0 (Null Safety Hardening):** Implementação de camada de proteção contra dados nulos no frontend. O sistema agora é resiliente a instabilidades de APIs externas (HG Brasil), tratando valores vazios sem interromper a execução do site e eliminando o erro de "Sincronização" infinita. **[CONCLUÍDO - 11/05/2026]**
 
 ---
-*Documentação atualizada em 08/05/2026 — Milestone: Sincronia Temporal BRT e Blindagem CI/CD (v55.2).*
+*Documentação atualizada em 11/05/2026 — Milestone: Blindagem Sênior v56.0 (Null Safety).*

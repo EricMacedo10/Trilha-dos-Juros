@@ -32,5 +32,12 @@ Para carteiras equilibradas (Moderado Estratégico), seguimos a divisão:
 *   **Link de Exemplo:** `investimento-rayssa.html` (Caso Rayssa - Maio/2026).
 
 ---
-**Documentado em:** 05/05/2026
+**Documentado em:** 11/05/2026
 **Responsável:** Eric Macedo - Trilha dos Juros
+
+## 🚨 Log de Incidentes e Resiliência
+### Caso: HG Brasil Sync Loop (11/05/2026)
+*   **Sintoma:** Frontend travado em "Sincronizando ativos...".
+*   **Causa Raiz:** API HG Brasil retornando valores nulos (`null`) em campos de preço (pré-abertura de mercado). O frontend não possuía tratamento de erro para valores não-numéricos em funções de formatação (`.toFixed`).
+*   **Ação Sênior:** Implementação de "Blindagem de Nulos" (Null Safety) nos módulos `MarketGlobalService` e `ticker.js`. Atualização de segredos na Vercel e GitHub.
+*   **Lição Aprendida:** Nunca confiar na integridade total de APIs externas; o frontend deve ser resiliente e possuir fallbacks visuais para cada campo de dado.
