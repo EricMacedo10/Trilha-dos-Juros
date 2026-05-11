@@ -29,7 +29,9 @@ Para carteiras equilibradas (Moderado Estratégico), seguimos a divisão:
 
 ## 📁 Ativos de Referência
 *   **Template:** `TEMPLATE_RELATORIO_SENIOR.html`
-*   **Link de Exemplo:** `investimento-rayssa.html` (Caso Rayssa - Maio/2026).
+*   **Exemplos Reais:**
+    *   `investimento-rayssa.html` (Alocação Moderada - Maio/2026).
+    *   `investimento-paula-baroni.html` (Alocação Blindada - Maio/2026).
 
 ---
 **Documentado em:** 11/05/2026

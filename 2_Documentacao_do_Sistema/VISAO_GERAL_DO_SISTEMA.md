@@ -124,6 +124,7 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 31. **Sincronia Temporal BRT v55.2 (Anti-Rollover):** Refatoração do motor editorial para utilizar o fuso horário de Brasília (BRT) na detecção de turnos. Erradicação do bug de "meia-noite UTC", garantindo que o Resumo do Dia e o Catch-up funcionem corretamente mesmo após o rollover de data no servidor. **[CONCLUÍDO - 08/05/2026]**
 32. **Blindagem Sênior v56.0 (Null Safety Hardening):** Implementação de camada de proteção contra dados nulos no frontend. O sistema agora é resiliente a instabilidades de APIs externas (HG Brasil), tratando valores vazios sem interromper a execução do site e eliminando o erro de "Sincronização" infinita. **[CONCLUÍDO - 11/05/2026]**
 33. **Redundância Multi-Fonte v57.0 (Failover Architecture):** Implementação de camada de redundância tripla. Em caso de falha da HG Brasil no pré-mercado, o sistema aciona automaticamente o Yahoo Finance (Índices) e a AwesomeAPI (Moedas), garantindo continuidade de dados 24/7 sem valores zerados. **[CONCLUÍDO - 11/05/2026]**
+34. **Expansão Wealth Management v58.0 (Consultoria Sênior):** Geração do relatório estratégico para Paula Baroni com alocação em LCA, Commodities e Cripto. Implementação do **Gate de Segurança Sênior** (JavaScript Gate) com senha dinâmica para proteção de links públicos no GitHub Pages. **[CONCLUÍDO - 11/05/2026]**
 
 ---
-*Documentação atualizada em 11/05/2026 — Milestone: Redundância Multi-Fonte v57.0 (Failover).*
+*Documentação atualizada em 11/05/2026 — Milestone: Expansão Wealth Management v58.0 (Paula Baroni).*

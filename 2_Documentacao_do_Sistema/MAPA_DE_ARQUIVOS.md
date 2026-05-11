@@ -13,12 +13,14 @@ O "coração" visível da plataforma. Focado em performance e UX.
 *   `monetizze_products.json`: Legado de produtos Monetizze.
 *   `hotmart_products.json`: **[NOVO]** Curadoria validada de produtos Hotmart.
 *   `arsenal_products.json`: **[NOVO]** Banco de dados UNIFICADO e dinâmico do Marketplace.
+*   **Relatórios Estratégicos (Root / GitHub Pages)**:
+    *   `investimento-rayssa.html`: Relatório oficial e público da cliente Rayssa.
+    *   `investimento-paula-baroni.html`: **[NOVO]** Relatório estratégico com proteção por senha (Paula Baroni).
+    *   `TEMPLATE_RELATORIO_SENIOR.html`: Base mestre para futuros relatórios de alta performance.
 *   **`/js`**: Camada de lógica.
     *   `ticker.js`: Motor da barra flutuante (60fps).
     *   `market-global-service.js`: Consumo e renderização de dados HG Brasil.
     *   `news-service.js`: Integrador de notícias RSS.
-    *   `investimento-rayssa.html`: Relatório oficial e público da cliente Rayssa.
-    *   `TEMPLATE_RELATORIO_SENIOR.html`: Base mestre para futuros relatórios de alta performance.
     *   `1_Skill_WorkFlow_Senior/SKILL_SENIOR_REPORT_WORKFLOW.md`: Metodologia documentada de consultoria.
     *   `dividend-service.js`: **[NOVO]** Gerenciador de agenda de proventos e Yield.
     *   `sw.js`: Service Worker (PWA) para cache offline e performance.
@@ -78,5 +80,5 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 08 de Maio de 2026.
-*Status: Sistema Blindado (v55.2), Sincronia Temporal BRT, Motor Editorial Faria Lima, 100% Auditado.*
+**Última Auditoria:** 11 de Maio de 2026.
+*Status: Sistema Blindado (v58.0), Módulo Wealth Management Ativo, 100% Auditado.*
