@@ -1,35 +1,45 @@
 {
   "events": [
     {
+      "time": "03:45",
+      "country": "FR",
+      "event": "Total de Ativos de Reservas Francesas (Abr)",
+      "impact": "High",
+      "atual": "386,898.0M",
+      "proj": "-",
+      "prev": "390,629.0M",
+      "date": "11/05"
+    },
+    {
       "time": "09:00",
       "country": "FR",
-      "event": "Leilão de BTF de 12 meses da França",
+      "event": "Leilão BTF a 12 Meses da França",
       "impact": "High",
       "atual": "2.613%",
-      "proj": "---",
+      "proj": "-",
       "prev": "2.670%",
       "date": "11/05"
     },
     {
       "time": "09:00",
       "country": "FR",
-      "event": "Leilão de BTF de 3 meses da França",
+      "event": "Leilão BTF a 3 Meses da França",
       "impact": "High",
       "atual": "2.234%",
-      "proj": "---",
+      "proj": "-",
       "prev": "2.219%",
       "date": "11/05"
     },
     {
       "time": "09:24",
       "country": "FR",
-      "event": "Leilão de BTF de 6 meses da França",
+      "event": "Leilão BTF a 6 Meses da França",
       "impact": "High",
       "atual": "2.421%",
-      "proj": "---",
+      "proj": "-",
       "prev": "2.476%",
       "date": "11/05"
     }
   ],
-  "last_update": "11/05/2026 17:27:55"
+  "last_update": "11/05/2026 20:49:18"
 }
