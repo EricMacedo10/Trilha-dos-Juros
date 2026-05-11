@@ -192,25 +192,36 @@ class MarketGlobalService {
         if (!container) return;
         const targets = isFullView ? ['IBOVESPA', 'IFIX', 'NASDAQ', 'DOWJONES', 'NIKKEI'] : ['IBOVESPA', 'IFIX'];
 
-        container.innerHTML = targets.map(key => {
+        container.innerHTML = targets.map((key, index) => {
             const stock = stocks[key];
-            if (!stock) return '';
+            const id = key.toLowerCase().replace(/\s+/g, '-');
 
-            // Blindagem Sênior: Garantindo que .toLocaleString não receba null
-            const points = typeof stock.points === 'number' ? stock.points.toLocaleString('pt-BR') : '0';
-            const variation = typeof stock.variation === 'number' ? stock.variation.toFixed(2) : '0.00';
-            const isUp = (stock.variation || 0) >= 0;
+            // Proteção contra valores nulos (Blindagem Sênior v56.0)
+            let pointsDisplay = '---';
+            let variationDisplay = '0.00%';
+            let colorClass = 'neutral';
+
+            if (stock && typeof stock.points === 'number' && stock.points > 0) {
+                pointsDisplay = `${stock.points.toLocaleString('pt-BR')} pts`;
+                variationDisplay = `${(stock.variation || 0).toFixed(2)}%`;
+                colorClass = (stock.variation || 0) >= 0 ? 'up' : 'down';
+            } else {
+                // Tenta buscar do cache do Ticker ou Yahoo se disponível (Fallback)
+                pointsDisplay = 'Sincronizando...';
+                // Dispara busca assíncrona para atualizar este elemento específico via Yahoo
+                this.fetchStockFallback(key, id);
+            }
 
             return `
                 <div class="market-item" style="display: flex; align-items: center; justify-content: space-between; padding: 0.8rem; background: rgba(255,255,255,0.03); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);">
                     <div style="display: flex; align-items: center; gap: 0.75rem;">
                         <div style="font-weight: 700; color: #8b5cf6;">${key.substring(0,4)}</div>
-                        <span style="font-size: 0.85rem; color: var(--text-main);">${stock.name || '---'}</span>
+                        <span style="font-size: 0.85rem; color: var(--text-main);">${stock?.name || '---'}</span>
                     </div>
-                    <div style="text-align: right;">
-                        <div style="font-weight: 700;">${points} pts</div>
-                        <div style="font-size: 0.7rem; color: ${isUp ? '#10b981' : '#ef4444'};">
-                            ${isUp ? '▲' : '▼'} ${variation}%
+                    <div style="text-align: right;" id="val-${id}">
+                        <div style="font-weight: 700;">${pointsDisplay}</div>
+                        <div style="font-size: 0.7rem; color: ${colorClass === 'up' ? '#10b981' : (colorClass === 'down' ? '#ef4444' : 'var(--text-muted))'};" id="var-${id}">
+                            ${colorClass !== 'neutral' ? (colorClass === 'up' ? '▲' : '▼') : ''} ${variationDisplay}
                         </div>
                     </div>
                 </div>
@@ -238,6 +249,45 @@ class MarketGlobalService {
                 </tr>
             `;
         }).join('');
+    }
+
+    // Método Sênior de Fallback para Redundância de Dados (ADR-028)
+    async fetchStockFallback(key, elementId) {
+        const mapping = {
+            'IBOVESPA': '^BVSP',
+            'NASDAQ': '^IXIC',
+            'DOWJONES': '^DJI',
+            'NIKKEI': '^N225'
+        };
+
+        const symbol = mapping[key];
+        if (!symbol) return;
+
+        try {
+            const response = await fetch(`/api/yahoo?symbol=${symbol}`);
+            const data = await response.json();
+            
+            if (data && data.meta && data.meta.regularMarketPrice) {
+                const price = data.meta.regularMarketPrice;
+                const variation = data.meta.regularMarketChangePercent || 0;
+                const isUp = variation >= 0;
+
+                const valEl = document.getElementById(`val-${elementId}`);
+                if (valEl) {
+                    valEl.innerHTML = `
+                        <div style="font-weight: 700;">${price.toLocaleString('pt-BR')} pts</div>
+                        <div style="font-size: 0.7rem; color: ${isUp ? '#10b981' : '#ef4444'};">
+                            ${isUp ? '▲' : '▼'} ${variation.toFixed(2)}%
+                        </div>
+                    `;
+                }
+                console.log(`[Market Service] Fallback Yahoo aplicado para ${key}: ${price}`);
+            }
+        } catch (e) {
+            console.warn(`[Market Service] Falha no fallback Yahoo para ${key}`);
+            const valEl = document.getElementById(`val-${elementId}`);
+            if (valEl) valEl.innerHTML = '<div style="font-weight: 700;">Indisponível</div>';
+        }
     }
 }
 
