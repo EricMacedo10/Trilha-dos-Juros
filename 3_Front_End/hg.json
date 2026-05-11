@@ -22,7 +22,7 @@
                 "name": "CAC 40",
                 "location": "Paris, French",
                 "points": null,
-                "variation": -1.119
+                "variation": -1.2158
             },
             "NIKKEI": {
                 "name": "Nikkei 225",
@@ -41,10 +41,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 81139.39,
-                "buy": 81139.39,
-                "sell": 81139.39,
-                "variation": 1.186
+                "last": 81075.12,
+                "buy": 81075.12,
+                "sell": 81075.12,
+                "variation": 1.106
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -52,10 +52,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 81147.0,
-                "buy": 81142.0,
-                "sell": 81141.0,
-                "variation": 1.197
+                "last": 81069.0,
+                "buy": 81070.0,
+                "sell": 81069.0,
+                "variation": 1.1
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -63,8 +63,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 398779.0,
-                "variation": 1.413
+                "last": 397895.0,
+                "variation": 1.188
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -72,10 +72,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 398953.0,
-                "buy": 398527.0,
-                "sell": 398852.0,
-                "variation": 1.425
+                "last": 397899.0,
+                "buy": 397899.0,
+                "sell": 398111.0,
+                "variation": 1.158
             }
         },
         "taxes": [
