@@ -1,5 +1,5 @@
 {
-    "last_update": "11/05/2026 10:35",
+    "last_update": "12/05/2026 09:34",
     "items": [
         {
             "ticker": "BBDC3",
@@ -170,6 +170,14 @@
             "valor": "R$   0,02"
         },
         {
+            "ticker": "BMGB4",
+            "empresa": "Banco Bmg",
+            "data_com": "11/05/26",
+            "pagamento": "21/05/26",
+            "tipo": "JCP",
+            "valor": "R$   0,10"
+        },
+        {
             "ticker": "EMBJ3",
             "empresa": "Embraer",
             "data_com": "11/05/26",
@@ -307,14 +315,6 @@
         },
         {
             "ticker": "BRBI3",
-            "empresa": "Br Partners",
-            "data_com": "18/05/26",
-            "pagamento": "29/05/26",
-            "tipo": "Dividendos",
-            "valor": "R$   0,06"
-        },
-        {
-            "ticker": "BRBI4",
             "empresa": "Br Partners",
             "data_com": "18/05/26",
             "pagamento": "29/05/26",
