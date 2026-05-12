@@ -8,6 +8,8 @@ on:
 jobs:
   update-arsenal:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # Permite que o robô faça o 'git push' com os novos dados
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -36,4 +38,5 @@ jobs:
           git config --global user.email "ericmacedo10@gmail.com"
           git add 3_Front_End/arsenal_products.json
           git diff --quiet && git diff --staged --quiet || git commit -m "Automated Arsenal Update: Shopee 3h Cycle"
+          git pull --rebase
           git push
