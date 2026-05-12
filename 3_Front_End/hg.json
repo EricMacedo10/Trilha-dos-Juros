@@ -6,21 +6,21 @@
             "source": "BRL",
             "USD": {
                 "name": "Dollar",
-                "buy": 4.8938,
-                "sell": 4.9108,
-                "variation": 0.145
+                "buy": 4.892,
+                "sell": 4.9119,
+                "variation": 0.108
             },
             "EUR": {
                 "name": "Euro",
-                "buy": 5.7442,
-                "sell": 5.7637,
-                "variation": -0.233
+                "buy": 5.7422,
+                "sell": 5.767,
+                "variation": -0.267
             },
             "GBP": {
                 "name": "Pound Sterling",
-                "buy": 6.6261,
+                "buy": 6.6233,
                 "sell": null,
-                "variation": -0.401
+                "variation": -0.443
             },
             "ARS": {
                 "name": "Argentine Peso",
@@ -30,15 +30,15 @@
             },
             "CAD": {
                 "name": "Canadian Dollar",
-                "buy": 3.5728,
+                "buy": 3.5714,
                 "sell": null,
-                "variation": 0.008
+                "variation": -0.031
             },
             "AUD": {
                 "name": "Australian Dollar",
-                "buy": 3.5408,
+                "buy": 3.5398,
                 "sell": null,
-                "variation": 0.04
+                "variation": 0.011
             },
             "JPY": {
                 "name": "Japanese Yen",
@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 417970.838,
-                "sell": 417970.838,
-                "variation": -1.324
+                "buy": 418165.57,
+                "sell": 418165.57,
+                "variation": -1.242
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 80533.1,
-                "buy": 80533.1,
-                "sell": 80533.1,
-                "variation": -1.374
+                "last": 80641.01,
+                "buy": 80641.01,
+                "sell": 80641.01,
+                "variation": -1.242
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 80531.0,
-                "buy": 80532.0,
-                "sell": 80531.0,
-                "variation": -1.397
+                "last": 80643.0,
+                "buy": 80643.0,
+                "sell": 80642.0,
+                "variation": -1.26
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 394921.0,
-                "variation": -1.169
+                "last": 395421.0,
+                "variation": -1.044
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 394704.0,
-                "buy": 394651.0,
-                "sell": 394806.0,
-                "variation": -1.3
+                "last": 395345.0,
+                "buy": 395243.0,
+                "sell": 395345.0,
+                "variation": -1.14
             }
         },
         "taxes": [
@@ -328,7 +328,7 @@
                 "price": 102.99,
                 "change_percent": -0.11,
                 "change_price": -0.11,
-                "volume": 131792,
+                "volume": 0,
                 "updated_at": "2026-05-12 17:07:00"
             },
             "KNCR11": {
@@ -513,7 +513,7 @@
                 "price": 39.87,
                 "change_percent": -1.14,
                 "change_price": -0.46,
-                "volume": 43381700,
+                "volume": 0,
                 "updated_at": "2026-05-12 17:07:54"
             }
         }
