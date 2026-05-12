@@ -30,37 +30,6 @@
             margin-bottom: 1rem;
         }
         
-        /* Ticker de Produtos Dourado */
-        .product-ticker {
-            background: rgba(255, 204, 0, 0.05);
-            border-top: 1px solid rgba(255, 204, 0, 0.2);
-            border-bottom: 1px solid rgba(255, 204, 0, 0.2);
-            padding: 10px 0;
-            overflow: hidden;
-            white-space: nowrap;
-            position: relative;
-            margin-bottom: 3rem;
-        }
-        .ticker-track {
-            display: inline-block;
-            animation: scroll-ticker 40s linear infinite;
-        }
-        .ticker-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            margin-right: 40px;
-            color: var(--text-main);
-            font-size: 0.85rem;
-            font-family: 'Inter', sans-serif;
-        }
-        .ticker-item b { color: #ffcc00; }
-        .ticker-item .rating { color: #ffcc00; font-size: 0.75rem; }
-        
-        @keyframes scroll-ticker {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
 
         .product-grid {
             display: grid;
@@ -82,11 +51,36 @@
             border-color: rgba(255, 204, 0, 0.3);
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
+        .product-img-container {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
         .product-img {
             width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ffcc00;
+            color: #000;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
         }
         .product-content {
             padding: 1.5rem;
@@ -169,12 +163,6 @@
             </p>
         </header>
 
-        <!-- Ticker Dourado de Produtos (14 Itens) -->
-        <div class="product-ticker">
-            <div class="ticker-track" id="product-ticker-track">
-                <!-- Inserido via JS -->
-            </div>
-        </div>
 
         <div class="product-grid" id="main-product-grid">
             <!-- Inserido dinamicamente via JS -->
@@ -185,63 +173,65 @@
         </div>
 
         <div style="text-align: center; margin-top: 2rem; margin-bottom: 5rem;">
-            <a href="#" class="buy-btn" onclick="alert('Nosso catálogo é atualizado automaticamente com as melhores ferramentas do mercado!'); return false;" style="background: transparent; border: 2px solid #ffcc00; color: #ffcc00; padding: 15px 40px; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px;">
-                <i class="ph-bold ph-plus-circle"></i> Catálogo 100% Sincronizado
+            <a href="#" id="more-options-btn" target="_blank" class="buy-btn" style="background: transparent; border: 2px solid #ffcc00; color: #ffcc00; padding: 15px 40px; font-size: 1.1rem; display: none; align-items: center; gap: 10px;">
+                <i class="ph-bold ph-plus-circle"></i> Mais Opções em Finanças (Shopee)
             </a>
         </div>
 
         <footer style="text-align: center; padding: 4rem 0; border-top: 1px solid rgba(255,255,255,0.05);">
             <p style="color: var(--text-muted); font-size: 0.8rem;">
-                Todos os produtos são processados com segurança via Hotmart ou Monetizze.
+                Todos os produtos são processados com segurança via Shopee Brasil.
                 <br>
-                Acesso imediato após a confirmação do pagamento.
+                O rastreio e a entrega são garantidos pela plataforma oficial Shopee.
             </p>
         </footer>
     </div>
 
+    <!-- Google tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVNT5LSYC8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-PVNT5LSYC8');
+    </script>
+
     <script>
         async function loadArsenal() {
             const grid = document.getElementById('main-product-grid');
-            const ticker = document.getElementById('product-ticker-track');
+            const moreOptionsBtn = document.getElementById('more-options-btn');
             
             try {
-                // Cache-busting para garantir que novos produtos apareçam na hora
                 const response = await fetch('arsenal_products.json?v=' + Date.now());
                 const data = await response.json();
                 const products = data.products || [];
                 
-                // Filtrar apenas Online
-                const activeProducts = products.filter(p => p.status !== 'Offline');
-                
-                if (activeProducts.length === 0) {
+                if (data.more_options_url) {
+                    moreOptionsBtn.href = data.more_options_url;
+                    moreOptionsBtn.style.display = 'inline-flex';
+                    moreOptionsBtn.setAttribute('data-track-cat', 'Outbound');
+                    moreOptionsBtn.setAttribute('data-track-label', 'Shopee_More_Options');
+                }
+
+                if (products.length === 0) {
                     grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--text-muted);">Nenhum produto disponível no momento.</div>';
                     return;
                 }
 
-                // 1. Renderizar Ticker
-                let tickerHtml = activeProducts.map(p => `
-                    <a href="${p.link}" target="_blank" class="ticker-item" style="text-decoration: none;">
-                        <i class="ph-fill ph-star rating"></i>
-                        <span>${p.name}</span>
-                        <b>R$ ${p.price}</b>
-                        <span class="rating">(${p.rating || '5.0'} ★)</span>
-                    </a>
-                `).join('');
-                ticker.innerHTML = tickerHtml + tickerHtml;
-
-                // 2. Renderizar Grid Principal
-                grid.innerHTML = activeProducts.map(p => `
+                // Renderizar Grid Principal (24 Cards)
+                grid.innerHTML = products.map(p => `
                     <div class="product-card">
-                        <div style="height: 200px; background: linear-gradient(45deg, ${getCategoryColor(p.category)}); display: flex; align-items: center; justify-content: center;">
-                            <i class="ph ${p.icon || 'ph-lightning'}" style="font-size: 4rem; color: #fff;"></i>
+                        <div class="product-img-container">
+                            <img src="${p.image}" alt="${p.name}" class="product-img" onerror="this.src='img/book_placeholder.png'">
+                            <span class="product-badge">Top Pick</span>
                         </div>
                         <div class="product-content">
-                            <span class="product-tag">${p.category}</span>
+                            <span class="product-tag">${p.category || 'Livros'}</span>
                             <h3 class="product-title">${p.name}</h3>
-                            <p class="product-desc">Produto selecionado com curadoria premium via ${p.platform}.</p>
+                            <p class="product-desc">Indicação sênior para fortalecer seu mindset financeiro e técnico.</p>
                             <div class="product-footer">
                                 <span class="product-price">R$ ${p.price}</span>
-                                <a href="${p.link}" target="_blank" class="buy-btn">Ver Oferta</a>
+                                <a href="${p.link}" target="_blank" class="buy-btn" data-track-cat="Product_Click" data-track-label="${p.name.replace(/'/g, "")}">Ver na Shopee</a>
                             </div>
                         </div>
                     </div>
@@ -249,21 +239,21 @@
 
             } catch (err) {
                 console.error('Erro ao carregar arsenal:', err);
-                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: #ef4444;">Falha ao carregar o catálogo. Tente recarregar a página.</div>';
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: #ef4444;">Falha ao carregar o catálogo.</div>';
             }
         }
 
-        function getCategoryColor(cat) {
-            const colors = {
-                "Treinamento": "#10b981, #064e3b",
-                "E-book": "#3b82f6, #1e3a8a",
-                "Ferramenta": "#f59e0b, #78350f",
-                "Urgente": "#ef4444, #7f1d1d",
-                "Oportunidade": "#8b5cf6, #4c1d95",
-                "Vendas": "#facc15, #854d0e"
-            };
-            return colors[cat] || "#4b5563, #1f2937";
-        }
+        document.addEventListener('click', function(e) {
+            const trackTarget = e.target.closest('[data-track-cat]');
+            if (trackTarget) {
+                const cat = trackTarget.getAttribute('data-track-cat');
+                const label = trackTarget.getAttribute('data-track-label');
+                if (typeof gtag === 'function') {
+                    gtag('event', 'click', { 'event_category': cat, 'event_label': label });
+                    console.log(`[Track] Arsenal Event: ${cat} | ${label}`);
+                }
+            }
+        }, true);
 
         window.onload = loadArsenal;
     </script>

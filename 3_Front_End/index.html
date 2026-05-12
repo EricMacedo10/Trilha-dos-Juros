@@ -280,15 +280,15 @@
                 Trilha dos Juros
             </h1>
             <nav class="pill-nav">
-                <button class="nav-btn active" data-target="calculator-view">Simulador</button>
-                <button class="nav-btn" data-target="gamification-view">Depósitos</button>
-                <button class="nav-btn" data-target="treasury-view">Tesouro</button>
-                <button class="nav-btn" data-target="dividend-view">Dividendos</button>
-                <button class="nav-btn" data-target="market-view">Cotações</button>
-                <a href="loja.html" class="nav-btn" style="color: #ffcc00; border: 1px solid rgba(255, 204, 0, 0.3); text-decoration: none; display: flex; align-items: center; gap: 5px;">
+                <button class="nav-btn active" data-target="calculator-view" data-track-cat="Navigation" data-track-label="Simulador">Simulador</button>
+                <button class="nav-btn" data-target="gamification-view" data-track-cat="Navigation" data-track-label="Depositos">Depósitos</button>
+                <button class="nav-btn" data-target="treasury-view" data-track-cat="Navigation" data-track-label="Tesouro">Tesouro</button>
+                <button class="nav-btn" data-target="dividend-view" data-track-cat="Navigation" data-track-label="Dividendos">Dividendos</button>
+                <button class="nav-btn" data-target="market-view" data-track-cat="Navigation" data-track-label="Cotacoes">Cotações</button>
+                <a href="loja.html" class="nav-btn" data-track-cat="Outbound" data-track-label="Arsenal_Conhecimento" style="color: #ffcc00; border: 1px solid rgba(255, 204, 0, 0.3); text-decoration: none; display: flex; align-items: center; gap: 5px;">
                     <i class="ph-fill ph-sketch-logo"></i> <span class="hide-mobile">Arsenal do Conhecimento</span><span class="show-mobile">Loja</span>
                 </a>
-                <button class="nav-btn" id="btn-open-contact"
+                <button class="nav-btn" id="btn-open-contact" data-track-cat="Conversion" data-track-label="Fale_Com_Assessor"
                     style="color: var(--neon-green); border: 1px solid rgba(16, 185, 129, 0.3);">
                     <i class="ph-fill ph-envelope-simple"></i> <span class="hide-mobile">Fale com Assessor</span><span class="show-mobile">Contato</span>
                 </button>
@@ -622,19 +622,19 @@
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
                             
                             <!-- SGA INVEST -->
-                            <div class="glass-panel" style="padding: 2rem 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease; border-top: 3px solid var(--neon-green); display: flex; flex-direction: column; align-items: center; justify-content: center;" onclick="document.getElementById('btn-open-contact').click()">
+                            <div class="glass-panel" data-track-cat="Partner" data-track-label="SGA_Invest" style="padding: 2rem 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease; border-top: 3px solid var(--neon-green); display: flex; flex-direction: column; align-items: center; justify-content: center;" onclick="document.getElementById('btn-open-contact').click()">
                                 <img src="assets/sga-logo.jpg.jpeg" alt="SGA Invest" style="max-width: 230px; width: 100%; height: auto; margin: 0 auto 1rem; display: block; filter: drop-shadow(0 0 10px rgba(0,0,0,0.3));">
                                 <h4 style="color: var(--neon-green); font-size: 0.9rem; margin: 0.5rem 0; font-family: 'Outfit', sans-serif;">Assessoria Credenciada</h4>
-                                <a href="https://www.instagram.com/sga_invest/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; color: var(--text-muted); text-decoration: none; font-size: 0.8rem; margin-top: 1rem; opacity: 0.8; transition: opacity 0.2s;">
+                                <a href="https://www.instagram.com/sga_invest/" target="_blank" rel="noopener" data-track-cat="Social" data-track-label="Instagram_SGA" style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; color: var(--text-muted); text-decoration: none; font-size: 0.8rem; margin-top: 1rem; opacity: 0.8; transition: opacity 0.2s;">
                                     <i class="ph ph-instagram-logo" style="font-size: 1.2rem;"></i> Siga a <strong>@sga_invest</strong>
                                 </a>
                             </div>
 
                             <!-- TOP ONE AV -->
-                            <div class="glass-panel" style="padding: 2rem 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease; border-top: 3px solid #f59e0b; display: flex; flex-direction: column; align-items: center; justify-content: center;" onclick="window.open('https://www.instagram.com/toponeav/', '_blank')">
+                            <div class="glass-panel" data-track-cat="Partner" data-track-label="TopOneAV" style="padding: 2rem 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease; border-top: 3px solid #f59e0b; display: flex; flex-direction: column; align-items: center; justify-content: center;" onclick="window.open('https://www.instagram.com/toponeav/', '_blank')">
                                 <img src="assets/toponeav-logonova.jpeg" alt="Top One AV" style="max-width: 190px; width: 100%; height: auto; margin: 0 auto 1rem; display: block; filter: drop-shadow(0 0 10px rgba(0,0,0,0.3));">
                                 <h4 style="color: #f59e0b; font-size: 0.9rem; margin: 0.5rem 0; font-family: 'Outfit', sans-serif;">Automobilismo Virtual</h4>
-                                <a href="https://www.instagram.com/toponeav/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; color: var(--text-muted); text-decoration: none; font-size: 0.8rem; margin-top: 1rem; opacity: 0.8; transition: opacity 0.2s;">
+                                <a href="https://www.instagram.com/toponeav/" target="_blank" rel="noopener" data-track-cat="Social" data-track-label="Instagram_TopOne" style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; color: var(--text-muted); text-decoration: none; font-size: 0.8rem; margin-top: 1rem; opacity: 0.8; transition: opacity 0.2s;">
                                     <i class="ph ph-instagram-logo" style="font-size: 1.2rem;"></i> Conheça a <strong>@toponeav_oficial</strong>
                                 </a>
                             </div>
@@ -1524,6 +1524,25 @@
 
         // Rotaciona a cada 10 segundos
         setInterval(rotateTestimonials, 10000);
+    </script>
+    <!-- Global Tracking Script - Senior Event Collector -->
+    <script>
+        document.addEventListener('click', function(e) {
+            const trackTarget = e.target.closest('[data-track-cat]');
+            if (trackTarget) {
+                const cat = trackTarget.getAttribute('data-track-cat');
+                const label = trackTarget.getAttribute('data-track-label');
+                
+                if (typeof gtag === 'function') {
+                    gtag('event', 'click', {
+                        'event_category': cat,
+                        'event_label': label,
+                        'value': 1
+                    });
+                    console.log(`[Track] Event Sent: ${cat} | ${label}`);
+                }
+            }
+        }, true);
     </script>
 </body>
 

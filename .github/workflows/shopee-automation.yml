@@ -1,0 +1,39 @@
+name: Shopee Arsenal Automation
+
+on:
+  schedule:
+    - cron: '0 */3 * * *' # A cada 3 horas
+  workflow_dispatch: # Permite rodar manualmente
+
+jobs:
+  update-arsenal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests python-dotenv
+
+      - name: Run Shopee Engine
+        env:
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+        run: |
+          cd 4_Automacao_IA
+          python shopee_engine.py
+
+      - name: Commit and Push Changes
+        run: |
+          git config --global user.name "EricMacedo10"
+          git config --global user.email "ericmacedo10@gmail.com"
+          git add 3_Front_End/arsenal_products.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Automated Arsenal Update: Shopee 3h Cycle"
+          git push
