@@ -22,7 +22,7 @@ SHOPEE_API_URL = "https://open-api.affiliate.shopee.com.br/graphql"
 class ShopeeEliteEngine:
     def __init__(self):
         self.output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "3_Front_End", "arsenal_products.json")
-        self.placeholder_img = "img/book_placeholder.png"
+        self.placeholder_img = "assets/loja_bundle_mockup.png"
         
         # 🛡️ FILTROS DE ELITE (Padrão Sênior)
         self.BLOCKLIST = [
