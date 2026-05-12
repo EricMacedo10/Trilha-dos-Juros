@@ -1,4 +1,4 @@
-# Visão Geral do Sistema: Trilha dos Juros (v56.0)
+# Visão Geral do Sistema: Trilha dos Juros (v70.0)
 
 ## 1. O Propósito e a Identidade ("A Missão")
 O projeto **"Trilha dos Juros"** Ã© uma plataforma financeira estratÃ©gica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
@@ -80,10 +80,16 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 
 #*   **Blindagem de Dados:** Lógica de Regex para tratamento de dados ruidosos e normalização de tipos, garantindo que valores financeiros sejam extraídos com precisão de centavos.
 
-### 2.9. Hub de Sabedoria Premium: Ágora Investimentos (v55.0)
-*   **Inteligência Institucional:** Integração direta com os portais de insights da Ágora Investimentos para extração de Morning Call e Resumo de Fechamento.
-*   **Extração de PDFs via Firecrawl:** O sistema utiliza o modo `extract` do Firecrawl para navegar em wrappers de PDF (Toolzz), identificar o link direto do documento e realizar a leitura completa do texto (markdown) via IA.
 *   **Fusão Narrativa:** A "Sabedoria Premium" extraída é injetada como prioridade máxima no prompt do motor editorial, garantindo que o conteúdo da plataforma tenha a mesma profundidade e viés analítico das maiores corretoras do país.
+
+### 2.10. Motor de Curadoria Shopee Elite (v62.0 - Nuclear Shield)
+*   **Blindagem Nuclear de Comissões:** Implementação do `global_tag_guard`, um sistema de auditoria mandatória que intercepta todos os links do marketplace antes da publicação, garantindo a injeção da tag de afiliado (`an_18318830863`) e `utm_source`.
+*   **Roteamento Inteligente (Deep Link vs Search):** O motor diferencia links de produtos (convertidos para `s.shopee.com.br`) de links de busca global (mantidos em `shopee.com.br` via *Safe Search*), evitando erros 404 e garantindo 100% de funcionalidade na experiência do usuário.
+*   **Automação Persistente:** Ciclo de atualização de 3 horas via GitHub Actions, mantendo o Arsenal do Conhecimento sempre atualizado com as melhores ofertas e produtos validados.
+
+### 2.11. Inteligência de Tráfego e Conversão (v70.0)
+*   **Rastreamento Declarativo:** Abordagem de arquitetura sênior que utiliza atributos `data-track` nos elementos HTML, permitindo o monitoramento granular de cliques sem poluir o código com scripts redundantes.
+*   **Event Delegation (GA4):** Motor global de captura de eventos que monitora cliques em parceiros (SGA/TopOne), conversão de leads (Assessoria) e interesse em produtos específicos no Arsenal, gerando dados acionáveis para otimização de comissões.
 
 ## 3. Fluxo de Vida Prática de Uso
 1.  **A AtraÃ§Ã£o:** UsuÃ¡rio navega pelo celular atrÃ¡s de "Quanto rende R$ 1000 na poupanÃ§a?".
@@ -125,6 +131,8 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 32. **Blindagem Sênior v56.0 (Null Safety Hardening):** Implementação de camada de proteção contra dados nulos no frontend. O sistema agora é resiliente a instabilidades de APIs externas (HG Brasil), tratando valores vazios sem interromper a execução do site e eliminando o erro de "Sincronização" infinita. **[CONCLUÍDO - 11/05/2026]**
 33. **Redundância Multi-Fonte v57.0 (Failover Architecture):** Implementação de camada de redundância tripla. Em caso de falha da HG Brasil no pré-mercado, o sistema aciona automaticamente o Yahoo Finance (Índices) e a AwesomeAPI (Moedas), garantindo continuidade de dados 24/7 sem valores zerados. **[CONCLUÍDO - 11/05/2026]**
 34. **Expansão Wealth Management v58.0 (Consultoria Sênior):** Geração do relatório estratégico para Paula Baroni com alocação em LCA, Commodities e Cripto. Implementação do **Gate de Segurança Sênior** (JavaScript Gate) com senha dinâmica para proteção de links públicos no GitHub Pages. **[CONCLUÍDO - 11/05/2026]**
+35. **Shopee Elite e Blindagem Nuclear v62.1:** Transição para o modelo de afiliados exclusivo Shopee Brasil. Implementação da `global_tag_guard` para proteção de comissões e correção de rotas de busca (Safe Search). Remoção do ticker de produtos para UI minimalista. **[CONCLUÍDO - 12/05/2026]**
+36. **Inteligência de Tráfego v70.0:** Implementação de rastreamento declarativo GA4 via Event Delegation. Monitoramento cirúrgico de cliques em parceiros, assessoria e conversão do Arsenal. **[CONCLUÍDO - 12/05/2026]**
 
 ---
-*Documentação atualizada em 11/05/2026 — Milestone: Expansão Wealth Management v58.0 (Paula Baroni).*
+*Documentação atualizada em 12/05/2026 — Milestone: Inteligência de Tráfego e Shopee Elite v70.0.*

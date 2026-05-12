@@ -12,7 +12,7 @@ O "coração" visível da plataforma. Focado em performance e UX.
 *   `radar_data.json`: Calendário econômico extraído por IA.
 *   `monetizze_products.json`: Legado de produtos Monetizze.
 *   `hotmart_products.json`: **[NOVO]** Curadoria validada de produtos Hotmart.
-*   `arsenal_products.json`: **[NOVO]** Banco de dados UNIFICADO e dinâmico do Marketplace.
+*   `arsenal_products.json`: **[NOVO]** Banco de dados UNIFICADO Shopee (Auto-atualizável v3h).
 *   **Relatórios Estratégicos (Root / GitHub Pages)**:
     *   `investimento-rayssa.html`: Relatório oficial e público da cliente Rayssa.
     *   `investimento-paula-baroni.html`: **[NOVO]** Relatório estratégico com proteção por senha (Paula Baroni).
@@ -45,6 +45,7 @@ O "cérebro" invisível que alimenta o portal.
 *   `cabeca_brain.py`: **[NOVO]** Servidor de processamento neural e monitoramento Sentinela.
 *   `dividend_engine.py`: **[NOVO]** Motor de raspagem de proventos B3 (Investidor10).
 *   `auto_versioning.py`: **[NOVO]** Script sênior de sincronização de cache-busting (v=XX).
+*   `shopee_engine.py`: **[NOVO]** Motor Shopee Elite com Blindagem Nuclear (v62.0).
 *   `requirements.txt`: Dependências Python (requests, python-dotenv, flask/http).
 
 ## 3. Infraestrutura CI/CD (`/.github/workflows`)
@@ -55,6 +56,7 @@ Orquestração de nuvem e robôs de manutenção.
 *   `radar-automation.yml`: Extrator automático de eventos macro.
 *   `dividend-automation.yml`: Robô de atualização diária da agenda de dividendos.
 *   `update_prices.yml`: Scraper de commodities (Ouro/Petróleo).
+*   `shopee-automation.yml`: **[NOVO]** Robô de curadoria e auditoria do Arsenal Shopee (3h).
 
 ## 4. Documentação (`/2_Documentacao_do_Sistema`)
 *   `VISAO_GERAL_DO_SISTEMA.md`: Manual de arquitetura e propósitos.
@@ -80,5 +82,5 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 11 de Maio de 2026.
-*Status: Sistema Blindado (v58.0), Módulo Wealth Management Ativo, 100% Auditado.*
+**Última Auditoria:** 12 de Maio de 2026.
+*Status: Sistema Blindado (v70.0), Shopee Elite Ativo, Inteligência de Tráfego Implantada.*

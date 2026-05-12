@@ -259,7 +259,17 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
 *   **Problema:** O uso da hora UTC no servidor causava o "reset" de turnos editoriais prematuramente às 21h BRT, impedindo a geração de resumos e catch-ups noturnos.
 *   **Decisão Exclusiva:** Abandono total de dependência de horas UTC para lógica de negócio. A detecção de janelas editoriais passa a ser regida estritamente pela hora local de Brasília (`current_brt_hour`). Isso blinda o sistema contra rollovers de data de servidores globais e garante a persistência da jornada editorial brasileira.
 
+### ADR-047: Blindagem Nuclear de Comissões (Shopee Elite v62.0)
+*   **Data:** 12 de Maio de 2026
+*   **Contexto:** Transição para modelo exclusivo de afiliados Shopee Brasil e necessidade de garantir que 100% dos links possuam rastreamento de comissão.
+*   **Decisão Exclusiva:** Implementação da `global_tag_guard` no motor de curadoria. O sistema audita obrigatoriamente todos os links antes da persistência, injetando a tag de afiliado e diferenciando links de produto (Deep Link) de links de busca (Safe Search). Isso erradica erros 404 e perdas de comissão por links malformados.
+
+### ADR-048: Inteligência de Tráfego Declarativa (Traffic Intelligence v70.0)
+*   **Data:** 12 de Maio de 2026
+*   **Contexto:** Necessidade de entender o comportamento do usuário para otimizar a monetização (cliques em parceiros e produtos) sem comprometer a performance do site.
+*   **Decisão Exclusiva:** Adoção de rastreamento declarativo via atributos `data-track` e motor global de `Event Delegation` para GA4. Isso permite monitorar conversões de assessoria, cliques em logos de apoiadores e engajamento com o Arsenal de forma desacoplada, escalável e de alta performance.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 08/05/2026 — Milestone: Sincronia Temporal BRT e Blindagem CI/CD (v55.2).*
+*Documentação Auditada em 12/05/2026 — Milestone: Inteligência de Tráfego e Shopee Elite (v70.0).*
