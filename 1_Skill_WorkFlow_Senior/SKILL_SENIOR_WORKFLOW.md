@@ -269,7 +269,15 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
 *   **Contexto:** Necessidade de entender o comportamento do usuário para otimizar a monetização (cliques em parceiros e produtos) sem comprometer a performance do site.
 *   **Decisão Exclusiva:** Adoção de rastreamento declarativo via atributos `data-track` e motor global de `Event Delegation` para GA4. Isso permite monitorar conversões de assessoria, cliques em logos de apoiadores e engajamento com o Arsenal de forma desacoplada, escalável e de alta performance.
 
+### ADR-049: Estratégia de Placeholder Branded e Hardening CI/CD (v70.1)
+*   **Data:** 12 de Maio de 2026
+*   **Problema:** Erro 403 (Permission Denied) no GitHub Actions impedia o push de dados da Shopee. Além disso, falhas de API faziam o site exibir imagens genéricas ("FORTUNA") que não condiziam com a identidade visual da marca.
+*   **Decisão Exclusiva:** 
+    1. **Hardening de Permissões**: Injeção mandatária de `permissions: contents: write` no YAML do workflow.
+    2. **Sincronização Resiliente**: Uso de `git pull --rebase` em todos os robôs para evitar falhas de concorrência.
+    3. **Branded Fallback**: Substituição da imagem genérica pelo mockup oficial da **Trilha dos Juros** (`loja_bundle_mockup.png`) em nível de motor (Python) e frontend (HTML `onerror`). Isso garante que, mesmo sem dados da API, a percepção de valor do usuário seja preservada pela identidade visual sênior.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 12/05/2026 — Milestone: Inteligência de Tráfego e Shopee Elite (v70.0).*
+*Documentação Auditada em 12/05/2026 — Milestone: Shopee Arsenal Hardening v70.1.*

@@ -131,8 +131,8 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 32. **Blindagem Sênior v56.0 (Null Safety Hardening):** Implementação de camada de proteção contra dados nulos no frontend. O sistema agora é resiliente a instabilidades de APIs externas (HG Brasil), tratando valores vazios sem interromper a execução do site e eliminando o erro de "Sincronização" infinita. **[CONCLUÍDO - 11/05/2026]**
 33. **Redundância Multi-Fonte v57.0 (Failover Architecture):** Implementação de camada de redundância tripla. Em caso de falha da HG Brasil no pré-mercado, o sistema aciona automaticamente o Yahoo Finance (Índices) e a AwesomeAPI (Moedas), garantindo continuidade de dados 24/7 sem valores zerados. **[CONCLUÍDO - 11/05/2026]**
 34. **Expansão Wealth Management v58.0 (Consultoria Sênior):** Geração do relatório estratégico para Paula Baroni com alocação em LCA, Commodities e Cripto. Implementação do **Gate de Segurança Sênior** (JavaScript Gate) com senha dinâmica para proteção de links públicos no GitHub Pages. **[CONCLUÍDO - 11/05/2026]**
-35. **Shopee Elite e Blindagem Nuclear v62.1:** Transição para o modelo de afiliados exclusivo Shopee Brasil. Implementação da `global_tag_guard` para proteção de comissões e correção de rotas de busca (Safe Search). Remoção do ticker de produtos para UI minimalista. **[CONCLUÍDO - 12/05/2026]**
 36. **Inteligência de Tráfego v70.0:** Implementação de rastreamento declarativo GA4 via Event Delegation. Monitoramento cirúrgico de cliques em parceiros, assessoria e conversão do Arsenal. **[CONCLUÍDO - 12/05/2026]**
+37. **Shopee Arsenal Hardening v70.1:** Resolução de erro 403 no GitHub Actions via permissões de escrita (`contents: write`) e sincronização resiliente (`git pull --rebase`). Substituição do placeholder genérico "FORTUNA" pelo mockup oficial branded da **Trilha dos Juros**, garantindo estética premium mesmo sob falhas de API. **[CONCLUÍDO - 12/05/2026]**
 
 ---
-*Documentação atualizada em 12/05/2026 — Milestone: Inteligência de Tráfego e Shopee Elite v70.0.*
+*Documentação atualizada em 12/05/2026 — Milestone: Shopee Arsenal Hardening v70.1.*

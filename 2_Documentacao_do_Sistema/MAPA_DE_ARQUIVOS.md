@@ -83,4 +83,4 @@ Orquestração de nuvem e robôs de manutenção.
 
 ---
 **Última Auditoria:** 12 de Maio de 2026.
-*Status: Sistema Blindado (v70.0), Shopee Elite Ativo, Inteligência de Tráfego Implantada.*
+*Status: Sistema Blindado (v70.1), Shopee Arsenal Hardened, Branded Fallbacks Ativos.*
