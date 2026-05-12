@@ -1,23 +1,23 @@
 {
   "events": [
     {
-      "time": "08:30",
-      "country": "US",
-      "event": "Índice de Preços ao Consumidor (MoM) (Abr)",
+      "time": "05:00",
+      "country": "DE",
+      "event": "Sentimento Econômico ZEW (Maio)",
       "impact": "High",
-      "atual": "0.6%",
-      "proj": "0.6%",
-      "prev": "0.9%",
+      "atual": "-10.2",
+      "proj": "-19.2",
+      "prev": "-17.2",
       "date": "12/05"
     },
     {
-      "time": "08:30",
-      "country": "US",
-      "event": "Índice de Preços ao Consumidor (YoY) (Abr)",
+      "time": "05:00",
+      "country": "DE",
+      "event": "Condições Atuais ZEW (Maio)",
       "impact": "High",
-      "atual": "3.8%",
-      "proj": "3.7%",
-      "prev": "3.3%",
+      "atual": "-77.8",
+      "proj": "-77.5",
+      "prev": "-73.7",
       "date": "12/05"
     },
     {
@@ -31,25 +31,15 @@
       "date": "12/05"
     },
     {
-      "time": "05:20",
-      "country": "IT",
-      "event": "Leilão de BOT de 12 Meses da Itália",
+      "time": "05:00",
+      "country": "ZA",
+      "event": "Desemprego (Q1)",
       "impact": "High",
-      "atual": "2.699%",
+      "atual": "8.137M",
       "proj": "-",
-      "prev": "2.604%",
-      "date": "12/05"
-    },
-    {
-      "time": "05:30",
-      "country": "DE",
-      "event": "Leilão de Schatz de 2 Anos da Alemanha",
-      "impact": "High",
-      "atual": "2.700%",
-      "proj": "-",
-      "prev": "2.470%",
+      "prev": "7.836M",
       "date": "12/05"
     }
   ],
-  "last_update": "12/05/2026 13:08:14"
+  "last_update": "12/05/2026 17:17:46"
 }
