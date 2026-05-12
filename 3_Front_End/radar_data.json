@@ -1,55 +1,75 @@
 {
   "events": [
     {
-      "time": "09:00<br>FR",
+      "time": "09:00",
       "country": "FR",
-      "event": "Leilão de BTF de 12 Meses da França",
+      "event": "Leilão de BTF de 12 meses da França",
       "impact": "High",
       "atual": "2.613%",
-      "proj": "",
+      "proj": "-",
       "prev": "2.670%",
-      "date": "11/05"
+      "date": "12/05"
     },
     {
-      "time": "09:00<br>FR",
+      "time": "09:00",
       "country": "FR",
-      "event": "Leilão de BTF de 3 Meses da França",
+      "event": "Leilão de BTF de 3 meses da França",
       "impact": "High",
       "atual": "2.234%",
-      "proj": "",
+      "proj": "-",
       "prev": "2.219%",
-      "date": "11/05"
+      "date": "12/05"
     },
     {
-      "time": "09:24<br>09:00<br>FR",
+      "time": "09:24",
       "country": "FR",
-      "event": "Leilão de BTF de 6 Meses da França",
+      "event": "Leilão de BTF de 6 meses da França",
       "impact": "High",
       "atual": "2.421%",
-      "proj": "",
+      "proj": "-",
       "prev": "2.476%",
-      "date": "11/05"
+      "date": "12/05"
     },
     {
-      "time": "19:30<br>JP",
-      "country": "JP",
-      "event": "Gastos das Famílias (YoY) (Mar)",
+      "time": "11:30",
+      "country": "US",
+      "event": "Leilão de Títulos de 3 meses",
       "impact": "High",
       "atual": "---",
-      "proj": "-1.4%",
-      "prev": "-1.8%",
-      "date": "11/05"
+      "proj": "---",
+      "prev": "3.610%",
+      "date": "12/05"
     },
     {
-      "time": "19:30<br>JP",
-      "country": "JP",
-      "event": "Gastos das Famílias (MoM) (Mar)",
+      "time": "11:30",
+      "country": "US",
+      "event": "Leilão de Títulos de 6 meses",
       "impact": "High",
       "atual": "---",
-      "proj": "0.6%",
-      "prev": "1.5%",
-      "date": "11/05"
+      "proj": "---",
+      "prev": "3.610%",
+      "date": "12/05"
+    },
+    {
+      "time": "13:00",
+      "country": "US",
+      "event": "Leilão de Títulos de 3 anos",
+      "impact": "High",
+      "atual": "---",
+      "proj": "---",
+      "prev": "3.897%",
+      "date": "12/05"
+    },
+    {
+      "time": "23:35",
+      "country": "JP",
+      "event": "Leilão de JGB de 10 anos",
+      "impact": "High",
+      "atual": "---",
+      "proj": "---",
+      "prev": "2.350%",
+      "date": "12/05"
     }
   ],
-  "last_update": "11/05/2026 22:11:58"
+  "last_update": "12/05/2026 00:03:38"
 }
