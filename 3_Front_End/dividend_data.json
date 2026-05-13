@@ -1,5 +1,5 @@
 {
-    "last_update": "12/05/2026 09:34",
+    "last_update": "13/05/2026 09:41",
     "items": [
         {
             "ticker": "BBDC3",
@@ -242,6 +242,14 @@
             "valor": "R$   0,19"
         },
         {
+            "ticker": "VLID3",
+            "empresa": "Valid",
+            "data_com": "11/05/26",
+            "pagamento": "29/05/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,18"
+        },
+        {
             "ticker": "ECOR3",
             "empresa": "Ecorodovias",
             "data_com": "12/05/26",
@@ -256,6 +264,14 @@
             "pagamento": "30/06/26",
             "tipo": "Dividendos",
             "valor": "R$   0,36"
+        },
+        {
+            "ticker": "MTRE3",
+            "empresa": "Mitre Realty",
+            "data_com": "13/05/26",
+            "pagamento": "25/05/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,04"
         },
         {
             "ticker": "RIAA3",
@@ -304,22 +320,6 @@
             "pagamento": "29/05/26",
             "tipo": "Dividendos",
             "valor": "R$   0,10"
-        },
-        {
-            "ticker": "BRBI11",
-            "empresa": "Br Partners",
-            "data_com": "18/05/26",
-            "pagamento": "29/05/26",
-            "tipo": "Dividendos",
-            "valor": "R$   0,18"
-        },
-        {
-            "ticker": "BRBI3",
-            "empresa": "Br Partners",
-            "data_com": "18/05/26",
-            "pagamento": "29/05/26",
-            "tipo": "Dividendos",
-            "valor": "R$   0,06"
         }
     ]
 }
