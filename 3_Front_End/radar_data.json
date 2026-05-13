@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "05:00",
-      "country": "ZA",
-      "event": "Taxa de Desemprego (Q1)",
+      "time": "01:30",
+      "country": "FR",
+      "event": "Taxa de Desemprego da França (Q1)",
       "impact": "High",
-      "atual": "32.70%",
+      "atual": "8.1%",
+      "proj": "7.8%",
+      "prev": "7.9%",
+      "date": "13/05"
+    },
+    {
+      "time": "02:00",
+      "country": "DE",
+      "event": "WPI Alemão (MoM) (Abr)",
+      "impact": "High",
+      "atual": "2.0%",
+      "proj": "1.7%",
+      "prev": "2.7%",
+      "date": "13/05"
+    },
+    {
+      "time": "02:00",
+      "country": "DE",
+      "event": "WPI Alemão (YoY) (Abr)",
+      "impact": "High",
+      "atual": "6.3%",
       "proj": "-",
-      "prev": "31.40%",
+      "prev": "4.1%",
       "date": "13/05"
     },
     {
       "time": "05:00",
-      "country": "ZA",
-      "event": "Desemprego (Q1)",
+      "country": "EU",
+      "event": "PIB (QoQ) (Q1)",
       "impact": "High",
-      "atual": "8.137M",
-      "proj": "-",
-      "prev": "7.836M",
-      "date": "13/05"
-    },
-    {
-      "time": "14:00",
-      "country": "US",
-      "event": "Saldo Orçamentário Federal (Abr)",
-      "impact": "High",
-      "atual": "215.0B",
-      "proj": "157.2B",
-      "prev": "-164.0B",
-      "date": "13/05"
-    },
-    {
-      "time": "16:30",
-      "country": "US",
-      "event": "API - Estoque Semanal de Petróleo Brent",
-      "impact": "High",
-      "atual": "-2.188M",
-      "proj": "-1.650M",
-      "prev": "-8.100M",
+      "atual": "0.1%",
+      "proj": "0.1%",
+      "prev": "0.2%",
       "date": "13/05"
     }
   ],
-  "last_update": "13/05/2026 00:05:20"
+  "last_update": "13/05/2026 13:20:43"
 }
