@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 421073.454,
-                "sell": 421073.454,
-                "variation": 0.703
+                "buy": 417743.987,
+                "sell": 417743.987,
+                "variation": -0.094
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 81201.78,
-                "buy": 81201.78,
-                "sell": 81201.78,
-                "variation": 0.703
+                "last": 80559.71,
+                "buy": 80559.71,
+                "sell": 80559.71,
+                "variation": -0.094
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 81211.0,
-                "buy": 81220.0,
-                "sell": 81219.0,
-                "variation": 0.724
+                "last": 80565.0,
+                "buy": 80565.0,
+                "sell": 80564.0,
+                "variation": -0.077
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 397861.0,
-                "variation": 0.725
+                "last": 394795.0,
+                "variation": -0.051
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 398027.0,
-                "buy": 397791.0,
-                "sell": 398040.0,
-                "variation": 0.727
+                "last": 394636.0,
+                "buy": 394636.0,
+                "sell": 394966.0,
+                "variation": -0.131
             }
         },
         "taxes": [
@@ -354,9 +354,9 @@
                     "equity": 10962220583,
                     "quota_count": 107089622,
                     "equity_per_share": 102.365,
-                    "price_to_book_ratio": 1.032,
+                    "price_to_book_ratio": 1.031,
                     "dividends": {
-                        "yield_12m": 13.861,
+                        "yield_12m": 13.87,
                         "yield_12m_sum": 14.64,
                         "last_payment": 1.15
                     }
