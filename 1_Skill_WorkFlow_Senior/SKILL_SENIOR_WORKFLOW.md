@@ -277,7 +277,15 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     2. **Sincronização Resiliente**: Uso de `git pull --rebase` em todos os robôs para evitar falhas de concorrência.
     3. **Branded Fallback**: Substituição da imagem genérica pelo mockup oficial da **Trilha dos Juros** (`loja_bundle_mockup.png`) em nível de motor (Python) e frontend (HTML `onerror`). Isso garante que, mesmo sem dados da API, a percepção de valor do usuário seja preservada pela identidade visual sênior.
 
+### ADR-050: Matemática de Jornada Linear e Verdade Monetária (v70.2)
+*   **Data:** 13 de Maio de 2026
+*   **Problema:** A Jornada dos Depósitos apresentava um salto desproporcional na última parcela devido a um conflito entre projeção de juros compostos e meta nominal. Além disso, APIs externas forneciam dados defasados da Selic (10,50% vs real 14,50%).
+*   **Decisão Exclusiva:** 
+    1. **Linearização PA**: O motor de gamificação foi refatorado para usar uma Progressão Aritmética Linear pura. A soma nominal dos envelopes agora é exatamente igual à Meta, eliminando o erro de resíduo acumulado no último envelope.
+    2. **Hardening Selic (14,50%)**: Implementação de uma trava de segurança (`SELIC_PISO_HISTORICO`) no motor matemático. O sistema agora ignora downgrades de APIs desatualizadas, mantendo os 14,50% como a verdade absoluta do ecossistema.
+    3. **Juros como Surplus**: O rendimento do CDI passou a ser tratado como ganho excedente ("Ganhos Passivos") sobre o capital depositado, aumentando a satisfação visual do usuário sem comprometer a exatidão dos depósitos.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 12/05/2026 — Milestone: Shopee Arsenal Hardening v70.1.*
+*Documentação Auditada em 13/05/2026 — Milestone: Matemática de Jornada Linear v70.2.*

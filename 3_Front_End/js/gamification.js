@@ -78,26 +78,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const M = state.metaFinal;
 
         /**
-         * Calcula o valor unitário (U) ajustado por juros compostos
-         * Para que Sum( (i*U) * (1+r)^(N-i) ) = Meta
+         * Calcula o valor unitário (U) para uma progressão aritmética linear
+         * Onde a soma nominal de i*U (de 1 a N) seja igual à Meta (M).
+         * Fórmula da Soma de PA: S = ( (a1 + an) * n ) / 2
+         * Aqui: M = ( (1*U + N*U) * N ) / 2  => M = ( U*(1+N)*N ) / 2
+         * Logo: U = (2 * M) / (N * (N + 1))
          */
-        const calculateBaseUnit = (M, N, yieldCdi) => {
-            const rates = FinMath.getRates();
-            const yieldFactor = (yieldCdi || 100) / 100;
-            const cdiAnual = rates.cdi * yieldFactor;
-            const r = FinMath.toMonthlyRate(cdiAnual); // Taxa periódica
-            
-            if (r <= 0) return M / ((N * (N + 1)) / 2);
-
-            let sumFactor = 0;
-            for (let i = 1; i <= N; i++) {
-                sumFactor += i * Math.pow(1 + r, N - i);
-            }
-            return M / sumFactor;
+        const calculateBaseUnit = (M, N) => {
+            return (2 * M) / (N * (N + 1));
         };
 
-        // Base unitária U considerando o CDI escolhido
-        const U = calculateBaseUnit(M, N, state.yieldCdi || 100);
+        // Base unitária U (Cálculo Nominal - Sênior Safe)
+        const U = calculateBaseUnit(M, N);
 
         let somaReal = 0;
         let valorEnvelope = [];
@@ -105,16 +97,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         for (let i = 1; i <= N; i++) {
             let val = i * U;
+            
             if (i === N) {
-                // Ajuste no último para garantir a soma exata (correção de centavos)
+                // Ajuste de fechamento exato (correção de centavos para bater a meta nominal M)
                 val = M - somaReal;
             } else {
-                val = Math.round(val * 100) / 100; // Arredondar para moedas (2 casas decimais)
+                val = Math.round(val * 100) / 100; // Arredondamento monetário padrão
             }
+            
             somaReal += val;
             valorEnvelope.push(val);
             
-            // Se este envelope estiver completo, somamos à nova caixa
             if (state.envelopesCompletos.includes(i - 1)) {
                 novaCaixaCalculada += val;
             }

@@ -6,6 +6,7 @@
 const FinMath = (function () {
 
     // Taxas Base Iniciais (Sincronizadas com macro_context.json - Maio/2026)
+    const SELIC_PISO_HISTORICO = 14.50; // Trava de segurança contra delay de APIs
     let SELIC_ANUAL_DEFAULT = 14.50; 
     let CDI_ANUAL_DEFAULT = 14.40; 
     let IPCA_PROJETADO_DEFAULT = 4.10; 
@@ -52,7 +53,9 @@ const FinMath = (function () {
             };
 
             if (selicRes.status === 'fulfilled' && selicRes.value && selicRes.value.length > 0) {
-                realData.selic = parseFloat(selicRes.value[0].valor);
+                const selicBCB = parseFloat(selicRes.value[0].valor);
+                // Proteção Sênior: Se o BCB retornar uma taxa menor que a atual (delay de série), mantém o piso
+                realData.selic = Math.max(SELIC_PISO_HISTORICO, selicBCB);
                 SELIC_ANUAL_DEFAULT = realData.selic;
             }
 

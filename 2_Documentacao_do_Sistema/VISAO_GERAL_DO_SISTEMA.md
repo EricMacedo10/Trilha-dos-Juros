@@ -1,4 +1,4 @@
-# Visão Geral do Sistema: Trilha dos Juros (v70.0)
+# Visão Geral do Sistema: Trilha dos Juros (v70.2)
 
 ## 1. O Propósito e a Identidade ("A Missão")
 O projeto **"Trilha dos Juros"** Ã© uma plataforma financeira estratÃ©gica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
@@ -132,7 +132,8 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 33. **Redundância Multi-Fonte v57.0 (Failover Architecture):** Implementação de camada de redundância tripla. Em caso de falha da HG Brasil no pré-mercado, o sistema aciona automaticamente o Yahoo Finance (Índices) e a AwesomeAPI (Moedas), garantindo continuidade de dados 24/7 sem valores zerados. **[CONCLUÍDO - 11/05/2026]**
 34. **Expansão Wealth Management v58.0 (Consultoria Sênior):** Geração do relatório estratégico para Paula Baroni com alocação em LCA, Commodities e Cripto. Implementação do **Gate de Segurança Sênior** (JavaScript Gate) com senha dinâmica para proteção de links públicos no GitHub Pages. **[CONCLUÍDO - 11/05/2026]**
 36. **Inteligência de Tráfego v70.0:** Implementação de rastreamento declarativo GA4 via Event Delegation. Monitoramento cirúrgico de cliques em parceiros, assessoria e conversão do Arsenal. **[CONCLUÍDO - 12/05/2026]**
-37. **Shopee Arsenal Hardening v70.1:** Resolução de erro 403 no GitHub Actions via permissões de escrita (`contents: write`) e sincronização resiliente (`git pull --rebase`). Substituição do placeholder genérico "FORTUNA" pelo mockup oficial branded da **Trilha dos Juros**, garantindo estética premium mesmo sob falhas de API. **[CONCLUÍDO - 12/05/2026]**
+135. **Shopee Arsenal Hardening v70.1:** Resolução de erro 403 no GitHub Actions via permissões de escrita (`contents: write`) e sincronização resiliente (`git pull --rebase`). Substituição do placeholder genérico "FORTUNA" pelo mockup oficial branded da **Trilha dos Juros**, garantindo estética premium mesmo sob falhas de API. **[CONCLUÍDO - 12/05/2026]**
+136. **Matemática de Jornada Linear e Hardening Selic v70.2:** Refatoração do motor de gamificação para eliminar o salto desproporcional na última parcela via Progressão Aritmética Linear. Implementação de trava de segurança Selic/CDI a 14,50%, blindando o site contra atrasos de APIs oficiais. **[CONCLUÍDO - 13/05/2026]**
 
 ---
-*Documentação atualizada em 12/05/2026 — Milestone: Shopee Arsenal Hardening v70.1.*
+*Documentação atualizada em 13/05/2026 — Milestone: Matemática de Jornada Linear v70.2.*
