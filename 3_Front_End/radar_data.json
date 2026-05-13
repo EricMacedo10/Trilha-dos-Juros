@@ -1,29 +1,29 @@
 {
   "events": [
     {
-      "time": "01:00",
-      "country": "JP",
-      "event": "Índice Atual dos Observadores da Economia (Abr)",
+      "time": "05:00",
+      "country": "EU",
+      "event": "[PIB (YoY) (Q1)](https://www.investing.com/economic-calendar/gdp-925)",
       "impact": "High",
-      "atual": "40.8",
-      "proj": "41.5",
-      "prev": "42.2",
-      "date": "13/05"
-    },
-    {
-      "time": "01:30",
-      "country": "FR",
-      "event": "Taxa de Desemprego Francesa (Q1)",
-      "impact": "High",
-      "atual": "8.1%",
-      "proj": "7.8%",
-      "prev": "7.9%",
+      "atual": "0.8%",
+      "proj": "0.8%",
+      "prev": "1.2%",
       "date": "13/05"
     },
     {
       "time": "08:30",
       "country": "US",
-      "event": "IPP (MoM) (Abr)",
+      "event": "[PPI (YoY) (Abr)](https://www.investing.com/economic-calendar/ppi-734)",
+      "impact": "High",
+      "atual": "6.0%",
+      "proj": "4.9%",
+      "prev": "4.3%",
+      "date": "13/05"
+    },
+    {
+      "time": "08:30",
+      "country": "US",
+      "event": "[PPI (MoM) (Abr)](https://www.investing.com/economic-calendar/ppi-238)",
       "impact": "High",
       "atual": "1.4%",
       "proj": "0.5%",
@@ -33,23 +33,13 @@
     {
       "time": "08:30",
       "country": "US",
-      "event": "PPI (YoY) (Abr)",
+      "event": "[PPI (YoY) (Abr)](https://www.investing.com/economic-calendar/ppi-734)",
       "impact": "High",
-      "atual": "6.0%",
-      "proj": "4.9%",
-      "prev": "4.3%",
-      "date": "13/05"
-    },
-    {
-      "time": "06:00",
-      "country": "US",
-      "event": "Relatório Mensal da OPEC",
-      "impact": "High",
-      "atual": "---",
-      "proj": "---",
-      "prev": "---",
+      "atual": "5.2%",
+      "proj": "4.3%",
+      "prev": "4.0%",
       "date": "13/05"
     }
   ],
-  "last_update": "13/05/2026 20:47:42"
+  "last_update": "13/05/2026 22:18:06"
 }
