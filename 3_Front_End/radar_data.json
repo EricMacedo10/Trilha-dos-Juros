@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "time": "01:00",
+      "country": "JP",
+      "event": "Índice Atual dos Observadores da Economia (Abr)",
+      "impact": "High",
+      "atual": "40.8",
+      "proj": "41.5",
+      "prev": "42.2",
+      "date": "13/05"
+    },
+    {
       "time": "01:30",
       "country": "FR",
       "event": "Taxa de Desemprego Francesa (Q1)",
@@ -11,23 +21,13 @@
       "date": "13/05"
     },
     {
-      "time": "05:00",
-      "country": "EU",
-      "event": "PIB (YoY) (Q1)",
-      "impact": "High",
-      "atual": "0.8%",
-      "proj": "0.8%",
-      "prev": "1.2%",
-      "date": "13/05"
-    },
-    {
-      "time": "07:00",
+      "time": "08:30",
       "country": "US",
-      "event": "Taxa de Hipoteca de 30 anos (MBA)",
+      "event": "IPP (MoM) (Abr)",
       "impact": "High",
-      "atual": "6.46%",
-      "proj": "---",
-      "prev": "6.45%",
+      "atual": "1.4%",
+      "proj": "0.5%",
+      "prev": "0.7%",
       "date": "13/05"
     },
     {
@@ -39,7 +39,17 @@
       "proj": "4.9%",
       "prev": "4.3%",
       "date": "13/05"
+    },
+    {
+      "time": "06:00",
+      "country": "US",
+      "event": "Relatório Mensal da OPEC",
+      "impact": "High",
+      "atual": "---",
+      "proj": "---",
+      "prev": "---",
+      "date": "13/05"
     }
   ],
-  "last_update": "13/05/2026 17:20:54"
+  "last_update": "13/05/2026 20:47:42"
 }
