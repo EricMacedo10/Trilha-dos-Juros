@@ -3,7 +3,7 @@
     {
       "time": "01:30",
       "country": "FR",
-      "event": "Taxa de Desemprego da França (Q1)",
+      "event": "Taxa de Desemprego Francesa (Q1)",
       "impact": "High",
       "atual": "8.1%",
       "proj": "7.8%",
@@ -11,35 +11,35 @@
       "date": "13/05"
     },
     {
-      "time": "02:00",
-      "country": "DE",
-      "event": "WPI Alemão (MoM) (Abr)",
-      "impact": "High",
-      "atual": "2.0%",
-      "proj": "1.7%",
-      "prev": "2.7%",
-      "date": "13/05"
-    },
-    {
-      "time": "02:00",
-      "country": "DE",
-      "event": "WPI Alemão (YoY) (Abr)",
-      "impact": "High",
-      "atual": "6.3%",
-      "proj": "-",
-      "prev": "4.1%",
-      "date": "13/05"
-    },
-    {
       "time": "05:00",
       "country": "EU",
-      "event": "PIB (QoQ) (Q1)",
+      "event": "PIB (YoY) (Q1)",
       "impact": "High",
-      "atual": "0.1%",
-      "proj": "0.1%",
-      "prev": "0.2%",
+      "atual": "0.8%",
+      "proj": "0.8%",
+      "prev": "1.2%",
+      "date": "13/05"
+    },
+    {
+      "time": "07:00",
+      "country": "US",
+      "event": "Taxa de Hipoteca de 30 anos (MBA)",
+      "impact": "High",
+      "atual": "6.46%",
+      "proj": "---",
+      "prev": "6.45%",
+      "date": "13/05"
+    },
+    {
+      "time": "08:30",
+      "country": "US",
+      "event": "PPI (YoY) (Abr)",
+      "impact": "High",
+      "atual": "6.0%",
+      "proj": "4.9%",
+      "prev": "4.3%",
       "date": "13/05"
     }
   ],
-  "last_update": "13/05/2026 13:20:43"
+  "last_update": "13/05/2026 17:20:54"
 }
