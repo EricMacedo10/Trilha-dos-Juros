@@ -1,19 +1,29 @@
 {
   "events": [
     {
-      "time": "02:30",
-      "country": "IN",
-      "event": "Inflação WPI (YoY) (Abril)",
+      "time": "02:00",
+      "country": "UK",
+      "event": "PIB (Anual) (Q1)",
       "impact": "High",
-      "atual": "8.30%",
-      "proj": "4.40%",
-      "prev": "3.88%",
+      "atual": "1.1%",
+      "proj": "0.8%",
+      "prev": "1.0%",
+      "date": "14/05"
+    },
+    {
+      "time": "02:00",
+      "country": "UK",
+      "event": "Produção Industrial (Anual) (Mar)",
+      "impact": "High",
+      "atual": "0.0%",
+      "proj": "0.2%",
+      "prev": "-0.5%",
       "date": "14/05"
     },
     {
       "time": "05:30",
       "country": "ZA",
-      "event": "Produção de Ouro (YoY) (Março)",
+      "event": "Produção de Ouro (Anual) (Mar)",
       "impact": "High",
       "atual": "17.1%",
       "proj": "-",
@@ -21,19 +31,9 @@
       "date": "14/05"
     },
     {
-      "time": "05:30",
-      "country": "ZA",
-      "event": "Produção de Mineração (Março)",
-      "impact": "High",
-      "atual": "2.5%",
-      "proj": "-",
-      "prev": "9.7%",
-      "date": "14/05"
-    },
-    {
       "time": "08:30",
       "country": "US",
-      "event": "Vendas no Varejo (MoM) (Abril)",
+      "event": "Vendas no Varejo (Mensal) (Abr)",
       "impact": "High",
       "atual": "0.5%",
       "proj": "0.5%",
@@ -41,5 +41,5 @@
       "date": "14/05"
     }
   ],
-  "last_update": "14/05/2026 15:24:28"
+  "last_update": "14/05/2026 18:57:26"
 }
