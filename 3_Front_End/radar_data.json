@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "02:00",
-      "country": "DE",
-      "event": "Índice de Preços ao Produtor (Ano a Ano) (Abr)",
+      "time": "01:00",
+      "country": "JP",
+      "event": "Índice Atual dos Observadores da Economia (Abr)",
       "impact": "High",
-      "atual": "6.3%",
-      "proj": "-",
-      "prev": "4.1%",
+      "atual": "40.8",
+      "proj": "41.5",
+      "prev": "42.2",
       "date": "14/05"
     },
     {
       "time": "05:00",
       "country": "EU",
-      "event": "Produto Interno Bruto (Valor de Mercado) (1T)",
+      "event": "Produção Industrial (YoY) (Mar)",
       "impact": "High",
-      "atual": "0.8%",
-      "proj": "0.8%",
-      "prev": "1.2%",
+      "atual": "-2.1%",
+      "proj": "-1.7%",
+      "prev": "-0.8%",
       "date": "14/05"
     },
     {
-      "time": "07:00",
+      "time": "10:30",
       "country": "US",
-      "event": "Índice de Pedidos de Hipoteca (Semanal)",
+      "event": "Inventários de Gasolina",
       "impact": "High",
-      "atual": "1.7%",
-      "proj": "-",
-      "prev": "-4.4%",
+      "atual": "-4.084M",
+      "proj": "-2.850M",
+      "prev": "-2.504M",
       "date": "14/05"
     },
     {
-      "time": "08:30",
+      "time": "10:30",
       "country": "US",
-      "event": "PPI (Mês a Mês) (Abr)",
+      "event": "Inventários de Combustível Diesel",
       "impact": "High",
-      "atual": "1.4%",
-      "proj": "0.5%",
-      "prev": "0.7%",
+      "atual": "0.190M",
+      "proj": "-2.830M",
+      "prev": "-1.294M",
       "date": "14/05"
     }
   ],
-  "last_update": "14/05/2026 00:06:52"
+  "last_update": "14/05/2026 12:55:47"
 }
