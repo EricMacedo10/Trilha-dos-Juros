@@ -1,45 +1,45 @@
 {
   "events": [
     {
+      "time": "02:00",
+      "country": "DE",
+      "event": "Índice de Preços ao Produtor (Ano a Ano) (Abr)",
+      "impact": "High",
+      "atual": "6.3%",
+      "proj": "-",
+      "prev": "4.1%",
+      "date": "14/05"
+    },
+    {
       "time": "05:00",
       "country": "EU",
-      "event": "[PIB (YoY) (Q1)](https://www.investing.com/economic-calendar/gdp-925)",
+      "event": "Produto Interno Bruto (Valor de Mercado) (1T)",
       "impact": "High",
       "atual": "0.8%",
       "proj": "0.8%",
       "prev": "1.2%",
-      "date": "13/05"
+      "date": "14/05"
     },
     {
-      "time": "08:30",
+      "time": "07:00",
       "country": "US",
-      "event": "[PPI (YoY) (Abr)](https://www.investing.com/economic-calendar/ppi-734)",
+      "event": "Índice de Pedidos de Hipoteca (Semanal)",
       "impact": "High",
-      "atual": "6.0%",
-      "proj": "4.9%",
-      "prev": "4.3%",
-      "date": "13/05"
+      "atual": "1.7%",
+      "proj": "-",
+      "prev": "-4.4%",
+      "date": "14/05"
     },
     {
       "time": "08:30",
       "country": "US",
-      "event": "[PPI (MoM) (Abr)](https://www.investing.com/economic-calendar/ppi-238)",
+      "event": "PPI (Mês a Mês) (Abr)",
       "impact": "High",
       "atual": "1.4%",
       "proj": "0.5%",
       "prev": "0.7%",
-      "date": "13/05"
-    },
-    {
-      "time": "08:30",
-      "country": "US",
-      "event": "[PPI (YoY) (Abr)](https://www.investing.com/economic-calendar/ppi-734)",
-      "impact": "High",
-      "atual": "5.2%",
-      "proj": "4.3%",
-      "prev": "4.0%",
-      "date": "13/05"
+      "date": "14/05"
     }
   ],
-  "last_update": "13/05/2026 22:18:06"
+  "last_update": "14/05/2026 00:06:52"
 }
