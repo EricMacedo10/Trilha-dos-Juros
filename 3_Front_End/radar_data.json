@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "01:00",
-      "country": "JP",
-      "event": "Índice Atual dos Observadores da Economia (Abr)",
+      "time": "02:30",
+      "country": "IN",
+      "event": "Inflação WPI (YoY) (Abril)",
       "impact": "High",
-      "atual": "40.8",
-      "proj": "41.5",
-      "prev": "42.2",
+      "atual": "8.30%",
+      "proj": "4.40%",
+      "prev": "3.88%",
       "date": "14/05"
     },
     {
-      "time": "05:00",
-      "country": "EU",
-      "event": "Produção Industrial (YoY) (Mar)",
+      "time": "05:30",
+      "country": "ZA",
+      "event": "Produção de Ouro (YoY) (Março)",
       "impact": "High",
-      "atual": "-2.1%",
-      "proj": "-1.7%",
-      "prev": "-0.8%",
+      "atual": "17.1%",
+      "proj": "-",
+      "prev": "12.8%",
       "date": "14/05"
     },
     {
-      "time": "10:30",
+      "time": "05:30",
+      "country": "ZA",
+      "event": "Produção de Mineração (Março)",
+      "impact": "High",
+      "atual": "2.5%",
+      "proj": "-",
+      "prev": "9.7%",
+      "date": "14/05"
+    },
+    {
+      "time": "08:30",
       "country": "US",
-      "event": "Inventários de Gasolina",
+      "event": "Vendas no Varejo (MoM) (Abril)",
       "impact": "High",
-      "atual": "-4.084M",
-      "proj": "-2.850M",
-      "prev": "-2.504M",
-      "date": "14/05"
-    },
-    {
-      "time": "10:30",
-      "country": "US",
-      "event": "Inventários de Combustível Diesel",
-      "impact": "High",
-      "atual": "0.190M",
-      "proj": "-2.830M",
-      "prev": "-1.294M",
+      "atual": "0.5%",
+      "proj": "0.5%",
+      "prev": "1.6%",
       "date": "14/05"
     }
   ],
-  "last_update": "14/05/2026 12:55:47"
+  "last_update": "14/05/2026 15:24:28"
 }
