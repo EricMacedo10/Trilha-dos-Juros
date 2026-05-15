@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 424467.234,
-                "sell": 424467.234,
-                "variation": -3.014
+                "buy": 424825.052,
+                "sell": 424825.052,
+                "variation": -2.932
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 78997.58,
-                "buy": 78997.58,
-                "sell": 78997.58,
-                "variation": -3.009
+                "last": 79059.9,
+                "buy": 79059.9,
+                "sell": 79059.9,
+                "variation": -2.932
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 78952.0,
-                "buy": 78965.0,
-                "sell": 78964.0,
-                "variation": -2.936
+                "last": 79060.0,
+                "buy": 79060.0,
+                "sell": 79059.0,
+                "variation": -2.803
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 400345.0,
-                "variation": -1.448
+                "last": 401105.0,
+                "variation": -1.261
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 400089.0,
-                "buy": 400001.0,
-                "sell": 400089.0,
-                "variation": -1.37
+                "last": 401132.0,
+                "buy": 401025.0,
+                "sell": 401132.0,
+                "variation": -1.113
             }
         },
         "taxes": [
@@ -196,7 +196,7 @@
                 "price": 9.92,
                 "change_percent": 0.0,
                 "change_price": 0.0,
-                "volume": 1472071,
+                "volume": 1473424,
                 "updated_at": "2026-05-15 17:06:00"
             },
             "HGLG11": {
@@ -240,7 +240,7 @@
                 "price": 155.5,
                 "change_percent": 0.19,
                 "change_price": 0.29,
-                "volume": 98286,
+                "volume": 98319,
                 "updated_at": "2026-05-15 17:06:00"
             },
             "XPML11": {
@@ -284,7 +284,7 @@
                 "price": 109.8,
                 "change_percent": 0.98,
                 "change_price": 1.07,
-                "volume": 146163,
+                "volume": 146177,
                 "updated_at": "2026-05-15 17:06:00"
             },
             "BTLG11": {
@@ -328,7 +328,7 @@
                 "price": 103.4,
                 "change_percent": 0.28,
                 "change_price": 0.29,
-                "volume": 118838,
+                "volume": 119390,
                 "updated_at": "2026-05-15 17:06:00"
             },
             "KNCR11": {
@@ -372,7 +372,7 @@
                 "price": 106.1,
                 "change_percent": 0.43,
                 "change_price": 0.45,
-                "volume": 182511,
+                "volume": 182569,
                 "updated_at": "2026-05-15 17:06:00"
             },
             "PETR4": {
@@ -419,7 +419,7 @@
                 "price": 45.47,
                 "change_percent": 1.04,
                 "change_price": 0.47,
-                "volume": 59345200,
+                "volume": 59380500,
                 "updated_at": "2026-05-15 17:07:45"
             },
             "VALE3": {
@@ -466,7 +466,7 @@
                 "price": 83.5,
                 "change_percent": 0.76,
                 "change_price": 0.63,
-                "volume": 36286200,
+                "volume": 36318900,
                 "updated_at": "2026-05-15 17:07:45"
             },
             "ITUB4": {
@@ -513,7 +513,7 @@
                 "price": 39.7,
                 "change_percent": -1.73,
                 "change_price": -0.7,
-                "volume": 46776000,
+                "volume": 46869600,
                 "updated_at": "2026-05-15 17:07:45"
             }
         }
