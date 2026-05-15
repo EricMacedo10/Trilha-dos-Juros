@@ -1,19 +1,9 @@
 {
   "events": [
     {
-      "time": "08:15",
-      "country": "Canadá",
-      "event": "Início de Construção de Moradias",
-      "atual": "279.3K",
-      "proj": "244.0K",
-      "prev": "239.7K",
-      "date": "15/05",
-      "impact": "High"
-    },
-    {
       "time": "08:30",
       "country": "Estados Unidos",
-      "event": "Índice de Manufatura do Estado de Nova York",
+      "event": "Índice Industrial Empire State (NY)",
       "atual": "19.60",
       "proj": "7.30",
       "prev": "11.00",
@@ -31,15 +21,25 @@
       "impact": "High"
     },
     {
+      "time": "09:15",
+      "country": "Estados Unidos",
+      "event": "Produção Industrial (Anual)",
+      "atual": "1.35%",
+      "proj": "---",
+      "prev": "0.76%",
+      "date": "15/05",
+      "impact": "High"
+    },
+    {
       "time": "12:00",
       "country": "Rússia",
-      "event": "IPC (Anual)",
-      "atual": "5.6%",
-      "proj": "5.8%",
-      "prev": "5.9%",
+      "event": "PIB Trimestral (Anual)",
+      "atual": "-0.2%",
+      "proj": "---",
+      "prev": "1.0%",
       "date": "15/05",
       "impact": "High"
     }
   ],
-  "last_update": "15/05/2026 20:18:18"
+  "last_update": "15/05/2026 23:58:05"
 }
