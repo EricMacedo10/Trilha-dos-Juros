@@ -1,5 +1,5 @@
 {
-    "last_update": "14/05/2026 09:31",
+    "last_update": "15/05/2026 09:43",
     "items": [
         {
             "ticker": "BBDC3",
@@ -258,6 +258,38 @@
             "valor": "R$   0,30"
         },
         {
+            "ticker": "GGBR3",
+            "empresa": "Gerdau",
+            "data_com": "13/05/26",
+            "pagamento": "09/06/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,18"
+        },
+        {
+            "ticker": "GGBR4",
+            "empresa": "Gerdau",
+            "data_com": "13/05/26",
+            "pagamento": "09/06/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,18"
+        },
+        {
+            "ticker": "GOAU3",
+            "empresa": "Metalúrgica Gerdau...Metalúrgica Gerdau",
+            "data_com": "13/05/26",
+            "pagamento": "10/06/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,08"
+        },
+        {
+            "ticker": "GOAU4",
+            "empresa": "Metalúrgica Gerdau...Metalúrgica Gerdau",
+            "data_com": "13/05/26",
+            "pagamento": "10/06/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,08"
+        },
+        {
             "ticker": "LOGG3",
             "empresa": "Log",
             "data_com": "13/05/26",
@@ -288,38 +320,6 @@
             "pagamento": "30/06/26",
             "tipo": "JCP",
             "valor": "R$   0,15"
-        },
-        {
-            "ticker": "CAMB4",
-            "empresa": "Cambuci",
-            "data_com": "14/05/26",
-            "pagamento": "30/06/26",
-            "tipo": "JCP",
-            "valor": "R$   0,15"
-        },
-        {
-            "ticker": "CAMB4",
-            "empresa": "Cambuci",
-            "data_com": "14/05/26",
-            "pagamento": "29/05/26",
-            "tipo": "Dividendos",
-            "valor": "R$   0,20"
-        },
-        {
-            "ticker": "EZTC3",
-            "empresa": "Ez Tec",
-            "data_com": "14/05/26",
-            "pagamento": "29/05/26",
-            "tipo": "Dividendos",
-            "valor": "R$   0,10"
-        },
-        {
-            "ticker": "BMOB3",
-            "empresa": "Bemobi Mobile Tech...Bemobi Mobile Tech",
-            "data_com": "15/05/26",
-            "pagamento": "27/05/26",
-            "tipo": "JCP",
-            "valor": "R$   1,88"
         }
     ]
 }
