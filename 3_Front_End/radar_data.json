@@ -1,9 +1,9 @@
 {
   "events": [
     {
-      "time": "12:30",
-      "country": "Canadá",
-      "event": "Índice de Manufatura do Estado de Nova York",
+      "time": "09:30",
+      "country": "EUA",
+      "event": "Índice Industrial Empire State (NY)",
       "atual": "19.60",
       "proj": "7.30",
       "prev": "11.00",
@@ -11,9 +11,9 @@
       "impact": "High"
     },
     {
-      "time": "13:15",
-      "country": "Estados Unidos",
-      "event": "Produção Industrial (Mensal)",
+      "time": "10:15",
+      "country": "EUA",
+      "event": "Produção Industrial (MoM)",
       "atual": "0.7%",
       "proj": "0.3%",
       "prev": "-0.3%",
@@ -21,9 +21,9 @@
       "impact": "High"
     },
     {
-      "time": "13:15",
-      "country": "Estados Unidos",
-      "event": "Produção Industrial (Anual)",
+      "time": "10:15",
+      "country": "EUA",
+      "event": "Produção Industrial (YoY)",
       "atual": "1.35%",
       "proj": "---",
       "prev": "0.76%",
@@ -31,15 +31,15 @@
       "impact": "High"
     },
     {
-      "time": "12:15",
-      "country": "Canadá",
-      "event": "Inícios de Construção de Moradias",
-      "atual": "279.3K",
-      "proj": "244.0K",
-      "prev": "239.7K",
+      "time": "10:15",
+      "country": "EUA",
+      "event": "Taxa de Utilização da Capacidade Instalada",
+      "atual": "76.1%",
+      "proj": "75.8%",
+      "prev": "75.7%",
       "date": "15/05",
       "impact": "High"
     }
   ],
-  "last_update": "15/05/2026 15:23:41"
+  "last_update": "15/05/2026 18:24:37"
 }
