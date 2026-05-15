@@ -3,43 +3,43 @@
     {
       "time": "02:00",
       "country": "UK",
-      "event": "GDP (YoY) (Q1)",
+      "event": "PIB (YoY) (Q1)",
       "impact": "High",
       "atual": "1.1%",
       "proj": "0.8%",
       "prev": "1.0%",
-      "date": "14/05"
+      "date": "15/05"
     },
     {
       "time": "02:00",
       "country": "UK",
-      "event": "GDP (QoQ) (Q1)",
+      "event": "PIB (QoQ) (Q1)",
       "impact": "High",
       "atual": "0.6%",
       "proj": "0.6%",
       "prev": "0.2%",
-      "date": "14/05"
+      "date": "15/05"
     },
     {
-      "time": "03:00",
-      "country": "ES",
-      "event": "Spanish CPI (YoY) (Apr)",
+      "time": "02:30",
+      "country": "IN",
+      "event": "Inflação WPI (YoY) (Abr)",
       "impact": "High",
-      "atual": "3.2%",
-      "proj": "3.2%",
-      "prev": "3.4%",
-      "date": "14/05"
+      "atual": "8.30%",
+      "proj": "4.40%",
+      "prev": "3.88%",
+      "date": "15/05"
     },
     {
       "time": "08:30",
       "country": "US",
-      "event": "Retail Sales (YoY) (Apr)",
+      "event": "Vendas no Varejo (MoM) (Abr)",
       "impact": "High",
-      "atual": "4.87%",
-      "proj": "-",
-      "prev": "4.15%",
-      "date": "14/05"
+      "atual": "0.5%",
+      "proj": "0.5%",
+      "prev": "1.6%",
+      "date": "15/05"
     }
   ],
-  "last_update": "14/05/2026 22:15:16"
+  "last_update": "15/05/2026 00:01:05"
 }
