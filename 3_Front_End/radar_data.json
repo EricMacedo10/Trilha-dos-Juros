@@ -1,9 +1,19 @@
 {
   "events": [
     {
-      "time": "09:30",
-      "country": "EUA",
-      "event": "Índice Industrial Empire State (NY)",
+      "time": "08:15",
+      "country": "Canadá",
+      "event": "Início de Construção de Moradias",
+      "atual": "279.3K",
+      "proj": "244.0K",
+      "prev": "239.7K",
+      "date": "15/05",
+      "impact": "High"
+    },
+    {
+      "time": "08:30",
+      "country": "Estados Unidos",
+      "event": "Índice de Manufatura do Estado de Nova York",
       "atual": "19.60",
       "proj": "7.30",
       "prev": "11.00",
@@ -11,9 +21,9 @@
       "impact": "High"
     },
     {
-      "time": "10:15",
-      "country": "EUA",
-      "event": "Produção Industrial (MoM)",
+      "time": "09:15",
+      "country": "Estados Unidos",
+      "event": "Produção Industrial (Mensal)",
       "atual": "0.7%",
       "proj": "0.3%",
       "prev": "-0.3%",
@@ -21,25 +31,15 @@
       "impact": "High"
     },
     {
-      "time": "10:15",
-      "country": "EUA",
-      "event": "Produção Industrial (YoY)",
-      "atual": "1.35%",
-      "proj": "---",
-      "prev": "0.76%",
-      "date": "15/05",
-      "impact": "High"
-    },
-    {
-      "time": "10:15",
-      "country": "EUA",
-      "event": "Taxa de Utilização da Capacidade Instalada",
-      "atual": "76.1%",
-      "proj": "75.8%",
-      "prev": "75.7%",
+      "time": "12:00",
+      "country": "Rússia",
+      "event": "IPC (Anual)",
+      "atual": "5.6%",
+      "proj": "5.8%",
+      "prev": "5.9%",
       "date": "15/05",
       "impact": "High"
     }
   ],
-  "last_update": "15/05/2026 18:24:37"
+  "last_update": "15/05/2026 20:18:18"
 }
