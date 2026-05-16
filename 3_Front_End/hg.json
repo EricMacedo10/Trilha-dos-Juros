@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 418937.247,
-                "sell": 418937.247,
-                "variation": -1.427
+                "buy": 420379.268,
+                "sell": 420379.268,
+                "variation": -1.087
             }
         },
         "stocks": {
@@ -100,6 +100,50 @@
         "available_sources": [
             "BRL"
         ],
+        "bitcoin": {
+            "blockchain_info": {
+                "name": "Blockchain.info",
+                "format": [
+                    "USD",
+                    "en_US"
+                ],
+                "last": 78212.14,
+                "buy": 78212.14,
+                "sell": 78212.14,
+                "variation": -1.113
+            },
+            "bitstamp": {
+                "name": "BitStamp",
+                "format": [
+                    "USD",
+                    "en_US"
+                ],
+                "last": 78209.0,
+                "buy": 78207.0,
+                "sell": 78206.0,
+                "variation": -1.128
+            },
+            "foxbit": {
+                "name": "FoxBit",
+                "format": [
+                    "BRL",
+                    "pt_BR"
+                ],
+                "last": 396847.0,
+                "variation": -0.907
+            },
+            "mercadobitcoin": {
+                "name": "Mercado Bitcoin",
+                "format": [
+                    "BRL",
+                    "pt_BR"
+                ],
+                "last": 396989.0,
+                "buy": 396989.0,
+                "sell": 396990.0,
+                "variation": -0.924
+            }
+        },
         "taxes": [
             {
                 "date": "2026-05-15",
