@@ -1,5 +1,5 @@
 {
-    "last_update": "15/05/2026 09:43",
+    "last_update": "16/05/2026 08:46",
     "items": [
         {
             "ticker": "BBDC3",
@@ -306,20 +306,20 @@
             "valor": "R$   0,08"
         },
         {
-            "ticker": "CAMB3",
-            "empresa": "Cambuci",
+            "ticker": "ALUP11",
+            "empresa": "Alupar",
             "data_com": "14/05/26",
-            "pagamento": "29/05/26",
+            "pagamento": "07/07/26",
             "tipo": "Dividendos",
-            "valor": "R$   0,20"
+            "valor": "R$   0,21"
         },
         {
-            "ticker": "CAMB3",
-            "empresa": "Cambuci",
+            "ticker": "ALUP3",
+            "empresa": "Alupar",
             "data_com": "14/05/26",
-            "pagamento": "30/06/26",
-            "tipo": "JCP",
-            "valor": "R$   0,15"
+            "pagamento": "07/07/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,07"
         }
     ]
 }
