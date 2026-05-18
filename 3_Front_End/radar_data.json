@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "08:30",
-      "country": "Estados Unidos",
-      "event": "Índice Industrial Empire State (NY)",
-      "atual": "19.60",
-      "proj": "7.30",
-      "prev": "11.00",
-      "date": "15/05",
+      "time": "23:50",
+      "country": "Japão",
+      "event": "PIB (Trimestral)",
+      "atual": "---",
+      "proj": "0.4%",
+      "prev": "0.3%",
+      "date": "18/05",
       "impact": "High"
     },
     {
-      "time": "09:15",
-      "country": "Estados Unidos",
-      "event": "Produção Industrial (Mensal)",
-      "atual": "0.7%",
-      "proj": "0.3%",
-      "prev": "-0.3%",
-      "date": "15/05",
+      "time": "23:50",
+      "country": "Japão",
+      "event": "PIB (Anual)",
+      "atual": "---",
+      "proj": "1.7%",
+      "prev": "1.3%",
+      "date": "18/05",
       "impact": "High"
     },
     {
-      "time": "09:15",
-      "country": "Estados Unidos",
-      "event": "Produção Industrial (Anual)",
-      "atual": "1.35%",
-      "proj": "---",
-      "prev": "0.76%",
-      "date": "15/05",
+      "time": "22:45",
+      "country": "Nova Zelândia",
+      "event": "Índice de Preços ao Produtor - Insumos (Trimestral)",
+      "atual": "---",
+      "proj": "0.8%",
+      "prev": "-0.5%",
+      "date": "18/05",
       "impact": "High"
     },
     {
-      "time": "12:00",
-      "country": "Rússia",
-      "event": "PIB Trimestral (Anual)",
-      "atual": "-0.2%",
-      "proj": "---",
-      "prev": "1.0%",
-      "date": "15/05",
+      "time": "14:00",
+      "country": "Estados Unidos",
+      "event": "Índice do Mercado Imobiliário NAHB (Mai)",
+      "atual": "37",
+      "proj": "34",
+      "prev": "34",
+      "date": "18/05",
       "impact": "High"
     }
   ],
-  "last_update": "15/05/2026 23:58:05"
+  "last_update": "18/05/2026 14:33:46"
 }
