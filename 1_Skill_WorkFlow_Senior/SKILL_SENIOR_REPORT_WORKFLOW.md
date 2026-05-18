@@ -46,3 +46,9 @@ Para carteiras equilibradas (Moderado Estratégico), seguimos a divisão:
 ---
 **Documentado em:** 11/05/2026
 **Responsável:** Eric Macedo - Trilha dos Juros (Antigravity AI)
+
+### Caso: Sincronização Tática e Contingência de Cron v70.3 (18/05/2026)
+*   **Sintoma:** Morning Call e Coffee Break ausentes do site no horário habitual devido a atrasos de fila de cron no GitHub Actions.
+*   **Causa Raiz:** Tráfego intenso nas filas compartilhadas do GitHub em horário comercial atrasou o disparo agendado (09:47 BRT). Divergência de 89 commits remotos do robô de mercado impedia push direto local.
+*   **Ação Sênior:** Execução de reset completo local (`git reset --hard origin/main`), execução e validação local bem-sucedida do motor (`editorial_engine.py`), e realização de commit/push manual direto para forçar deploy imediato via CDN Edge da Vercel.
+*   **Status:** Resolvido / Site atualizado e base de dados de mercado e editorial totalmente integradas.

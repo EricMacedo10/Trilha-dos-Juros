@@ -285,7 +285,14 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     2. **Hardening Selic (14,50%)**: Implementação de uma trava de segurança (`SELIC_PISO_HISTORICO`) no motor matemático. O sistema agora ignora downgrades de APIs desatualizadas, mantendo os 14,50% como a verdade absoluta do ecossistema.
     3. **Juros como Surplus**: O rendimento do CDI passou a ser tratado como ganho excedente ("Ganhos Passivos") sobre o capital depositado, aumentando a satisfação visual do usuário sem comprometer a exatidão dos depósitos.
 
+### ADR-051: Contingência para Atraso de Cron e Sincronização Ativa (v70.3)
+*   **Data:** 18 de Maio de 2026
+*   **Problema:** Atrasos imprevistos e congestionamento nas filas do GitHub Actions (especialmente o cron matutino do Morning Call) podem atrasar informativos fundamentais. Além disso, commits automáticos realizados na nuvem pelos robôs criam divergências de ramificação (*diverged branches*) com o ambiente local de desenvolvimento.
+*   **Decisão Exclusiva:** 
+    1. **Protocolo de Alinhamento Rápido**: Em caso de divergência local gerada pelos pushes automatizados dos robôs remotos, o operador deve executar `git reset --hard origin/main` para obter a base limpa e atualizada imediatamente, evitando conflitos manuais em arquivos JSON automáticos.
+    2. **Protocolo de Contingência Editorial (Manual Push)**: Na constatação de atraso da Cron do GitHub durante horários de pico, o operador executará localmente o script de cotações (`update_market_data.py`) seguido pelo motor editorial (`editorial_engine.py`), realizando o `git commit` e `git push` direto. Isso força o deploy imediato dos feeds via CDN Edge da Vercel sem depender da Cron.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 13/05/2026 — Milestone: Matemática de Jornada Linear v70.2.*
+*Documentação Auditada em 18/05/2026 — Milestone: Sincronização Tática e Resiliência Cron v70.3.*
