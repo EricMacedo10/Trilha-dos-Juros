@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 417659.976,
-                "sell": 417659.976,
-                "variation": -1.727
+                "buy": 413588.775,
+                "sell": 413588.775,
+                "variation": -2.685
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 77726.48,
-                "buy": 77726.48,
-                "sell": 77726.48,
-                "variation": -1.727
+                "last": 76991.46,
+                "buy": 76991.46,
+                "sell": 76991.46,
+                "variation": -2.657
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 77825.0,
-                "buy": 77825.0,
-                "sell": 77824.0,
-                "variation": -1.613
+                "last": 76993.0,
+                "buy": 76994.0,
+                "sell": 76993.0,
+                "variation": -2.665
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 394365.0,
-                "variation": -1.526
+                "last": 390350.0,
+                "variation": -2.529
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 394771.0,
-                "buy": 394771.0,
-                "sell": 394995.0,
-                "variation": -1.478
+                "last": 390133.0,
+                "buy": 390327.0,
+                "sell": 390588.0,
+                "variation": -2.635
             }
         },
         "taxes": [
@@ -175,7 +175,7 @@
                 "bookkeeper": "BTG PACTUAL SERVIÇOS FINANC. S.A. DTVM",
                 "logo": null,
                 "financials": {
-                    "equity": 4316720449,
+                    "equity": 4316748113,
                     "quota_count": 460269531,
                     "equity_per_share": 9.379,
                     "price_to_book_ratio": 1.058,
@@ -219,10 +219,10 @@
                 "bookkeeper": "BANCO GENIAL S.A.",
                 "logo": null,
                 "financials": {
-                    "equity": 7026989403,
+                    "equity": 7234911197,
                     "quota_count": 42404675,
-                    "equity_per_share": 165.713,
-                    "price_to_book_ratio": 0.938,
+                    "equity_per_share": 170.616,
+                    "price_to_book_ratio": 0.911,
                     "dividends": {
                         "yield_12m": 8.489,
                         "yield_12m_sum": 13.2,
@@ -263,10 +263,10 @@
                 "bookkeeper": "BTG PACTUAL SERVIÇOS FINANC. S.A. DTVM",
                 "logo": null,
                 "financials": {
-                    "equity": 7090332563,
+                    "equity": 6468497036,
                     "quota_count": 64308055,
-                    "equity_per_share": 110.256,
-                    "price_to_book_ratio": 0.996,
+                    "equity_per_share": 100.586,
+                    "price_to_book_ratio": 1.092,
                     "dividends": {
                         "yield_12m": 10.055,
                         "yield_12m_sum": 11.04,
@@ -307,13 +307,13 @@
                 "bookkeeper": "BTG PACTUAL SERVIÇOS FINANCEIROS S.A. DTVM",
                 "logo": null,
                 "financials": {
-                    "equity": 5464841772,
+                    "equity": 5462668094,
                     "quota_count": 53310352,
-                    "equity_per_share": 102.51,
+                    "equity_per_share": 102.469,
                     "price_to_book_ratio": 1.009,
                     "dividends": {
-                        "yield_12m": 8.414,
-                        "yield_12m_sum": 8.7,
+                        "yield_12m": 9.197,
+                        "yield_12m_sum": 9.51,
                         "last_payment": 0.81
                     }
                 },
@@ -351,9 +351,9 @@
                 "bookkeeper": "ITAU CORRETORA ACOES",
                 "logo": null,
                 "financials": {
-                    "equity": 10962220583,
+                    "equity": 10964349587,
                     "quota_count": 107089622,
-                    "equity_per_share": 102.365,
+                    "equity_per_share": 102.385,
                     "price_to_book_ratio": 1.036,
                     "dividends": {
                         "yield_12m": 13.798,
