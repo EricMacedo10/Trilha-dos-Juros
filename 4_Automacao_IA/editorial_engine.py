@@ -416,11 +416,12 @@ def main():
         print("Aviso: Nenhuma notícia encontrada.")
         return
 
-    current_brt_hour = datetime.now(BRT).hour
-    feed_data["last_update"] = datetime.now(BRT).isoformat()
+    current_brt_time = datetime.now(BRT)
+    current_brt_hour_float = current_brt_time.hour + current_brt_time.minute / 60.0
+    feed_data["last_update"] = current_brt_time.isoformat()
 
     # Data de hoje para verificação (formato: 02/05/2026)
-    today_date_str = datetime.now(BRT).strftime("%d/%m/%Y")
+    today_date_str = current_brt_time.strftime("%d/%m/%Y")
 
     def should_generate(turn_key):
         """Verifica se já existe um artigo para o turno hoje."""
@@ -429,26 +430,26 @@ def main():
             return True
         return today_date_str not in article["date"]
 
-    # --- GERAÇÃO POR PREENCHIMENTO DE LACUNAS (SENIOR CATCH-UP) ---
-    # Morning Call: Se não existe hoje, gera (independente da hora, para não ficar buraco)
-    if should_generate("morning"):
-        print("-> Turno Detectado: MATUTINO (Catch-up)")
+    # --- GERAÇÃO POR PREENCHIMENTO DE LACUNAS E JANELAS DE TEMPO ESTREITAS (SENIOR MODE) ---
+    # Morning Call: Gera se não existe hoje e estamos na janela matutina (das 05:00h às 11:30h BRT)
+    if should_generate("morning") and (5.0 <= current_brt_hour_float < 11.5):
+        print("-> Turno Detectado: MATUTINO")
         premium_wisdom = fetch_premium_wisdom("morning")
         call = generate_editorial(news_context + premium_wisdom, mode="morning")
         if call:
             call["date"] = f"{today_date_str} • 08:30h"
             feed_data["morning"] = call
             
-    # Coffee Break: Se já passou das 11h BRT e não existe hoje, gera
-    if current_brt_hour >= 11 and should_generate("coffee"):
+    # Coffee Break: Gera se não existe hoje e estamos na janela intermediária (das 11:30h às 16:30h BRT)
+    if should_generate("coffee") and (11.5 <= current_brt_hour_float < 16.5):
         print("-> Turno Detectado: INTERMEDIÁRIO")
         call = generate_editorial(news_context, mode="coffee")
         if call:
             call["date"] = f"{today_date_str} • 12:00h"
             feed_data["coffee"] = call
 
-    # Resumo do Dia: Se já passou das 15h BRT e não existe hoje, gera
-    if current_brt_hour >= 15 and should_generate("evening"):
+    # Resumo do Dia: Gera se não existe hoje e estamos na janela vespertina/noturna (a partir das 17:30h BRT)
+    if should_generate("evening") and (current_brt_hour_float >= 17.5):
         print("-> Turno Detectado: VESPERTINO")
         premium_wisdom = fetch_premium_wisdom("evening")
         call = generate_editorial(news_context + premium_wisdom, mode="evening")

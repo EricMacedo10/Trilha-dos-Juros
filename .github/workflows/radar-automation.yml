@@ -44,6 +44,7 @@ jobs:
           if [ -f 3_Front_End/radar_data.json ]; then
             git add 3_Front_End/radar_data.json 3_Front_End/*.html 3_Front_End/sw.js
             git commit -m "📊 🤖 Auto-update: Radar de Eventos (Precision Mode)" || echo "No changes to commit"
+            git pull --rebase
             git push
           else
             echo "⚠️ radar_data.json não encontrado. Abortando deploy."
