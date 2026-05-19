@@ -52,3 +52,16 @@ Para carteiras equilibradas (Moderado Estratégico), seguimos a divisão:
 *   **Causa Raiz:** Tráfego intenso nas filas compartilhadas do GitHub em horário comercial atrasou o disparo agendado (09:47 BRT). Divergência de 89 commits remotos do robô de mercado impedia push direto local.
 *   **Ação Sênior:** Execução de reset completo local (`git reset --hard origin/main`), execução e validação local bem-sucedida do motor (`editorial_engine.py`), e realização de commit/push manual direto para forçar deploy imediato via CDN Edge da Vercel.
 *   **Status:** Resolvido / Site atualizado e base de dados de mercado e editorial totalmente integradas.
+
+---
+**Documentado em:** 19/05/2026
+**Responsável:** Eric Macedo - Trilha dos Juros (Antigravity AI)
+
+### Caso: Isolamento de Janelas e Blindagem contra Concorrência Git v71.0 (19/05/2026)
+*   **Sintoma:** O robô se antecipou e escreveu o Resumo do Dia antes do horário de fechamento do mercado (19:22 BRT), com risco iminente de falhas por concorrência Git (`non-fast-forward`) durante execuções automáticas simultâneas.
+*   **Causa Raiz:** O motor editorial usava checagens abertas de hora (`current_brt_hour >= 15` para o Resumo do Dia), permitindo execuções atrasadas de crons anteriores gerarem o informativo final prematuramente. Adicionalmente, os robôs de dividendos e radar realizavam `git push` direto sem um `git pull --rebase` seguro de contingência.
+*   **Ação Sênior:** 
+    1. Refatoração do script para usar controle decimal do tempo (`current_brt_hour_float = hour + minute / 60.0`) e delimitadores estreitos de janelas (Morning: `5.0 <= hour < 11.5`, Coffee: `11.5 <= hour < 16.5`, Evening: `hour >= 17.5`).
+    2. Blindagem preventiva nos arquivos de CI/CD `.yml` integrando `git pull --rebase` antes de cada `git push` para sanar colisões concorrentes.
+    3. Resolução empírica em tempo real de uma colisão de branch local vs remota usando rebase limpo, liberado com sucesso pelo cão de guarda Gitleaks.
+*   **Status:** Resolvido / Arquitetura imune a falhas de paralelismo e colisões Git.

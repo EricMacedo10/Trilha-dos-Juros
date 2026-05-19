@@ -83,5 +83,9 @@ O motor editorial segue travas de segurança rígidas:
 *   Proibido adjetivos de pânico ou euforia.
 *   Obrigatória a citação de fontes (Bloomberg, Yahoo, etc).
 
+### 🕰️ Particionamento de Janelas e Blindagem Concorrente (v56.0)
+- **Janelas Decimais Estritas:** Implementação de controle temporal em float (`current_brt_hour_float = hour + minute / 60.0`), isolando os turnos de forma exata e blindando o motor contra disparos atrasados de cron (Morning Call: `5.0 <= hour < 11.5`, Coffee Break: `11.5 <= hour < 16.5`, Resumo do Dia: `hour >= 17.5`).
+- **Blindagem Concorrente de CI/CD:** Integração mandatória de `git pull --rebase` antes do `git push` nos workflows `dividend-automation.yml` e `radar-automation.yml`, eliminando falhas de concorrência (`non-fast-forward`) decorrentes de execuções paralelas.
+
 ---
-*Documentação atualizada em 08/05/2026 - Milestone: Sabedoria Premium e Integração Ágora Insights (v55.0).*
+*Documentação atualizada em 19/05/2026 - Milestone: Particionamento de Janelas e Blindagem Concorrente (v56.0).*

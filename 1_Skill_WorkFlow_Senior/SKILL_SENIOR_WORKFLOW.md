@@ -292,7 +292,14 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     1. **Protocolo de Alinhamento Rápido**: Em caso de divergência local gerada pelos pushes automatizados dos robôs remotos, o operador deve executar `git reset --hard origin/main` para obter a base limpa e atualizada imediatamente, evitando conflitos manuais em arquivos JSON automáticos.
     2. **Protocolo de Contingência Editorial (Manual Push)**: Na constatação de atraso da Cron do GitHub durante horários de pico, o operador executará localmente o script de cotações (`update_market_data.py`) seguido pelo motor editorial (`editorial_engine.py`), realizando o `git commit` e `git push` direto. Isso força o deploy imediato dos feeds via CDN Edge da Vercel sem depender da Cron.
 
+### ADR-052: Isolamento de Janelas Decimais e Blindagem Concorrente Git (v71.0)
+*   **Data:** 19 de Maio de 2026
+*   **Problema:** Execução prematura do Resumo do Dia causada por cron jobs atrasados acumulando e transbordando turnos. Paralelamente, risco de quebras de CI/CD por conflitos de Git (`non-fast-forward`) quando múltiplos robôs tentavam realizar commits e pushs concorrentes.
+*   **Decisão Exclusiva:**
+    1. **Fração Decimal de Tempo:** O motor editorial (`editorial_engine.py`) foi refatorado para utilizar tempo decimal (`hour + minute/60.0`), particionando estritamente os turnos diários (Morning: `5.0 <= hour < 11.5`, Coffee: `11.5 <= hour < 16.5`, Evening: `hour >= 17.5`). Execuções atrasadas fora dessas janelas encerram-se silenciosamente, sem produzir conteúdo incorreto.
+    2. **Estratégia Git Rebase Mandatória:** Os arquivos de workflow do GitHub Actions (`dividend-automation.yml`, `radar-automation.yml` e `editorial-automation.yml`) devem obrigatoriamente realizar `git pull --rebase` antes de seus respectivos passos de `git push`. Isso garante tolerância a falhas em atualizações simultâneas de banco de dados e arquivos HTML pelo auto-versionamento.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 18/05/2026 — Milestone: Sincronização Tática e Resiliência Cron v70.3.*
+*Documentação Auditada em 19/05/2026 — Milestone: Isolamento de Janelas Decimais e Blindagem Concorrente v71.0.*
