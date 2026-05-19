@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "23:50",
-      "country": "Japão",
-      "event": "PIB (Trimestral)",
+      "time": "00:30",
+      "country": "Austrália",
+      "event": "Índice de Confiança do Consumidor Westpac",
       "atual": "---",
-      "proj": "0,4%",
-      "prev": "0,3%",
-      "date": "18/05",
+      "proj": "---",
+      "prev": "-12.5%",
+      "date": "19/05",
       "impact": "High"
     },
     {
-      "time": "23:50",
-      "country": "Japão",
-      "event": "PIB (Anual)",
+      "time": "01:30",
+      "country": "Austrália",
+      "event": "Ata da Reunião do RBA",
       "atual": "---",
-      "proj": "1,7%",
-      "prev": "1,3%",
-      "date": "18/05",
+      "proj": "---",
+      "prev": "---",
+      "date": "19/05",
       "impact": "High"
     },
     {
-      "time": "23:50",
-      "country": "Japão",
-      "event": "Índice de Preços do PIB (Anual)",
+      "time": "06:00",
+      "country": "Austrália",
+      "event": "Variação do Emprego 3M/3M",
       "atual": "---",
-      "proj": "3,1%",
-      "prev": "3,4%",
-      "date": "18/05",
+      "proj": "107K",
+      "prev": "25K",
+      "date": "19/05",
       "impact": "High"
     },
     {
-      "time": "20:00",
-      "country": "Estados Unidos",
-      "event": "Transações Líquidas de TIC de Longo Prazo",
-      "atual": "81,3B",
-      "proj": "87,2B",
-      "prev": "57,0B",
-      "date": "18/05",
+      "time": "06:00",
+      "country": "Austrália",
+      "event": "Taxa de Desemprego",
+      "atual": "---",
+      "proj": "4.9%",
+      "prev": "4.9%",
+      "date": "19/05",
       "impact": "High"
     }
   ],
-  "last_update": "18/05/2026 22:07:30"
+  "last_update": "19/05/2026 00:13:20"
 }
