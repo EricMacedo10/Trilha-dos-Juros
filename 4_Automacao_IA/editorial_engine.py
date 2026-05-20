@@ -1,5 +1,7 @@
 import os
+import sys
 import json
+import argparse
 import feedparser
 import requests
 from openai import OpenAI
@@ -376,8 +378,21 @@ def generate_educational_pill(context):
     response_text = ask_llm(prompt, system_prompt)
     return clean_json_response(response_text)
 
-def main():
+def main(forced_turn=None):
+    """
+    Motor Editorial Principal.
+    
+    Args:
+        forced_turn: Se fornecido ('morning', 'coffee', 'evening'), gera APENAS
+                     esse turno, ignorando a detecção de janela de tempo.
+                     Se None, usa o comportamento legado (detecção por hora BRT).
+    """
     print("[Senior Mode] Iniciando Motor Editorial DeepSeek...")
+    
+    if forced_turn:
+        print(f"[MODO ISOLADO] Turno forçado via argumento: --turn {forced_turn}")
+    else:
+        print("[MODO LEGADO] Sem argumento --turn. Detecção automática por hora BRT.")
     
     if not deepseek_client:
         print("ABORTANDO: Sem cliente DeepSeek. Configure DEEPSEEK_API_KEY.")
@@ -430,40 +445,83 @@ def main():
             return True
         return today_date_str not in article["date"]
 
-    # --- GERAÇÃO POR PREENCHIMENTO DE LACUNAS E JANELAS DE TEMPO ESTREITAS (SENIOR MODE) ---
-    # Morning Call: Gera se não existe hoje e estamos na janela matutina (das 05:00h às 11:30h BRT)
-    if should_generate("morning") and (5.0 <= current_brt_hour_float < 11.5):
-        print("-> Turno Detectado: MATUTINO")
-        premium_wisdom = fetch_premium_wisdom("morning")
-        call = generate_editorial(news_context + premium_wisdom, mode="morning")
-        if call:
-            call["date"] = f"{today_date_str} • 08:30h"
-            feed_data["morning"] = call
+    # === MODO ISOLADO (GitHub Actions com --turn) ===
+    if forced_turn:
+        if forced_turn == "morning" and should_generate("morning"):
+            print("-> [ISOLADO] Gerando MORNING CALL...")
+            premium_wisdom = fetch_premium_wisdom("morning")
+            call = generate_editorial(news_context + premium_wisdom, mode="morning")
+            if call:
+                call["date"] = f"{today_date_str} • 08:30h"
+                feed_data["morning"] = call
+                print("-> [ISOLADO] Morning Call gerado com sucesso.")
+            else:
+                print("-> [ISOLADO] FALHA ao gerar Morning Call.")
             
-    # Coffee Break: Gera se não existe hoje e estamos na janela intermediária (das 11:30h às 16:30h BRT)
-    if should_generate("coffee") and (11.5 <= current_brt_hour_float < 16.5):
-        print("-> Turno Detectado: INTERMEDIÁRIO")
-        call = generate_editorial(news_context, mode="coffee")
-        if call:
-            call["date"] = f"{today_date_str} • 12:00h"
-            feed_data["coffee"] = call
+            # Pílula de Conhecimento — gerada junto com o Morning (primeiro turno do dia)
+            if not feed_data.get("daily_term") or today_date_str not in feed_data.get("last_update_date", ""):
+                daily_term = generate_educational_pill(news_context)
+                if daily_term:
+                    feed_data["daily_term"] = daily_term
+                    feed_data["last_update_date"] = today_date_str
+                    
+        elif forced_turn == "coffee" and should_generate("coffee"):
+            print("-> [ISOLADO] Gerando COFFEE BREAK...")
+            call = generate_editorial(news_context, mode="coffee")
+            if call:
+                call["date"] = f"{today_date_str} • 12:00h"
+                feed_data["coffee"] = call
+                print("-> [ISOLADO] Coffee Break gerado com sucesso.")
+            else:
+                print("-> [ISOLADO] FALHA ao gerar Coffee Break.")
+                
+        elif forced_turn == "evening" and should_generate("evening"):
+            print("-> [ISOLADO] Gerando RESUMO DO DIA...")
+            premium_wisdom = fetch_premium_wisdom("evening")
+            call = generate_editorial(news_context + premium_wisdom, mode="evening")
+            if call:
+                call["date"] = f"{today_date_str} • 18:00h"
+                feed_data["evening"] = call
+                print("-> [ISOLADO] Resumo do Dia gerado com sucesso.")
+            else:
+                print("-> [ISOLADO] FALHA ao gerar Resumo do Dia.")
+        else:
+            print(f"-> [ISOLADO] Turno '{forced_turn}' já existe para hoje ou é inválido. Nada a fazer.")
+    
+    # === MODO LEGADO (Execução local sem argumento) ===
+    else:
+        # Morning Call: Gera se não existe hoje e estamos na janela matutina (das 05:00h às 11:30h BRT)
+        if should_generate("morning") and (5.0 <= current_brt_hour_float < 11.5):
+            print("-> Turno Detectado: MATUTINO")
+            premium_wisdom = fetch_premium_wisdom("morning")
+            call = generate_editorial(news_context + premium_wisdom, mode="morning")
+            if call:
+                call["date"] = f"{today_date_str} • 08:30h"
+                feed_data["morning"] = call
+                
+        # Coffee Break: Gera se não existe hoje e estamos na janela intermediária (das 11:30h às 16:30h BRT)
+        if should_generate("coffee") and (11.5 <= current_brt_hour_float < 16.5):
+            print("-> Turno Detectado: INTERMEDIÁRIO")
+            call = generate_editorial(news_context, mode="coffee")
+            if call:
+                call["date"] = f"{today_date_str} • 12:00h"
+                feed_data["coffee"] = call
 
-    # Resumo do Dia: Gera se não existe hoje e estamos na janela vespertina/noturna (a partir das 17:30h BRT)
-    if should_generate("evening") and (current_brt_hour_float >= 17.5):
-        print("-> Turno Detectado: VESPERTINO")
-        premium_wisdom = fetch_premium_wisdom("evening")
-        call = generate_editorial(news_context + premium_wisdom, mode="evening")
-        if call:
-            call["date"] = f"{today_date_str} • 18:00h"
-            feed_data["evening"] = call
+        # Resumo do Dia: Gera se não existe hoje e estamos na janela vespertina/noturna (a partir das 17:30h BRT)
+        if should_generate("evening") and (current_brt_hour_float >= 17.5):
+            print("-> Turno Detectado: VESPERTINO")
+            premium_wisdom = fetch_premium_wisdom("evening")
+            call = generate_editorial(news_context + premium_wisdom, mode="evening")
+            if call:
+                call["date"] = f"{today_date_str} • 18:00h"
+                feed_data["evening"] = call
 
-    # Gera a Pílula de Conhecimento apenas se não houver last_update de hoje ou se for necessário
-    # (Pílula pode ser atualizada em cada turno ou uma vez ao dia, aqui optamos por uma vez ao dia para economizar)
-    if not feed_data["daily_term"] or today_date_str not in feed_data.get("last_update_date", ""):
-        daily_term = generate_educational_pill(news_context)
-        if daily_term:
-            feed_data["daily_term"] = daily_term
-            feed_data["last_update_date"] = today_date_str
+        # Gera a Pílula de Conhecimento (uma vez ao dia)
+        if not feed_data.get("daily_term") or today_date_str not in feed_data.get("last_update_date", ""):
+            daily_term = generate_educational_pill(news_context)
+            if daily_term:
+                feed_data["daily_term"] = daily_term
+                feed_data["last_update_date"] = today_date_str
 
     
     with open(output_path, "w", encoding="utf-8") as f:
@@ -472,4 +530,14 @@ def main():
     print(f"Sucesso! Feed atualizado via DeepSeek em: {output_path}")
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Motor Editorial DeepSeek - Trilha dos Juros")
+    parser.add_argument(
+        "--turn",
+        choices=["morning", "coffee", "evening"],
+        default=None,
+        help="Força a geração de um turno específico, ignorando a detecção por hora. "
+             "Usado pelos GitHub Actions isolados."
+    )
+    args = parser.parse_args()
+    main(forced_turn=args.turn)
+

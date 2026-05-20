@@ -51,12 +51,14 @@ O "cérebro" invisível que alimenta o portal.
 ## 3. Infraestrutura CI/CD (`/.github/workflows`)
 Orquestração de nuvem e robôs de manutenção.
 
+*   `editorial-morning.yml`: **[NOVO v72.0]** Morning Call isolado (09:47 BRT, Seg-Sex).
+*   `editorial-coffee.yml`: **[NOVO v72.0]** Coffee Break isolado (13:37 BRT, Seg-Sex).
+*   `editorial-evening.yml`: **[NOVO v72.0]** Resumo do Dia isolado (19:22 BRT, Seg-Sex).
 *   `atualizar_mercado_hg.yml`: Robô que atualiza o mercado a cada 15m.
-*   `editorial-automation.yml`: Publicador automático dos boletins de IA.
 *   `radar-automation.yml`: Extrator automático de eventos macro.
 *   `dividend-automation.yml`: Robô de atualização diária da agenda de dividendos.
 *   `update_prices.yml`: Scraper de commodities (Ouro/Petróleo).
-*   `shopee-automation.yml`: **[NOVO]** Robô de curadoria e auditoria do Arsenal Shopee (3h).
+*   `shopee-automation.yml`: Robô de curadoria e auditoria do Arsenal Shopee (3h).
 
 ## 4. Documentação (`/2_Documentacao_do_Sistema`)
 *   `VISAO_GERAL_DO_SISTEMA.md`: Manual de arquitetura e propósitos.

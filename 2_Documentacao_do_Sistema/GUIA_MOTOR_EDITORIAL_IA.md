@@ -1,6 +1,6 @@
-# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v55.0)
+# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v72.0)
 
-Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura 100% DeepSeek em 10/04/2026. Última revisão técnica: 08/05/2026 (v55.0 - Sabedoria Premium).
+Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura de **Turnos Isolados** em 20/05/2026. Última revisão técnica: 20/05/2026 (v72.0 - Isolamento Nuclear).
 
 ## 🏁 Visão Geral
 O sistema utiliza Inteligência Artificial de ponta para coletar notícias de fontes financeiras reais (RSS), processá-las sob a ótica de compliance CVM e gerar um feed JSON que alimenta o front-end automaticamente em três turnos diários.
@@ -12,13 +12,19 @@ O sistema utiliza Inteligência Artificial de ponta para coletar notícias de fo
 4.  **Entrega**: Gerador de arquivo `3_Front_End/editorial_feed.json`.
 5.  **Apresentação**: `3_Front_End/js/editorial-service.js`.
 
-## 🤖 Regras de Automação (GitHub Actions)
-O robô está configurado em `.github/workflows/editorial-automation.yml`:
-*   **⏰ 09:47 BRT (Matutino)**: Gera o **Morning Call**.
-*   **☕ 13:37 BRT (Intermediário)**: Gera o **Coffee Break** (Relatório de Meio de Dia).
-*   **🌆 19:22 BRT (Vespertino)**: Gera o **Resumo do Dia**.
-*   **Manual**: Permite execução manual via *GitHub Actions -> Run Workflow*.
-*   **⚠️ Nota de Deploy**: O gatilho `on: push` foi desativado para evitar sobrescritas acidentais e loops de deploy na Vercel.
+## 🤖 Regras de Automação (GitHub Actions — Turnos Isolados v72.0)
+Cada turno editorial agora possui um **workflow independente**, garantindo isolamento total de falhas:
+
+| Workflow | Arquivo | Cron UTC | BRT | Comando |
+|---|---|---|---|---|
+| **🌅 Morning Call** | `editorial-morning.yml` | `47 12 * * 1-5` | 09:47 | `--turn morning` |
+| **☕ Coffee Break** | `editorial-coffee.yml` | `37 16 * * 1-5` | 13:37 | `--turn coffee` |
+| **🌆 Resumo do Dia** | `editorial-evening.yml` | `22 22 * * 1-5` | 19:22 | `--turn evening` |
+
+*   **Isolamento Nuclear**: Se o Morning Call falhar, o Coffee Break e o Resumo do Dia rodam normalmente (e vice-versa).
+*   **Concurrency Group**: Todos os 3 compartilham o grupo `editorial-deploy`, garantindo que nunca façam `git push` simultaneamente.
+*   **Seg-Sex Apenas**: Workflows rodam apenas em dias de mercado (`1-5`). Para finais de semana, usar `workflow_dispatch` manual.
+*   **Motor Argparse**: Cada workflow invoca `python editorial_engine.py --turn {morning|coffee|evening}`, forçando a geração exclusiva do turno solicitado.
 
 ## 🔍 Funcionalidades Especiais
 ### 🕵️ IA Detetive (Extração de Dados Reais)
@@ -74,6 +80,13 @@ O site utiliza um **Service Worker (PWA)** para alta performance. Se você não 
 ```bash
 cd 4_Automacao_IA
 # Certifique-se de ter a DEEPSEEK_API_KEY no .env
+
+# Gerar um turno específico (modo isolado):
+python editorial_engine.py --turn morning
+python editorial_engine.py --turn coffee
+python editorial_engine.py --turn evening
+
+# Sem argumento = modo legado (detecção automática por hora BRT):
 python editorial_engine.py
 ```
 
@@ -87,5 +100,11 @@ O motor editorial segue travas de segurança rígidas:
 - **Janelas Decimais Estritas:** Implementação de controle temporal em float (`current_brt_hour_float = hour + minute / 60.0`), isolando os turnos de forma exata e blindando o motor contra disparos atrasados de cron (Morning Call: `5.0 <= hour < 11.5`, Coffee Break: `11.5 <= hour < 16.5`, Resumo do Dia: `hour >= 17.5`).
 - **Blindagem Concorrente de CI/CD:** Integração mandatória de `git pull --rebase` antes do `git push` nos workflows `dividend-automation.yml` e `radar-automation.yml`, eliminando falhas de concorrência (`non-fast-forward`) decorrentes de execuções paralelas.
 
+### 🔀 Isolamento Nuclear de Turnos (v72.0)
+- **Arquitetura 1:1:** Cada turno editorial agora possui seu próprio workflow GitHub Actions (`editorial-morning.yml`, `editorial-coffee.yml`, `editorial-evening.yml`), eliminando o monolítico `editorial-automation.yml`.
+- **Motor Argparse:** O `editorial_engine.py` aceita `--turn {morning|coffee|evening}` via linha de comando. Quando recebe o argumento, gera **exclusivamente** o turno solicitado, ignorando a detecção de janela de tempo. Sem argumento, mantém o comportamento legado para execução local.
+- **Concurrency Group `editorial-deploy`:** Os 3 workflows compartilham o mesmo grupo de concorrência, impedindo `git push` simultâneos entre turnos.
+- **Pílula de Conhecimento:** Gerada junto com o Morning Call (primeiro turno do dia) para economizar chamadas de API.
+
 ---
-*Documentação atualizada em 19/05/2026 - Milestone: Particionamento de Janelas e Blindagem Concorrente (v56.0).*
+*Documentação atualizada em 20/05/2026 - Milestone: Isolamento Nuclear de Turnos (v72.0).*

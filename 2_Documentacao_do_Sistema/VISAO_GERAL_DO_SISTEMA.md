@@ -1,4 +1,4 @@
-# Visão Geral do Sistema: Trilha dos Juros (v70.2)
+# Visão Geral do Sistema: Trilha dos Juros (v72.0)
 
 ## 1. O Propósito e a Identidade ("A Missão")
 O projeto **"Trilha dos Juros"** Ã© uma plataforma financeira estratÃ©gica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:

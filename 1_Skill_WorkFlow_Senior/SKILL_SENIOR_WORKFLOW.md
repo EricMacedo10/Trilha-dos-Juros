@@ -299,7 +299,17 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     1. **Fração Decimal de Tempo:** O motor editorial (`editorial_engine.py`) foi refatorado para utilizar tempo decimal (`hour + minute/60.0`), particionando estritamente os turnos diários (Morning: `5.0 <= hour < 11.5`, Coffee: `11.5 <= hour < 16.5`, Evening: `hour >= 17.5`). Execuções atrasadas fora dessas janelas encerram-se silenciosamente, sem produzir conteúdo incorreto.
     2. **Estratégia Git Rebase Mandatória:** Os arquivos de workflow do GitHub Actions (`dividend-automation.yml`, `radar-automation.yml` e `editorial-automation.yml`) devem obrigatoriamente realizar `git pull --rebase` antes de seus respectivos passos de `git push`. Isso garante tolerância a falhas em atualizações simultâneas de banco de dados e arquivos HTML pelo auto-versionamento.
 
+### ADR-053: Isolamento Nuclear de Turnos Editoriais (v72.0)
+*   **Data:** 20 de Maio de 2026
+*   **Problema:** O workflow monolítico `editorial-automation.yml` centralizava 3 crons (Morning Call, Coffee Break, Resumo do Dia) em um único pipeline. Se um turno falhava (timeout da DeepSeek, erro de RSS, atraso de fila do GitHub), era impossível diagnosticar qual turno falhou sem analisar logs. Além disso, a detecção de turno por janela de tempo decimal (`current_brt_hour_float`) recusava gerar turnos quando o cron atrasava além do limite da janela.
+*   **Decisão Exclusiva:**
+    1. **Arquitetura 1:1:** Criação de 3 workflows independentes (`editorial-morning.yml`, `editorial-coffee.yml`, `editorial-evening.yml`), cada um com cron, commit message e responsabilidade exclusivos.
+    2. **Motor Argparse:** O `editorial_engine.py` foi refatorado para aceitar `--turn {morning|coffee|evening}` via `argparse`. Quando recebe o argumento, gera **exclusivamente** o turno solicitado, ignorando a detecção de janela de tempo. Sem argumento, mantém o comportamento legado (detecção por hora BRT) para execução manual local.
+    3. **Concurrency Group `editorial-deploy`:** Os 3 workflows compartilham o mesmo grupo de concorrência (`cancel-in-progress: false`), garantindo que nunca façam `git push` simultaneamente.
+    4. **Pílula Econômica:** A geração do `daily_term` foi vinculada ao Morning Call (primeiro turno do dia) para economizar chamadas de API.
+    5. **Deleção do Monolítico:** O arquivo `editorial-automation.yml` foi erradicado do repositório para impedir execuções duplicadas.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 19/05/2026 — Milestone: Isolamento de Janelas Decimais e Blindagem Concorrente v71.0.*
+*Documentação Auditada em 20/05/2026 — Milestone: Isolamento Nuclear de Turnos Editoriais v72.0.*
