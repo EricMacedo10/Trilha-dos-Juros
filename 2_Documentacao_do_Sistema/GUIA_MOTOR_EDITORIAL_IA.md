@@ -71,7 +71,7 @@ A maior evolução analítica do motor. O sistema agora integra links institucio
 ## 🛠️ Resolução de Problemas (FAQ)
 
 ### ❓ Erro 429 ou Falha de IA?
-Como migramos para a API paga do **DeepSeek**, o erro de cota gratuita (Gemini) foi eliminado. Se houver falha, verifique o saldo da conta DeepSeek no dashboard oficial.
+Como migramos exclusivamente para a API paga do **DeepSeek**, o erro de cota gratuita foi definitivamente erradicado. Se houver falha, verifique o saldo da conta DeepSeek no dashboard oficial.
 
 ### ❓ O site não atualizou mesmo após o robô rodar?
 O site utiliza um **Service Worker (PWA)** para alta performance. Se você não vir a atualização, faça um **Hard Reload (Ctrl + F5)**. Isso forçará o navegador a ler o novo `editorial_feed.json`.

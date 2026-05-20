@@ -29,15 +29,15 @@ Nesta atualização, elevamos a barra de qualidade do simulador **Trilha dos Jur
 
 O robô agora é **100% autônomo** para o novo formato:
 *   **3 Turnos de Publicação:** O script detecta a hora e gera o conteúdo específico (Manhã, Almoço ou Noite).
-*   **Agenda Real (ForexFactory):** O motor agora consome a API JSON do **ForexFactory** (`nfs.faireconomy.media`) para alimentar o Gemini com a agenda econômica real da semana, eliminando eventos fictícios/alucinados pela IA.
+*   **Agenda Real (ForexFactory):** O motor agora consome a API JSON do **ForexFactory** (`nfs.faireconomy.media`) para alimentar a IA com a agenda econômica real da semana, eliminando eventos fictícios/alucinados pela IA.
 *   **Lógica de Merge:** O robô **preserva** as notícias dos turnos anteriores. Se ele rodar o Coffee Break, o Morning Call não é apagado.
-*   **Fallback Resiliente:** Se a API do Gemini retornar erro 429 (Quota), o calendário existente é **preservado** (return `None`) em vez de ser sobrescrito por um fallback genérico.
+*   **Fallback Resiliente:** Se a API da IA retornar erro 429 (Quota), o calendário existente é **preservado** (return `None`) em vez de ser sobrescrito por um fallback genérico.
 
 ---
 
 ## ✅ Checklist de Produção (Concluído em 10/04/2026)
 
-1.  ✅ **GEMINI_API_KEY** ativa no GitHub Secrets.
+1.  ✅ **DEEPSEEK_API_KEY** ativa no GitHub Secrets.
 2.  ✅ **Commit assinado** como `EricMacedo10` para compatibilidade Vercel Hobby.
 3.  ✅ **GitHub Actions** rodou sem erros após o push.
 4.  ✅ **Cache-busting** via `?v=timestamp` no JS está ativo.
@@ -47,7 +47,7 @@ O robô agora é **100% autônomo** para o novo formato:
 ---
 
 ## 🛡️ Notas de Segurança e Estabilidade
-*   **Fallback Resiliente (Bugfix 10/04):** Se a API do Gemini falhar (Erro 429 Quota Exceeded), o motor agora retorna `None` e **preserva os dados existentes** no JSON. Anteriormente, o fallback sobrescrevia o calendário inteiro com um evento genérico.
+*   **Fallback Resiliente (Bugfix 10/04):** Se a API falhar (Erro 429 Quota Exceeded), o motor agora retorna `None` e **preserva os dados existentes** no JSON. Anteriormente, o fallback sobrescrevia o calendário inteiro com um evento genérico.
 *   **Progresso do Usuário:** Nenhuma mudança foi feita na lógica de depósitos ou saldo. O **Desafio dos Depósitos** permanece 100% seguro no localStorage dos clientes.
 *   **Dependência `requests`:** Já incluída no `requirements.txt` para suportar a chamada HTTP ao ForexFactory.
 

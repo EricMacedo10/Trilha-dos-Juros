@@ -3,16 +3,16 @@
 ## 🏆 Conquistas Recentes: Editorial Hub 2.0 (10/04/2026)
 *   **Integração ForexFactory:** Agora a agenda econômica é alimentada por dados reais globais, eliminando alucinações da IA.
 *   **Turno Coffee Break:** Novo slot de atualização às 12:00 BRT integrado ao GitHub Actions e à Interface.
-*   **Arquitetura de IA Híbrida (DeepSeek + Gemini):** Resolvido definitivamente o problema de cota. DeepSeek é o motor primário e Gemini o backup.
+*   **Arquitetura de IA Exclusiva DeepSeek Pro:** Resolvido definitivamente o problema de cota. O sistema depende exclusivamente do DeepSeek Pro (Gemini erradicado).
 *   **Resiliência Total:** Motor configurado para retornar `None` em falhas, preservando dados válidos do site sem exibir erros técnicos.
 *   **UI/UX Alinhada:** Painel de Calls harmonizado com o Radar de Eventos na sidebar (Sticky Sidebar).
 *   **Janela Expandida:** Altura do painel de Calls aumentada para 980px para leitura fluida.
 
 ## 📋 Pendências e Configurações Futuras (Pós-Sessão Sênior)
 
-**Status:** ✅ Solucionado via Arquitetura Híbrida (10/04/2026)
-**Descrição:** A dependência exclusiva da cota gratuita do Gemini foi eliminada. 
-**Resolução:** Implementação do **DeepSeek** como motor primário estável (com saldo ativo). O Gemini agora atua apenas como redundância. O erro 429 não afeta mais a disponibilidade do conteúdo.
+**Status:** ✅ Solucionado via Exclusividade DeepSeek Pro (20/05/2026)
+**Descrição:** A dependência da cota gratuita de IAs legadas foi eliminada. 
+**Resolução:** Implementação do **DeepSeek Pro** como motor oficial e único (com saldo ativo). O Gemini foi erradicado e o erro 429 não afeta mais o sistema.
 
 ### 2. Remoção do Aviso de Próximo Pregão
 **Status:** ✅ Resolvido (10/04/2026)
@@ -57,7 +57,7 @@
 ### 7. Feeds RSS com Falhas (4 de 6 fontes vazias)
 **Status:** ⚠️ Monitorando
 **Descrição:** Na última execução do motor editorial (03/04), apenas 2 de 6 fontes RSS retornaram dados (Brasil e Global_Yahoo). As fontes Brasil_Yahoo, Global_CNBC, Cripto (CoinDesk) e Commodities retornaram feeds vazios.
-**Impacto:** O Gemini ainda consegue gerar conteúdo com as 2 fontes ativas, mas a diversidade do editorial fica reduzida.
+**Impacto:** O motor IA ainda consegue gerar conteúdo com as fontes ativas, mas a diversidade do editorial fica reduzida.
 **Ação Futura:** Avaliar substituição dos feeds inativos por fontes alternativas mais confiáveis.
 
 ---
@@ -84,7 +84,7 @@ Para elevar o nível de controle e transformar a HQ em uma verdadeira "Torre de 
 *   **Impacto:** Detecção imediata de falhas de cotação antes que o usuário final perceba.
 
 ### 2. 📝 Editor Editorial de Contingência (Manual Override)
-*   **Problema:** Dependência 100% da IA. Se o Gemini falhar ou houver erro no texto, é necessário editar arquivos JSON via VS Code.
+*   **Problema:** Dependência 100% da IA. Se o DeepSeek falhar ou houver erro no texto, é necessário editar arquivos JSON via VS Code.
 *   **Melhoria:** Adicionar um campo de edição (Textarea) na HQ que permita o usuário editar manualmente o `editorial_feed.json`.
 *   **Ação:** Botão "Salvar e Republicar" que dispara um `git commit` ou salva os dados (via API futura).
 *   **Impacto:** Controle total sobre o conteúdo em casos de furos de reportagem ou correções expressas.

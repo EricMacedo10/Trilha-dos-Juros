@@ -309,7 +309,15 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     4. **Pílula Econômica:** A geração do `daily_term` foi vinculada ao Morning Call (primeiro turno do dia) para economizar chamadas de API.
     5. **Deleção do Monolítico:** O arquivo `editorial-automation.yml` foi erradicado do repositório para impedir execuções duplicadas.
 
+### ADR-054: Remoção Definitiva do Gemini e Exclusividade DeepSeek Pro (v73.0)
+*   **Data:** 20 de Maio de 2026
+*   **Problema:** O modelo híbrido (DeepSeek + Gemini fallback) instituído na ADR-017 mantinha bibliotecas não utilizadas (`google-generativeai`) pesando no ambiente e referências confusas no frontend que já não refletiam o uso massivo da API Pro do DeepSeek.
+*   **Decisão Exclusiva:** Erradicação total e definitiva do Google Gemini do ecossistema. 
+    1. O arquivo `check_models.py` (legado) foi deletado.
+    2. A biblioteca `google-generativeai` foi expurgada do `requirements.txt`.
+    3. Toda a documentação e UI da Central de Comando (`hq/index.html`) foram atualizadas para exibir unicamente o **DeepSeek Pro**. A partir de agora, o projeto roda exclusivamente sobre o plano pago do DeepSeek.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 20/05/2026 — Milestone: Isolamento Nuclear de Turnos Editoriais v72.0.*
+*Documentação Auditada em 20/05/2026 — Milestone: Remoção Definitiva do Gemini (DeepSeek Pro Exclusivo) v73.0.*
