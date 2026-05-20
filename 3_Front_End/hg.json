@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 410548.567,
-                "sell": 410548.567,
-                "variation": -0.311
+                "buy": 413555.303,
+                "sell": 413555.303,
+                "variation": 0.419
             }
         },
         "stocks": {
@@ -100,6 +100,50 @@
         "available_sources": [
             "BRL"
         ],
+        "bitcoin": {
+            "blockchain_info": {
+                "name": "Blockchain.info",
+                "format": [
+                    "USD",
+                    "en_US"
+                ],
+                "last": 77299.35,
+                "buy": 77299.35,
+                "sell": 77299.35,
+                "variation": 0.425
+            },
+            "bitstamp": {
+                "name": "BitStamp",
+                "format": [
+                    "USD",
+                    "en_US"
+                ],
+                "last": 77309.0,
+                "buy": 77321.0,
+                "sell": 77320.99,
+                "variation": 0.44
+            },
+            "foxbit": {
+                "name": "FoxBit",
+                "format": [
+                    "BRL",
+                    "pt_BR"
+                ],
+                "last": 390101.0,
+                "variation": 0.346
+            },
+            "mercadobitcoin": {
+                "name": "Mercado Bitcoin",
+                "format": [
+                    "BRL",
+                    "pt_BR"
+                ],
+                "last": 390327.0,
+                "buy": 390026.0,
+                "sell": 390323.0,
+                "variation": 0.44
+            }
+        },
         "taxes": [
             {
                 "date": "2026-05-19",
@@ -224,8 +268,8 @@
                     "equity_per_share": 100.586,
                     "price_to_book_ratio": 1.059,
                     "dividends": {
-                        "yield_12m": 10.36,
-                        "yield_12m_sum": 11.04,
+                        "yield_12m": 11.224,
+                        "yield_12m_sum": 11.96,
                         "last_payment": 0.92
                     }
                 },
@@ -357,11 +401,11 @@
                     "equity": 422934000000,
                     "quota_count": 12888732761,
                     "equity_per_share": 32.814,
-                    "price_to_book_ratio": 1.402,
+                    "price_to_book_ratio": 1.405,
                     "dividends": {
-                        "yield_12m": 6.923,
+                        "yield_12m": 6.908,
                         "yield_12m_sum": 3.184,
-                        "last_payment": 0.4716
+                        "last_payment": 0.3296
                     }
                 },
                 "region": "Brazil/Sao Paulo",
@@ -404,9 +448,9 @@
                     "equity": 218127000000,
                     "quota_count": 4439159764,
                     "equity_per_share": 49.137,
-                    "price_to_book_ratio": 1.642,
+                    "price_to_book_ratio": 1.649,
                     "dividends": {
-                        "yield_12m": 6.787,
+                        "yield_12m": 6.76,
                         "yield_12m_sum": 5.477,
                         "last_payment": 2.3377
                     }
@@ -451,9 +495,9 @@
                     "equity": 207181000000,
                     "quota_count": 11026869192,
                     "equity_per_share": 18.789,
-                    "price_to_book_ratio": 2.061,
+                    "price_to_book_ratio": 2.064,
                     "dividends": {
-                        "yield_12m": 9.037,
+                        "yield_12m": 9.023,
                         "yield_12m_sum": 3.499,
                         "last_payment": 0.0182
                     }
