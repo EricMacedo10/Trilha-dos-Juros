@@ -317,7 +317,16 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     2. A biblioteca `google-generativeai` foi expurgada do `requirements.txt`.
     3. Toda a documentação e UI da Central de Comando (`hq/index.html`) foram atualizadas para exibir unicamente o **DeepSeek Pro**. A partir de agora, o projeto roda exclusivamente sobre o plano pago do DeepSeek.
 
+### ADR-055: Transição para Extrator PDF In-House e Economia Operacional (v75.0)
+*   **Data:** 21 de Maio de 2026
+*   **Problema:** O uso da API do Firecrawl para a extração do Morning Call e Fechamento (Sabedoria Premium da Ágora Investimentos) causava interrupções frequentes por esgotamento de créditos (`Payment Required`). Além disso, o scraping de PDFs estruturados via API de terceiros é lento, custoso e adiciona uma dependência externa desnecessária e propensa a falhas.
+*   **Decisão Exclusiva:**
+    1. **Pipeline de Extração Local:** Substituição completa do Firecrawl pelo motor nativo de extração em Python (`editorial_engine.py`). O sistema agora faz uma requisição `requests` à página inicial Sabedoria Premium da Ágora, localiza o link do PDF via Regex estruturado e faz o download direto do arquivo.
+    2. **Processamento via PyMuPDF:** O PDF é decodificado localmente com a biblioteca sênior **PyMuPDF** (`fitz`), que realiza a extração do texto completo instantaneamente em memória/disco temporário, alimentando o prompt da IA com 100% de integridade analítica.
+    3. **Custo Operacional Zero ($0):** O motor editorial foi desacoplado de APIs de scraping comerciais. A velocidade de execução foi otimizada (redução drástica no tempo de resposta das automações) e o risco financeiro de créditos esgotados foi inteiramente eliminado.
+    4. **Atualização de Dependências:** Inclusão mandatória do pacote `PyMuPDF` no arquivo `requirements.txt`.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 20/05/2026 — Milestone: Remoção Definitiva do Gemini (DeepSeek Pro Exclusivo) v73.0.*
+*Documentação Auditada em 21/05/2026 — Milestone: Transição para Extrator PDF In-House (v75.0).*

@@ -1,6 +1,6 @@
-# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v72.0)
+# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v75.0)
 
-Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura de **Turnos Isolados** em 20/05/2026. Última revisão técnica: 20/05/2026 (v72.0 - Isolamento Nuclear).
+Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura de **Extrator PDF In-House** em 21/05/2026. Última revisão técnica: 21/05/2026 (v75.0 - Sem Custos Operacionais).
 
 ## 🏁 Visão Geral
 O sistema utiliza Inteligência Artificial de ponta para coletar notícias de fontes financeiras reais (RSS), processá-las sob a ótica de compliance CVM e gerar um feed JSON que alimenta o front-end automaticamente em três turnos diários.
@@ -62,9 +62,9 @@ Upgrade no prompt da IA para o papel de "Editor Chefe Sênior (Padrão Bloomberg
 ### 🛡️ Reality Check e Filtro Anti-Viés (v54.2)
 Implementação de regras de **Ceticismo Analítico**. O robô agora compara o Ibovespa com o exterior: se houver divergência (Brasil cai / Mundo sobe), o texto é obrigado a abrir com o conceito de **Descolamento (Decoupling)**. Proibido o uso de termos de otimismo genérico quando o índice local está negativo. Inserida também a **Regra de Peso do Índice**, que vincula quedas de commodities (Petróleo) diretamente ao arraste do Ibovespa.
 
-### 💎 Sabedoria Premium e Extração de PDFs (v55.0)
-A maior evolução analítica do motor. O sistema agora integra links institucionais da **Ágora Investimentos** (Morning Call e Resumo do Dia).
-*   **Protocolo de Extração**: O motor utiliza o Firecrawl para navegar no wrapper do portal, identificar o link dinâmico do PDF e extrair o texto completo via OCR/Markdown.
+### 💎 Sabedoria Premium e Extração de PDFs (v75.0 - Pipeline In-House)
+A maior evolução analítica do motor. O sistema agora integra links institucionais da **Ágora Investimentos** (Morning Call e Fechamento) de forma totalmente integrada e gratuita.
+*   **Protocolo de Extração**: O motor utiliza uma requisição nativa (`requests`) para rastrear o wrapper do portal Sabedoria Premium da Ágora, aplica expressões regulares para extrair o link dinâmico do arquivo `.pdf` mais recente e baixa-o. Em seguida, processa o arquivo localmente usando a biblioteca de alta performance **PyMuPDF** (`fitz`), extraindo o conteúdo de texto instantaneamente e sem taxas de serviços externos.
 *   **Prioridade Narrativa**: O contexto extraído do PDF é injetado no prompt com peso superior às notícias de RSS, garantindo que a tese do dia seja guiada por analistas sêniores reais.
 *   **Compliance Sênior**: A IA utiliza essa sabedoria para enriquecer os destaques corporativos, trazendo dados de balanços e projeções que não estão presentes em feeds comuns.
 
@@ -107,4 +107,4 @@ O motor editorial segue travas de segurança rígidas:
 - **Pílula de Conhecimento:** Gerada junto com o Morning Call (primeiro turno do dia) para economizar chamadas de API.
 
 ---
-*Documentação atualizada em 20/05/2026 - Milestone: Isolamento Nuclear de Turnos (v72.0).*
+*Documentação atualizada em 21/05/2026 - Milestone: Extrator PDF In-House de Alta Performance (v75.0).*
