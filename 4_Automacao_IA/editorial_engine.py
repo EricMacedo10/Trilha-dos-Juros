@@ -83,52 +83,60 @@ def fetch_top_news():
 
 def fetch_premium_wisdom(mode):
     """
-    Busca a 'Sabedoria Premium' da Ágora Investimentos usando Firecrawl.
-    Extrai o link do PDF e depois o texto do PDF.
+    Busca a 'Sabedoria Premium' da Ágora Investimentos usando Requests + PyMuPDF (In-House).
+    Extrai o link do PDF diretamente do iframe HTML e processa o texto nativamente.
     """
-    if not FIRECRAWL_KEY or mode not in PREMIUM_SOURCES:
+    if mode not in PREMIUM_SOURCES:
         return ""
 
     url = PREMIUM_SOURCES[mode]
     print(f"-> Buscando Sabedoria Premium ({mode}): {url}")
     
-    app = FirecrawlApp(api_key=FIRECRAWL_KEY)
     try:
-        # 1. Scrape do Wrapper para achar o PDF
-        print("   [Premium] Extraindo link do PDF...")
-        res = app.scrape_url(url, params={
-            'formats': ['extract'],
-            'extract': {
-                'prompt': "Extraia o link direto do arquivo PDF (assets.lms.toolzz.media) e o título do relatório.",
-                'schema': {
-                    'type': 'object',
-                    'properties': {
-                        'title': {'type': 'string'},
-                        'pdf_url': {'type': 'string'}
-                    }
-                }
-            }
-        })
+        import requests
+        import re
+        import fitz  # PyMuPDF
         
-        extract = res.get('extract', {})
-        pdf_url = extract.get('pdf_url')
-        title = extract.get('title', 'Relatório Ágora')
+        # 1. Scrape do Wrapper HTML via requests para achar o PDF (Sem Firecrawl)
+        print("   [Premium] Extraindo link do PDF do iframe HTML...")
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        }
+        res = requests.get(url, headers=headers, timeout=15)
         
-        if not pdf_url:
-            print("   [Premium] PDF não encontrado no wrapper.")
+        if not res.ok:
+            print(f"   [Premium] Falha ao acessar a página Ágora (Status {res.status_code}).")
             return ""
             
-        # 2. Scrape do PDF diretamente para pegar o texto
-        print(f"   [Premium] Lendo PDF: {pdf_url}")
-        pdf_res = app.scrape_url(pdf_url, params={'formats': ['markdown']})
-        markdown = pdf_res.get('markdown', '')
+        # Regex para buscar a URL do PDF (ex: https://assets.lms.toolzz.media/...pdf)
+        match = re.search(r'file=(https://assets\.lms\.toolzz\.media[^"]+\.pdf)', res.text)
+        if not match:
+            print("   [Premium] PDF não encontrado no wrapper HTML.")
+            return ""
+            
+        pdf_url = match.group(1)
+        title = f"Relatório Ágora ({mode.capitalize()})"
         
-        if markdown:
-            print(f"   [Premium] Sucesso! ({len(markdown)} caracteres extraídos)")
-            return f"\n--- SABEDORIA PREMIUM ÁGORA ({title}) ---\n{markdown}\n"
+        # 2. Download direto do PDF em memória e extração de texto
+        print(f"   [Premium] Baixando e processando PDF nativamente...")
+        pdf_res = requests.get(pdf_url, headers=headers, timeout=20)
+        
+        if not pdf_res.ok:
+            print(f"   [Premium] Falha ao baixar o PDF (Status {pdf_res.status_code}).")
+            return ""
+            
+        # Lê o binário em memória usando PyMuPDF
+        doc = fitz.open(stream=pdf_res.content, filetype="pdf")
+        texto_extraido = ""
+        for page in doc:
+            texto_extraido += page.get_text() + "\n"
+            
+        if texto_extraido.strip():
+            print(f"   [Premium] Sucesso In-House! ({len(texto_extraido)} caracteres extraídos)")
+            return f"\n--- SABEDORIA PREMIUM ÁGORA ({title}) ---\n{texto_extraido}\n"
             
     except Exception as e:
-        print(f"   [Premium] Erro ao buscar sabedoria: {e}")
+        print(f"   [Premium] Erro ao buscar sabedoria (In-House): {e}")
         
     return ""
 
