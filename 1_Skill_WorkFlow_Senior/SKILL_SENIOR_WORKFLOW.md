@@ -326,7 +326,16 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     3. **Custo Operacional Zero ($0):** O motor editorial foi desacoplado de APIs de scraping comerciais. A velocidade de execução foi otimizada (redução drástica no tempo de resposta das automações) e o risco financeiro de créditos esgotados foi inteiramente eliminado.
     4. **Atualização de Dependências:** Inclusão mandatória do pacote `PyMuPDF` no arquivo `requirements.txt`.
 
+### ADR-056: Trava Temporal de Segurança no Modo Isolado Editorial (v76.0)
+*   **Data:** 21 de Maio de 2026
+*   **Problema:** O modo `--turn evening` do motor editorial (`editorial_engine.py`) não possuía nenhuma verificação de horário. Ao receber o argumento via GitHub Actions ou `workflow_dispatch` manual, o sistema gerava incondicionalmente o Resumo do Dia se não existisse artigo do turno para a data corrente. Um disparo prematuro (cron atrasada do dia anterior, ou trigger manual acidental) fez com que o Resumo do Dia fosse gerado às **11:17 BRT** — com o mercado B3 ainda aberto —, publicando dados fictícios de "fechamento" (ex: "Ibovespa fechou em queda de 0,78%") que ainda não haviam ocorrido.
+*   **Decisão Exclusiva:**
+    1. **Trava Temporal no Modo Isolado:** O bloco `forced_turn` do `editorial_engine.py` agora aplica janelas BRT rígidas antes de permitir a geração, mesmo quando invocado com `--turn`. As janelas são: Morning `< 14:00 BRT`, Coffee `11:00–16:30 BRT`, Evening `>= 17:30 BRT`. Execuções fora dessas janelas são bloqueadas com log de aviso explícito ("O mercado B3 ainda está ABERTO. Abortando.").
+    2. **Separação de Validações:** A checagem de existência (`should_generate()`) e a checagem temporal foram desacopladas em verificações independentes, com mensagens de log distintas para cada cenário (turno já existente vs. fora da janela).
+    3. **Limpeza de Dados Inválidos:** O artigo de Resumo do Dia fabricado prematuramente foi expurgado do `editorial_feed.json` e o campo resetado para `null`, garantindo que o cron das 19:22 BRT gere o conteúdo legítimo com dados reais de fechamento.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 21/05/2026 — Milestone: Transição para Extrator PDF In-House (v75.0).*
+*Documentação Auditada em 21/05/2026 — Milestone: Trava Temporal de Segurança Editorial (v76.0).*
+

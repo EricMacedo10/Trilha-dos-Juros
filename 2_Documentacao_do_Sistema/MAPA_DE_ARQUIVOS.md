@@ -85,4 +85,5 @@ Orquestração de nuvem e robôs de manutenção.
 
 ---
 **Última Auditoria:** 21 de Maio de 2026.
-*Status: Sistema Blindado (v75.0), Extrator PDF In-House Concluído, Redundância Estável.*
+*Status: Sistema Blindado (v76.0), Trava Temporal Editorial (ADR-056), Extrator PDF In-House Concluído, Redundância Estável.*
+

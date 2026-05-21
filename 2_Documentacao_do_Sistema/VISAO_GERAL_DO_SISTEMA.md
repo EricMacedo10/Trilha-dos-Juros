@@ -136,6 +136,8 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 136. **Matemática de Jornada Linear e Hardening Selic v70.2:** Refatoração do motor de gamificação para eliminar o salto desproporcional na última parcela via Progressão Aritmética Linear. Implementação de trava de segurança Selic/CDI a 14,50%, blindando o site contra atrasos de APIs oficiais. **[CONCLUÍDO - 13/05/2026]**
 137. **Sincronização Tática e Resiliência Cron v70.3:** Resolução de divergência histórica de 89 commits remotos gerados automaticamente pelos robôs de mercado. Sincronização do repositório local e diagnóstico de fila de espera na cron do GitHub Actions. Execução bem-sucedida do protocolo de contingência (Manual Trigger Local + Direct Push) para restabelecer de imediato o Morning Call e Coffee Break em produção. **[CONCLUÍDO - 18/05/2026]**
 138. **Refatoração In-House Ágora PDF Extractor v75.0:** Eliminação completa do Firecrawl API no Motor Editorial. Implementação de pipeline nativo em Python (Requests + RegEx + PyMuPDF) para capturar o Morning Call e Fechamento diretamente das páginas Sabedoria Premium da Ágora Investimentos, reduzindo a zero ($0) os custos de infraestrutura e otimizando o tempo de processamento. **[CONCLUÍDO - 21/05/2026]**
+139. **Trava Temporal de Segurança Editorial v76.0 (ADR-056):** Implementação de janelas BRT rígidas no modo `--turn` forçado do motor editorial. O Resumo do Dia foi gerado prematuramente às 11:17 BRT com o mercado aberto, publicando dados fictícios de fechamento. Correção bloqueia geração do Evening antes das 17:30 BRT, Morning após as 14:00 BRT e Coffee fora de 11:00–16:30 BRT, mesmo via `workflow_dispatch` manual. Artigo inválido expurgado do feed. **[CONCLUÍDO - 21/05/2026]**
 
 ---
-*Documentação atualizada em 21/05/2026 — Milestone: Refatoração In-House Ágora PDF Extractor v75.0.*
+*Documentação atualizada em 21/05/2026 — Milestone: Trava Temporal de Segurança Editorial v76.0 (ADR-056).*
+

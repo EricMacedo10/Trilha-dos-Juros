@@ -65,3 +65,17 @@ Para carteiras equilibradas (Moderado Estratégico), seguimos a divisão:
     2. Blindagem preventiva nos arquivos de CI/CD `.yml` integrando `git pull --rebase` antes de cada `git push` para sanar colisões concorrentes.
     3. Resolução empírica em tempo real de uma colisão de branch local vs remota usando rebase limpo, liberado com sucesso pelo cão de guarda Gitleaks.
 *   **Status:** Resolvido / Arquitetura imune a falhas de paralelismo e colisões Git.
+
+---
+**Documentado em:** 21/05/2026
+**Responsável:** Eric Macedo - Trilha dos Juros (Antigravity AI)
+
+### Caso: Trava Temporal de Segurança no Modo Isolado v76.0 (21/05/2026)
+*   **Sintoma:** O Resumo do Dia foi publicado às 11:17 BRT com dados fictícios de "fechamento" do Ibovespa, enquanto o mercado B3 ainda estava aberto (fecha às ~18h).
+*   **Causa Raiz:** O modo `--turn evening` do `editorial_engine.py` não possuía verificação de horário. Ao receber o argumento forçado, o sistema gerava o conteúdo incondicionalmente caso não existisse artigo do turno para o dia — independentemente de ser 6h da manhã ou meio-dia. Um disparo prematuro (cron atrasada ou `workflow_dispatch` manual) ativou a geração fora de contexto.
+*   **Ação Sênior:**
+    1. Implementação de **Trava Temporal** (ADR-056) no bloco `forced_turn` com janelas BRT rígidas: Morning `< 14:00`, Coffee `11:00–16:30`, Evening `>= 17:30`. Execuções fora da janela são bloqueadas com mensagem explícita no log.
+    2. Separação de validações de existência (`should_generate()`) e validações temporais em checagens independentes.
+    3. Expurgo imediato do artigo fabricado do `editorial_feed.json` (campo `evening` resetado para `null`).
+    4. Commit, rebase e push direto para produção com deploy instantâneo via Vercel Edge.
+*   **Status:** Resolvido / Motor editorial agora é imune a disparos prematuros, mesmo via trigger manual.

@@ -1,6 +1,6 @@
-# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v75.0)
+# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v76.0)
 
-Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura de **Extrator PDF In-House** em 21/05/2026. Última revisão técnica: 21/05/2026 (v75.0 - Sem Custos Operacionais).
+Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura de **Trava Temporal de Segurança** em 21/05/2026. Última revisão técnica: 21/05/2026 (v76.0 - Blindagem de Turnos Isolados).
 
 ## 🏁 Visão Geral
 O sistema utiliza Inteligência Artificial de ponta para coletar notícias de fontes financeiras reais (RSS), processá-las sob a ótica de compliance CVM e gerar um feed JSON que alimenta o front-end automaticamente em três turnos diários.
@@ -102,9 +102,23 @@ O motor editorial segue travas de segurança rígidas:
 
 ### 🔀 Isolamento Nuclear de Turnos (v72.0)
 - **Arquitetura 1:1:** Cada turno editorial agora possui seu próprio workflow GitHub Actions (`editorial-morning.yml`, `editorial-coffee.yml`, `editorial-evening.yml`), eliminando o monolítico `editorial-automation.yml`.
-- **Motor Argparse:** O `editorial_engine.py` aceita `--turn {morning|coffee|evening}` via linha de comando. Quando recebe o argumento, gera **exclusivamente** o turno solicitado, ignorando a detecção de janela de tempo. Sem argumento, mantém o comportamento legado para execução local.
+- **Motor Argparse:** O `editorial_engine.py` aceita `--turn {morning|coffee|evening}` via linha de comando. Quando recebe o argumento, gera **exclusivamente** o turno solicitado. Sem argumento, mantém o comportamento legado para execução local.
 - **Concurrency Group `editorial-deploy`:** Os 3 workflows compartilham o mesmo grupo de concorrência, impedindo `git push` simultâneos entre turnos.
 - **Pílula de Conhecimento:** Gerada junto com o Morning Call (primeiro turno do dia) para economizar chamadas de API.
 
+### 🛡️ Trava Temporal de Segurança no Modo Isolado (v76.0 — ADR-056)
+Em 21/05/2026, foi detectado que o Resumo do Dia havia sido gerado às **11:17 BRT** — com o mercado B3 ainda aberto —, publicando dados de "fechamento" fictícios (ex: "Ibovespa fechou em queda de 0,78%"). A causa raiz: o modo `--turn evening` não possuía verificação de horário, gerando incondicionalmente se o turno não existisse no dia.
+
+- **Janelas BRT Rígidas (Modo Isolado):** Mesmo com `--turn` forçado via GitHub Actions ou `workflow_dispatch`, cada turno agora respeita janelas temporais obrigatórias:
+
+| Turno | Janela BRT Permitida | Fora da Janela |
+|---|---|---|
+| **Morning Call** | `< 14:00` | Bloqueado com log de aviso |
+| **Coffee Break** | `11:00 – 16:30` | Bloqueado com log de aviso |
+| **Resumo do Dia** | `≥ 17:30` | Bloqueado: *"O mercado B3 ainda está ABERTO. Abortando."* |
+
+- **Validações Independentes:** A checagem de existência (`should_generate()`) e a checagem temporal foram desacopladas, com mensagens de log distintas para diagnóstico preciso (turno já existente vs. fora da janela).
+- **Imunidade a Disparos Prematuros:** Mesmo que um `workflow_dispatch` manual ou atraso de cron dispare o workflow do Evening às 10h da manhã, o motor recusa a geração e encerra silenciosamente.
+
 ---
-*Documentação atualizada em 21/05/2026 - Milestone: Extrator PDF In-House de Alta Performance (v75.0).*
+*Documentação atualizada em 21/05/2026 - Milestone: Trava Temporal de Segurança Editorial (v76.0 — ADR-056).*
