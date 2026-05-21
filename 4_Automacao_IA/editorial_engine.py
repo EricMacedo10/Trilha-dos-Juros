@@ -454,47 +454,65 @@ def main(forced_turn=None):
         return today_date_str not in article["date"]
 
     # === MODO ISOLADO (GitHub Actions com --turn) ===
+    # TRAVA TEMPORAL DE SEGURANÇA (ADR-056): Mesmo com --turn forçado, cada turno
+    # respeita janelas BRT rígidas para NUNCA gerar conteúdo fora do contexto de mercado.
+    # Morning: antes das 14:00 BRT | Coffee: 11:00-16:30 BRT | Evening: após 17:30 BRT
     if forced_turn:
-        if forced_turn == "morning" and should_generate("morning"):
-            print("-> [ISOLADO] Gerando MORNING CALL...")
-            premium_wisdom = fetch_premium_wisdom("morning")
-            call = generate_editorial(news_context + premium_wisdom, mode="morning")
-            if call:
-                call["date"] = f"{today_date_str} • 08:30h"
-                feed_data["morning"] = call
-                print("-> [ISOLADO] Morning Call gerado com sucesso.")
+        if forced_turn == "morning":
+            if current_brt_hour_float >= 14.0:
+                print(f"-> [TRAVA TEMPORAL] Morning Call BLOQUEADO: hora atual BRT = {current_brt_hour_float:.2f} (limite: < 14:00). Abortando.")
+            elif not should_generate("morning"):
+                print(f"-> [ISOLADO] Turno 'morning' já existe para hoje. Nada a fazer.")
             else:
-                print("-> [ISOLADO] FALHA ao gerar Morning Call.")
-            
-            # Pílula de Conhecimento — gerada junto com o Morning (primeiro turno do dia)
-            if not feed_data.get("daily_term") or today_date_str not in feed_data.get("last_update_date", ""):
-                daily_term = generate_educational_pill(news_context)
-                if daily_term:
-                    feed_data["daily_term"] = daily_term
-                    feed_data["last_update_date"] = today_date_str
-                    
-        elif forced_turn == "coffee" and should_generate("coffee"):
-            print("-> [ISOLADO] Gerando COFFEE BREAK...")
-            call = generate_editorial(news_context, mode="coffee")
-            if call:
-                call["date"] = f"{today_date_str} • 12:00h"
-                feed_data["coffee"] = call
-                print("-> [ISOLADO] Coffee Break gerado com sucesso.")
-            else:
-                print("-> [ISOLADO] FALHA ao gerar Coffee Break.")
+                print("-> [ISOLADO] Gerando MORNING CALL...")
+                premium_wisdom = fetch_premium_wisdom("morning")
+                call = generate_editorial(news_context + premium_wisdom, mode="morning")
+                if call:
+                    call["date"] = f"{today_date_str} • 08:30h"
+                    feed_data["morning"] = call
+                    print("-> [ISOLADO] Morning Call gerado com sucesso.")
+                else:
+                    print("-> [ISOLADO] FALHA ao gerar Morning Call.")
                 
-        elif forced_turn == "evening" and should_generate("evening"):
-            print("-> [ISOLADO] Gerando RESUMO DO DIA...")
-            premium_wisdom = fetch_premium_wisdom("evening")
-            call = generate_editorial(news_context + premium_wisdom, mode="evening")
-            if call:
-                call["date"] = f"{today_date_str} • 18:00h"
-                feed_data["evening"] = call
-                print("-> [ISOLADO] Resumo do Dia gerado com sucesso.")
+                # Pílula de Conhecimento — gerada junto com o Morning (primeiro turno do dia)
+                if not feed_data.get("daily_term") or today_date_str not in feed_data.get("last_update_date", ""):
+                    daily_term = generate_educational_pill(news_context)
+                    if daily_term:
+                        feed_data["daily_term"] = daily_term
+                        feed_data["last_update_date"] = today_date_str
+                    
+        elif forced_turn == "coffee":
+            if current_brt_hour_float < 11.0 or current_brt_hour_float >= 16.5:
+                print(f"-> [TRAVA TEMPORAL] Coffee Break BLOQUEADO: hora atual BRT = {current_brt_hour_float:.2f} (janela: 11:00-16:30). Abortando.")
+            elif not should_generate("coffee"):
+                print(f"-> [ISOLADO] Turno 'coffee' já existe para hoje. Nada a fazer.")
             else:
-                print("-> [ISOLADO] FALHA ao gerar Resumo do Dia.")
+                print("-> [ISOLADO] Gerando COFFEE BREAK...")
+                call = generate_editorial(news_context, mode="coffee")
+                if call:
+                    call["date"] = f"{today_date_str} • 12:00h"
+                    feed_data["coffee"] = call
+                    print("-> [ISOLADO] Coffee Break gerado com sucesso.")
+                else:
+                    print("-> [ISOLADO] FALHA ao gerar Coffee Break.")
+                
+        elif forced_turn == "evening":
+            if current_brt_hour_float < 17.5:
+                print(f"-> [TRAVA TEMPORAL] Resumo do Dia BLOQUEADO: hora atual BRT = {current_brt_hour_float:.2f} (limite: >= 17:30). O mercado B3 ainda está ABERTO. Abortando.")
+            elif not should_generate("evening"):
+                print(f"-> [ISOLADO] Turno 'evening' já existe para hoje. Nada a fazer.")
+            else:
+                print("-> [ISOLADO] Gerando RESUMO DO DIA...")
+                premium_wisdom = fetch_premium_wisdom("evening")
+                call = generate_editorial(news_context + premium_wisdom, mode="evening")
+                if call:
+                    call["date"] = f"{today_date_str} • 18:00h"
+                    feed_data["evening"] = call
+                    print("-> [ISOLADO] Resumo do Dia gerado com sucesso.")
+                else:
+                    print("-> [ISOLADO] FALHA ao gerar Resumo do Dia.")
         else:
-            print(f"-> [ISOLADO] Turno '{forced_turn}' já existe para hoje ou é inválido. Nada a fazer.")
+            print(f"-> [ISOLADO] Turno '{forced_turn}' é inválido. Nada a fazer.")
     
     # === MODO LEGADO (Execução local sem argumento) ===
     else:
