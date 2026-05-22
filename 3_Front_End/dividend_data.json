@@ -1,5 +1,5 @@
 {
-    "last_update": "21/05/2026 10:37",
+    "last_update": "22/05/2026 10:22",
     "items": [
         {
             "ticker": "BBDC3",
@@ -69,7 +69,7 @@
             "ticker": "ESPA3",
             "empresa": "Espaçolaser",
             "data_com": "04/05/26",
-            "pagamento": "31/12/26",
+            "pagamento": "29/05/26",
             "tipo": "Dividendos",
             "valor": "R$   -"
         },
@@ -176,30 +176,6 @@
             "pagamento": "21/05/26",
             "tipo": "JCP",
             "valor": "R$   0,10"
-        },
-        {
-            "ticker": "EMBJ3",
-            "empresa": "Embraer",
-            "data_com": "11/05/26",
-            "pagamento": "20/05/26",
-            "tipo": "JCP",
-            "valor": "R$   0,20"
-        },
-        {
-            "ticker": "EMBJ3",
-            "empresa": "Embraer",
-            "data_com": "11/05/26",
-            "pagamento": "20/05/26",
-            "tipo": "JCP",
-            "valor": "R$   0,09"
-        },
-        {
-            "ticker": "EMBJ3",
-            "empresa": "Embraer",
-            "data_com": "11/05/26",
-            "pagamento": "20/05/26",
-            "tipo": "JCP",
-            "valor": "R$   0,20"
         },
         {
             "ticker": "EMBJ3",
@@ -320,6 +296,30 @@
             "pagamento": "07/07/26",
             "tipo": "Dividendos",
             "valor": "R$   0,07"
+        },
+        {
+            "ticker": "ALUP4",
+            "empresa": "Alupar",
+            "data_com": "14/05/26",
+            "pagamento": "07/07/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,07"
+        },
+        {
+            "ticker": "AUAU3",
+            "empresa": "União Pet",
+            "data_com": "14/05/26",
+            "pagamento": "29/05/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,03"
+        },
+        {
+            "ticker": "CAMB3",
+            "empresa": "Cambuci",
+            "data_com": "14/05/26",
+            "pagamento": "29/05/26",
+            "tipo": "Dividendos",
+            "valor": "R$   0,20"
         }
     ]
 }
