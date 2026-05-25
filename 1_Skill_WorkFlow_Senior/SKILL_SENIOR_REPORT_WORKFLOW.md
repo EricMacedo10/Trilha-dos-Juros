@@ -79,3 +79,17 @@ Para carteiras equilibradas (Moderado Estratégico), seguimos a divisão:
     3. Expurgo imediato do artigo fabricado do `editorial_feed.json` (campo `evening` resetado para `null`).
     4. Commit, rebase e push direto para produção com deploy instantâneo via Vercel Edge.
 *   **Status:** Resolvido / Motor editorial agora é imune a disparos prematuros, mesmo via trigger manual.
+
+---
+**Documentado em:** 25/05/2026
+**Responsável:** Eric Macedo - Trilha dos Juros (Antigravity AI)
+
+### Caso: Estabilização de Dependências e Correção de Queda do Coffee Break v76.2 (25/05/2026)
+*   **Sintoma:** O turno do *Coffee Break* no GitHub Actions quebrou subitamente com erro de `ModuleNotFoundError: No module named 'firecrawl'`.
+*   **Causa Raiz:** Presença de import obsoleto e residual de `firecrawl` em `editorial_engine.py` de antes da transição da plataforma para extração PDF local de custo zero (PyMuPDF), enquanto a biblioteca já havia sido limpa de `requirements.txt`.
+*   **Ação Sênior:** 
+    1. Expurgados imports e validações antigas de `firecrawl` do motor editorial.
+    2. Validado localmente forçando o turno `--turn coffee` com sucesso.
+    3. Resolvida divergência local com `git pull --rebase` e deploy imediato na branch `main`.
+*   **Status:** Resolvido / Pipelines de todos os turnos restabelecidos e blindados contra quebras de dependências.
+

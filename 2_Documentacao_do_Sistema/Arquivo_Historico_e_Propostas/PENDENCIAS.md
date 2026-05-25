@@ -111,12 +111,18 @@ Para elevar o nível de controle e transformar a HQ em uma verdadeira "Torre de 
 *   **Documentação ADR-016:** Formalizada a regra de "Vercel Root Directory" para evitar futuras regressões de caminhos.
 
 ---
-+
-+## ✅ Conquistas Recentes: Wealth Management & Security (11/05/2026)
-+*   **Relatório Estratégico Paula Baroni:** Entrega de análise institucional para capital de R$ 5.000,00 com mix de blindagem e crescimento.
-+*   **Gate de Segurança Sênior:** Implementação de overlay de proteção por senha (JavaScript Gate) com design premium e suporte a Font Awesome.
-+*   **Autonomia de Acesso:** Senha dinâmica (`trilha@baroni33`) configurada para o cliente, garantindo privacidade em links públicos.
-+*   **Sincronização GitHub Pages:** Resolvida divergência de deployment entre Vercel (Root /3_Front_End) e GitHub Pages (Root), mantendo a integridade dos links de clientes.
-+
-+---
-+*Atualizado em 11/05/2026 às 13:50 (Horário de Brasília) — Upgrade para Wealth Management v58.0.*
+
+## ✅ Conquistas Recentes: Wealth Management & Security (11/05/2026)
+*   **Relatório Estratégico Paula Baroni:** Entrega de análise institucional para capital de R$ 5.000,00 com mix de blindagem e crescimento.
+*   **Gate de Segurança Sênior:** Implementação de overlay de proteção por senha (JavaScript Gate) com design premium e suporte a Font Awesome.
+*   **Autonomia de Acesso:** Senha dinâmica (`trilha@baroni33`) configurada para o cliente, garantindo privacidade em links públicos.
+*   **Sincronização GitHub Pages:** Resolvida divergência de deployment entre Vercel (Root /3_Front_End) e GitHub Pages (Root), mantendo a integridade dos links de clientes.
+
+---
+
+## ✅ Conquistas Recentes: Estabilização de Automação & Cloud (25/05/2026)
+*   **Resolução de Dependência Residual (v76.2 / ADR-059):** Identificado e eliminado import obsoleto de `firecrawl` no motor editorial. Isso resolveu o erro `ModuleNotFoundError` que causou a falha do *Coffee Break* no GitHub Actions.
+*   **Estabilidade de Todos os Turnos:** A correção blindou a inicialização do `editorial_engine.py`, garantindo o perfeito funcionamento do *Morning Call*, *Coffee Break* e *Resumo do Dia* sob infraestrutura local de PyMuPDF de custo zero.
+
+---
+*Atualizado em 25/05/2026 às 16:50 (Horário de Brasília) — Estabilização de Automação v76.2.*

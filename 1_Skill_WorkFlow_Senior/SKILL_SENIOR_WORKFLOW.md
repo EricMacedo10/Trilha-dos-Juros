@@ -346,10 +346,18 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
 *   **Problema:** Dependências críticas do Front-End (Chart.js e Phosphor Icons) e módulos do GitHub Actions (`actions/setup-python@v4`) encontravam-se não versionadas (*latest* dinâmico), colocando a interface sob o risco de interrupções visuais súbitas decorrentes de *breaking changes* upstream por parte dos desenvolvedores primários.
 *   **Decisão Exclusiva:** 
     1. **Versionamento Estrito em CDN (Pinning):** Fixação compulsória do pacote Phosphor Icons na versão `@2.1.1` e do módulo gráfico Chart.js na `@4.4.2` diretamente nas meta-tags `<script src>` do HTML de toda a plataforma (Nuclear Fix).
-    2. **Padronização na Nuvem:** Todas as chaves `setup-python` dos robôs *GitHub Actions* da esteira CI/CD foram atualizadas compulsoriamente para a arquitetura `@v5`. Atualização do motor OpenAI para a branch `v2.38.0`.
+    2. **Padronização na Nuvem:** Todas as chaves `setup-python` dos robôs *GitHub Actions* da esteira CI/CD foram updated compulsoriamente para a arquitetura `@v5`. Atualização do motor OpenAI para a branch `v2.38.0`.
+
+### ADR-059: Remoção de Dependência Residual e Estabilização de Nuvem (v76.2)
+*   **Data:** 25 de Maio de 2026
+*   **Problema:** O workflow do *Coffee Break* no GitHub Actions quebrou cronicamente com o erro `ModuleNotFoundError: No module named 'firecrawl'`. Isso ocorreu devido à presença de um import legado (`from firecrawl import FirecrawlApp`) em `editorial_engine.py`, herdado de antes do desacoplamento da API em v75.0, enquanto o pacote já não fazia mais parte do `requirements.txt`.
+*   **Decisão Exclusiva:**
+    1. **Expulsão Total do Firecrawl:** Eliminação imediata e cirúrgica de todos os imports e validações da `FIRECRAWL_API_KEY` do cabeçalho do `editorial_engine.py`, restabelecendo o alinhamento com a arquitetura de custo zero da plataforma.
+    2. **Mitigação Compartilhada:** A correção foi validada de forma retroativa, blindando a inicialização de todos os turnos da plataforma (*Morning Call*, *Coffee Break* e *Resumo do Dia*) simultaneamente contra erros de compilação/importação de bibliotecas no GitHub Actions.
 
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 21/05/2026 — Milestone: Trava Temporal de Segurança Editorial (v76.0).*
+*Documentação Auditada em 25/05/2026 — Milestone: Remoção de Dependência Residual e Estabilização (v76.2).*
+
 
