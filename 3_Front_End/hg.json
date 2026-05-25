@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 413113.321,
-                "sell": 413113.321,
-                "variation": 1.836
+                "buy": 413132.767,
+                "sell": 413132.767,
+                "variation": 1.841
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 77338.02,
-                "buy": 77338.02,
-                "sell": 77338.02,
-                "variation": 1.846
+                "last": 77334.0,
+                "buy": 77334.0,
+                "sell": 77334.0,
+                "variation": 1.841
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 77326.0,
-                "buy": 77298.0,
-                "sell": 77297.78,
-                "variation": 1.821
+                "last": 77325.0,
+                "buy": 77327.0,
+                "sell": 77326.99,
+                "variation": 1.82
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 389060.0,
-                "variation": 1.264
+                "last": 387438.0,
+                "variation": 0.842
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 389196.0,
-                "buy": 389128.0,
-                "sell": 389302.0,
-                "variation": 1.346
+                "last": 387680.0,
+                "buy": 387560.0,
+                "sell": 387623.0,
+                "variation": 0.951
             }
         },
         "taxes": [
@@ -264,9 +264,9 @@
                 "logo": null,
                 "financials": {
                     "equity": 6468497036,
-                    "quota_count": 58559855,
-                    "equity_per_share": 110.46,
-                    "price_to_book_ratio": 0.969,
+                    "quota_count": 64308055,
+                    "equity_per_share": 100.586,
+                    "price_to_book_ratio": 1.064,
                     "dividends": {
                         "yield_12m": 10.318,
                         "yield_12m_sum": 11.04,
