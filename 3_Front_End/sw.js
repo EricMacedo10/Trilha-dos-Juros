@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trilha-juros-v261';
+const CACHE_NAME = 'trilha-juros-v262';
 
 const ASSETS_TO_CACHE = [
   './',
