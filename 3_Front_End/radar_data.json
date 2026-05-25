@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "00:30",
-      "country": "Austrália",
-      "event": "Índice de Confiança do Consumidor Westpac",
-      "atual": "---",
-      "proj": "---",
-      "prev": "-12.5%",
-      "date": "19/05",
-      "impact": "High"
+      "time": "01:00",
+      "country": "SG",
+      "event": "CPI (Ano) (Abr)",
+      "impact": "High",
+      "atual": "1.8%",
+      "proj": "2.0%",
+      "prev": "1.8%",
+      "date": "25/05"
     },
     {
-      "time": "01:30",
-      "country": "Austrália",
-      "event": "Ata da Reunião do RBA",
-      "atual": "---",
-      "proj": "---",
-      "prev": "---",
-      "date": "19/05",
-      "impact": "High"
+      "time": "01:00",
+      "country": "SG",
+      "event": "CPI Core (Ano) (Abr)",
+      "impact": "High",
+      "atual": "1.40%",
+      "proj": "1.70%",
+      "prev": "1.70%",
+      "date": "25/05"
     },
     {
-      "time": "06:00",
-      "country": "Austrália",
-      "event": "Variação do Emprego 3M/3M",
-      "atual": "---",
-      "proj": "107K",
-      "prev": "25K",
-      "date": "19/05",
-      "impact": "High"
+      "time": "01:54",
+      "country": "SG",
+      "event": "CPI (Mês) (Abr)",
+      "impact": "High",
+      "atual": "-0.30%",
+      "proj": "-",
+      "prev": "0.50%",
+      "date": "25/05"
     },
     {
-      "time": "06:00",
-      "country": "Austrália",
-      "event": "Taxa de Desemprego",
+      "time": "19:01",
+      "country": "UK",
+      "event": "Índice de Preços de Varejo BRC (Ano)",
+      "impact": "High",
       "atual": "---",
-      "proj": "4.9%",
-      "prev": "4.9%",
-      "date": "19/05",
-      "impact": "High"
+      "proj": "1.1%",
+      "prev": "1.0%",
+      "date": "25/05"
     }
   ],
-  "last_update": "19/05/2026 00:13:20"
+  "last_update": "25/05/2026 11:45:36"
 }
