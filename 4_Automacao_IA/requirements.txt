@@ -2,5 +2,5 @@ python-dotenv
 feedparser
 requests
 openai>=2.38.0
-firecrawl-py==1.10.0
+curl_cffi>=0.13.0
 PyMuPDF
