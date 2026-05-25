@@ -455,8 +455,8 @@ def main(forced_turn=None):
     # Morning: antes das 14:00 BRT | Coffee: 11:00-16:30 BRT | Evening: após 17:30 BRT
     if forced_turn:
         if forced_turn == "morning":
-            if current_brt_hour_float >= 14.0:
-                print(f"-> [TRAVA TEMPORAL] Morning Call BLOQUEADO: hora atual BRT = {current_brt_hour_float:.2f} (limite: < 14:00). Abortando.")
+            if current_brt_hour_float < 5.0:
+                print(f"-> [TRAVA TEMPORAL] Morning Call BLOQUEADO: hora atual BRT = {current_brt_hour_float:.2f} (limite: >= 5:00). Geração prematura proibida. Abortando.")
             elif not should_generate("morning"):
                 print(f"-> [ISOLADO] Turno 'morning' já existe para hoje. Nada a fazer.")
             else:
@@ -478,8 +478,8 @@ def main(forced_turn=None):
                         feed_data["last_update_date"] = today_date_str
                     
         elif forced_turn == "coffee":
-            if current_brt_hour_float < 11.0 or current_brt_hour_float >= 16.5:
-                print(f"-> [TRAVA TEMPORAL] Coffee Break BLOQUEADO: hora atual BRT = {current_brt_hour_float:.2f} (janela: 11:00-16:30). Abortando.")
+            if current_brt_hour_float < 11.0:
+                print(f"-> [TRAVA TEMPORAL] Coffee Break BLOQUEADO: hora atual BRT = {current_brt_hour_float:.2f} (limite: >= 11:00). Geração prematura proibida. Abortando.")
             elif not should_generate("coffee"):
                 print(f"-> [ISOLADO] Turno 'coffee' já existe para hoje. Nada a fazer.")
             else:
