@@ -5,7 +5,6 @@ import argparse
 import feedparser
 import requests
 from openai import OpenAI
-from firecrawl import FirecrawlApp
 import socket
 import re
 from datetime import datetime, timezone, timedelta
@@ -28,7 +27,6 @@ load_dotenv()
 
 # Inicializa cliente DeepSeek (Provedor Único)
 DEEPSEEK_KEY = os.getenv("DEEPSEEK_API_KEY")
-FIRECRAWL_KEY = os.getenv("FIRECRAWL_API_KEY")
 
 deepseek_client = None
 if DEEPSEEK_KEY:
@@ -37,8 +35,6 @@ if DEEPSEEK_KEY:
 else:
     print("ERRO CRÍTICO: DEEPSEEK_API_KEY não encontrada! O motor editorial não funcionará.")
 
-if not FIRECRAWL_KEY:
-    print("AVISO: FIRECRAWL_API_KEY não encontrada. A 'Sabedoria Premium' da Ágora será ignorada.")
 
 # Fontes de Notícias RSS (Foco em Portais Financeiros de Elite)
 NEWS_SOURCES = {
