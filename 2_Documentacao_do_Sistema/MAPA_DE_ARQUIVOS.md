@@ -52,7 +52,7 @@ O "cérebro" invisível que alimenta o portal.
 Orquestração de nuvem e robôs de manutenção.
 
 *   `editorial-morning.yml`: **[NOVO v72.0]** Morning Call isolado (09:47 BRT, Seg-Sex).
-*   `editorial-coffee.yml`: **[NOVO v72.0]** Coffee Break isolado (13:37 BRT, Seg-Sex).
+*   `editorial-coffee.yml`: **[ATUALIZADO v77.0]** Coffee Break isolado (**15:07 BRT**, Seg-Sex, ADR-060 Anti-Colisão).
 *   `editorial-evening.yml`: **[NOVO v72.0]** Resumo do Dia isolado (19:22 BRT, Seg-Sex).
 *   `atualizar_mercado_hg.yml`: Robô que atualiza o mercado a cada 15m.
 *   `radar-automation.yml`: Extrator automático de eventos macro.
@@ -84,6 +84,6 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 21 de Maio de 2026.
-*Status: Sistema Blindado (v76.0), Trava Temporal Editorial (ADR-056), Extrator PDF In-House Concluído, Redundância Estável.*
+**Última Auditoria:** 26 de Maio de 2026.
+*Status: Sistema Blindado (v77.0), Separação Temporal Anti-Colisão (ADR-060), Trava Temporal Editorial (ADR-056), Extrator PDF In-House Concluído, Redundância Estável.*
 

@@ -93,3 +93,16 @@ Para carteiras equilibradas (Moderado Estratégico), seguimos a divisão:
     3. Resolvida divergência local com `git pull --rebase` e deploy imediato na branch `main`.
 *   **Status:** Resolvido / Pipelines de todos os turnos restabelecidos e blindados contra quebras de dependências.
 
+---
+**Documentado em:** 26/05/2026
+**Responsável:** Eric Macedo - Trilha dos Juros (Antigravity AI)
+
+### Caso: Separação Temporal Anti-Colisão de Crons Editoriais v77.0 (26/05/2026)
+*   **Sintoma:** O Coffee Break de 26/05/2026 não foi publicado. O site exibia "Sincronizando..." e "Carregando Coffee Break..." durante toda a tarde, com o mercado aberto e o Ibovespa em queda de 1,17%.
+*   **Causa Raiz:** **Colisão de crons no GitHub Actions.** O Morning Call (cron `12:47 UTC` = 09:47 BRT) sofreu atraso de fila e só executou às **13:31 BRT**. O Coffee Break (cron `16:37 UTC` = 13:37 BRT) disparou apenas 6 minutos depois, mas ficou bloqueado pelo grupo de concorrência `editorial-deploy` (`cancel-in-progress: false`). Quando finalmente foi liberado, conflitos de Git e expiração de fila impediram a geração e o push. Não há commit de Coffee Break no histórico de 26/05.
+*   **Ação Sênior:**
+    1. Protocolo de Contingência (ADR-051) executado: `git reset --hard origin/main`, atualização local do snapshot de mercado, geração forçada via `--turn coffee`, auto-versioning e push direto para deploy instantâneo na Vercel Edge.
+    2. **Correção Definitiva:** Cron do `editorial-coffee.yml` movido de `16:37 UTC` (13:37 BRT) para **`18:07 UTC` (15:07 BRT)**, criando +5h20m de separação temporal do Morning Call. Mesmo com atrasos de até 4 horas na fila, os workflows nunca mais colidirão.
+    3. Documentação do ADR-060 na Skill Senior e Visão Geral.
+*   **Status:** Resolvido / Arquitetura anti-colisão definitiva implantada.
+

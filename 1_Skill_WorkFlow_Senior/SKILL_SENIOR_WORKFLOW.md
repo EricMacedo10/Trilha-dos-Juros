@@ -355,9 +355,16 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     1. **Expulsão Total do Firecrawl:** Eliminação imediata e cirúrgica de todos os imports e validações da `FIRECRAWL_API_KEY` do cabeçalho do `editorial_engine.py`, restabelecendo o alinhamento com a arquitetura de custo zero da plataforma.
     2. **Mitigação Compartilhada:** A correção foi validada de forma retroativa, blindando a inicialização de todos os turnos da plataforma (*Morning Call*, *Coffee Break* e *Resumo do Dia*) simultaneamente contra erros de compilação/importação de bibliotecas no GitHub Actions.
 
+### ADR-060: Separação Temporal Anti-Colisão de Crons Editoriais (v77.0)
+*   **Data:** 26 de Maio de 2026
+*   **Problema:** O Coffee Break não foi gerado automaticamente em 26/05/2026. A causa raiz é uma **colisão de crons**: o Morning Call (cron `12:47 UTC` = 09:47 BRT) sofre atrasos crônicos na fila do GitHub Actions (documentados nos ADRs 051 e 053), executando frequentemente às ~13:00–13:30 BRT. O Coffee Break (cron `16:37 UTC` = 13:37 BRT) tentava disparar apenas **6 minutos** depois, sendo bloqueado pelo grupo de concorrência `editorial-deploy` (`cancel-in-progress: false`). O Coffee ficava enfileirado aguardando o Morning terminar, e em muitos casos o run expirava na fila, nunca gerando conteúdo. A tela do site exibia "Sincronizando..." por todo o período da tarde.
+*   **Decisão Exclusiva:**
+    1. **Separação Temporal Definitiva:** O cron do `editorial-coffee.yml` foi movido de `16:37 UTC` (13:37 BRT) para **`18:07 UTC` (15:07 BRT)**, criando uma separação mínima de **+5h20m** em relação ao Morning Call. Mesmo com atrasos de até 4 horas na fila do GitHub Actions, os dois workflows nunca mais colidirão. O novo horário ainda respeita a janela temporal do ADR-056 (Coffee: 11:00–16:30 BRT).
+    2. **Protocolo de Contingência Executado (ADR-051):** O Coffee Break de hoje foi restaurado via execução local (`update_market_data.py` + `editorial_engine.py --turn coffee` + `auto_versioning.py`) seguido de commit/push direto para forçar deploy imediato na CDN Edge da Vercel.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 25/05/2026 — Milestone: Remoção de Dependência Residual e Estabilização (v76.2).*
+*Documentação Auditada em 26/05/2026 — Milestone: Separação Temporal Anti-Colisão de Crons Editoriais (v77.0).*
 
 

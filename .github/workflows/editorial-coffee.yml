@@ -2,8 +2,10 @@ name: "Editorial: Coffee Break (IA)"
 
 on:
   schedule:
-    # 13:37 BRT = 16:37 UTC | Apenas Seg-Sex (dias de mercado)
-    - cron: '37 16 * * 1-5'
+    # 15:07 BRT = 18:07 UTC | Apenas Seg-Sex (dias de mercado)
+    # ADR-060: Separação temporal de segurança (+5h20m do Morning Call)
+    # para eliminar colisão de cron em caso de atrasos na fila do GitHub.
+    - cron: '7 18 * * 1-5'
   workflow_dispatch: # Permite rodar manualmente no GitHub a qualquer momento
 
 # Blindagem: Impede que 2 turnos editoriais façam push simultaneamente
