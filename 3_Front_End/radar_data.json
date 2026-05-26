@@ -3,43 +3,13 @@
     {
       "time": "14:00",
       "country": "Estados Unidos",
-      "event": "Confiança do Consumidor do CB",
-      "atual": "---",
+      "event": "Confiança do Consumidor CB",
+      "atual": "93.1",
       "proj": "91.9",
-      "prev": "92.8",
-      "date": "26/05",
-      "impact": "High"
-    },
-    {
-      "time": "05:00",
-      "country": "Japão",
-      "event": "IPC Central do BoJ (YoY)",
-      "atual": "2.8%",
-      "proj": "1.7%",
-      "prev": "2.5%",
-      "date": "26/05",
-      "impact": "High"
-    },
-    {
-      "time": "13:00",
-      "country": "Estados Unidos",
-      "event": "S&P/CS HPI Composto - 20 n.s.a. (YoY)",
-      "atual": "0.8%",
-      "proj": "0.9%",
-      "prev": "0.9%",
-      "date": "26/05",
-      "impact": "High"
-    },
-    {
-      "time": "13:00",
-      "country": "Estados Unidos",
-      "event": "S&P/CS HPI Composto - 20 n.s.a. (MoM)",
-      "atual": "1.0%",
-      "proj": "---",
-      "prev": "0.4%",
+      "prev": "93.8",
       "date": "26/05",
       "impact": "High"
     }
   ],
-  "last_update": "26/05/2026 13:56:55"
+  "last_update": "26/05/2026 17:57:08"
 }
