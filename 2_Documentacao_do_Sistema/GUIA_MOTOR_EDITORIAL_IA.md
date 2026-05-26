@@ -1,6 +1,6 @@
-# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v76.0)
+# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v77.0)
 
-Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura de **Trava Temporal de Segurança** em 21/05/2026. Última revisão técnica: 21/05/2026 (v76.0 - Blindagem de Turnos Isolados).
+Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura de **Separação Temporal Anti-Colisão** em 26/05/2026. Última revisão técnica: 26/05/2026 (v77.0 - ADR-060 Anti-Colisão de Crons).
 
 ## 🏁 Visão Geral
 O sistema utiliza Inteligência Artificial de ponta para coletar notícias de fontes financeiras reais (RSS), processá-las sob a ótica de compliance CVM e gerar um feed JSON que alimenta o front-end automaticamente em três turnos diários.
@@ -15,11 +15,11 @@ O sistema utiliza Inteligência Artificial de ponta para coletar notícias de fo
 ## 🤖 Regras de Automação (GitHub Actions — Turnos Isolados v72.0)
 Cada turno editorial agora possui um **workflow independente**, garantindo isolamento total de falhas:
 
-| Workflow | Arquivo | Cron UTC | BRT | Comando |
-|---|---|---|---|---|
-| **🌅 Morning Call** | `editorial-morning.yml` | `47 12 * * 1-5` | 09:47 | `--turn morning` |
-| **☕ Coffee Break** | `editorial-coffee.yml` | `37 16 * * 1-5` | 13:37 | `--turn coffee` |
-| **🌆 Resumo do Dia** | `editorial-evening.yml` | `22 22 * * 1-5` | 19:22 | `--turn evening` |
+| Workflow | Arquivo | Cron UTC | BRT | Separação | Comando |
+|---|---|---|---|---|---|
+| **🌅 Morning Call** | `editorial-morning.yml` | `47 12 * * 1-5` | 09:47 | — | `--turn morning` |
+| **☕ Coffee Break** | `editorial-coffee.yml` | `7 18 * * 1-5` | **15:07** | +5h20m (ADR-060) | `--turn coffee` |
+| **🌆 Resumo do Dia** | `editorial-evening.yml` | `22 22 * * 1-5` | 19:22 | +4h15m | `--turn evening` |
 
 *   **Isolamento Nuclear**: Se o Morning Call falhar, o Coffee Break e o Resumo do Dia rodam normalmente (e vice-versa).
 *   **Concurrency Group**: Todos os 3 compartilham o grupo `editorial-deploy`, garantindo que nunca façam `git push` simultaneamente.
@@ -113,12 +113,26 @@ Em 21/05/2026, foi detectado que o Resumo do Dia havia sido gerado às **11:17 B
 
 | Turno | Janela BRT Permitida | Fora da Janela |
 |---|---|---|
-| **Morning Call** | `< 14:00` | Bloqueado com log de aviso |
-| **Coffee Break** | `11:00 – 16:30` | Bloqueado com log de aviso |
+| **Morning Call** | `≥ 5:00` | Bloqueado com log de aviso |
+| **Coffee Break** | `≥ 11:00` | Bloqueado com log de aviso |
 | **Resumo do Dia** | `≥ 17:30` | Bloqueado: *"O mercado B3 ainda está ABERTO. Abortando."* |
 
 - **Validações Independentes:** A checagem de existência (`should_generate()`) e a checagem temporal foram desacopladas, com mensagens de log distintas para diagnóstico preciso (turno já existente vs. fora da janela).
 - **Imunidade a Disparos Prematuros:** Mesmo que um `workflow_dispatch` manual ou atraso de cron dispare o workflow do Evening às 10h da manhã, o motor recusa a geração e encerra silenciosamente.
 
+### ⏱️ Separação Temporal Anti-Colisão de Crons (v77.0 — ADR-060)
+Em 26/05/2026, o Coffee Break não foi gerado automaticamente. A causa raiz: o Morning Call (cron 09:47 BRT) sofria **atrasos crônicos de fila** no GitHub Actions (até 4h), executando frequentemente às ~13:30 BRT — colidindo com o Coffee Break (cron 13:37 BRT) no grupo de concorrência `editorial-deploy`. O Coffee ficava enfileirado, expirando sem gerar conteúdo.
+
+- **Separação Temporal Definitiva:** O cron do Coffee Break foi movido de `16:37 UTC` (13:37 BRT) para **`18:07 UTC` (15:07 BRT)**, criando **+5h20m de separação** do Morning Call. Mesmo com atrasos de até 4 horas na fila, os workflows nunca mais colidirão.
+- **Grade Anti-Colisão Definitiva:**
+
+| Turno | Cron BRT | Pior Caso (+4h) | Separação Mínima |
+|---|---|---|---|
+| **Morning Call** | 09:47 | ~13:47 | — |
+| **Coffee Break** | **15:07** | ~19:07 | +1h20m |
+| **Resumo do Dia** | 19:22 | ~23:22 | +0h15m |
+
+- **Protocolo de Contingência (ADR-051):** Em caso de ausência de turno por falha de nuvem, o operador executa localmente: `update_market_data.py` → `editorial_engine.py --turn {turno}` → `auto_versioning.py` → `git commit` → `git push`.
+
 ---
-*Documentação atualizada em 21/05/2026 - Milestone: Trava Temporal de Segurança Editorial (v76.0 — ADR-056).*
+*Documentação atualizada em 26/05/2026 - Milestone: Separação Temporal Anti-Colisão (v77.0 — ADR-060).*
