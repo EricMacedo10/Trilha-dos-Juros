@@ -106,3 +106,19 @@ Para carteiras equilibradas (Moderado Estratégico), seguimos a divisão:
     3. Documentação do ADR-060 na Skill Senior e Visão Geral.
 *   **Status:** Resolvido / Arquitetura anti-colisão definitiva implantada.
 
+---
+**Documentado em:** 27/05/2026
+**Responsável:** Eric Macedo - Trilha dos Juros (Antigravity AI)
+
+### Caso: Blindagem Anti-Conflito de Rebase — Causa Raiz Real das Falhas Crônicas v78.0 (27/05/2026)
+*   **Sintoma:** "Carregando Coffee Break..." persistente no site, mesmo com o cron de 15:07 BRT disparando com sucesso. O log superficial do GitHub Actions mostrava steps concluídos, mas o `editorial_feed.json` não era atualizado no remoto.
+*   **Causa Raiz:** **Conflito de rebase silencioso entre `auto_versioning.py` e o robô de mercado.** O `atualizar_mercado_hg.yml` roda a cada 15 minutos e commita `index.html` + `sw.js` (via `auto_versioning.py`). Os workflows editoriais também rodavam `auto_versioning.py` — ambos incrementavam `?v=XX` na mesma linha a partir do mesmo valor base. Quando o editorial tentava `git pull --rebase` após seu commit local, havia conflito em `index.html`. O `git push` falhava silenciosamente. O `editorial_feed.json` gerado era descartado junto com o runner efêmero do GitHub Actions.
+*   **Ação Sênior:**
+    1. **Análise forense** do fluxo completo: leitura do `editorial_engine.py` (566 linhas), 3 workflows editoriais e `atualizar_mercado_hg.yml` para identificar o ponto exato de colisão.
+    2. **Remoção cirúrgica** do `auto_versioning.py` dos 3 workflows editoriais — o robô de mercado já cuida disso.
+    3. **Inversão da ordem de git:** `git pull --rebase origin main` movido para ANTES do `git add`/`git commit`.
+    4. **Estreitamento do `git add`:** Somente `editorial_feed.json` — eliminando qualquer possibilidade de conflito futuro.
+    5. **Extensão da janela legado:** Coffee Break de `< 16:30` para `< 20:00 BRT` (execuções manuais tardias de contingência).
+    6. **Protocolo ADR-051 atualizado:** Removido `auto_versioning.py` do fluxo manual de contingência.
+    7. **Coffee Break 27/05 restaurado** via contingência com o novo padrão validado.
+*   **Status:** Resolvido / Causa raiz eliminada. A partir de 27/05/2026, os 3 turnos editoriais devem publicar automaticamente sem intervenção manual.

@@ -132,7 +132,32 @@ Em 26/05/2026, o Coffee Break não foi gerado automaticamente. A causa raiz: o M
 | **Coffee Break** | **15:07** | ~19:07 | +1h20m |
 | **Resumo do Dia** | 19:22 | ~23:22 | +0h15m |
 
-- **Protocolo de Contingência (ADR-051):** Em caso de ausência de turno por falha de nuvem, o operador executa localmente: `update_market_data.py` → `editorial_engine.py --turn {turno}` → `auto_versioning.py` → `git commit` → `git push`.
+- **Protocolo de Contingência (ADR-051 | atualizado ADR-061):** Em caso de ausência de turno por falha de nuvem, o operador executa localmente:
+  ```bash
+  cd 4_Automacao_IA
+  python update_market_data.py
+  python editorial_engine.py --turn {morning|coffee|evening}
+  cd ..
+  git pull --rebase origin main
+  git add 3_Front_End/editorial_feed.json
+  git commit -m "☕ Manual: {Turno} (Contingência ADR-051)"
+  git push
+  ```
+  > **Nota ADR-061:** O `auto_versioning.py` foi **removido** do protocolo de contingência. O robô de mercado cuida do cache-busting automaticamente a cada 15 min.
 
 ---
-*Documentação atualizada em 26/05/2026 - Milestone: Separação Temporal Anti-Colisão (v77.0 — ADR-060).*
+
+### 🔧 Blindagem Anti-Conflito de Rebase (v78.0 — ADR-061)
+Em 27/05/2026, foi identificada a causa raiz real das falhas crônicas do Coffee Break e do Resumo do Dia.
+
+**Sintoma:** Site exibindo "Carregando Coffee Break..." mesmo após a cron disparar com sucesso.
+
+**Causa Raiz:** O `auto_versioning.py` era executado tanto nos 3 workflows editoriais quanto no `atualizar_mercado_hg.yml` (a cada 15 min). Ambos incrementavam o parâmetro `?v=XX` na **mesma linha** do `index.html`, gerando um **conflito de rebase silencioso**. O `editorial_feed.json` era gerado corretamente, mas o `git push` falhava — o conteúdo era descartado junto com o runner efêmero do GitHub Actions.
+
+- **Remoção do `auto_versioning.py`:** Expurgado dos 3 workflows editoriais. O `atualizar_mercado_hg.yml` já cuida do cache-busting a cada 15 min — redundância desnecessária e perigosa.
+- **`git pull --rebase` movido para ANTES do commit:** O runner sincroniza com o remoto primeiro; depois adiciona o editorial limpo por cima, sem possibilidade de conflito.
+- **`git add` estreitado:** De `*.json *.html sw.js` para **somente `editorial_feed.json`** — único arquivo que cada turno editorial produz.
+- **Janela legado extendida:** Coffee Break modo legado (sem `--turn`): de `< 16:30 BRT` para `< 20:00 BRT`, absorvendo atrasos extremos de fila.
+
+---
+*Documentação atualizada em 27/05/2026 - Milestone: Blindagem Anti-Conflito de Rebase (v78.0 — ADR-061).*

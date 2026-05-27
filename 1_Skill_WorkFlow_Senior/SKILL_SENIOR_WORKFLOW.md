@@ -362,9 +362,19 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
     1. **Separação Temporal Definitiva:** O cron do `editorial-coffee.yml` foi movido de `16:37 UTC` (13:37 BRT) para **`18:07 UTC` (15:07 BRT)**, criando uma separação mínima de **+5h20m** em relação ao Morning Call. Mesmo com atrasos de até 4 horas na fila do GitHub Actions, os dois workflows nunca mais colidirão. O novo horário ainda respeita a janela temporal do ADR-056 (Coffee: 11:00–16:30 BRT).
     2. **Protocolo de Contingência Executado (ADR-051):** O Coffee Break de hoje foi restaurado via execução local (`update_market_data.py` + `editorial_engine.py --turn coffee` + `auto_versioning.py`) seguido de commit/push direto para forçar deploy imediato na CDN Edge da Vercel.
 
+### ADR-061: Blindagem Anti-Conflito de Rebase nos Workflows Editoriais (v78.0)
+*   **Data:** 27 de Maio de 2026
+*   **Problema:** Coffee Break e Resumo do Dia falhavam cronicamente de forma silenciosa. O site exibia "Carregando Coffee Break..." mesmo com a cron disparando com sucesso. A causa raiz foi identificada: o `auto_versioning.py` estava presente nos 3 workflows editoriais **e** no `atualizar_mercado_hg.yml` (a cada 15 min). Ambos incrementavam o parâmetro `?v=XX` na **mesma linha** do `index.html`, gerando um conflito de rebase silencioso. O `editorial_feed.json` era gerado corretamente em memória, mas o `git push` falhava — o conteúdo era descartado junto com o runner efêmero. Nenhum erro era visível no log superficial, pois o `git commit` usava `|| echo "No changes to commit"`.
+*   **Decisão Exclusiva:**
+    1. **Remoção do `auto_versioning.py`:** Expurgado dos 3 workflows editoriais (`editorial-morning.yml`, `editorial-coffee.yml`, `editorial-evening.yml`). O `atualizar_mercado_hg.yml` já cuida do cache-busting a cada 15 min — manter nos editoriais era redundância perigosa.
+    2. **`git pull --rebase` movido para ANTES do commit:** O runner agora sincroniza com o estado remoto primeiro e depois adiciona o editorial por cima limpo, eliminando qualquer possibilidade de conflito.
+    3. **`git add` estreitado:** De `3_Front_End/*.json 3_Front_End/*.html 3_Front_End/sw.js` para exclusivamente `3_Front_End/editorial_feed.json` — o único arquivo que cada turno editorial produz.
+    4. **Janela legado extendida (ADR-061):** Coffee Break modo legado (sem `--turn`): de `< 16:30 BRT` para `< 20:00 BRT`, absorvendo atrasos extremos de fila para execuções manuais de contingência.
+    5. **Protocolo de Contingência Atualizado (ADR-051):** O `auto_versioning.py` foi removido do protocolo manual. O fluxo correto agora é: `update_market_data.py` → `editorial_engine.py --turn {turno}` → `git pull --rebase origin main` → `git add 3_Front_End/editorial_feed.json` → `git commit` → `git push`.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 26/05/2026 — Milestone: Separação Temporal Anti-Colisão de Crons Editoriais (v77.0).*
+*Documentação Auditada em 27/05/2026 — Milestone: Blindagem Anti-Conflito de Rebase v78.0 (ADR-061).*
 
 
