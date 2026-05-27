@@ -52,16 +52,18 @@ jobs:
           cd 4_Automacao_IA
           python editorial_engine.py --turn coffee
 
-      - name: Auto-Versioning (Cache Busting)
-        run: |
-          cd 4_Automacao_IA
-          python auto_versioning.py
+      # ADR-061: auto_versioning.py REMOVIDO deste workflow.
+      # O robô atualizar_mercado_hg.yml já cuida do cache-busting (index.html/?v=XX) a cada 15 min.
+      # Manter aqui causava conflitos de rebase: ambos incrementavam o mesmo ?v=XX no index.html.
 
-      - name: Commit and Push Changes
+      - name: Commit and Push Changes (Anti-Conflict)
         run: |
           git config --global user.name "EricMacedo10"
           git config --global user.email "ericmacedo10@gmail.com"
-          git add 3_Front_End/*.json 3_Front_End/*.html 3_Front_End/sw.js
+          # ADR-061: pull ANTES do add/commit para absorver pushes do robô de mercado
+          # sem criar conflitos de rebase no index.html ou sw.js.
+          git pull --rebase origin main
+          # Commitar SOMENTE o editorial_feed.json — único arquivo que este turno produz.
+          git add 3_Front_End/editorial_feed.json
           git commit -m "☕ Auto-update: Coffee Break (Turno Isolado)" || echo "No changes to commit"
-          git pull --rebase
           git push

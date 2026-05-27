@@ -450,9 +450,11 @@ def main(forced_turn=None):
         return today_date_str not in article["date"]
 
     # === MODO ISOLADO (GitHub Actions com --turn) ===
-    # TRAVA TEMPORAL DE SEGURANÇA (ADR-056): Mesmo com --turn forçado, cada turno
+    # TRAVA TEMPORAL DE SEGURANÇA (ADR-056 | ADR-061): Mesmo com --turn forçado, cada turno
     # respeita janelas BRT rígidas para NUNCA gerar conteúdo fora do contexto de mercado.
-    # Morning: antes das 14:00 BRT | Coffee: 11:00-16:30 BRT | Evening: após 17:30 BRT
+    # Morning: >= 05:00 BRT (sem limite superior antes de 14:00)
+    # Coffee:  >= 11:00 BRT (sem limite superior — ADR-061: extendido para absorver atrasos de fila)
+    # Evening: >= 17:30 BRT (proteção para não publicar fechamento com mercado aberto)
     if forced_turn:
         if forced_turn == "morning":
             if current_brt_hour_float < 5.0:
@@ -521,8 +523,11 @@ def main(forced_turn=None):
                 call["date"] = f"{today_date_str} • 08:30h"
                 feed_data["morning"] = call
                 
-        # Coffee Break: Gera se não existe hoje e estamos na janela intermediária (das 11:30h às 16:30h BRT)
-        if should_generate("coffee") and (11.5 <= current_brt_hour_float < 16.5):
+        # Coffee Break: Gera se não existe hoje e estamos na janela intermediária.
+        # ADR-061: Limite superior extendido de 16:30 → 20:00 BRT para absorver atrasos
+        # crônicos de fila do GitHub Actions (documentados em ADR-051/ADR-060).
+        # Evening só começa às 17:30, então não há risco de sobreposição com Coffee até 20:00.
+        if should_generate("coffee") and (11.5 <= current_brt_hour_float < 20.0):
             print("-> Turno Detectado: INTERMEDIÁRIO")
             call = generate_editorial(news_context, mode="coffee")
             if call:
