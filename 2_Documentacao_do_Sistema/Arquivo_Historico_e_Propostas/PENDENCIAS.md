@@ -125,4 +125,10 @@ Para elevar o nível de controle e transformar a HQ em uma verdadeira "Torre de 
 *   **Estabilidade de Todos os Turnos:** A correção blindou a inicialização do `editorial_engine.py`, garantindo o perfeito funcionamento do *Morning Call*, *Coffee Break* e *Resumo do Dia* sob infraestrutura local de PyMuPDF de custo zero.
 
 ---
-*Atualizado em 25/05/2026 às 16:50 (Horário de Brasília) — Estabilização de Automação v76.2.*
+
+## ✅ Conquistas Recentes: Fix Definitivo de CI/CD e Anti-Bot (28/05/2026)
+*   **Bypass Cloudflare Editorial (ADR-063):** O motor de extração de RSS (`editorial_engine.py`) foi atualizado para utilizar `curl_cffi` com `impersonate="chrome"`, burlando os bloqueios de segurança (403 Forbidden) instalados pelas fontes financeiras (Yahoo, InfoMoney, etc) contra IPs do GitHub Actions. O motor de notícias deixou de falhar silenciosamente, assegurando a estabilidade da esteira de conteúdo (Morning, Coffee, Evening).
+*   **Commit-First Strategy (ADR-062):** Refatoração da esteira de GitHub Actions para adicionar os artefatos gerados isoladamente (`git add <arquivo.json>`) e descartar resíduos sujos antes de realizar o `git pull --rebase`. Isso resolveu definitivamente as quebras de repositório causadas por atualizações concorrentes do robô de mercado.
+
+---
+*Atualizado em 28/05/2026 às 15:55 (Horário de Brasília) — Estabilização de Automação v78.2.*
