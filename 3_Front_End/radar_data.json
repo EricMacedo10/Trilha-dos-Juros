@@ -1,15 +1,45 @@
 {
   "events": [
     {
+      "time": "12:30",
+      "country": "Estados Unidos",
+      "event": "Índice de Preços PCE Central (MoM)",
+      "atual": "0.2%",
+      "proj": "0.3%",
+      "prev": "0.3%",
+      "date": "28/05",
+      "impact": "High"
+    },
+    {
+      "time": "12:30",
+      "country": "Estados Unidos",
+      "event": "Índice de Preços PCE Central (YoY)",
+      "atual": "3.3%",
+      "proj": "3.3%",
+      "prev": "3.2%",
+      "date": "28/05",
+      "impact": "High"
+    },
+    {
+      "time": "12:30",
+      "country": "Estados Unidos",
+      "event": "PIB (QoQ)",
+      "atual": "1.6%",
+      "proj": "2.0%",
+      "prev": "0.5%",
+      "date": "28/05",
+      "impact": "High"
+    },
+    {
       "time": "14:00",
       "country": "Estados Unidos",
-      "event": "Confiança do Consumidor CB",
-      "atual": "93.1",
-      "proj": "91.9",
-      "prev": "93.8",
-      "date": "26/05",
+      "event": "Vendas de Novas Casas",
+      "atual": "622K",
+      "proj": "661K",
+      "prev": "663K",
+      "date": "28/05",
       "impact": "High"
     }
   ],
-  "last_update": "26/05/2026 17:57:08"
+  "last_update": "28/05/2026 14:40:33"
 }
