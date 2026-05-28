@@ -65,7 +65,10 @@ def fetch_top_news():
     for category, url in NEWS_SOURCES.items():
         try:
             print(f"   - Buscando: {category}")
-            feed = feedparser.parse(url)
+            from curl_cffi import requests as curl_requests
+            # Usa curl_cffi para contornar bloqueios Cloudflare / Anti-Bots
+            res = curl_requests.get(url, impersonate="chrome", timeout=15)
+            feed = feedparser.parse(res.content)
             if feed.entries:
                 for entry in feed.entries[:5]:
                     # Tenta extrair a data da notícia para alertar a IA se for velha
