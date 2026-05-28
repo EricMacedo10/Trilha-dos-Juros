@@ -367,14 +367,20 @@ Este bloco documenta decisões arquiteturais para que eu nunca as repita por des
 *   **Problema:** Coffee Break e Resumo do Dia falhavam cronicamente de forma silenciosa. O site exibia "Carregando Coffee Break..." mesmo com a cron disparando com sucesso. A causa raiz foi identificada: o `auto_versioning.py` estava presente nos 3 workflows editoriais **e** no `atualizar_mercado_hg.yml` (a cada 15 min). Ambos incrementavam o parâmetro `?v=XX` na **mesma linha** do `index.html`, gerando um conflito de rebase silencioso. O `editorial_feed.json` era gerado corretamente em memória, mas o `git push` falhava — o conteúdo era descartado junto com o runner efêmero. Nenhum erro era visível no log superficial, pois o `git commit` usava `|| echo "No changes to commit"`.
 *   **Decisão Exclusiva:**
     1. **Remoção do `auto_versioning.py`:** Expurgado dos 3 workflows editoriais (`editorial-morning.yml`, `editorial-coffee.yml`, `editorial-evening.yml`). O `atualizar_mercado_hg.yml` já cuida do cache-busting a cada 15 min — manter nos editoriais era redundância perigosa.
-    2. **`git pull --rebase` movido para ANTES do commit:** O runner agora sincroniza com o estado remoto primeiro e depois adiciona o editorial por cima limpo, eliminando qualquer possibilidade de conflito.
-    3. **`git add` estreitado:** De `3_Front_End/*.json 3_Front_End/*.html 3_Front_End/sw.js` para exclusivamente `3_Front_End/editorial_feed.json` — o único arquivo que cada turno editorial produz.
-    4. **Janela legado extendida (ADR-061):** Coffee Break modo legado (sem `--turn`): de `< 16:30 BRT` para `< 20:00 BRT`, absorvendo atrasos extremos de fila para execuções manuais de contingência.
-    5. **Protocolo de Contingência Atualizado (ADR-051):** O `auto_versioning.py` foi removido do protocolo manual. O fluxo correto agora é: `update_market_data.py` → `editorial_engine.py --turn {turno}` → `git pull --rebase origin main` → `git add 3_Front_End/editorial_feed.json` → `git commit` → `git push`.
+    2. **Janela legado extendida (ADR-061):** Coffee Break modo legado (sem `--turn`): de `< 16:30 BRT` para `< 20:00 BRT`, absorvendo atrasos extremos de fila para execuções manuais de contingência.
+
+### ADR-062: Correção Definitiva do Anti-Conflict Push (v78.1)
+*   **Data:** 28 de Maio de 2026
+*   **Problema:** A tentativa de realizar `git pull --rebase` antes do commit (tática antiga da ADR-061) falhou catastroficamente (`cannot pull with rebase: You have unstaged changes`) porque os scripts geradores de conteúdo modificam arquivos auxiliares (como `hg.json`) em tempo de execução, bloqueando o Git de puxar atualizações remotas.
+*   **Decisão Exclusiva:** 
+    1. Adoção da **Commit-First Strategy**: Adicionar e comitar isoladamente o arquivo alvo (ex: `editorial_feed.json`).
+    2. **Descarte de Resíduos**: Execução obrigatória de `git checkout -- .` e `git clean -fd` para destruir quaisquer outros arquivos não-commitados gerados pelos scripts.
+    3. **Pull Seguro**: Com a "área de trabalho" limpa, o `git pull --rebase` é executado com 100% de garantia de sucesso, seguido do push final.
+    4. **Protocolo de Contingência Atualizado**: O fluxo manual agora também deve realizar commit do arquivo isolado antes de expurgar restos locais e realizar pull rebase.
 
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 27/05/2026 — Milestone: Blindagem Anti-Conflito de Rebase v78.0 (ADR-061).*
+*Documentação Auditada em 28/05/2026 — Milestone: Correção Definitiva do Anti-Conflict Push v78.1 (ADR-062).*
 
 
