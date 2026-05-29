@@ -1,9 +1,9 @@
 {
   "events": [
     {
-      "time": "08:00",
+      "time": "12:00",
       "country": "Alemanha",
-      "event": "IPC da Alemanha (MoM) (Maio)",
+      "event": "IPC Alemão (MoM)",
       "atual": "-0.2%",
       "proj": "0.1%",
       "prev": "0.6%",
@@ -11,9 +11,9 @@
       "impact": "High"
     },
     {
-      "time": "09:45",
+      "time": "13:45",
       "country": "Estados Unidos",
-      "event": "PMI de Chicago (Maio)",
+      "event": "PMI de Chicago",
       "atual": "62.7",
       "proj": "50.6",
       "prev": "49.2",
@@ -21,9 +21,9 @@
       "impact": "High"
     },
     {
-      "time": "08:00",
+      "time": "12:00",
       "country": "Alemanha",
-      "event": "IPC da Alemanha (YoY) (Maio)",
+      "event": "IPC Alemão (YoY)",
       "atual": "2.6%",
       "proj": "2.9%",
       "prev": "2.9%",
@@ -31,15 +31,15 @@
       "impact": "High"
     },
     {
-      "time": "08:00",
-      "country": "Alemanha",
-      "event": "IPCA da Alemanha (MoM) (Maio)",
-      "atual": "-0.1%",
-      "proj": "0.2%",
-      "prev": "0.5%",
+      "time": "12:00",
+      "country": "Brasil",
+      "event": "PIB (QoQ)",
+      "atual": "1.1%",
+      "proj": "1.0%",
+      "prev": "0.3%",
       "date": "29/05",
       "impact": "High"
     }
   ],
-  "last_update": "29/05/2026 13:22:43"
+  "last_update": "29/05/2026 18:14:15"
 }
