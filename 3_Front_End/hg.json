@@ -6,21 +6,21 @@
             "source": "BRL",
             "USD": {
                 "name": "Dollar",
-                "buy": 5.0327,
-                "sell": 5.0537,
-                "variation": -0.169
+                "buy": 5.0426,
+                "sell": 5.0371,
+                "variation": 0.028
             },
             "EUR": {
                 "name": "Euro",
-                "buy": 5.8699,
-                "sell": 5.8928,
-                "variation": -0.01
+                "buy": 5.8799,
+                "sell": 5.8962,
+                "variation": 0.16
             },
             "GBP": {
                 "name": "Pound Sterling",
-                "buy": 6.7758,
+                "buy": 6.7833,
                 "sell": null,
-                "variation": 0.05
+                "variation": 0.161
             },
             "ARS": {
                 "name": "Argentine Peso",
@@ -30,15 +30,15 @@
             },
             "CAD": {
                 "name": "Canadian Dollar",
-                "buy": 3.6492,
+                "buy": 3.6549,
                 "sell": null,
-                "variation": -0.153
+                "variation": 0.003
             },
             "AUD": {
                 "name": "Australian Dollar",
-                "buy": 3.6143,
+                "buy": 3.6207,
                 "sell": null,
-                "variation": 0.216
+                "variation": 0.394
             },
             "JPY": {
                 "name": "Japanese Yen",
@@ -48,23 +48,23 @@
             },
             "CNY": {
                 "name": "Renminbi",
-                "buy": 0.7442,
+                "buy": 0.7452,
                 "sell": null,
-                "variation": 0.162
+                "variation": 0.296
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 392667.612,
-                "sell": 392667.612,
-                "variation": -0.043
+                "buy": 391844.781,
+                "sell": 391844.781,
+                "variation": -0.448
             }
         },
         "stocks": {
             "IBOVESPA": {
                 "name": "BM&F BOVESPA",
                 "location": "Sao Paulo, Brazil",
-                "points": 173832.69,
-                "variation": -0.7
+                "points": 173787.48,
+                "variation": -0.73
             },
             "IFIX": {
                 "name": "Índice de Fundos de Investimentos Imobiliários B3",
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 73631.88,
-                "buy": 73631.88,
-                "sell": 73631.88,
-                "variation": -0.009
+                "last": 73308.39,
+                "buy": 73308.39,
+                "sell": 73308.39,
+                "variation": -0.448
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 73630.21,
-                "buy": 73615.52,
-                "sell": 73615.51,
-                "variation": -0.015
+                "last": 73329.51,
+                "buy": 73329.51,
+                "sell": 73329.5,
+                "variation": -0.424
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 371652.0,
-                "variation": -0.088
+                "last": 370702.0,
+                "variation": -0.344
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 371970.0,
-                "buy": 371589.0,
-                "sell": 371970.0,
-                "variation": -0.008
+                "last": 370524.0,
+                "buy": 370524.0,
+                "sell": 370765.0,
+                "variation": -0.396
             }
         },
         "taxes": [
@@ -194,10 +194,10 @@
                 },
                 "market_cap": 4593.49,
                 "price": 9.98,
-                "change_percent": 0.3015,
+                "change_percent": 0.3,
                 "change_price": 0.03,
-                "volume": 1663533,
-                "updated_at": "2026-05-29 18:00:00"
+                "volume": 1671315,
+                "updated_at": "2026-05-29 17:07:40"
             },
             "HGLG11": {
                 "kind": "fii",
@@ -220,11 +220,11 @@
                 "logo": null,
                 "financials": {
                     "equity": 7234911197,
-                    "quota_count": 42404675,
-                    "equity_per_share": 170.616,
-                    "price_to_book_ratio": 0.909,
+                    "quota_count": 45601884,
+                    "equity_per_share": 158.654,
+                    "price_to_book_ratio": 0.981,
                     "dividends": {
-                        "yield_12m": 8.514,
+                        "yield_12m": 8.477,
                         "yield_12m_sum": 13.2,
                         "last_payment": 1.1
                     }
@@ -236,12 +236,12 @@
                     "close": "17:30",
                     "timezone": -3
                 },
-                "market_cap": 6602.83,
+                "market_cap": 7100.67,
                 "price": 155.71,
-                "change_percent": 0.4386,
+                "change_percent": 0.44,
                 "change_price": 0.68,
-                "volume": 112974,
-                "updated_at": "2026-05-29 18:00:00"
+                "volume": 119530,
+                "updated_at": "2026-05-29 17:07:40"
             },
             "XPML11": {
                 "kind": "fii",
@@ -266,9 +266,9 @@
                     "equity": 6468497036,
                     "quota_count": 64308055,
                     "equity_per_share": 100.586,
-                    "price_to_book_ratio": 1.062,
+                    "price_to_book_ratio": 1.064,
                     "dividends": {
-                        "yield_12m": 10.335,
+                        "yield_12m": 10.318,
                         "yield_12m_sum": 11.04,
                         "last_payment": 0.92
                     }
@@ -282,10 +282,10 @@
                 },
                 "market_cap": 6880.96,
                 "price": 107.0,
-                "change_percent": 0.1685,
+                "change_percent": 0.17,
                 "change_price": 0.18,
-                "volume": 187672,
-                "updated_at": "2026-05-29 18:00:00"
+                "volume": 187782,
+                "updated_at": "2026-05-29 17:07:40"
             },
             "BTLG11": {
                 "kind": "fii",
@@ -310,9 +310,9 @@
                     "equity": 5462668094,
                     "quota_count": 53310352,
                     "equity_per_share": 102.469,
-                    "price_to_book_ratio": 1.005,
+                    "price_to_book_ratio": 1.011,
                     "dividends": {
-                        "yield_12m": 9.235,
+                        "yield_12m": 9.18,
                         "yield_12m_sum": 9.51,
                         "last_payment": 0.81
                     }
@@ -326,10 +326,10 @@
                 },
                 "market_cap": 5522.95,
                 "price": 103.6,
-                "change_percent": 0.6021,
+                "change_percent": 0.6,
                 "change_price": 0.62,
-                "volume": 112314,
-                "updated_at": "2026-05-29 17:33:40"
+                "volume": 112526,
+                "updated_at": "2026-05-29 17:07:40"
             },
             "KNCR11": {
                 "kind": "fii",
@@ -370,10 +370,10 @@
                 },
                 "market_cap": 11458.59,
                 "price": 107.0,
-                "change_percent": 0.1404,
+                "change_percent": 0.14,
                 "change_price": 0.15,
-                "volume": 216367,
-                "updated_at": "2026-05-29 18:00:00"
+                "volume": 216808,
+                "updated_at": "2026-05-29 17:07:40"
             },
             "PETR4": {
                 "kind": "stock",
@@ -401,9 +401,9 @@
                     "equity": 422934000000,
                     "quota_count": 12888732761,
                     "equity_per_share": 32.814,
-                    "price_to_book_ratio": 1.295,
+                    "price_to_book_ratio": 1.28,
                     "dividends": {
-                        "yield_12m": 7.49,
+                        "yield_12m": 7.581,
                         "yield_12m_sum": 3.184,
                         "last_payment": 0.3296
                     }
@@ -415,12 +415,12 @@
                     "close": "17:30",
                     "timezone": -3
                 },
-                "market_cap": 115802.0,
+                "market_cap": 578312.0,
                 "price": 42.0,
-                "change_percent": -1.1997,
+                "change_percent": -1.2,
                 "change_price": -0.51,
-                "volume": 73197700,
-                "updated_at": "2026-05-29 18:00:00"
+                "volume": 73309200,
+                "updated_at": "2026-05-29 17:12:05"
             },
             "VALE3": {
                 "kind": "stock",
@@ -448,9 +448,9 @@
                     "equity": 218127000000,
                     "quota_count": 4439159764,
                     "equity_per_share": 49.137,
-                    "price_to_book_ratio": 1.709,
+                    "price_to_book_ratio": 1.685,
                     "dividends": {
-                        "yield_12m": 6.523,
+                        "yield_12m": 6.613,
                         "yield_12m_sum": 5.477,
                         "last_payment": 2.3377
                     }
@@ -462,12 +462,12 @@
                     "close": "17:30",
                     "timezone": -3
                 },
-                "market_cap": 72631.9,
+                "market_cap": 367651.0,
                 "price": 82.82,
-                "change_percent": -1.3578,
+                "change_percent": -1.36,
                 "change_price": -1.14,
-                "volume": 20834800,
-                "updated_at": "2026-05-29 18:00:00"
+                "volume": 20848900,
+                "updated_at": "2026-05-29 17:12:05"
             },
             "ITUB4": {
                 "kind": "stock",
@@ -495,9 +495,9 @@
                     "equity": 207181000000,
                     "quota_count": 11026869192,
                     "equity_per_share": 18.789,
-                    "price_to_book_ratio": 2.129,
+                    "price_to_book_ratio": 2.131,
                     "dividends": {
-                        "yield_12m": 8.748,
+                        "yield_12m": 8.739,
                         "yield_12m_sum": 3.499,
                         "last_payment": 0.0182
                     }
@@ -513,8 +513,8 @@
                 "price": 40.04,
                 "change_percent": 0.1,
                 "change_price": 0.04,
-                "volume": 80300000,
-                "updated_at": "2026-05-29 18:00:00"
+                "volume": 80399800,
+                "updated_at": "2026-05-29 17:12:05"
             }
         }
     },
