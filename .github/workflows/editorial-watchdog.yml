@@ -1,0 +1,189 @@
+name: "🔍 Watchdog Editorial (Auto-Contingência)"
+
+on:
+  schedule:
+    # Roda a cada 30 minutos de Seg-Sex, das 12:00 às 23:30 UTC (09:00 às 20:30 BRT)
+    # Inicia APÓS a janela completa de HA Crons dos workflows primários ter sido executada.
+    - cron: '0,30 12-23 * * 1-5'
+    # Cobre a janela noturna de verificação do Resumo do Dia (20:52 BRT = 23:52 UTC -> checa às 00:00 UTC)
+    - cron: '0,30 0 * * 2-6'
+  workflow_dispatch: # Permite acionamento manual de emergência
+
+# ADR-070.5: Usa o mesmo grupo de concorrência dos editoriais para nunca colidir com eles
+concurrency:
+  group: editorial-deploy
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    name: "Verificar e Auto-Gerar Turnos Ausentes"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+
+    steps:
+      # ─── FASE 1: VERIFICAÇÃO LEVE (sem checkout, sem deps) ─────────────────────
+      - name: "FASE 1 — Verificar Feed Atual via API (Lightweight)"
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Hora e data atuais em BRT (America/Sao_Paulo = UTC-3)
+          BRT_HOUR=$(TZ="America/Sao_Paulo" date +%-H)
+          BRT_DATE=$(TZ="America/Sao_Paulo" date +%d/%m/%Y)
+          echo "-> Watchdog iniciado | Hora BRT: $BRT_HOUR:$(TZ="America/Sao_Paulo" date +%M) | Data: $BRT_DATE"
+
+          # Lê o editorial_feed.json diretamente via GitHub API (sem precisar clonar o repo)
+          FEED=$(curl -sf \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github.v3+json" \
+            "https://api.github.com/repos/${{ github.repository }}/contents/3_Front_End/editorial_feed.json" \
+            | python3 -c "import sys, json, base64; d=json.load(sys.stdin); print(base64.b64decode(d['content']).decode('utf-8'))")
+
+          if [ -z "$FEED" ]; then
+            echo "ERRO: Não foi possível ler o editorial_feed.json via API. Abortando."
+            exit 1
+          fi
+
+          # Extrai a data de cada turno do feed
+          MORNING_DATE=$(echo "$FEED" | python3 -c "import sys,json; d=json.load(sys.stdin); m=d.get('morning'); print(m.get('date','') if m else '')" 2>/dev/null || echo "")
+          COFFEE_DATE=$(echo  "$FEED" | python3 -c "import sys,json; d=json.load(sys.stdin); m=d.get('coffee');  print(m.get('date','') if m else '')" 2>/dev/null || echo "")
+          EVENING_DATE=$(echo "$FEED" | python3 -c "import sys,json; d=json.load(sys.stdin); m=d.get('evening'); print(m.get('date','') if m else '')" 2>/dev/null || echo "")
+
+          echo "   Morning : '$MORNING_DATE'"
+          echo "   Coffee  : '$COFFEE_DATE'"
+          echo "   Evening : '$EVENING_DATE'"
+
+          NEED_ACTION=false
+          TURNS_NEEDED=""
+
+          # ─── JANELAS DE VERIFICAÇÃO (após todos os HA Crons terem sido disparados) ───
+          # Morning: verifica a partir das 12:00 BRT (último HA cron foi às 11:17 BRT + tempo de exec)
+          if [ "$BRT_HOUR" -ge 12 ] && [ "$BRT_HOUR" -lt 15 ]; then
+            if ! echo "$MORNING_DATE" | grep -qF "$BRT_DATE"; then
+              echo "⚠️  ALERTA: Morning Call AUSENTE para $BRT_DATE!"
+              NEED_ACTION=true
+              TURNS_NEEDED="morning"
+            else
+              echo "✅ Morning Call: OK"
+            fi
+          fi
+
+          # Coffee: verifica a partir das 17:00 BRT (último HA cron foi às 16:37 BRT + tempo de exec)
+          if [ "$BRT_HOUR" -ge 17 ] && [ "$BRT_HOUR" -lt 20 ]; then
+            if ! echo "$COFFEE_DATE" | grep -qF "$BRT_DATE"; then
+              echo "⚠️  ALERTA: Coffee Break AUSENTE para $BRT_DATE!"
+              NEED_ACTION=true
+              TURNS_NEEDED="${TURNS_NEEDED:+$TURNS_NEEDED,}coffee"
+            else
+              echo "✅ Coffee Break: OK"
+            fi
+          fi
+
+          # Evening: verifica a partir das 21:00 BRT (último HA cron foi às 20:52 BRT + tempo de exec)
+          # Cobre também madrugada (hora 0, 1) para pegar atrasos que cruzam meia-noite
+          if [ "$BRT_HOUR" -ge 21 ] || [ "$BRT_HOUR" -le 1 ]; then
+            if ! echo "$EVENING_DATE" | grep -qF "$BRT_DATE"; then
+              echo "⚠️  ALERTA: Resumo do Dia AUSENTE para $BRT_DATE!"
+              NEED_ACTION=true
+              TURNS_NEEDED="${TURNS_NEEDED:+$TURNS_NEEDED,}evening"
+            else
+              echo "✅ Resumo do Dia: OK"
+            fi
+          fi
+
+          # Exporta resultados para os próximos steps
+          echo "need_action=$NEED_ACTION"   >> $GITHUB_OUTPUT
+          echo "turns_needed=$TURNS_NEEDED" >> $GITHUB_OUTPUT
+
+          if [ "$NEED_ACTION" = false ]; then
+            echo "-> Nenhuma ação necessária neste ciclo. Watchdog encerrando."
+          else
+            echo "-> Turnos ausentes detectados: [$TURNS_NEEDED]. Iniciando geração de contingência..."
+          fi
+
+      # ─── FASE 2: GERAÇÃO (só executa se FASE 1 detectou algo ausente) ─────────
+      - name: "FASE 2 — Checkout Repo (Condicional)"
+        if: steps.check.outputs.need_action == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "FASE 2 — Sync to Latest Remote"
+        if: steps.check.outputs.need_action == 'true'
+        run: |
+          git fetch origin
+          git reset --hard origin/main
+          echo "✅ Sincronizado em: $(git log -1 --format='%h %s')"
+
+      - name: "FASE 2 — Set up Python"
+        if: steps.check.outputs.need_action == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: "FASE 2 — Install Dependencies"
+        if: steps.check.outputs.need_action == 'true'
+        run: |
+          cd 4_Automacao_IA
+          pip install -r requirements.txt
+
+      - name: "FASE 2 — Atualizar Dados de Mercado (Snapshot Fresco)"
+        if: steps.check.outputs.need_action == 'true'
+        env:
+          HG_API_KEY: ${{ secrets.HG_API_KEY }}
+        run: |
+          cd 4_Automacao_IA
+          python update_market_data.py
+
+      - name: "FASE 2 — Gerar Turnos Ausentes"
+        if: steps.check.outputs.need_action == 'true'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          HG_API_KEY: ${{ secrets.HG_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          cd 4_Automacao_IA
+          TURNS="${{ steps.check.outputs.turns_needed }}"
+          # Itera sobre cada turno pendente (podem ser múltiplos em casos extremos)
+          IFS=',' read -ra TURN_LIST <<< "$TURNS"
+          for TURN in "${TURN_LIST[@]}"; do
+            echo "-> [Watchdog] Gerando turno ausente: $TURN"
+            python editorial_engine.py --turn "$TURN"
+          done
+
+      - name: "FASE 2 — Commit e Push (Definitivo com Retry)"
+        if: steps.check.outputs.need_action == 'true'
+        run: |
+          git config --global user.name "EricMacedo10"
+          git config --global user.email "ericmacedo10@gmail.com"
+
+          cp 3_Front_End/editorial_feed.json /tmp/editorial_feed_generated.json
+
+          for i in 1 2 3; do
+            echo "-> Tentativa de push $i/3..."
+
+            git fetch origin
+            git reset --hard origin/main
+            cp /tmp/editorial_feed_generated.json 3_Front_End/editorial_feed.json
+
+            git add 3_Front_End/editorial_feed.json
+            if git diff --staged --quiet; then
+              echo "✅ Conteúdo idêntico ao remoto (workflow primário publicou entre as fases). Nada a commitar."
+              exit 0
+            fi
+
+            git commit -m "🔍 Watchdog: Auto-contingência editorial [${{ steps.check.outputs.turns_needed }}]"
+
+            if git push; then
+              echo "✅ Watchdog push bem-sucedido na tentativa $i."
+              exit 0
+            fi
+
+            echo "⚠️ Conflito remoto. Aguardando 10s antes da tentativa $((i+1))..."
+            sleep 10
+          done
+
+          echo "❌ FALHA CRÍTICA: Watchdog não conseguiu publicar após 3 tentativas."
+          exit 1

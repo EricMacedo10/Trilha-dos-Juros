@@ -27,6 +27,13 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Sync to Latest Remote (Anti-Conflict Definitivo)
+        run: |
+          # ADR-070.5: Sincroniza ao commit mais recente ANTES de rodar qualquer script.
+          git fetch origin
+          git reset --hard origin/main
+          echo "✅ Repo sincronizado em: $(git log -1 --format='%h %s')"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -57,21 +64,37 @@ jobs:
       # O robô atualizar_mercado_hg.yml já cuida do cache-busting (index.html/?v=XX) a cada 15 min.
       # Manter aqui causava conflitos de rebase: ambos incrementavam o mesmo ?v=XX no index.html.
 
-      - name: Commit and Push Changes (Anti-Conflict)
+      - name: Commit and Push Changes (Definitivo - Retry Anti-Conflict)
         run: |
           git config --global user.name "EricMacedo10"
           git config --global user.email "ericmacedo10@gmail.com"
-          
-          # 1. Adiciona e comita APENAS o editorial_feed.json
-          git add 3_Front_End/editorial_feed.json
-          git commit -m "☕ Auto-update: Coffee Break (Turno Isolado)" || echo "No changes to commit"
-          
-          # 2. Descarta alterações não commitadas (como hg.json) para permitir o pull rebase
-          git checkout -- .
-          git clean -fd
-          
-          # 3. Puxa as atualizações remotas antes do push
-          git pull --rebase origin main
-          
-          # 4. Envia as atualizações
-          git push
+
+          cp 3_Front_End/editorial_feed.json /tmp/editorial_feed_generated.json
+
+          for i in 1 2 3; do
+            echo "-> Tentativa de push $i/3..."
+
+            git fetch origin
+            git reset --hard origin/main
+
+            cp /tmp/editorial_feed_generated.json 3_Front_End/editorial_feed.json
+
+            git add 3_Front_End/editorial_feed.json
+            if git diff --staged --quiet; then
+              echo "✅ Conteúdo idêntico ao remoto (já publicado por outra instância). Nada a commitar."
+              exit 0
+            fi
+
+            git commit -m "☕ Auto-update: Coffee Break (Turno Isolado)"
+
+            if git push; then
+              echo "✅ Push bem-sucedido na tentativa $i."
+              exit 0
+            fi
+
+            echo "⚠️ Conflito remoto detectado. Aguardando 10s antes da tentativa $((i+1))..."
+            sleep 10
+          done
+
+          echo "❌ FALHA CRÍTICA: Não foi possível fazer push após 3 tentativas."
+          exit 1
