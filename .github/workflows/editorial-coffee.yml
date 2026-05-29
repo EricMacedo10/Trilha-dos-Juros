@@ -2,10 +2,11 @@ name: "Editorial: Coffee Break (IA)"
 
 on:
   schedule:
-    # 15:07 BRT = 18:07 UTC | Apenas Seg-Sex (dias de mercado)
-    # ADR-060: Separação temporal de segurança (+5h20m do Morning Call)
-    # para eliminar colisão de cron em caso de atrasos na fila do GitHub.
+    # Gatilho primário (15:07 BRT) e HA Contingência a cada 30 min em caso de atraso na fila do GitHub Actions
     - cron: '7 18 * * 1-5'
+    - cron: '37 18 * * 1-5'
+    - cron: '7 19 * * 1-5'
+    - cron: '37 19 * * 1-5'
   workflow_dispatch: # Permite rodar manualmente no GitHub a qualquer momento
 
 # Blindagem: Impede que 2 turnos editoriais façam push simultaneamente
