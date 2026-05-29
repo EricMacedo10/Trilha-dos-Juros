@@ -21,27 +21,72 @@ def scrape_deepseek(url):
         return None
 
     try:
-        print("-> Acessando Investing.com via curl_cffi (Chrome Impersonation)...")
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-        }
+        html_content = None
         
-        # Bypass Cloudflare fingindo ser Chrome v120
-        response = cffi_requests.get(url, headers=headers, impersonate="chrome", timeout=15)
-        
-        if response.status_code != 200:
-            print(f"-> Erro ao baixar página (Status {response.status_code})")
+        # Motor Primário: curl_cffi (Custo Zero)
+        print("-> [Motor 1] Tentando curl_cffi (Chrome Impersonation)...")
+        headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
+        try:
+            response = cffi_requests.get(url, headers=headers, impersonate="chrome", timeout=15)
+            if response.status_code == 200:
+                html_content = response.text
+                print("   [Motor 1] Sucesso!")
+            else:
+                print(f"   [Motor 1] Falha (Status {response.status_code})")
+        except Exception as e:
+            print(f"   [Motor 1] Exceção: {e}")
+
+        # Motor Secundário: Jina Reader API (Custo Zero)
+        if not html_content:
+            print("-> [Motor 2] Tentando Jina Reader API...")
+            try:
+                jina_url = f"https://r.jina.ai/{url}"
+                jina_key = os.getenv("JINA_API_KEY", "jina_61013a704d6443758e38d072b80be883EoNiJS7GXI3cHnUFoHMlia5fwt4j")
+                jina_headers = {"Authorization": f"Bearer {jina_key}"} if jina_key else {}
+                res_jina = cffi_requests.get(jina_url, headers=jina_headers, timeout=20)
+                if res_jina.status_code == 200:
+                    html_content = res_jina.text
+                    print("   [Motor 2] Sucesso via Jina Reader!")
+                else:
+                    print(f"   [Motor 2] Falha (Status {res_jina.status_code})")
+            except Exception as e:
+                print(f"   [Motor 2] Exceção: {e}")
+
+        # Motor Terciário: Firecrawl (Lifeboat)
+        if not html_content:
+            print("-> [Motor 3] Tentando Firecrawl (Lifeboat)...")
+            try:
+                fc_key = os.getenv("FIRECRAWL_API_KEY")
+                if fc_key:
+                    import requests
+                    fc_url = "https://api.firecrawl.dev/v1/scrape"
+                    payload = {"url": url, "formats": ["markdown"]}
+                    headers_fc = {"Authorization": f"Bearer {fc_key}", "Content-Type": "application/json"}
+                    res_fc = requests.post(fc_url, json=payload, headers=headers_fc, timeout=30)
+                    if res_fc.status_code == 200:
+                        data = res_fc.json()
+                        html_content = data.get("data", {}).get("markdown", "")
+                        print("   [Motor 3] Sucesso via Firecrawl!")
+                    else:
+                        print(f"   [Motor 3] Falha (Status {res_fc.status_code})")
+                else:
+                    print("   [Motor 3] Ignorado (FIRECRAWL_API_KEY não configurada no .env)")
+            except Exception as e:
+                print(f"   [Motor 3] Exceção: {e}")
+
+        if not html_content:
+            print("-> ❌ Falha catastrófica: Todos os 3 motores de extração falharam.")
             return None
 
-        html_content = response.text
-        start_idx = html_content.find('id="economicCalendarData"')
-        if start_idx != -1:
-            html_content = html_content[start_idx:start_idx + 250000] # Buffer maior para o DeepSeek
+        # Otimiza o buffer para economizar tokens
+        if 'id="economicCalendarData"' in html_content:
+            start_idx = html_content.find('id="economicCalendarData"')
+            html_content = html_content[start_idx:start_idx + 250000]
         else:
-            print("! AVISO: Tabela do calendário não encontrada no HTML.")
+            html_content = html_content[:250000] # Limita tamanho do Markdown
 
         prompt = f"""
-        Você é um extrator de dados financeiros de elite. Abaixo está o HTML de um calendário econômico.
+        Você é um extrator de dados financeiros de elite. Abaixo está o conteúdo extraído (HTML ou Markdown) de um calendário econômico.
         Sua missão é extrair os 4 eventos de MAIOR IMPACTO (High Impact) de HOJE.
         Retorne APENAS um JSON no formato:
         {{
@@ -56,7 +101,7 @@ def scrape_deepseek(url):
             }}
           ]
         }}
-        HTML:
+        CONTEÚDO:
         {html_content}
         """
         

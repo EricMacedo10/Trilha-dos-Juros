@@ -95,22 +95,72 @@ def fetch_premium_wisdom(mode):
         import requests
         import re
         import fitz  # PyMuPDF
+        import os
         
-        # 1. Scrape do Wrapper HTML via requests para achar o PDF (Sem Firecrawl)
-        print("   [Premium] Extraindo link do PDF do iframe HTML...")
+        print("   [Premium] Tentando extrair link do PDF do iframe HTML...")
         headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
         }
-        res = requests.get(url, headers=headers, timeout=15)
         
-        if not res.ok:
-            print(f"   [Premium] Falha ao acessar a página Ágora (Status {res.status_code}).")
+        html_text = None
+
+        # Motor 1: Requests Nativo (Custo Zero)
+        try:
+            print("   [Motor 1] Requests nativo...")
+            res = requests.get(url, headers=headers, timeout=15)
+            if res.ok:
+                html_text = res.text
+                print("   [Motor 1] Sucesso!")
+            else:
+                print(f"   [Motor 1] Falha (Status {res.status_code})")
+        except Exception as e:
+            print(f"   [Motor 1] Exceção: {e}")
+
+        # Motor 2: Jina Reader API (Custo Zero)
+        if not html_text:
+            print("   [Motor 2] Jina Reader API...")
+            try:
+                jina_url = f"https://r.jina.ai/{url}"
+                jina_key = os.getenv("JINA_API_KEY", "jina_61013a704d6443758e38d072b80be883EoNiJS7GXI3cHnUFoHMlia5fwt4j")
+                jina_headers = {"Authorization": f"Bearer {jina_key}"} if jina_key else {}
+                res_jina = requests.get(jina_url, headers=jina_headers, timeout=20)
+                if res_jina.ok:
+                    html_text = res_jina.text
+                    print("   [Motor 2] Sucesso via Jina Reader!")
+                else:
+                    print(f"   [Motor 2] Falha (Status {res_jina.status_code})")
+            except Exception as e:
+                print(f"   [Motor 2] Exceção: {e}")
+
+        # Motor 3: Firecrawl API (Lifeboat)
+        if not html_text:
+            print("   [Motor 3] Firecrawl API...")
+            try:
+                fc_key = os.getenv("FIRECRAWL_API_KEY")
+                if fc_key:
+                    fc_url = "https://api.firecrawl.dev/v1/scrape"
+                    payload = {"url": url, "formats": ["html"]} # Precisamos do HTML pra achar o iframe
+                    headers_fc = {"Authorization": f"Bearer {fc_key}", "Content-Type": "application/json"}
+                    res_fc = requests.post(fc_url, json=payload, headers=headers_fc, timeout=30)
+                    if res_fc.status_code == 200:
+                        data = res_fc.json()
+                        html_text = data.get("data", {}).get("html", "")
+                        print("   [Motor 3] Sucesso via Firecrawl!")
+                    else:
+                        print(f"   [Motor 3] Falha (Status {res_fc.status_code})")
+                else:
+                    print("   [Motor 3] Ignorado (FIRECRAWL_API_KEY não configurada)")
+            except Exception as e:
+                print(f"   [Motor 3] Exceção: {e}")
+
+        if not html_text:
+            print("   [Premium] Falha catastrófica: Nenhum motor conseguiu baixar a página.")
             return ""
             
         # Regex para buscar a URL do PDF (ex: https://assets.lms.toolzz.media/...pdf)
-        match = re.search(r'file=(https://assets\.lms\.toolzz\.media[^"]+\.pdf)', res.text)
+        match = re.search(r'file=(https://assets\.lms\.toolzz\.media[^"]+\.pdf)', html_text)
         if not match:
-            print("   [Premium] PDF não encontrado no wrapper HTML.")
+            print("   [Premium] PDF não encontrado no texto extraído.")
             return ""
             
         pdf_url = match.group(1)
