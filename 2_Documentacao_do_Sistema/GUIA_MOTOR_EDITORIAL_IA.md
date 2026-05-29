@@ -1,6 +1,6 @@
-# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v77.0)
+# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v79.0)
 
-Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura de **Separação Temporal Anti-Colisão** em 26/05/2026. Última revisão técnica: 26/05/2026 (v77.0 - ADR-060 Anti-Colisão de Crons).
+Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura **Definitiva Anti-Conflito + Watchdog Editorial** em 29/05/2026. Última revisão técnica: 29/05/2026 (v79.0 — ADR-070.5).
 
 ## 🏁 Visão Geral
 O sistema utiliza Inteligência Artificial de ponta para coletar notícias de fontes financeiras reais (RSS), processá-las sob a ótica de compliance CVM e gerar um feed JSON que alimenta o front-end automaticamente em três turnos diários.
@@ -17,12 +17,13 @@ Cada turno editorial agora possui um **workflow independente**, garantindo isola
 
 | Workflow | Arquivo | Cron UTC | BRT | Separação | Comando |
 |---|---|---|---|---|---|
-| **🌅 Morning Call** | `editorial-morning.yml` | `47 12 * * 1-5` | 09:47 | — | `--turn morning` |
-| **☕ Coffee Break** | `editorial-coffee.yml` | `7 18 * * 1-5` | **15:07** | +5h20m (ADR-060) | `--turn coffee` |
-| **🌆 Resumo do Dia** | `editorial-evening.yml` | `22 22 * * 1-5` | 19:22 | +4h15m | `--turn evening` |
+| **🌅 Morning Call** | `editorial-morning.yml` | `47 12 * * 1-5` (+ 3 HA crons) | 09:47 — 11:17 | — | `--turn morning` |
+| **☕ Coffee Break** | `editorial-coffee.yml` | `7 18 * * 1-5` (+ 3 HA crons) | **15:07 — 16:37** | +5h20m (ADR-060) | `--turn coffee` |
+| **🌆 Resumo do Dia** | `editorial-evening.yml` | `22 22 * * 1-5` (+ 3 HA crons) | 19:22 — 20:52 | +4h15m | `--turn evening` |
+| **🔍 Watchdog** | `editorial-watchdog.yml` | `0,30 12-23 * * 1-5` | Cada 30 min | — | Auto-detecção |
 
 *   **Isolamento Nuclear**: Se o Morning Call falhar, o Coffee Break e o Resumo do Dia rodam normalmente (e vice-versa).
-*   **Concurrency Group**: Todos os 3 compartilham o grupo `editorial-deploy`, garantindo que nunca façam `git push` simultaneamente.
+*   **Concurrency Group**: Todos os 4 workflows compartilham o grupo `editorial-deploy`, garantindo que nunca façam `git push` simultaneamente.
 *   **Seg-Sex Apenas**: Workflows rodam apenas em dias de mercado (`1-5`). Para finais de semana, usar `workflow_dispatch` manual.
 *   **Motor Argparse**: Cada workflow invoca `python editorial_engine.py --turn {morning|coffee|evening}`, forçando a geração exclusiva do turno solicitado.
 
@@ -160,4 +161,42 @@ Em 27/05/2026, foi identificada a causa raiz real das falhas crônicas do Coffee
 - **Janela legado extendida:** Coffee Break modo legado (sem `--turn`): de `< 16:30 BRT` para `< 20:00 BRT`, absorvendo atrasos extremos de fila.
 
 ---
-*Documentação atualizada em 27/05/2026 - Milestone: Blindagem Anti-Conflito de Rebase (v78.0 — ADR-061).*
+
+### 🚀 Solução Definitiva Anti-Conflito + Watchdog (v79.0 — ADR-070.5)
+Em 29/05/2026, foi implementada a solução definitiva que elimina 100% dos conflitos de git e das falhas por cron não confiável.
+
+**Problema dual:**
+1. **Race Condition de Git:** Quando o bot de mercado (`atualizar_mercado_hg.yml`) commitava entre o checkout e o push do workflow editorial, o `git pull --rebase` falhava com conflito ou `unstaged changes`.
+2. **GitHub Cron Não Confiável:** No plano gratuito, crons são frequentemente atrasados ou suprimidos durante pico de fila, deixando turnos sem ser gerados.
+
+**Solução — Dois Pilares:**
+
+**Pilar 1 — Novo Fluxo Git (Anti-Conflict Definitivo):**
+- `git fetch && git reset --hard origin/main` é executado **ANTES** dos scripts Python.
+- O `editorial_engine.py` lê sempre o feed mais atual do remoto.
+- O push usa um **loop de retry (3 tentativas)**: salva o conteúdo em `/tmp`, faz `reset --hard origin/main`, restaura o conteúdo, e tenta o push. Impossível conflitar.
+
+| Antes | Depois |
+|---|---|
+| Checkout → Scripts → Commit → `git clean -fd` → `git pull --rebase` → Push | Checkout → **`git reset --hard origin/main`** → Scripts → Commit → **Retry Loop com reset antes de cada push** |
+
+**Pilar 2 — Watchdog Editorial (`editorial-watchdog.yml`):**
+- Roda a cada 30 minutos de Seg-Sex, das 09:30 às 20:30 BRT.
+- **Fase 1 (Leve):** Lê o `editorial_feed.json` via GitHub API sem checkout. Se todos os turnos estão presentes, encerra em segundos.
+- **Fase 2 (Completa, Condicional):** Só executa se detectou turno ausente. Faz checkout, instala deps, roda DeepSeek, publica.
+- Janelas de verificação conservadoras (após os HA Crons): Morning ≥ 12:00 BRT, Coffee ≥ 17:00 BRT, Evening ≥ 21:00 BRT.
+
+**Protocolo de Contingência (ADR-070.5 — Atualizado):**
+O Watchdog elimina a necessidade de intervenção manual. Em caso de emergência extrema:
+```bash
+cd 4_Automacao_IA
+python editorial_engine.py --turn {morning|coffee|evening}
+cd ..
+git add 3_Front_End/editorial_feed.json
+git commit -m "☕ Manual: {Turno} (Contingência ADR-070.5)"
+git pull --rebase origin main
+git push
+```
+
+---
+*Documentação atualizada em 29/05/2026 — Milestone: Solução Definitiva Anti-Conflito + Watchdog Editorial v79.0 (ADR-070.5).*

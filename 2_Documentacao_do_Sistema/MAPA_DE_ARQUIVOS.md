@@ -51,9 +51,10 @@ O "cérebro" invisível que alimenta o portal.
 ## 3. Infraestrutura CI/CD (`/.github/workflows`)
 Orquestração de nuvem e robôs de manutenção.
 
-*   `editorial-morning.yml`: **[NOVO v72.0]** Morning Call isolado (09:47 BRT, Seg-Sex).
-*   `editorial-coffee.yml`: **[ATUALIZADO v77.0]** Coffee Break isolado (**15:07 BRT**, Seg-Sex, ADR-060 Anti-Colisão).
-*   `editorial-evening.yml`: **[NOVO v72.0]** Resumo do Dia isolado (19:22 BRT, Seg-Sex).
+*   `editorial-morning.yml`: **[ATUALIZADO v79.0]** Morning Call isolado (09:47 BRT + 3 HA Crons, Seg-Sex). Fluxo git definitivo com reset --hard e retry loop.
+*   `editorial-coffee.yml`: **[ATUALIZADO v79.0]** Coffee Break isolado (**15:07 BRT** + 3 HA Crons, Seg-Sex). Fluxo git definitivo com reset --hard e retry loop.
+*   `editorial-evening.yml`: **[ATUALIZADO v79.0]** Resumo do Dia isolado (19:22 BRT + 3 HA Crons, Seg-Sex). Fluxo git definitivo com reset --hard e retry loop.
+*   `editorial-watchdog.yml`: **[NOVO v79.0]** Watchdog Editorial — verifica a cada 30 min via API se turnos estão ausentes e auto-gera contingência (ADR-070.5).
 *   `atualizar_mercado_hg.yml`: Robô que atualiza o mercado a cada 15m.
 *   `radar-automation.yml`: Extrator automático de eventos macro.
 *   `dividend-automation.yml`: Robô de atualização diária da agenda de dividendos.
@@ -84,6 +85,6 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 27 de Maio de 2026.
-*Status: Sistema Blindado (v78.1), Correção Definitiva do Anti-Conflict Push (ADR-062), Blindagem Anti-Conflito de Rebase (ADR-061), Separação Temporal Anti-Colisão (ADR-060).*
+**Última Auditoria:** 29 de Maio de 2026.
+*Status: Sistema Blindado (v79.0), Solução Definitiva Anti-Conflito + Watchdog Editorial (ADR-070.5), HA Cron Strategy (ADR-070.5), Separação Temporal Anti-Colisão (ADR-060).*
 
