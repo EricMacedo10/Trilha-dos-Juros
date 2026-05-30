@@ -5,14 +5,15 @@
 const EditorialService = {
     async loadFeed() {
         try {
-            // 1. Carrega o Editorial Hub (Morning Call, Coffee Break, etc)
             const editorialResponse = await fetch('editorial_feed.json?v=' + new Date().getTime());
             if (editorialResponse.ok) {
                 const editorialData = await editorialResponse.json();
+                this.checkMarketStatus(editorialData);
                 this.renderFeed(editorialData);
+            } else {
+                throw new Error('JSON não encontrado');
             }
 
-            // 2. Carrega o Radar de Eventos em Tempo Real (Independente)
             const radarResponse = await fetch('radar_data.json?v=' + new Date().getTime());
             if (radarResponse.ok) {
                 const radarData = await radarResponse.json();
@@ -20,47 +21,75 @@ const EditorialService = {
             }
 
         } catch (error) {
-            console.warn('[Trilha dos Juros] Editorial Hub aguardando geração local ou dados indisponíveis.', error);
+            console.warn('[Trilha dos Juros] Editorial Hub offline.', error);
+            this.renderMarketClosedState();
         }
+    },
+
+    checkMarketStatus(data) {
+        const now = new Date();
+        const day = now.getDay(); // 0 = Domingo, 6 = Sábado
+        const isWeekend = (day === 0 || day === 6);
+        const container = document.getElementById('market-status-banner');
+        
+        if (!container) return;
+
+        if (isWeekend) {
+            container.innerHTML = `<div class="market-status weekend">Mercado fechado. Aproveite o fim de semana! Próxima abertura: Segunda-feira às 09:00.</div>`;
+            container.style.display = 'block';
+        }
+    },
+
+    renderMarketClosedState() {
+        const cards = ['call-morning', 'call-coffee', 'call-evening'];
+        cards.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.innerHTML = `
+                    <div class="empty-state">
+                        <i class="ph ph-moon"></i>
+                        <p>Mercado fechado ou dados em atualização.</p>
+                        <small>Acompanhe nosso radar de eventos para o próximo pregão.</small>
+                    </div>`;
+                el.style.display = id === 'call-morning' ? 'block' : 'none';
+            }
+        });
     },
 
     renderFeed(data) {
         if (!data) return;
 
-        // Morning Call
-        if (data.morning) {
-            const mDate = document.getElementById('morning-date');
-            const mTitle = document.getElementById('morning-title');
-            const mBody = document.getElementById('morning-body');
-            
-            if (mDate) mDate.innerHTML = `<i class="ph ph-calendar"></i> ${data.morning.date}`;
-            if (mTitle) mTitle.innerHTML = data.morning.title;
-            if (mBody) mBody.innerHTML = data.morning.body;
-        }
+        const isOldData = (dateStr) => {
+            const today = new Date().toLocaleDateString('pt-BR');
+            return dateStr !== today;
+        };
 
-        // Coffee Break (Midday)
-        if (data.coffee) {
-            const cDate = document.getElementById('coffee-date');
-            const cTitle = document.getElementById('coffee-title');
-            const cBody = document.getElementById('coffee-body');
+        const applyBadge = (parent, date) => {
+            if (isOldData(date)) {
+                const badge = document.createElement('span');
+                badge.className = 'last-trading-badge';
+                badge.innerText = 'Último Pregão';
+                parent.prepend(badge);
+            }
+        };
 
-            if (cDate) cDate.innerHTML = `<i class="ph ph-calendar"></i> ${data.coffee.date}`;
-            if (cTitle) cTitle.innerHTML = data.coffee.title;
-            if (cBody) cBody.innerHTML = data.coffee.body;
-        }
+        // Render sections logic
+        ['morning', 'coffee', 'evening'].forEach(key => {
+            if (data[key]) {
+                const dateEl = document.getElementById(`${key}-date`);
+                const titleEl = document.getElementById(`${key}-title`);
+                const bodyEl = document.getElementById(`${key}-body`);
+                
+                if (dateEl) {
+                    dateEl.innerHTML = `<i class="ph ph-calendar"></i> ${data[key].date}`;
+                    applyBadge(dateEl.parentElement, data[key].date);
+                }
+                if (titleEl) titleEl.innerHTML = data[key].title;
+                if (bodyEl) bodyEl.innerHTML = data[key].body;
+            }
+        });
 
-        // Resumo do Dia
-        if (data.evening) {
-            const eDate = document.getElementById('evening-date');
-            const eTitle = document.getElementById('evening-title');
-            const eBody = document.getElementById('evening-body');
-
-            if (eDate) eDate.innerHTML = `<i class="ph ph-calendar"></i> ${data.evening.date}`;
-            if (eTitle) eTitle.innerHTML = data.evening.title;
-            if (eBody) eBody.innerHTML = data.evening.body;
-        }
-
-        // Pílula de Conhecimento Baseada em IA (Termo do Dia)
+        // Termo do dia
         if (data.daily_term) {
             const termTitle = document.getElementById('term-title');
             const termDef = document.getElementById('term-definition');
@@ -69,16 +98,8 @@ const EditorialService = {
             if (termTitle) termTitle.innerHTML = data.daily_term.term;
             if (termDef) termDef.innerHTML = data.daily_term.definition;
             
-            // Dá um leve destaque extra (Brilho e borda) por ser gerado por IA
             if (tipEl) {
                 tipEl.style.borderLeftColor = 'var(--neon-green)';
-                const icon = tipEl.querySelector('.ph-lightbulb');
-                if (icon) {
-                    icon.style.color = 'var(--neon-green)';
-                    icon.parentElement.style.background = 'rgba(16, 185, 129, 0.1)';
-                }
-                
-                // Exibe a pílula mesmo que o JS não tenha randomizado
                 tipEl.style.display = 'block';
             }
         }
@@ -102,25 +123,16 @@ const EditorialService = {
 
         data.events.forEach(item => {
             const impactClass = `impact-${item.impact.toLowerCase()}`;
-            const atual = item.atual || '---';
-            const proj = item.proj || '---';
-            const prev = item.prev || '---';
-            const time = item.time || '--:--';
-            const country = item.country ? item.country.toUpperCase() : '--';
-            
             html += `
                 <div class="event-row ${impactClass}">
                     <span class="col-time">
-                        <span style="display:flex; align-items:center; gap:4px;">
-                            ${time} 
-                            <span class="country-tag">${country}</span>
-                        </span>
+                        <span style="display:flex; align-items:center; gap:4px;">${item.time || '--:--'} <span class="country-tag">${(item.country || '--').toUpperCase()}</span></span>
                         <small>${item.date}</small>
                     </span>
                     <span class="col-event">${item.event}</span>
-                    <span class="col-val val-atual">${atual}</span>
-                    <span class="col-val val-muted">${proj}</span>
-                    <span class="col-val val-muted-more">${prev}</span>
+                    <span class="col-val val-atual">${item.atual || '---'}</span>
+                    <span class="col-val val-muted">${item.proj || '---'}</span>
+                    <span class="col-val val-muted-more">${item.prev || '---'}</span>
                 </div>
             `;
         });
@@ -129,8 +141,6 @@ const EditorialService = {
     }
 };
 
-// Funções de Troca de Aba (Tabs) para o Editorial
-// Funções de Troca de Aba (Tabs) para o Editorial
 window.switchCallTab = function(type) {
     const btnM = document.getElementById('btn-tab-morning');
     const btnC = document.getElementById('btn-tab-coffee');
@@ -142,7 +152,6 @@ window.switchCallTab = function(type) {
     const btns = [btnM, btnC, btnE];
     const arts = [artM, artC, artE];
 
-    // Reset All
     btns.forEach(b => {
         if(b) {
             b.classList.remove('active');
@@ -152,7 +161,6 @@ window.switchCallTab = function(type) {
     });
     arts.forEach(a => { if(a) a.style.display = 'none'; });
 
-    // Activate Current
     if (type === 'morning') {
         btnM.classList.add('active');
         btnM.style.background = 'var(--brand-blue)';
@@ -171,7 +179,6 @@ window.switchCallTab = function(type) {
     }
 };
 
-// Inicialização
 document.addEventListener('DOMContentLoaded', () => {
     EditorialService.loadFeed();
 });
