@@ -41,7 +41,7 @@ def scrape_deepseek(url):
             print("-> [Motor 2] Tentando Jina Reader API...")
             try:
                 jina_url = f"https://r.jina.ai/{url}"
-                jina_key = os.getenv("JINA_API_KEY", "jina_61013a704d6443758e38d072b80be883EoNiJS7GXI3cHnUFoHMlia5fwt4j")
+                jina_key = os.getenv("JINA_API_KEY")
                 jina_headers = {"Authorization": f"Bearer {jina_key}"} if jina_key else {}
                 res_jina = cffi_requests.get(jina_url, headers=jina_headers, timeout=20)
                 if res_jina.status_code == 200:
