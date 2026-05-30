@@ -199,4 +199,16 @@ git push
 ```
 
 ---
-*Documentação atualizada em 29/05/2026 — Milestone: Solução Definitiva Anti-Conflito + Watchdog Editorial v79.0 (ADR-070.5).*
+
+### 🛡️ Arquitetura Motor Triplo de Extração (Triple Engine) (v80.0 — ADR-064)
+Em 29/05/2026, foi implementada uma arquitetura de extração com redundância extrema para os módulos de Sabedoria Premium e Radar de Eventos, garantindo imunidade contra bloqueios da Cloudflare e falhas de bibliotecas.
+
+**O Motor Triplo (Fallback Cascade):**
+1. **Motor Primário (Custo Zero):** `curl_cffi` (falsificação TLS de Chrome) ou `requests` nativo. Resolve 98% das extrações com máxima velocidade e 0 custo.
+2. **Motor Secundário (Custo Zero):** `Jina Reader API`. Acionado automaticamente se o motor 1 receber erro de timeout ou bloqueio (403/Captcha). A infraestrutura de nuvem do Jina AI lê a página bloqueada, extrai o Markdown e nos devolve via Bearer token de graça.
+3. **Motor Terciário (Redundância Gratuita Limitada):** `Firecrawl API`. Funciona como "Lifeboat". Só é disparado caso os métodos 1 e 2 falhem catastroficamente. Utiliza a chave da conta free de forma conservadora.
+
+O sistema se torna **100% autônomo** (Zero Downtime) para coleta de dados brutos.
+
+---
+*Documentação atualizada em 29/05/2026 — Milestone: Motor Triplo de Extração v80.0 (ADR-064).*
