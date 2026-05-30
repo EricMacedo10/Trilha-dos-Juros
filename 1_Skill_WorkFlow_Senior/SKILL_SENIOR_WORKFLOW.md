@@ -398,12 +398,21 @@ eset --hard antes de cada push. Impossível conflitar.
 *   **Data:** 29 de Maio de 2026
 *   **Problema:** O bloqueio por sistemas anti-bot (ex: Cloudflare no Investing.com) ou oscilações em wrappers da Ágora frequentemente causavam falha na extração de dados no Motor de Radar e Sabedoria Premium. Ferramentas como o Firecrawl são pagas e dependem de cotas estritas.
 *   **Decisão Exclusiva:**
-    1. **Fallback Cascade (Zero Downtime):** O sistema agora utiliza três camadas de extração. O **Motor Primário** (Custo Zero) usa curl_cffi para falsificar a fingerprint do Chrome ou o 
-equests nativo. 
+    1. **Fallback Cascade (Zero Downtime):** O sistema agora utiliza três camadas de extração. O **Motor Primário** (Custo Zero) usa curl_cffi para falsificar a fingerprint do Chrome ou o requests nativo.
     2. Caso ocorra erro 403, timeout ou payload vazio, o script aciona automaticamente o **Motor Secundário** (Custo Zero), redirecionando a requisição para a Jina Reader API, que processa a página e devolve Markdown de forma autônoma.
     3. Como bote salva-vidas, caso 1 e 2 falhem catastroficamente, o **Motor Terciário** aciona a Firecrawl API via endpoint /scrape consumindo 1 crédito do plano free. O sistema garante 100% de confiabilidade na coleta de dados com custo virtualmente nulo e sem dependência única.
+
+### ADR-072: UX de Mercado Fechado e Badge Último Pregão v81.0
+*   **Data:** 30 de Maio de 2026
+*   **Problema:** O painel "Calls do Mercado" exibia o placeholder HTML estático "Carregando Morning Call..." durante fins de semana e feriados, mesmo com `editorial_feed.json` populado. O frontend não possuía nenhuma lógica de detecção de estado de mercado, gerando confusão nos usuários que não conseguiam distinguir erro de comportamento esperado. Em casos de falha de cache do Service Worker, não havia fallback visual algum.
+*   **Decisão Exclusiva:**
+    1. **`checkMarketStatus()`:** Função injetada no `editorial-service.js` que detecta fim de semana via fuso BRT nativo (UTC-3 fixo). Se `getDay() === 0 || 6`, exibe banner âmbar premium no painel de Calls com a data do último conteúdo e o nome do próximo dia útil.
+    2. **Badge Dinâmico `Último Pregão`:** Adicionado na função `renderFeed()`. Compara a data do conteúdo com a data local BRT atual. Se divergirem, injeta o badge âmbar ao lado da data — sem jamais ocultar o conteúdo histórico, que continua visível e útil.
+    3. **`renderMarketClosedState()`:** Fallback de emergência acionado em erros de rede (catch) ou respostas HTTP não-ok (4xx/5xx). Substitui os placeholders "Carregando..." por mensagem informativa e limpa, erradicando definitivamente o estado infinito.
+    4. **HTML/CSS:** `div#market-status-banner` inserido no `index.html` entre o header de abas e o wrapper de conteúdo. Estilos `.market-status.weekend` e `.last-trading-badge` adicionados ao `<style>` inline, respeitando os tokens `rgba(251, 191, 36, 0.07)` do design system.
+    5. **Regra Estabelecida:** É **OBRIGATÓRIO** que qualquer componente que exiba conteúdo temporal do servidor possua: (a) detecção de estado de data, (b) indicador visual de conteúdo histórico e (c) fallback de emergência. "Carregando..." infinito é uma falha de UX inaceitável no padrão sênior.
 
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 29/05/2026 — Milestone: Motor Triplo de Extração (Triple Engine) v80.0 (ADR-064).*
+*Documentação Auditada em 30/05/2026 — Milestone: UX de Mercado Fechado v81.0 (ADR-072).*

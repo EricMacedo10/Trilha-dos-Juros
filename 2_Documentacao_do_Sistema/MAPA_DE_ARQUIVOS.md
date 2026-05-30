@@ -85,6 +85,6 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 29 de Maio de 2026.
-*Status: Sistema Blindado (v79.0), Solução Definitiva Anti-Conflito + Watchdog Editorial (ADR-070.5), HA Cron Strategy (ADR-070.5), Separação Temporal Anti-Colisão (ADR-060).*
+**Última Auditoria:** 30 de Maio de 2026.
+*Status: Sistema Blindado (v81.0), Banner de Mercado Fechado + Badge Último Pregão (ADR-072), Solução Definitiva Anti-Conflito + Watchdog Editorial (ADR-070.5), HA Cron Strategy (ADR-070.5), Separação Temporal Anti-Colisão (ADR-060).*
 

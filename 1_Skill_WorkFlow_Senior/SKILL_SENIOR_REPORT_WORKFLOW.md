@@ -111,7 +111,7 @@ Para carteiras equilibradas (Moderado Estratégico), seguimos a divisão:
 **Responsável:** Eric Macedo - Trilha dos Juros (Antigravity AI)
 
 ### Caso: Blindagem Anti-Conflito de Rebase — Causa Raiz Real das Falhas Crônicas v78.0 (27/05/2026)
-*   **Sintoma:** "Carregando Coffee Break..." persistente no site, mesmo com o cron de 15:07 BRT disparando com sucesso. O log superficial do GitHub Actions mostrava steps concluídos, mas o `editorial_feed.json` não era atualizado no remoto.
+*   **Sintoma:** "Carregando Morning Call..." persistente no site, mesmo com o cron de 15:07 BRT disparando com sucesso. O log superficial do GitHub Actions mostrava steps concluídos, mas o `editorial_feed.json` não era atualizado no remoto.
 *   **Causa Raiz:** **Conflito de rebase silencioso entre `auto_versioning.py` e o robô de mercado.** O `atualizar_mercado_hg.yml` roda a cada 15 minutos e commita `index.html` + `sw.js` (via `auto_versioning.py`). Os workflows editoriais também rodavam `auto_versioning.py` — ambos incrementavam `?v=XX` na mesma linha a partir do mesmo valor base. Quando o editorial tentava `git pull --rebase` após seu commit local, havia conflito em `index.html`. O `git push` falhava silenciosamente. O `editorial_feed.json` gerado era descartado junto com o runner efêmero do GitHub Actions.
 *   **Ação Sênior:**
     1. **Análise forense** do fluxo completo: leitura do `editorial_engine.py` (566 linhas), 3 workflows editoriais e `atualizar_mercado_hg.yml` para identificar o ponto exato de colisão.
@@ -122,3 +122,19 @@ Para carteiras equilibradas (Moderado Estratégico), seguimos a divisão:
     6. **Protocolo ADR-051 atualizado:** Removido `auto_versioning.py` do fluxo manual de contingência.
     7. **Coffee Break 27/05 restaurado** via contingência com o novo padrão validado.
 *   **Status:** Resolvido / Causa raiz eliminada. A partir de 27/05/2026, os 3 turnos editoriais devem publicar automaticamente sem intervenção manual.
+
+---
+**Documentado em:** 30/05/2026
+**Responsável:** Eric Macedo - Trilha dos Juros (Antigravity AI)
+
+### Caso: UX de Mercado Fechado — Banner + Badge Último Pregão v81.0 (30/05/2026)
+*   **Sintoma:** Nos fins de semana e feriados, o painel "Calls do Mercado" exibia "Carregando Morning Call...", "Carregando Coffee Break..." e "Carregando Fechamento..." de forma indefinida. Usuários não conseguiam entender se havia um erro ou se o site estava funcionando normalmente.
+*   **Causa Raiz:** O `editorial_feed.json` continha dados válidos e completos de sexta-feira (29/05/2026 com Morning, Coffee e Evening preenchidos). No entanto, o `editorial-service.js` não possuía qualquer lógica de detecção de fim de semana, feriados ou conteúdo de dia anterior. O placeholder HTML estático permanecia visível quando o fetch era bem-sucedido mas os dados não correspondiam à data atual. Adicionalmente, falhas de cache do Service Worker podiam impedir o fetch completamente, sem qualquer fallback visual.
+*   **Ação Sênior:**
+    1. **Auditoria completa** do `editorial_feed.json` (dados válidos confirmados) e do `editorial-service.js` (ausência de lógica de estado identificada).
+    2. **Implementação de `checkMarketStatus()`:** Detecta fim de semana via fuso BRT nativo (`getDay()` após conversão UTC-3). Injeta banner âmbar `#market-status-banner` com informação clara: "Mercado B3 Fechado • Análise de [data] — Próximos Calls: Segunda-feira".
+    3. **Badge `Último Pregão`:** Adicionado dinamicamente em `renderFeed()` quando `data[key].date !== today_BRT`, marcando visualmente conteúdo histórico sem confundir o usuário.
+    4. **`renderMarketClosedState()`:** Fallback de emergência para erros de rede/cache. Substitui placeholders "Carregando..." por mensagem informativa, eliminando definitivamente o estado infinito.
+    5. **Atualização do `index.html`:** Adicionados `div#market-status-banner` e CSS para `.market-status.weekend` e `.last-trading-badge` seguindo o design system (glassmorphism âmbar).
+    6. **Commit, rebase e push** via protocolo limpo (Gitleaks aprovado, rebase bem-sucedido, deploy instâneo via Vercel Edge).
+*   **Status:** Resolvido / Site agora exibe comportamento premium e autoexplicativo em todos os cenários: dia útil com dados atuais, dia útil aguardando robô, fim de semana/feriado e falha de rede.

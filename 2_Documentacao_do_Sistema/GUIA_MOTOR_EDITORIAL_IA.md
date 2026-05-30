@@ -211,4 +211,34 @@ Em 29/05/2026, foi implementada uma arquitetura de extração com redundância e
 O sistema se torna **100% autônomo** (Zero Downtime) para coleta de dados brutos.
 
 ---
-*Documentação atualizada em 29/05/2026 — Milestone: Motor Triplo de Extração v80.0 (ADR-064).*
+
+### 🌙 UX de Mercado Fechado e Badge Último Pregão (v81.0 — ADR-072)
+Em 30/05/2026, foi identificado que o painel "Calls do Mercado" exibia o placeholder HTML estático "Carregando Morning Call..." durante fins de semana e feriados, mesmo havendo conteúdo válido no `editorial_feed.json` do último pregão.
+
+**Causa Raiz:** O `editorial-service.js` não possuía qualquer lógica para distinguir entre: (a) dado inexistente vs. (b) dado de dia anterior. Falhas de cache do Service Worker também impediam o fetch e não havia fallback visual adequado.
+
+**Solução — Três Camadas no `editorial-service.js`:**
+
+1. **`checkMarketStatus(data)`** — Detecta se o dia é sábado ou domingo via fuso BRT nativo. Se sim, injeta um banner âmbar no painel:
+   > 🌙 **Mercado B3 Fechado • Análise de 29/05/2026** — Próximos Calls: Segunda-feira
+
+2. **Badge Dinâmico `Último Pregão`** — Adicionado na função `renderFeed()`. Quando a data do conteúdo não corresponde ao dia atual (BRT), um badge âmbar aparece ao lado da data em cada aba (Morning, Coffee, Evening).
+
+3. **`renderMarketClosedState()`** — Fallback de emergência para falhas de rede ou cache corrompido. Substitui os placeholders "Carregando..." por uma mensagem clara e informativa, sem tela em branco ou loader infinito.
+
+**Estrutura HTML/CSS adicionada ao `index.html`:**
+- `div#market-status-banner` — container injetado entre o header de abas e o wrapper de conteúdo dos calls.
+- `.market-status.weekend` — estilo glassmorphism âmbar (`rgba(251, 191, 36, 0.07)`).
+- `.last-trading-badge` — badge inline nos elementos de data dos turnos editoriais.
+
+**Resposta definitiva sobre comportamento esperado no fim de semana:**
+
+| Cenário | Comportamento Esperado |
+|---|---|
+| Fim de semana / Feriado | Banner "Mercado Fechado" + conteúdo de sexta-feira com badge "Último Pregão" |
+| Dia útil com conteúdo do dia | Nenhum banner, conteúdo exibido normalmente |
+| Falha de rede / cache | Mensagem explicativa limpa, sem loading infinito |
+| Dia útil sem conteúdo ainda | Placeholder original até o robô gerar o turno |
+
+---
+*Documentação atualizada em 30/05/2026 — Milestone: UX de Mercado Fechado v81.0 (ADR-072).*
