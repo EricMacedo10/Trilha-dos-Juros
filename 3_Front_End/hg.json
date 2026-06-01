@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 393439.989,
-                "sell": 393439.989,
-                "variation": 0.148
+                "buy": 391469.177,
+                "sell": 391469.177,
+                "variation": -0.354
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 73606.83,
-                "buy": 73606.83,
-                "sell": 73606.83,
-                "variation": 0.148
+                "last": 73219.1,
+                "buy": 73219.1,
+                "sell": 73219.1,
+                "variation": -0.38
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 73606.01,
-                "buy": 73606.01,
-                "sell": 73606.0,
-                "variation": 0.177
+                "last": 73208.03,
+                "buy": 73217.0,
+                "sell": 73216.99,
+                "variation": -0.365
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 372927.0,
-                "variation": 0.483
+                "last": 370173.0,
+                "variation": -0.259
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 372823.0,
-                "buy": 372491.0,
-                "sell": 372823.0,
-                "variation": 0.566
+                "last": 370630.0,
+                "buy": 370091.0,
+                "sell": 370427.0,
+                "variation": -0.025
             }
         },
         "taxes": [
@@ -241,7 +241,7 @@
                 "change_percent": 0.44,
                 "change_price": 0.68,
                 "volume": 119530,
-                "updated_at": "2026-05-29 17:07:40"
+                "updated_at": "2026-05-31 17:00:24"
             },
             "XPML11": {
                 "kind": "fii",
@@ -263,10 +263,10 @@
                 "bookkeeper": "BTG PACTUAL SERVIÇOS FINANC. S.A. DTVM",
                 "logo": null,
                 "financials": {
-                    "equity": 6468497036,
+                    "equity": 7081112753,
                     "quota_count": 64308055,
-                    "equity_per_share": 100.586,
-                    "price_to_book_ratio": 1.064,
+                    "equity_per_share": 110.112,
+                    "price_to_book_ratio": 0.972,
                     "dividends": {
                         "yield_12m": 10.318,
                         "yield_12m_sum": 11.04,
@@ -285,7 +285,7 @@
                 "change_percent": 0.17,
                 "change_price": 0.18,
                 "volume": 187782,
-                "updated_at": "2026-05-29 17:07:40"
+                "updated_at": "2026-05-31 17:00:25"
             },
             "BTLG11": {
                 "kind": "fii",
@@ -356,8 +356,8 @@
                     "equity_per_share": 102.385,
                     "price_to_book_ratio": 1.045,
                     "dividends": {
-                        "yield_12m": 13.682,
-                        "yield_12m_sum": 14.64,
+                        "yield_12m": 13.589,
+                        "yield_12m_sum": 14.54,
                         "last_payment": 1.1
                     }
                 },
@@ -497,8 +497,8 @@
                     "equity_per_share": 18.789,
                     "price_to_book_ratio": 2.131,
                     "dividends": {
-                        "yield_12m": 8.694,
-                        "yield_12m_sum": 3.481,
+                        "yield_12m": 8.739,
+                        "yield_12m_sum": 3.499,
                         "last_payment": 0.0182
                     }
                 },
