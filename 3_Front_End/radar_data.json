@@ -1,4 +1,45 @@
 {
-  "events": [],
-  "last_update": "30/05/2026 00:12:31"
+  "events": [
+    {
+      "time": "---",
+      "country": "Estados Unidos",
+      "event": "ISM Industrial (PMI)",
+      "atual": "---",
+      "proj": "48.6",
+      "prev": "49.1",
+      "date": "01/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Estados Unidos",
+      "event": "ISM Preços Pagos",
+      "atual": "---",
+      "proj": "59.2",
+      "prev": "60.1",
+      "date": "01/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Estados Unidos",
+      "event": "ISM Emprego Industrial",
+      "atual": "---",
+      "proj": "48.5",
+      "prev": "48.3",
+      "date": "01/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Estados Unidos",
+      "event": "Despesas com Construção (Mensal)",
+      "atual": "---",
+      "proj": "0.2%",
+      "prev": "0.2%",
+      "date": "01/06",
+      "impact": "High"
+    }
+  ],
+  "last_update": "01/06/2026 16:42:36"
 }
