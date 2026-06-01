@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "---",
-      "country": "Estados Unidos",
-      "event": "ISM Industrial (PMI)",
-      "atual": "---",
-      "proj": "48.6",
-      "prev": "49.1",
+      "time": "14:00",
+      "country": "EUA",
+      "event": "ISM Índice de Gerentes de Compras (PMI) Industrial (Maio)",
+      "atual": "54.0",
+      "proj": "53.3",
+      "prev": "52.7",
       "date": "01/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Estados Unidos",
-      "event": "ISM Preços Pagos",
-      "atual": "---",
-      "proj": "59.2",
-      "prev": "60.1",
+      "time": "14:00",
+      "country": "EUA",
+      "event": "ISM Preços Pagos na Indústria (Maio)",
+      "atual": "82.1",
+      "proj": "85.3",
+      "prev": "84.6",
       "date": "01/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Estados Unidos",
-      "event": "ISM Emprego Industrial",
-      "atual": "---",
-      "proj": "48.5",
-      "prev": "48.3",
+      "time": "13:45",
+      "country": "EUA",
+      "event": "S&P Global Índice de Gerentes de Compras (PMI) Industrial (Maio)",
+      "atual": "55.1",
+      "proj": "55.3",
+      "prev": "54.5",
       "date": "01/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Estados Unidos",
-      "event": "Despesas com Construção (Mensal)",
+      "time": "00:30",
+      "country": "EUA",
+      "event": "Discurso do Presidente do Fed, Powell",
       "atual": "---",
-      "proj": "0.2%",
-      "prev": "0.2%",
+      "proj": "---",
+      "prev": "---",
       "date": "01/06",
       "impact": "High"
     }
   ],
-  "last_update": "01/06/2026 16:42:36"
+  "last_update": "01/06/2026 20:58:38"
 }
