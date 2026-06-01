@@ -53,15 +53,38 @@ const EditorialService = {
             // Morning Call Delay (após 10h30)
             if (!data.morning && (hour > 10 || (hour === 10 && min >= 30))) {
                 this.renderDelayWarning('call-morning');
+                this.triggerSelfHealing('morning');
             }
             // Coffee Break Delay (após 16h00)
             if (!data.coffee && (hour >= 16)) {
                 this.renderDelayWarning('call-coffee');
+                this.triggerSelfHealing('coffee');
             }
             // Resumo do Dia Delay (após 19h30)
             if (!data.evening && (hour > 19 || (hour === 19 && min >= 30))) {
                 this.renderDelayWarning('call-evening');
+                this.triggerSelfHealing('evening');
             }
+        }
+    },
+
+    async triggerSelfHealing(turn) {
+        const cacheKey = `healing_triggered_${turn}`;
+        const lastTrigger = sessionStorage.getItem(cacheKey);
+        const now = new Date().getTime();
+        
+        // Evita flood: só dispara 1 vez a cada 30 minutos por navegador
+        if (lastTrigger && (now - lastTrigger < 30 * 60 * 1000)) {
+            return;
+        }
+        
+        sessionStorage.setItem(cacheKey, now);
+        
+        try {
+            console.log(`[Self-Healing] Disparando contingência de prioridade máxima para o turno: ${turn}...`);
+            await fetch(`/api/trigger-editorial?turn=${turn}`, { method: 'POST' });
+        } catch (error) {
+            console.error('[Self-Healing] Falha ao contatar a API da Vercel:', error);
         }
     },
 
