@@ -59,8 +59,8 @@ jobs:
           TURNS_NEEDED=""
 
           # ─── JANELAS DE VERIFICAÇÃO (após todos os HA Crons terem sido disparados) ───
-          # Morning: verifica a partir das 12:00 BRT (último HA cron foi às 11:17 BRT + tempo de exec)
-          if [ "$BRT_HOUR" -ge 12 ] && [ "$BRT_HOUR" -lt 15 ]; then
+          # Morning: verifica a partir das 10:00 BRT (o cron primário é 09:47 BRT)
+          if [ "$BRT_HOUR" -ge 10 ] && [ "$BRT_HOUR" -lt 15 ]; then
             if ! echo "$MORNING_DATE" | grep -qF "$BRT_DATE"; then
               echo "⚠️  ALERTA: Morning Call AUSENTE para $BRT_DATE!"
               NEED_ACTION=true
