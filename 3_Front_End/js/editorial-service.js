@@ -46,22 +46,35 @@ const EditorialService = {
         const day = now.getDay();
         const isWeekend = (day === 0 || day === 6);
         
-        if (!isWeekend && !data.morning) {
+        if (!isWeekend) {
             const hour = now.getHours();
             const min = now.getMinutes();
-            // Se for dia útil e já passou das 10h30 sem Morning Call, avisa de atraso na nuvem
-            if (hour > 10 || (hour === 10 && min >= 30)) {
-                const el = document.getElementById('call-morning');
-                if (el) {
-                    el.innerHTML = `
-                        <div class="empty-state">
-                            <i class="ph ph-warning-circle" style="color: var(--neon-red); font-size: 2.5rem; margin-bottom: 12px; display: block;"></i>
-                            <p style="color: var(--text-light); font-weight: 500;">Atraso na comunicação com os servidores.</p>
-                            <small style="color: var(--text-muted);">O Watchdog de contingência já foi acionado e os dados estão sendo reprocessados. Retorne em alguns minutos.</small>
-                        </div>`;
-                    el.style.display = 'block';
-                }
+            
+            // Morning Call Delay (após 10h30)
+            if (!data.morning && (hour > 10 || (hour === 10 && min >= 30))) {
+                this.renderDelayWarning('call-morning');
             }
+            // Coffee Break Delay (após 16h00)
+            if (!data.coffee && (hour >= 16)) {
+                this.renderDelayWarning('call-coffee');
+            }
+            // Resumo do Dia Delay (após 19h30)
+            if (!data.evening && (hour > 19 || (hour === 19 && min >= 30))) {
+                this.renderDelayWarning('call-evening');
+            }
+        }
+    },
+
+    renderDelayWarning(containerId) {
+        const el = document.getElementById(containerId);
+        if (el) {
+            el.innerHTML = `
+                <div class="empty-state">
+                    <i class="ph ph-warning-circle" style="color: var(--neon-red); font-size: 2.5rem; margin-bottom: 12px; display: block;"></i>
+                    <p style="color: var(--text-light); font-weight: 500;">Atraso na comunicação com os servidores.</p>
+                    <small style="color: var(--text-muted);">O Watchdog de contingência já foi acionado e os dados estão sendo reprocessados. Retorne em alguns minutos.</small>
+                </div>`;
+            el.style.display = 'block';
         }
     },
 
