@@ -1,4 +1,45 @@
 {
-  "events": [],
-  "last_update": "02/06/2026 14:57:54"
+  "events": [
+    {
+      "time": "01:30",
+      "country": "Austrália",
+      "event": "Lucros Operacionais Brutos das Empresas (Trimestral) (Q1)",
+      "atual": "-1,3%",
+      "proj": "0,5%",
+      "prev": "5,9%",
+      "date": "02/06",
+      "impact": "High"
+    },
+    {
+      "time": "01:30",
+      "country": "Austrália",
+      "event": "Balança Comercial de Bens e Serviços (Trimestral) (Q1)",
+      "atual": "-27,1B",
+      "proj": "-23,1B",
+      "prev": "-23,0B",
+      "date": "02/06",
+      "impact": "High"
+    },
+    {
+      "time": "01:30",
+      "country": "Austrália",
+      "event": "Aprovações de Construção (Mensal) (Abr)",
+      "atual": "-3,4%",
+      "proj": "-1,5%",
+      "prev": "-10,5%",
+      "date": "02/06",
+      "impact": "High"
+    },
+    {
+      "time": "01:30",
+      "country": "Austrália",
+      "event": "Aprovações de Construção (Anual) (Abr)",
+      "atual": "10,20%",
+      "proj": "---",
+      "prev": "9,00%",
+      "date": "02/06",
+      "impact": "High"
+    }
+  ],
+  "last_update": "02/06/2026 18:49:19"
 }
