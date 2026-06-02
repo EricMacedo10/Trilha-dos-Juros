@@ -1,45 +1,4 @@
 {
-  "events": [
-    {
-      "time": "14:00",
-      "country": "EUA",
-      "event": "ISM PMI Industrial",
-      "atual": "54.0",
-      "proj": "53.3",
-      "prev": "52.7",
-      "date": "01/06",
-      "impact": "High"
-    },
-    {
-      "time": "14:00",
-      "country": "EUA",
-      "event": "Índice de Preços Pagos ISM Industrial",
-      "atual": "82.1",
-      "proj": "85.3",
-      "prev": "84.6",
-      "date": "01/06",
-      "impact": "High"
-    },
-    {
-      "time": "14:00",
-      "country": "EUA",
-      "event": "Gastos com Construção (MoM)",
-      "atual": "0.4%",
-      "proj": "0.3%",
-      "prev": "0.2%",
-      "date": "01/06",
-      "impact": "High"
-    },
-    {
-      "time": "14:00",
-      "country": "EUA",
-      "event": "Emprego Industrial ISM",
-      "atual": "48.6",
-      "proj": "---",
-      "prev": "46.4",
-      "date": "01/06",
-      "impact": "High"
-    }
-  ],
-  "last_update": "01/06/2026 23:06:29"
+  "events": [],
+  "last_update": "02/06/2026 14:57:54"
 }
