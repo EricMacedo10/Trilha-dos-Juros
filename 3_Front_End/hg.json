@@ -6,21 +6,21 @@
             "source": "BRL",
             "USD": {
                 "name": "Dollar",
-                "buy": 5.0044,
-                "sell": 5.0223,
-                "variation": -0.014
+                "buy": 5.038,
+                "sell": 5.0514,
+                "variation": 0.657
             },
             "EUR": {
                 "name": "Euro",
-                "buy": 5.8184,
-                "sell": 5.8411,
-                "variation": -0.052
+                "buy": 5.843,
+                "sell": 5.8617,
+                "variation": 0.371
             },
             "GBP": {
                 "name": "Pound Sterling",
-                "buy": 6.7371,
+                "buy": 6.766,
                 "sell": null,
-                "variation": -0.037
+                "variation": 0.392
             },
             "ARS": {
                 "name": "Argentine Peso",
@@ -30,33 +30,33 @@
             },
             "CAD": {
                 "name": "Canadian Dollar",
-                "buy": 3.615,
+                "buy": 3.6313,
                 "sell": null,
-                "variation": -0.039
+                "variation": 0.412
             },
             "AUD": {
                 "name": "Australian Dollar",
-                "buy": 3.5905,
+                "buy": 3.6001,
                 "sell": null,
-                "variation": 0.014
+                "variation": 0.281
             },
             "JPY": {
                 "name": "Japanese Yen",
-                "buy": 0.0312,
+                "buy": 0.0314,
                 "sell": null,
-                "variation": 0.0
+                "variation": 0.641
             },
             "CNY": {
                 "name": "Renminbi",
-                "buy": 0.7399,
+                "buy": 0.7401,
                 "sell": null,
-                "variation": 0.014
+                "variation": 0.041
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 356153.656,
-                "sell": 356153.656,
-                "variation": -0.863
+                "buy": 357893.123,
+                "sell": 357893.123,
+                "variation": -1.044
             }
         },
         "stocks": {
@@ -82,19 +82,19 @@
                 "name": "Dow Jones Industrial Average",
                 "location": "New York City, United States",
                 "points": 51307.79,
-                "variation": 0.45
+                "variation": 0.0
             },
             "CAC": {
                 "name": "CAC 40",
                 "location": "Paris, French",
-                "points": 8209.09,
-                "variation": 0.77
+                "points": 8176.79,
+                "variation": -0.39
             },
             "NIKKEI": {
                 "name": "Nikkei 225",
                 "location": "Tokyo, Japan",
-                "points": 66734.24,
-                "variation": -0.3
+                "points": 68402.13,
+                "variation": 2.5
             }
         },
         "available_sources": [
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 67139.72,
-                "buy": 67139.72,
-                "sell": 67139.72,
-                "variation": -0.863
+                "last": 67107.73,
+                "buy": 67107.73,
+                "sell": 67107.73,
+                "variation": -0.911
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 67172.67,
-                "buy": 67171.91,
-                "sell": 67171.9,
-                "variation": -0.838
+                "last": 67037.04,
+                "buy": 67037.04,
+                "sell": 67037.03,
+                "variation": -1.039
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 338128.0,
-                "variation": -0.453
+                "last": 339126.0,
+                "variation": -0.159
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,15 +138,15 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 338045.0,
-                "buy": 337172.0,
-                "sell": 337484.0,
-                "variation": -0.372
+                "last": 338655.0,
+                "buy": 338513.0,
+                "sell": 338652.0,
+                "variation": -0.192
             }
         },
         "taxes": [
             {
-                "date": "2026-06-02",
+                "date": "2026-06-03",
                 "cdi": 14.5,
                 "selic": 14.5,
                 "daily_factor": 0.0,
@@ -194,9 +194,9 @@
                 },
                 "market_cap": 4529.05,
                 "price": 9.84,
-                "change_percent": -0.1,
-                "change_price": -0.01,
-                "volume": 1306250,
+                "change_percent": 0.0,
+                "change_price": 0.0,
+                "volume": 0,
                 "updated_at": "2026-06-02 17:05:00"
             },
             "HGLG11": {
@@ -238,9 +238,9 @@
                 },
                 "market_cap": 7028.16,
                 "price": 154.12,
-                "change_percent": -0.34,
-                "change_price": -0.53,
-                "volume": 101445,
+                "change_percent": 0.0,
+                "change_price": 0.0,
+                "volume": 0,
                 "updated_at": "2026-06-02 17:05:00"
             },
             "XPML11": {
@@ -282,9 +282,9 @@
                 },
                 "market_cap": 6853.31,
                 "price": 106.57,
-                "change_percent": 0.14,
-                "change_price": 0.15,
-                "volume": 153944,
+                "change_percent": 0.0,
+                "change_price": 0.0,
+                "volume": 0,
                 "updated_at": "2026-06-02 17:05:00"
             },
             "BTLG11": {
@@ -326,9 +326,9 @@
                 },
                 "market_cap": 5488.3,
                 "price": 102.95,
-                "change_percent": -0.93,
-                "change_price": -0.97,
-                "volume": 138858,
+                "change_percent": 0.0,
+                "change_price": 0.0,
+                "volume": 0,
                 "updated_at": "2026-06-02 17:05:00"
             },
             "KNCR11": {
@@ -370,9 +370,9 @@
                 },
                 "market_cap": 11411.47,
                 "price": 106.56,
-                "change_percent": 1.08,
-                "change_price": 1.14,
-                "volume": 239843,
+                "change_percent": 0.0,
+                "change_price": 0.0,
+                "volume": 0,
                 "updated_at": "2026-06-02 17:05:00"
             },
             "PETR4": {
@@ -417,9 +417,9 @@
                 },
                 "market_cap": 572074.0,
                 "price": 41.57,
-                "change_percent": -0.53,
-                "change_price": -0.22,
-                "volume": 27318300,
+                "change_percent": 0.0,
+                "change_price": 0.0,
+                "volume": 0,
                 "updated_at": "2026-06-02 17:05:46"
             },
             "VALE3": {
@@ -464,9 +464,9 @@
                 },
                 "market_cap": 377329.0,
                 "price": 85.0,
-                "change_percent": 4.04,
-                "change_price": 3.3,
-                "volume": 18457400,
+                "change_percent": 0.0,
+                "change_price": 0.0,
+                "volume": 0,
                 "updated_at": "2026-06-02 17:05:46"
             },
             "ITUB4": {
@@ -511,9 +511,9 @@
                 },
                 "market_cap": 440175.0,
                 "price": 39.56,
-                "change_percent": 0.51,
-                "change_price": 0.2,
-                "volume": 23121000,
+                "change_percent": 0.0,
+                "change_price": 0.0,
+                "volume": 0,
                 "updated_at": "2026-06-02 17:05:46"
             }
         }
