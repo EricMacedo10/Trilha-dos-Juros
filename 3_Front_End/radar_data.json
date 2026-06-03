@@ -1,17 +1,7 @@
 {
   "events": [
     {
-      "time": "---",
-      "country": "Japão",
-      "event": "PMI de Serviços S&P Global",
-      "atual": "50.0",
-      "proj": "50.0",
-      "prev": "51.0",
-      "date": "03/06",
-      "impact": "High"
-    },
-    {
-      "time": "---",
+      "time": "01:30",
       "country": "Austrália",
       "event": "PIB (Trimestral)",
       "atual": "0.3%",
@@ -21,7 +11,7 @@
       "impact": "High"
     },
     {
-      "time": "---",
+      "time": "01:30",
       "country": "Austrália",
       "event": "PIB (Anual)",
       "atual": "2.5%",
@@ -31,15 +21,25 @@
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Japão",
-      "event": "PMI Industrial e de Serviços",
-      "atual": "51.10",
-      "proj": "51.10",
-      "prev": "52.20",
+      "time": "14:00",
+      "country": "EUA",
+      "event": "ISM Não-Manufatura PMI",
+      "atual": "54.5",
+      "proj": "53.7",
+      "prev": "53.6",
+      "date": "03/06",
+      "impact": "High"
+    },
+    {
+      "time": "14:00",
+      "country": "EUA",
+      "event": "Pedidos de Fábrica (Mensal)",
+      "atual": "4.8%",
+      "proj": "4.6%",
+      "prev": "1.8%",
       "date": "03/06",
       "impact": "High"
     }
   ],
-  "last_update": "03/06/2026 15:49:27"
+  "last_update": "03/06/2026 20:19:41"
 }
