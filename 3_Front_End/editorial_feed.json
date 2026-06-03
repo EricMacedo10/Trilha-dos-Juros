@@ -1,11 +1,15 @@
 {
-  "morning": null,
+  "morning": {
+    "title": "Ibovespa sob fogo: tarifas dos EUA e petróleo pesam",
+    "date": "03/06/2026 • 08:30h",
+    "body": "<p>A quarta-feira amanhece com <strong>aversão ao risco</strong> nos mercados globais. O índice <strong>Ibovespa</strong> recua 1,78%, aos 171.104 pontos, pressionado pela nova ofensiva tarifária dos Estados Unidos contra 60 países — incluindo o Brasil — e pela volatilidade do petróleo, que cai 0,58%, a US$ 104,41 o barril Brent. O dólar comercial sobe 0,7%, cotado a R$ 5,04, enquanto o <strong>Nasdaq</strong> opera em baixa de 0,53%.</p><p>O cenário é de <strong>flight to quality</strong>. Os Treasuries avançam, o ouro se mantém estável em US$ 4.532,3 a onça, e o mercado digere a proposta de tarifas adicionais dos EUA por falhas no combate ao trabalho forçado. Lula reagiu afirmando que o Brasil ‘não vai chorar’ e buscará novos parceiros, enquanto o assessor Celso Amorim classificou a exclusão do país da lista de nações amigas como <strong>ruptura inédita</strong> em mais de dois séculos de relações bilaterais.</p><p>No front corporativo, <strong>Braskem (BRKM5)</strong> tomba mais de 7% com notícias de que busca apoio para uma recuperação extrajudicial antes do vencimento de dívidas em julho. <strong>PicPay (PICS)</strong> desaba 15% na Nasdaq mesmo após lucro acima do esperado no 1T26, com o mercado desagradado por guidance ou riscos regulatórios. Por outro lado, o <strong>Agibank (AGBK)</strong> recebe cobertura da XP com recomendação de compra, sustentado por crescimento, rentabilidade e valuation atrativo.</p><p>A <strong>produção industrial</strong> brasileira de abril veio acima do esperado — alta de 0,7% no mês e 2,7% no ano —, mas ainda 12,9% abaixo do pico de 2011. A XP elevou sua projeção para a <strong>Selic</strong> a 14% ao ano e para a inflação a 5,3% no fim de 2026, sinalizando que o BC pode pausar o ciclo de cortes antes do previsto. A balança comercial de maio será divulgada às 15h, junto com o Livro Bege do Fed.</p>"
+  },
   "coffee": null,
   "evening": null,
   "daily_term": {
-    "term": "Tarifa de importação",
-    "definition": "Tarifa de importação é um imposto cobrado pelo governo de um país sobre produtos comprados do exterior. Por exemplo, se os EUA impõem uma tarifa de 25% sobre o aço brasileiro, o importador americano paga 25% a mais pelo produto. Isso pode tornar os produtos estrangeiros mais caros, protegendo a indústria local, mas também pode gerar tensões comerciais e afetar a economia de ambos os países."
+    "term": "Selic",
+    "definition": "A Selic é a taxa básica de juros da economia brasileira, definida pelo Banco Central para controlar a inflação. Ela influencia todas as outras taxas de juros do país, como as de empréstimos, financiamentos e investimentos. Quando a Selic sobe, o crédito fica mais caro e a economia desacelera; quando cai, estimula o consumo e o crescimento. A notícia de que a XP elevou sua projeção da Selic para 14% ao ano indica que o mercado espera juros altos por mais tempo, impactando desde o custo dos financiamentos até a rentabilidade da renda fixa."
   },
-  "last_update": "2026-06-03T01:53:23.543891-03:00",
-  "last_update_date": "02/06/2026"
+  "last_update": "2026-06-03T12:06:13.321336-03:00",
+  "last_update_date": "03/06/2026"
 }
