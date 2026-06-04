@@ -1,4 +1,45 @@
 {
-  "events": [],
-  "last_update": "03/06/2026 23:07:07"
+  "events": [
+    {
+      "time": "---",
+      "country": "Nova Zelândia",
+      "event": "Índice de Preços de Commodities ANZ",
+      "atual": "0.7%",
+      "proj": "---",
+      "prev": "-0.8%",
+      "date": "04/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Austrália",
+      "event": "Balança Comercial",
+      "atual": "1.791B",
+      "proj": "1.230B",
+      "prev": "-1.024B",
+      "date": "04/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Austrália",
+      "event": "Exportações",
+      "atual": "7.2%",
+      "proj": "---",
+      "prev": "-2.5%",
+      "date": "04/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Austrália",
+      "event": "Importações",
+      "atual": "0.8%",
+      "proj": "---",
+      "prev": "12.2%",
+      "date": "04/06",
+      "impact": "High"
+    }
+  ],
+  "last_update": "04/06/2026 14:06:45"
 }
