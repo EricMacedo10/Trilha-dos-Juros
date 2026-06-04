@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "---",
-      "country": "Nova Zelândia",
-      "event": "Índice de Preços de Commodities ANZ",
-      "atual": "0.7%",
-      "proj": "---",
-      "prev": "-0.8%",
+      "time": "12:30",
+      "country": "Estados Unidos",
+      "event": "Pedidos Iniciais de Seguro-Desemprego",
+      "atual": "225K",
+      "proj": "214K",
+      "prev": "212K",
       "date": "04/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Austrália",
-      "event": "Balança Comercial",
-      "atual": "1.791B",
-      "proj": "1.230B",
-      "prev": "-1.024B",
+      "time": "12:30",
+      "country": "Estados Unidos",
+      "event": "Produtividade Não Agrícola (Trimestral)",
+      "atual": "0.3%",
+      "proj": "0.8%",
+      "prev": "1.8%",
       "date": "04/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Austrália",
-      "event": "Exportações",
-      "atual": "7.2%",
-      "proj": "---",
-      "prev": "-2.5%",
+      "time": "12:30",
+      "country": "Estados Unidos",
+      "event": "Custos Unitários do Trabalho (Trimestral)",
+      "atual": "1.8%",
+      "proj": "2.3%",
+      "prev": "4.4%",
       "date": "04/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Austrália",
-      "event": "Importações",
-      "atual": "0.8%",
-      "proj": "---",
-      "prev": "12.2%",
+      "time": "14:30",
+      "country": "Estados Unidos",
+      "event": "Estoques de Gás Natural",
+      "atual": "95B",
+      "proj": "99B",
+      "prev": "92B",
       "date": "04/06",
       "impact": "High"
     }
   ],
-  "last_update": "04/06/2026 14:06:45"
+  "last_update": "04/06/2026 17:47:59"
 }
