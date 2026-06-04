@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "time": "09:00",
+      "country": "União Europeia",
+      "event": "Vendas no Varejo (Anual) (Abr)",
+      "atual": "1.0%",
+      "proj": "0.3%",
+      "prev": "2.1%",
+      "date": "04/06",
+      "impact": "High"
+    },
+    {
       "time": "12:30",
       "country": "Estados Unidos",
       "event": "Pedidos Iniciais de Seguro-Desemprego",
@@ -13,7 +23,7 @@
     {
       "time": "12:30",
       "country": "Estados Unidos",
-      "event": "Produtividade Não Agrícola (Trimestral)",
+      "event": "Produtividade Não Agrícola (Trimestral) (T1)",
       "atual": "0.3%",
       "proj": "0.8%",
       "prev": "1.8%",
@@ -23,23 +33,13 @@
     {
       "time": "12:30",
       "country": "Estados Unidos",
-      "event": "Custos Unitários do Trabalho (Trimestral)",
+      "event": "Custos Unitários do Trabalho (Trimestral) (T1)",
       "atual": "1.8%",
       "proj": "2.3%",
       "prev": "4.4%",
       "date": "04/06",
       "impact": "High"
-    },
-    {
-      "time": "14:30",
-      "country": "Estados Unidos",
-      "event": "Estoques de Gás Natural",
-      "atual": "95B",
-      "proj": "99B",
-      "prev": "92B",
-      "date": "04/06",
-      "impact": "High"
     }
   ],
-  "last_update": "04/06/2026 17:47:59"
+  "last_update": "04/06/2026 21:00:33"
 }
