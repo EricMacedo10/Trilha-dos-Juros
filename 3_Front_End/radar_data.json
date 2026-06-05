@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "12:30",
-      "country": "EUA",
-      "event": "Taxa de Desemprego (Mai)",
-      "atual": "---",
-      "proj": "4.3%",
-      "prev": "4.3%",
+      "time": "---",
+      "country": "Índia",
+      "event": "Decisão da Taxa de Juros",
+      "atual": "5.25%",
+      "proj": "5.25%",
+      "prev": "5.25%",
       "date": "05/06",
       "impact": "High"
     },
     {
-      "time": "12:30",
-      "country": "EUA",
-      "event": "Folhas de Pagamento não Agrícolas (Mai)",
-      "atual": "---",
-      "proj": "85K",
-      "prev": "115K",
+      "time": "---",
+      "country": "Índia",
+      "event": "Taxa de Reserva de Caixa",
+      "atual": "3.00%",
+      "proj": "3.00%",
+      "prev": "3.00%",
       "date": "05/06",
       "impact": "High"
     },
     {
-      "time": "12:30",
-      "country": "EUA",
-      "event": "Ganhos Médios por Hora (MoM) (Mai)",
-      "atual": "---",
-      "proj": "0.3%",
-      "prev": "0.2%",
+      "time": "---",
+      "country": "Índia",
+      "event": "Taxa REPO Reversa",
+      "atual": "3.35%",
+      "proj": "---",
+      "prev": "3.35%",
       "date": "05/06",
       "impact": "High"
     },
     {
-      "time": "12:30",
-      "country": "Canadá",
-      "event": "Taxa de Desemprego (Mai)",
-      "atual": "---",
-      "proj": "6.9%",
-      "prev": "6.9%",
+      "time": "---",
+      "country": "Japão",
+      "event": "Índice Principal",
+      "atual": "0.5%",
+      "proj": "---",
+      "prev": "0.8%",
       "date": "05/06",
       "impact": "High"
     }
   ],
-  "last_update": "05/06/2026 00:14:59"
+  "last_update": "05/06/2026 13:54:14"
 }
