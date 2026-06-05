@@ -1,9 +1,9 @@
 {
   "events": [
     {
-      "time": "---",
+      "time": "",
       "country": "Índia",
-      "event": "Decisão da Taxa de Juros",
+      "event": "Decisão de Taxa de Juros",
       "atual": "5.25%",
       "proj": "5.25%",
       "prev": "5.25%",
@@ -11,7 +11,7 @@
       "impact": "High"
     },
     {
-      "time": "---",
+      "time": "",
       "country": "Índia",
       "event": "Taxa de Reserva de Caixa",
       "atual": "3.00%",
@@ -21,9 +21,9 @@
       "impact": "High"
     },
     {
-      "time": "---",
+      "time": "",
       "country": "Índia",
-      "event": "Taxa REPO Reversa",
+      "event": "Taxa de Recompra Reversa",
       "atual": "3.35%",
       "proj": "---",
       "prev": "3.35%",
@@ -31,9 +31,9 @@
       "impact": "High"
     },
     {
-      "time": "---",
+      "time": "",
       "country": "Japão",
-      "event": "Índice Principal",
+      "event": "Índice Antecedente (Mensal) (Abr)",
       "atual": "0.5%",
       "proj": "---",
       "prev": "0.8%",
@@ -41,5 +41,5 @@
       "impact": "High"
     }
   ],
-  "last_update": "05/06/2026 13:54:14"
+  "last_update": "05/06/2026 17:21:59"
 }
