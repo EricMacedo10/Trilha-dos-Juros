@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 331700.931,
-                "sell": 331700.931,
-                "variation": -1.323
+                "buy": 339228.025,
+                "sell": 339228.025,
+                "variation": 0.917
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 60885.01,
-                "buy": 60885.01,
-                "sell": 60885.01,
-                "variation": -1.1
+                "last": 62126.58,
+                "buy": 62126.58,
+                "sell": 62126.58,
+                "variation": 0.917
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 60820.04,
-                "buy": 60808.83,
-                "sell": 60808.82,
-                "variation": -1.221
+                "last": 62167.0,
+                "buy": 62165.19,
+                "sell": 62165.18,
+                "variation": 0.967
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 316294.0,
-                "variation": -0.929
+                "last": 323977.0,
+                "variation": 1.477
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,15 +138,15 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 316374.0,
-                "buy": 316250.0,
-                "sell": 316289.0,
-                "variation": -1.019
+                "last": 323621.0,
+                "buy": 323621.0,
+                "sell": 323875.0,
+                "variation": 1.249
             }
         },
         "taxes": [
             {
-                "date": "2026-06-05",
+                "date": "2026-06-08",
                 "cdi": 14.5,
                 "selic": 14.5,
                 "daily_factor": 0.0,
