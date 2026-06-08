@@ -1,4 +1,45 @@
 {
-  "events": [],
-  "last_update": "06/06/2026 00:12:48"
+  "events": [
+    {
+      "time": "01:00",
+      "country": "Japão",
+      "event": "Índice de Situação Atual Economy Watchers (Maio)",
+      "atual": "43.6",
+      "proj": "41.9",
+      "prev": "40.8",
+      "date": "08/06",
+      "impact": "High"
+    },
+    {
+      "time": "02:00",
+      "country": "Alemanha",
+      "event": "Pedidos de Fábrica (M/M) (Abr)",
+      "atual": "-3.8%",
+      "proj": "-2.2%",
+      "prev": "4.5%",
+      "date": "08/06",
+      "impact": "High"
+    },
+    {
+      "time": "04:30",
+      "country": "União Europeia",
+      "event": "Confiança do Investidor Sentix (Jun)",
+      "atual": "-13.4",
+      "proj": "-13.8",
+      "prev": "-16.4",
+      "date": "08/06",
+      "impact": "High"
+    },
+    {
+      "time": "10:30",
+      "country": "Estados Unidos",
+      "event": "Índice de Tendências de Emprego CB (Maio)",
+      "atual": "107.01",
+      "proj": "---",
+      "prev": "107.88",
+      "date": "08/06",
+      "impact": "High"
+    }
+  ],
+  "last_update": "08/06/2026 14:50:41"
 }
