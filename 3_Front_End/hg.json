@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 339228.025,
-                "sell": 339228.025,
-                "variation": 0.917
+                "buy": 341630.927,
+                "sell": 341630.927,
+                "variation": 1.631
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 62126.58,
-                "buy": 62126.58,
-                "sell": 62126.58,
-                "variation": 0.917
+                "last": 62566.65,
+                "buy": 62566.65,
+                "sell": 62566.65,
+                "variation": 1.631
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 62167.0,
-                "buy": 62165.19,
-                "sell": 62165.18,
-                "variation": 0.967
+                "last": 62694.32,
+                "buy": 62694.33,
+                "sell": 62694.32,
+                "variation": 1.823
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 323977.0,
-                "variation": 1.477
+                "last": 325959.0,
+                "variation": 2.098
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 323621.0,
-                "buy": 323621.0,
-                "sell": 323875.0,
-                "variation": 1.249
+                "last": 325112.0,
+                "buy": 325771.0,
+                "sell": 325907.0,
+                "variation": 1.715
             }
         },
         "taxes": [
@@ -241,7 +241,7 @@
                 "change_percent": 0.64,
                 "change_price": 0.99,
                 "volume": 70410,
-                "updated_at": "2026-06-05 17:04:00"
+                "updated_at": "2026-06-07 17:00:27"
             },
             "XPML11": {
                 "kind": "fii",
