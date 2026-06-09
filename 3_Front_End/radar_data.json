@@ -1,37 +1,27 @@
 {
   "events": [
     {
-      "time": "12:30",
-      "country": "EUA",
-      "event": "Balança Comercial (Abr)",
-      "atual": "-55.90B",
-      "proj": "-56.20B",
-      "prev": "-56.60B",
+      "time": "---",
+      "country": "Austrália",
+      "event": "Sentimento do Consumidor Westpac (Jun)",
+      "atual": "-2.9%",
+      "proj": "---",
+      "prev": "3.5%",
       "date": "09/06",
       "impact": "High"
     },
     {
-      "time": "10:00",
-      "country": "EUA",
-      "event": "Otimismo das Pequenas Empresas NFIB (Mai)",
-      "atual": "95.3",
-      "proj": "96.0",
-      "prev": "95.9",
+      "time": "---",
+      "country": "Austrália",
+      "event": "Confiança Empresarial NAB (Mai)",
+      "atual": "-14",
+      "proj": "---",
+      "prev": "-23",
       "date": "09/06",
       "impact": "High"
     },
     {
-      "time": "12:30",
-      "country": "Canadá",
-      "event": "Balança Comercial (Abr)",
-      "atual": "2.72B",
-      "proj": "2.50B",
-      "prev": "1.75B",
-      "date": "09/06",
-      "impact": "High"
-    },
-    {
-      "time": "02:30",
+      "time": "---",
       "country": "China",
       "event": "Balança Comercial (USD) (Mai)",
       "atual": "105.43B",
@@ -39,7 +29,17 @@
       "prev": "84.80B",
       "date": "09/06",
       "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "China",
+      "event": "Importações (YoY) (Mai)",
+      "atual": "27.4%",
+      "proj": "25.0%",
+      "prev": "25.3%",
+      "date": "09/06",
+      "impact": "High"
     }
   ],
-  "last_update": "09/06/2026 13:46:04"
+  "last_update": "09/06/2026 17:26:23"
 }
