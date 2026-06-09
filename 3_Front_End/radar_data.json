@@ -1,4 +1,45 @@
 {
-  "events": [],
-  "last_update": "08/06/2026 21:11:49"
+  "events": [
+    {
+      "time": "---",
+      "country": "Austrália",
+      "event": "Confiança do Consumidor Westpac (Jun)",
+      "atual": "---",
+      "proj": "---",
+      "prev": "3.5%",
+      "date": "09/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Austrália",
+      "event": "Confiança Empresarial NAB (Mai)",
+      "atual": "---",
+      "proj": "---",
+      "prev": "-24",
+      "date": "09/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "China",
+      "event": "Balança Comercial (USD) (Mai)",
+      "atual": "---",
+      "proj": "88.70B",
+      "prev": "84.80B",
+      "date": "09/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "China",
+      "event": "Importações (YoY) (Mai)",
+      "atual": "---",
+      "proj": "25.0%",
+      "prev": "25.3%",
+      "date": "09/06",
+      "impact": "High"
+    }
+  ],
+  "last_update": "09/06/2026 00:10:16"
 }
