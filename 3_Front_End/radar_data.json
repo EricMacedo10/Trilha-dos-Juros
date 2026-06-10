@@ -2,9 +2,9 @@
   "events": [
     {
       "time": "12:30",
-      "country": "EUA",
-      "event": "IPC (MoM) (Maio)",
-      "atual": "---",
+      "country": "Estados Unidos",
+      "event": "CPI (MoM)",
+      "atual": "0.5%",
       "proj": "0.5%",
       "prev": "0.6%",
       "date": "10/06",
@@ -12,9 +12,9 @@
     },
     {
       "time": "12:30",
-      "country": "EUA",
-      "event": "IPC Núcleo (MoM) (Maio)",
-      "atual": "---",
+      "country": "Estados Unidos",
+      "event": "Núcleo do CPI (MoM)",
+      "atual": "0.2%",
       "proj": "0.3%",
       "prev": "0.4%",
       "date": "10/06",
@@ -22,9 +22,9 @@
     },
     {
       "time": "12:30",
-      "country": "EUA",
-      "event": "IPC (YoY) (Maio)",
-      "atual": "---",
+      "country": "Estados Unidos",
+      "event": "CPI (YoY)",
+      "atual": "4.2%",
       "proj": "4.2%",
       "prev": "3.8%",
       "date": "10/06",
@@ -32,14 +32,14 @@
     },
     {
       "time": "12:30",
-      "country": "EUA",
-      "event": "IPC Núcleo (YoY) (Maio)",
-      "atual": "---",
+      "country": "Estados Unidos",
+      "event": "Núcleo do CPI (YoY)",
+      "atual": "2.9%",
       "proj": "2.9%",
       "prev": "2.8%",
       "date": "10/06",
       "impact": "High"
     }
   ],
-  "last_update": "10/06/2026 00:19:17"
+  "last_update": "10/06/2026 14:26:37"
 }
