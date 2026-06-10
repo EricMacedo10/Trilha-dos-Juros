@@ -14,6 +14,16 @@ module.exports = async (req, res) => {
         return res.status(400).json({ error: 'Turno invalido ou nao informado.' });
     }
 
+    // ⏸️ Guard ADR-073: Coffee Break pausado estrategicamente em 10/06/2026.
+    // Para reativar: remover este bloco e descomentar as crons em editorial-coffee.yml.
+    if (turn === 'coffee') {
+        return res.status(403).json({
+            error: 'Turno indisponivel.',
+            message: 'O Coffee Break esta pausado estrategicamente (ADR-073). Use morning ou evening.',
+            status: 'PAUSED'
+        });
+    }
+
     const pat = process.env.GITHUB_PAT;
     if (!pat) {
         return res.status(500).json({ error: 'GITHUB_PAT nao configurado nas variaveis de ambiente da Vercel.' });

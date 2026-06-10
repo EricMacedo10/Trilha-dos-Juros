@@ -116,16 +116,27 @@ class ShopeeEliteEngine:
             return None
 
     def convert_to_deep_link(self, origin_url):
-        if not SHOPEE_APP_ID or not SHOPEE_SECRET: return origin_url
+        """Converte URL de produto Shopee para Deep Link rastreável."""
+        if not SHOPEE_APP_ID or not SHOPEE_SECRET:
+            return origin_url
         timestamp = int(time.time())
         query = "mutation generateShortLink($originUrls: [String]!) { generateShortLink(originUrls: $originUrls) { shortLink } }"
         variables = {"originUrls": [origin_url]}
         payload_str = json.dumps({"query": query, "variables": variables}, separators=(',', ':'))
-        headers = {"Content-Type": "application/json", "Authorization": f"SHA256 Credential={SHOPEE_APP_ID}, Signature={self._generate_signature(payload_str, timestamp)}, Timestamp={timestamp}"}
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": (
+                f"SHA256 Credential={SHOPEE_APP_ID}, "
+                f"Signature={self._generate_signature(payload_str, timestamp)}, "
+                f"Timestamp={timestamp}"
+            )
+        }
         try:
             res = requests.post(SHOPEE_API_URL, headers=headers, data=payload_str, timeout=10).json()
             return res.get("data", {}).get("generateShortLink", [{}])[0].get("shortLink", origin_url)
-        except: return origin_url
+        except Exception as e:
+            print(f"   [ShopeeEngine][DeepLink] Falha ao converter link: {e}")
+            return origin_url
 
     def global_tag_guard(self, link):
         """
