@@ -46,13 +46,12 @@ jobs:
             exit 1
           fi
 
-          # Extrai a data de cada turno do feed
+          # Extrai a data de cada turno do feed (Coffee Break pausado)
           MORNING_DATE=$(echo "$FEED" | python3 -c "import sys,json; d=json.load(sys.stdin); m=d.get('morning'); print(m.get('date','') if m else '')" 2>/dev/null || echo "")
-          COFFEE_DATE=$(echo  "$FEED" | python3 -c "import sys,json; d=json.load(sys.stdin); m=d.get('coffee');  print(m.get('date','') if m else '')" 2>/dev/null || echo "")
           EVENING_DATE=$(echo "$FEED" | python3 -c "import sys,json; d=json.load(sys.stdin); m=d.get('evening'); print(m.get('date','') if m else '')" 2>/dev/null || echo "")
 
           echo "   Morning : '$MORNING_DATE'"
-          echo "   Coffee  : '$COFFEE_DATE'"
+          echo "   [Coffee Break: ⏸️ PAUSADO]"
           echo "   Evening : '$EVENING_DATE'"
 
           NEED_ACTION=false
@@ -70,16 +69,17 @@ jobs:
             fi
           fi
 
-          # Coffee: verifica a partir das 16:00 BRT (o cron primário é 15:07 BRT)
-          if [ "$BRT_HOUR" -ge 16 ] && [ "$BRT_HOUR" -lt 20 ]; then
-            if ! echo "$COFFEE_DATE" | grep -qF "$BRT_DATE"; then
-              echo "⚠️  ALERTA: Coffee Break AUSENTE para $BRT_DATE!"
-              NEED_ACTION=true
-              TURNS_NEEDED="${TURNS_NEEDED:+$TURNS_NEEDED,}coffee"
-            else
-              echo "✅ Coffee Break: OK"
-            fi
-          fi
+          # Coffee: ⏸️ TURNO PAUSADO TEMPORARIAMENTE - Watchdog não verifica/gera Coffee Break
+          # Para reativar: descomente o bloco abaixo e reative as crons em editorial-coffee.yml
+          # if [ "$BRT_HOUR" -ge 16 ] && [ "$BRT_HOUR" -lt 20 ]; then
+          #   if ! echo "$COFFEE_DATE" | grep -qF "$BRT_DATE"; then
+          #     echo "⚠️  ALERTA: Coffee Break AUSENTE para $BRT_DATE!"
+          #     NEED_ACTION=true
+          #     TURNS_NEEDED="${TURNS_NEEDED:+$TURNS_NEEDED,}coffee"
+          #   else
+          #     echo "✅ Coffee Break: OK"
+          #   fi
+          # fi
 
           # Evening: verifica a partir das 19:00 BRT (o cron primário é 18:22 BRT)
           # Cobre também madrugada (hora 0, 1) para pegar atrasos que cruzam meia-noite

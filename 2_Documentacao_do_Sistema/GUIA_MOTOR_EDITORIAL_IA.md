@@ -1,6 +1,6 @@
-# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v79.0)
+# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v82.0)
 
-Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura **Definitiva Anti-Conflito + Watchdog Editorial** em 29/05/2026. Última revisão técnica: 29/05/2026 (v79.0 — ADR-070.5).
+Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura **Pausa Estratégica Coffee Break** em 10/06/2026. Última revisão técnica: 10/06/2026 (v82.0 — ADR-073).
 
 ## 🏁 Visão Geral
 O sistema utiliza Inteligência Artificial de ponta para coletar notícias de fontes financeiras reais (RSS), processá-las sob a ótica de compliance CVM e gerar um feed JSON que alimenta o front-end automaticamente em três turnos diários.
@@ -18,9 +18,9 @@ Cada turno editorial agora possui um **workflow independente**, garantindo isola
 | Workflow | Arquivo | Cron UTC | BRT | Separação | Comando |
 |---|---|---|---|---|---|
 | **🌅 Morning Call** | `editorial-morning.yml` | `47 12 * * 1-5` (+ 3 HA crons) | 09:47 — 11:17 | — | `--turn morning` |
-| **☕ Coffee Break** | `editorial-coffee.yml` | `7 18 * * 1-5` (+ 3 HA crons) | **15:07 — 16:37** | +5h20m (ADR-060) | `--turn coffee` |
-| **🌆 Resumo do Dia** | `editorial-evening.yml` | `22 22 * * 1-5` (+ 3 HA crons) | 19:22 — 20:52 | +4h15m | `--turn evening` |
-| **🔍 Watchdog** | `editorial-watchdog.yml` | `0,30 12-23 * * 1-5` | Cada 30 min | — | Auto-detecção |
+| **☕ Coffee Break** | `editorial-coffee.yml` | ~~`7 18 * * 1-5`~~ | ~~15:07 — 16:37~~ | **⏸️ PAUSADO (ADR-073)** | `workflow_dispatch` apenas |
+| **🏆 Resumo do Dia** | `editorial-evening.yml` | `22 22 * * 1-5` (+ 3 HA crons) | 19:22 — 20:52 | +4h15m | `--turn evening` |
+| **🔍 Watchdog** | `editorial-watchdog.yml` | `0,30 12-23 * * 1-5` | Cada 30 min | — | Auto-detecção (Morning + Evening) |
 
 *   **Isolamento Nuclear**: Se o Morning Call falhar, o Coffee Break e o Resumo do Dia rodam normalmente (e vice-versa).
 *   **Concurrency Group**: Todos os 4 workflows compartilham o grupo `editorial-deploy`, garantindo que nunca façam `git push` simultaneamente.
@@ -240,5 +240,22 @@ Em 30/05/2026, foi identificado que o painel "Calls do Mercado" exibia o placeho
 | Falha de rede / cache | Mensagem explicativa limpa, sem loading infinito |
 | Dia útil sem conteúdo ainda | Placeholder original até o robô gerar o turno |
 
+### ⏸️ Pausa Estratégica do Coffee Break (v82.0 — ADR-073)
+**Data:** 10/06/2026
+
+**Problema:** O Morning Call atrasava cronicamente até ~13:30 BRT (pela fila do GitHub Actions gratuito), colidindo com o Coffee Break (15:07 BRT) mesmo após separação de 5h20m. Resultado: falhas crônicas de publicação e consumo desnecessário de créditos DeepSeek sem entrega de valor.
+
+**Arquivos alterados:**
+- `editorial-coffee.yml` — crons comentadas (`# schedule:`), `workflow_dispatch` ativo para testes
+- `editorial-watchdog.yml` — bloco de verificação Coffee break comentado (Fase 1 e 2)
+- `3_Front_End/index.html` — aba `btn-tab-coffee` e article `#call-coffee` comentados via HTML
+- `3_Front_End/js/editorial-service.js` — delay check removido, `if (turn === 'coffee') return;` em `triggerSelfHealing()`, `call-coffee` removido de `renderMarketClosedState()`, guard em `switchCallTab()`
+
+**Para reativar:**
+1. `editorial-coffee.yml` — descomente o bloco `schedule:`
+2. `editorial-watchdog.yml` — descomente o bloco `# if [$BRT_HOUR -ge 16]...`
+3. `index.html` — descomente o botão e o article do Coffee Break
+4. `editorial-service.js` — reverta o guard e restaure os blocos comentados
+
 ---
-*Documentação atualizada em 30/05/2026 — Milestone: UX de Mercado Fechado v81.0 (ADR-072).*
+*Documentação atualizada em 10/06/2026 — Milestone: Pausa Estratégica Coffee Break v82.0 (ADR-073).*

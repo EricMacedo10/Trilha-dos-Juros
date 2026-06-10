@@ -55,11 +55,7 @@ const EditorialService = {
                 this.renderDelayWarning('call-morning');
                 this.triggerSelfHealing('morning');
             }
-            // Coffee Break Delay (após 16h00)
-            if (!data.coffee && (hour >= 16)) {
-                this.renderDelayWarning('call-coffee');
-                this.triggerSelfHealing('coffee');
-            }
+            // Coffee Break: ⏸️ TURNO PAUSADO - verificação desativada temporariamente
             // Resumo do Dia Delay (após 19h30)
             if (!data.evening && (hour > 19 || (hour === 19 && min >= 30))) {
                 this.renderDelayWarning('call-evening');
@@ -69,6 +65,9 @@ const EditorialService = {
     },
 
     async triggerSelfHealing(turn) {
+        // ⏸️ Coffee Break pausado — self-healing ignorado para esse turno
+        if (turn === 'coffee') return;
+        
         const cacheKey = `healing_triggered_${turn}`;
         const lastTrigger = sessionStorage.getItem(cacheKey);
         const now = new Date().getTime();
@@ -102,7 +101,8 @@ const EditorialService = {
     },
 
     renderMarketClosedState() {
-        const cards = ['call-morning', 'call-coffee', 'call-evening'];
+        // ⏸️ Coffee Break pausado - removido da lista de fallback
+        const cards = ['call-morning', 'call-evening'];
         cards.forEach(id => {
             const el = document.getElementById(id);
             if (el) {
@@ -203,6 +203,9 @@ const EditorialService = {
 };
 
 window.switchCallTab = function(type) {
+    // ⏸️ Coffee Break pausado — redireciona para Morning se acionado via cache
+    if (type === 'coffee') type = 'morning';
+
     const btnM = document.getElementById('btn-tab-morning');
     const btnC = document.getElementById('btn-tab-coffee');
     const btnE = document.getElementById('btn-tab-evening');

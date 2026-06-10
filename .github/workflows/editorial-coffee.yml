@@ -1,13 +1,15 @@
 name: "Editorial: Coffee Break (IA)"
 
 on:
-  schedule:
-    # Gatilho primário (15:07 BRT) e HA Contingência a cada 30 min em caso de atraso na fila do GitHub Actions
-    - cron: '7 18 * * 1-5'
-    - cron: '37 18 * * 1-5'
-    - cron: '7 19 * * 1-5'
-    - cron: '37 19 * * 1-5'
-  workflow_dispatch: # Permite rodar manualmente no GitHub a qualquer momento
+  # ⏸️ TURNO PAUSADO TEMPORARIAMENTE (Desativado em 10/06/2026)
+  # Para reativar, descomente o bloco schedule abaixo.
+  # schedule:
+  #   # Gatilho primário (15:07 BRT) e HA Contingência a cada 30 min em caso de atraso na fila do GitHub Actions
+  #   - cron: '7 18 * * 1-5'
+  #   - cron: '37 18 * * 1-5'
+  #   - cron: '7 19 * * 1-5'
+  #   - cron: '37 19 * * 1-5'
+  workflow_dispatch: # Permite rodar manualmente no GitHub a qualquer momento (e reativar testes)
 
 # Blindagem: Impede que 2 turnos editoriais façam push simultaneamente
 concurrency:

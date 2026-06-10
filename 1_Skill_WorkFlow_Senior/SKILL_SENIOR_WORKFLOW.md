@@ -412,7 +412,17 @@ eset --hard antes de cada push. Impossível conflitar.
     4. **HTML/CSS:** `div#market-status-banner` inserido no `index.html` entre o header de abas e o wrapper de conteúdo. Estilos `.market-status.weekend` e `.last-trading-badge` adicionados ao `<style>` inline, respeitando os tokens `rgba(251, 191, 36, 0.07)` do design system.
     5. **Regra Estabelecida:** É **OBRIGATÓRIO** que qualquer componente que exiba conteúdo temporal do servidor possua: (a) detecção de estado de data, (b) indicador visual de conteúdo histórico e (c) fallback de emergência. "Carregando..." infinito é uma falha de UX inaceitável no padrão sênior.
 
+### ADR-073: Pausa Estratégica do Turno Coffee Break (v82.0)
+*   **Data:** 10 de Junho de 2026
+*   **Problema:** Execuções do Coffee Break (15:07 BRT) competiam excessivamente com o Morning Call (atrasado até ~13:30 BRT devido às filas do GitHub Actions), resultando em falhas crônicas de publicação e consumo desnecessário de créditos da API DeepSeek sem entrega de valor ao usuário.
+*   **Decisão Exclusiva:**
+    1. **Desativação Temporária das Crons:** As 4 regras de `schedule` do `editorial-coffee.yml` foram comentadas (preservadas para reativação imediata). O `workflow_dispatch` manual foi mantido ativo para testes pontuais.
+    2. **Watchdog Ciente da Pausa:** O bloco de verificação do Coffee Break no `editorial-watchdog.yml` (Fase 1 e Fase 2) foi desativado com comentários de código. O Watchdog agora monitora apenas Morning Call e Resumo do Dia, reduzindo o consumo de minutos do GitHub Actions em ~33%.
+    3. **UI Limpa:** O botão da aba "Coffee Break" foi removido do painel "Calls do Mercado" no `index.html` via comentário HTML. O artigo `#call-coffee` permanece no DOM comentado para reativação sem reescrita.
+    4. **Self-Healing Protegido:** O `editorial-service.js` foi atualizado para: (a) ignorar silenciosamente o Coffee Break em `checkDelayedData()`, (b) adicionar guard `if (turn === 'coffee') return;` no `triggerSelfHealing()` — prevenindo chamadas desnecessárias à Vercel API, (c) remover `call-coffee` do `renderMarketClosedState()`, e (d) redirecionar `switchCallTab('coffee')` para `morning` em caso de cache antigo no navegador.
+    5. **Regra Estabelecida:** É **PERMITIDO** pausar temporariamente turnos editoriais quando os recursos (tempo de fila, créditos de IA, custo operacional) não justificarem a entrega. A pausa deve ser sempre: (a) documentada em ADR, (b) implementada via comentário de código (nunca deleção), e (c) facilmente reversível por uncommenting.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 30/05/2026 — Milestone: UX de Mercado Fechado v81.0 (ADR-072).*
+*Documentação Auditada em 10/06/2026 — Milestone: Pausa Estratégica Coffee Break v82.0 (ADR-073).*
