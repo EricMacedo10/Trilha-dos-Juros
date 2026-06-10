@@ -1,5 +1,5 @@
 {
-    "last_update": "09/06/2026 10:31",
+    "last_update": "10/06/2026 10:53",
     "items": [
         {
             "ticker": "BBAS3",
@@ -114,6 +114,30 @@
             "valor": "R$   0,07"
         },
         {
+            "ticker": "BAZA3",
+            "empresa": "Banco Amazonia",
+            "data_com": "09/06/26",
+            "pagamento": "17/06/26",
+            "tipo": "JCP",
+            "valor": "R$   7,50"
+        },
+        {
+            "ticker": "BAZA3",
+            "empresa": "Banco Amazonia",
+            "data_com": "09/06/26",
+            "pagamento": "17/06/26",
+            "tipo": "Dividendos",
+            "valor": "R$   3,77"
+        },
+        {
+            "ticker": "BAZA3",
+            "empresa": "Banco Amazonia",
+            "data_com": "09/06/26",
+            "pagamento": "17/06/26",
+            "tipo": "Rend. Trib.",
+            "valor": "R$   0,68"
+        },
+        {
             "ticker": "WLMM3",
             "empresa": "Wlm Indústria E Comé...Wlm Indústria E Comércio",
             "data_com": "10/06/26",
@@ -136,6 +160,46 @@
             "pagamento": "01/07/26",
             "tipo": "Dividendos",
             "valor": "R$   2,86"
+        },
+        {
+            "ticker": "BRSR3",
+            "empresa": "Banco Banrisul",
+            "data_com": "12/06/26",
+            "pagamento": "26/06/26",
+            "tipo": "JCP",
+            "valor": "R$   0,22"
+        },
+        {
+            "ticker": "BRSR5",
+            "empresa": "Banco Banrisul",
+            "data_com": "12/06/26",
+            "pagamento": "26/06/26",
+            "tipo": "JCP",
+            "valor": "R$   0,22"
+        },
+        {
+            "ticker": "BRSR6",
+            "empresa": "Banco Banrisul",
+            "data_com": "12/06/26",
+            "pagamento": "26/06/26",
+            "tipo": "JCP",
+            "valor": "R$   0,22"
+        },
+        {
+            "ticker": "ROMI3",
+            "empresa": "Romi S.a.",
+            "data_com": "15/06/26",
+            "pagamento": "31/12/27",
+            "tipo": "JCP",
+            "valor": "R$   0,06"
+        },
+        {
+            "ticker": "TOTS3",
+            "empresa": "Totvs",
+            "data_com": "15/06/26",
+            "pagamento": "10/07/26",
+            "tipo": "JCP",
+            "valor": "R$   0,18"
         },
         {
             "ticker": "ITUB3",
