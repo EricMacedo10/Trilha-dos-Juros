@@ -3,17 +3,7 @@
     {
       "time": "12:30",
       "country": "Estados Unidos",
-      "event": "CPI (YoY) (Maio)",
-      "atual": "4.2%",
-      "proj": "4.2%",
-      "prev": "3.8%",
-      "date": "10/06",
-      "impact": "High"
-    },
-    {
-      "time": "12:30",
-      "country": "Estados Unidos",
-      "event": "CPI (MoM) (Maio)",
+      "event": "CPI (MoM) (Mai)",
       "atual": "0.5%",
       "proj": "0.5%",
       "prev": "0.6%",
@@ -23,23 +13,33 @@
     {
       "time": "12:30",
       "country": "Estados Unidos",
-      "event": "Core CPI (YoY) (Maio)",
-      "atual": "2.9%",
-      "proj": "2.9%",
-      "prev": "2.8%",
+      "event": "CPI núcleo (MoM) (Mai)",
+      "atual": "0.2%",
+      "proj": "0.3%",
+      "prev": "0.4%",
       "date": "10/06",
       "impact": "High"
     },
     {
       "time": "12:30",
       "country": "Estados Unidos",
-      "event": "Core CPI (MoM) (Maio)",
-      "atual": "0.2%",
-      "proj": "0.3%",
-      "prev": "0.4%",
+      "event": "CPI (YoY) (Mai)",
+      "atual": "4.2%",
+      "proj": "4.2%",
+      "prev": "3.8%",
+      "date": "10/06",
+      "impact": "High"
+    },
+    {
+      "time": "13:45",
+      "country": "Canadá",
+      "event": "Decisão de Taxa de Juros do BoC",
+      "atual": "2.25%",
+      "proj": "2.25%",
+      "prev": "2.25%",
       "date": "10/06",
       "impact": "High"
     }
   ],
-  "last_update": "10/06/2026 18:06:31"
+  "last_update": "10/06/2026 21:26:44"
 }
