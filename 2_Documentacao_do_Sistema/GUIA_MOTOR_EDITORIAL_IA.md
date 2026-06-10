@@ -1,6 +1,6 @@
-# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v82.0)
+# Guia do Motor Editorial IA-Driven (Trilha dos Juros - v82.1)
 
-Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura **Pausa Estratégica Coffee Break** em 10/06/2026. Última revisão técnica: 10/06/2026 (v82.0 — ADR-073).
+Este guia descreve o funcionamento do sistema automatizado de geração de conteúdo para o **Editorial Hub**, atualizado para a arquitetura **Ecosystem Hardening** em 10/06/2026. Última revisão técnica: 10/06/2026 (v82.1 — ADR-074).
 
 ## 🏁 Visão Geral
 O sistema utiliza Inteligência Artificial de ponta para coletar notícias de fontes financeiras reais (RSS), processá-las sob a ótica de compliance CVM e gerar um feed JSON que alimenta o front-end automaticamente em três turnos diários.
@@ -258,4 +258,4 @@ Em 30/05/2026, foi identificado que o painel "Calls do Mercado" exibia o placeho
 4. `editorial-service.js` — reverta o guard e restaure os blocos comentados
 
 ---
-*Documentação atualizada em 10/06/2026 — Milestone: Pausa Estratégica Coffee Break v82.0 (ADR-073).*
+*Documentação atualizada em 10/06/2026 — Milestone: Hardening de Ecossistema v82.1 (ADR-074).*

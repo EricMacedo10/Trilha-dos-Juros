@@ -422,7 +422,15 @@ eset --hard antes de cada push. Impossível conflitar.
     4. **Self-Healing Protegido:** O `editorial-service.js` foi atualizado para: (a) ignorar silenciosamente o Coffee Break em `checkDelayedData()`, (b) adicionar guard `if (turn === 'coffee') return;` no `triggerSelfHealing()` — prevenindo chamadas desnecessárias à Vercel API, (c) remover `call-coffee` do `renderMarketClosedState()`, e (d) redirecionar `switchCallTab('coffee')` para `morning` em caso de cache antigo no navegador.
     5. **Regra Estabelecida:** É **PERMITIDO** pausar temporariamente turnos editoriais quando os recursos (tempo de fila, créditos de IA, custo operacional) não justificarem a entrega. A pausa deve ser sempre: (a) documentada em ADR, (b) implementada via comentário de código (nunca deleção), e (c) facilmente reversível por uncommenting.
 
+### ADR-074: Ecosystem Hardening & Dependency Pinning (v82.1)
+*   **Data:** 10 de Junho de 2026
+*   **Problema:** Foi identificada uma fragilidade silenciosa no ecossistema: pacotes Python (openai, curl_cffi, yfinance) estavam sem pinagem restrita no `requirements.txt`, expondo o CI/CD a breaking changes. Em paralelo, a API Serverless da Vercel (`trigger-editorial.js`) ainda aceitava requisições para o turno 'coffee', e havia um 'bare except' (`except:`) na curadoria da Shopee, mascarando sinais do OS como `KeyboardInterrupt`.
+*   **Decisão Exclusiva:**
+    1. **Dependency Pinning Seguro:** O `requirements.txt` foi engessado com `>=` especificando a versão mínima segura (`openai>=2.41.0`, `curl_cffi>=0.15.0`, `yfinance>=1.4.1`), documentando o "porquê" de cada lib via comentários. Isso previne falhas repentinas em produção, permitindo apenas correções de segurança.
+    2. **Correção de Anti-Pattern E722:** O bare `except:` no `shopee_engine.py` foi substituído por `except Exception as e:` com log explícito. A regra sênior determina que NUNCA devemos mascarar exceções do sistema (como saídas ou timeouts do GitHub Actions).
+    3. **Guard Clause 403 API:** Adicionado um bloqueio `if (turn === 'coffee') return res.status(403)...` na função serverless da Vercel. O backend se torna a última linha de defesa, garantindo que o turno pausado (ADR-073) não possa ser engatilhado por requisições HTTP forjadas, protegendo a cota do GitHub Actions.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 10/06/2026 — Milestone: Pausa Estratégica Coffee Break v82.0 (ADR-073).*
+*Documentação Auditada em 10/06/2026 — Milestone: Hardening de Ecossistema v82.1 (ADR-074).*
