@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "---",
+      "time": "08:15",
       "country": "União Europeia",
       "event": "Decisão da Taxa de Juros do BCE",
-      "atual": "---",
+      "atual": "2.40%",
       "proj": "2.40%",
       "prev": "2.15%",
       "date": "11/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Estados Unidos",
+      "time": "08:30",
+      "country": "EUA",
       "event": "PPI (Mensal)",
-      "atual": "---",
+      "atual": "1.1%",
       "proj": "0.7%",
-      "prev": "1.4%",
+      "prev": "1.1%",
       "date": "11/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Estados Unidos",
-      "event": "Pedidos Iniciais de Seguro-Desemprego",
-      "atual": "---",
-      "proj": "220K",
-      "prev": "225K",
+      "time": "08:30",
+      "country": "EUA",
+      "event": "Índice de Preços ao Produtor (Anual)",
+      "atual": "6.5%",
+      "proj": "6.4%",
+      "prev": "5.7%",
       "date": "11/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Estados Unidos",
-      "event": "Core PPI (Mensal)",
-      "atual": "---",
+      "time": "08:30",
+      "country": "EUA",
+      "event": "Índice de Preços ao Produtor Excluindo Alimentos e Energia (Mensal)",
+      "atual": "0.4%",
       "proj": "0.5%",
-      "prev": "1.0%",
+      "prev": "0.7%",
       "date": "11/06",
       "impact": "High"
     }
   ],
-  "last_update": "11/06/2026 00:21:03"
+  "last_update": "11/06/2026 14:44:09"
 }
