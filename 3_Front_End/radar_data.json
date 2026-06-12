@@ -1,4 +1,45 @@
 {
-  "events": [],
-  "last_update": "12/06/2026 00:21:38"
+  "events": [
+    {
+      "time": "---",
+      "country": "Rússia",
+      "event": "Feriado - Dia da Rússia",
+      "atual": "---",
+      "proj": "---",
+      "prev": "---",
+      "date": "12/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Austrália",
+      "event": "Índice de Confiança do Consumidor Thomson Reuters IPSOS (Jun)",
+      "atual": "46.95",
+      "proj": "---",
+      "prev": "48.35",
+      "date": "12/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "China",
+      "event": "Índice de Confiança do Consumidor Thomson Reuters IPSOS (Jun)",
+      "atual": "72.28",
+      "proj": "---",
+      "prev": "76.34",
+      "date": "12/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Índia",
+      "event": "Índice de Confiança do Consumidor Thomson Reuters IPSOS (Jun)",
+      "atual": "63.84",
+      "proj": "---",
+      "prev": "66.57",
+      "date": "12/06",
+      "impact": "High"
+    }
+  ],
+  "last_update": "12/06/2026 14:11:48"
 }
