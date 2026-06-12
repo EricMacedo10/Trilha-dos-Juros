@@ -7,56 +7,56 @@
             "USD": {
                 "name": "Dollar",
                 "buy": 5.1,
-                "sell": 5.1168,
-                "variation": -1.637
+                "sell": 5.1162,
+                "variation": 0.01
             },
             "EUR": {
                 "name": "Euro",
-                "buy": 5.9057,
+                "buy": 5.907,
                 "sell": 5.9277,
-                "variation": -1.226
+                "variation": 0.139
             },
             "GBP": {
                 "name": "Pound Sterling",
-                "buy": 6.8447,
+                "buy": 6.8449,
                 "sell": null,
-                "variation": -1.255
+                "variation": 0.102
             },
             "ARS": {
                 "name": "Argentine Peso",
                 "buy": 0.0033,
                 "sell": null,
-                "variation": -2.941
+                "variation": 0.0
             },
             "CAD": {
                 "name": "Canadian Dollar",
-                "buy": 3.6513,
+                "buy": 3.6511,
                 "sell": null,
-                "variation": -1.733
+                "variation": 0.049
             },
             "AUD": {
                 "name": "Australian Dollar",
-                "buy": 3.5936,
+                "buy": 3.594,
                 "sell": null,
-                "variation": -0.88
+                "variation": 0.15
             },
             "JPY": {
                 "name": "Japanese Yen",
                 "buy": 0.0318,
                 "sell": null,
-                "variation": -1.242
+                "variation": 0.315
             },
             "CNY": {
                 "name": "Renminbi",
                 "buy": 0.7524,
                 "sell": null,
-                "variation": -1.493
+                "variation": 0.0
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 343084.059,
-                "sell": 343084.059,
-                "variation": 3.164
+                "buy": 342235.588,
+                "sell": 342235.588,
+                "variation": -0.148
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 63463.57,
-                "buy": 63463.57,
-                "sell": 63463.57,
-                "variation": 3.164
+                "last": 63282.34,
+                "buy": 63282.34,
+                "sell": 63282.34,
+                "variation": -0.186
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 63479.85,
-                "buy": 63477.3,
-                "sell": 63477.29,
-                "variation": 3.179
+                "last": 63324.0,
+                "buy": 63311.02,
+                "sell": 63311.01,
+                "variation": -0.124
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 324424.0,
-                "variation": 1.55
+                "last": 323678.0,
+                "variation": -0.121
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 324491.0,
-                "buy": 324410.0,
-                "sell": 324491.0,
-                "variation": 1.541
+                "last": 323500.0,
+                "buy": 323457.0,
+                "sell": 323617.0,
+                "variation": -0.153
             }
         },
         "taxes": [
@@ -354,9 +354,9 @@
                     "equity": 10964349587,
                     "quota_count": 107089622,
                     "equity_per_share": 102.385,
-                    "price_to_book_ratio": 1.038,
+                    "price_to_book_ratio": 1.041,
                     "dividends": {
-                        "yield_12m": 13.687,
+                        "yield_12m": 13.636,
                         "yield_12m_sum": 14.54,
                         "last_payment": 1.1
                     }
