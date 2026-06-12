@@ -2,18 +2,8 @@
   "events": [
     {
       "time": "---",
-      "country": "Rússia",
-      "event": "Feriado - Dia da Rússia",
-      "atual": "---",
-      "proj": "---",
-      "prev": "---",
-      "date": "12/06",
-      "impact": "High"
-    },
-    {
-      "time": "---",
       "country": "Austrália",
-      "event": "Índice de Confiança do Consumidor Thomson Reuters IPSOS (Jun)",
+      "event": "Pesquisa IPSOS PCSI da Thomson Reuters (Jun)",
       "atual": "46.95",
       "proj": "---",
       "prev": "48.35",
@@ -23,7 +13,7 @@
     {
       "time": "---",
       "country": "China",
-      "event": "Índice de Confiança do Consumidor Thomson Reuters IPSOS (Jun)",
+      "event": "Pesquisa IPSOS PCSI da Thomson Reuters (Jun)",
       "atual": "72.28",
       "proj": "---",
       "prev": "76.34",
@@ -33,13 +23,23 @@
     {
       "time": "---",
       "country": "Índia",
-      "event": "Índice de Confiança do Consumidor Thomson Reuters IPSOS (Jun)",
+      "event": "Pesquisa IPSOS PCSI da Thomson Reuters (Jun)",
       "atual": "63.84",
       "proj": "---",
       "prev": "66.57",
       "date": "12/06",
       "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Japão",
+      "event": "Índice de Produção Industrial (MoM) (Abr)",
+      "atual": "0.5%",
+      "proj": "0.8%",
+      "prev": "-0.4%",
+      "date": "12/06",
+      "impact": "High"
     }
   ],
-  "last_update": "12/06/2026 14:11:48"
+  "last_update": "12/06/2026 17:39:39"
 }
