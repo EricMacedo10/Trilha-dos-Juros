@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "---",
-      "country": "Austrália",
-      "event": "Pesquisa IPSOS PCSI da Thomson Reuters (Jun)",
-      "atual": "46.95",
+      "time": "08:30",
+      "country": "Estados Unidos",
+      "event": "Índice de Preços ao Produtor (PPI) (Mensal)",
+      "atual": "---",
       "proj": "---",
-      "prev": "48.35",
+      "prev": "---",
       "date": "12/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "China",
-      "event": "Pesquisa IPSOS PCSI da Thomson Reuters (Jun)",
-      "atual": "72.28",
+      "time": "10:30",
+      "country": "Estados Unidos",
+      "event": "Índice de Preços ao Consumidor (CPI) (Mensal)",
+      "atual": "---",
       "proj": "---",
-      "prev": "76.34",
+      "prev": "---",
       "date": "12/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Índia",
-      "event": "Pesquisa IPSOS PCSI da Thomson Reuters (Jun)",
-      "atual": "63.84",
+      "time": "14:00",
+      "country": "Estados Unidos",
+      "event": "Decisão de Taxa de Juros do Federal Reserve",
+      "atual": "---",
       "proj": "---",
-      "prev": "66.57",
+      "prev": "---",
       "date": "12/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Japão",
-      "event": "Índice de Produção Industrial (MoM) (Abr)",
-      "atual": "0.5%",
-      "proj": "0.8%",
-      "prev": "-0.4%",
+      "time": "14:30",
+      "country": "Estados Unidos",
+      "event": "Declaração do Federal Reserve",
+      "atual": "---",
+      "proj": "---",
+      "prev": "---",
       "date": "12/06",
       "impact": "High"
     }
   ],
-  "last_update": "12/06/2026 17:39:39"
+  "last_update": "12/06/2026 21:03:29"
 }
