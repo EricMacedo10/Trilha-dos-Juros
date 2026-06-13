@@ -1,45 +1,4 @@
 {
-  "events": [
-    {
-      "time": "08:30",
-      "country": "Estados Unidos",
-      "event": "Índice de Preços ao Produtor (PPI) (Mensal)",
-      "atual": "---",
-      "proj": "---",
-      "prev": "---",
-      "date": "12/06",
-      "impact": "High"
-    },
-    {
-      "time": "10:30",
-      "country": "Estados Unidos",
-      "event": "Índice de Preços ao Consumidor (CPI) (Mensal)",
-      "atual": "---",
-      "proj": "---",
-      "prev": "---",
-      "date": "12/06",
-      "impact": "High"
-    },
-    {
-      "time": "14:00",
-      "country": "Estados Unidos",
-      "event": "Decisão de Taxa de Juros do Federal Reserve",
-      "atual": "---",
-      "proj": "---",
-      "prev": "---",
-      "date": "12/06",
-      "impact": "High"
-    },
-    {
-      "time": "14:30",
-      "country": "Estados Unidos",
-      "event": "Declaração do Federal Reserve",
-      "atual": "---",
-      "proj": "---",
-      "prev": "---",
-      "date": "12/06",
-      "impact": "High"
-    }
-  ],
-  "last_update": "12/06/2026 21:03:29"
+  "events": [],
+  "last_update": "13/06/2026 00:22:40"
 }
