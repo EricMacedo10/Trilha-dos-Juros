@@ -316,6 +316,9 @@
                 <button class="nav-btn" data-target="treasury-view" data-track-cat="Navigation" data-track-label="Tesouro">Tesouro</button>
                 <button class="nav-btn" data-target="dividend-view" data-track-cat="Navigation" data-track-label="Dividendos">Dividendos</button>
                 <button class="nav-btn" data-target="market-view" data-track-cat="Navigation" data-track-label="Cotacoes">Cotações</button>
+                <button class="nav-btn" data-target="bussola-view" data-track-cat="Navigation" data-track-label="Bussola" style="color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3);">
+                    <i class="ph-fill ph-compass"></i> <span class="hide-mobile">Bússola Trilha</span><span class="show-mobile">Bússola</span>
+                </button>
                 <a href="loja.html" class="nav-btn" data-track-cat="Outbound" data-track-label="Arsenal_Conhecimento" style="color: #ffcc00; border: 1px solid rgba(255, 204, 0, 0.3); text-decoration: none; display: flex; align-items: center; gap: 5px;">
                     <i class="ph-fill ph-sketch-logo"></i> <span class="hide-mobile">Arsenal do Conhecimento</span><span class="show-mobile">Loja</span>
                 </a>
@@ -656,7 +659,7 @@
                     <!-- NOVO: Parceiros Oficiais (Ocupando o espaço vago abaixo dos Calls) -->
                     <div id="partners-section" style="margin-top: 1.5rem;">
                         <span style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; display: block; opacity: 0.8; text-align: center;">Parceiros Oficiais</span>
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
                             
                             <!-- SGA INVEST -->
                             <div class="glass-panel" data-track-cat="Partner" data-track-label="SGA_Invest" style="padding: 2rem 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease; border-top: 3px solid var(--neon-green); display: flex; flex-direction: column; align-items: center; justify-content: center;" onclick="document.getElementById('btn-open-contact').click()">
@@ -664,6 +667,21 @@
                                 <h4 style="color: var(--neon-green); font-size: 0.9rem; margin: 0.5rem 0; font-family: 'Outfit', sans-serif;">Assessoria Credenciada</h4>
                                 <a href="https://www.instagram.com/sga_invest/" target="_blank" rel="noopener" data-track-cat="Social" data-track-label="Instagram_SGA" style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; color: var(--text-muted); text-decoration: none; font-size: 0.8rem; margin-top: 1rem; opacity: 0.8; transition: opacity 0.2s;">
                                     <i class="ph ph-instagram-logo" style="font-size: 1.2rem;"></i> Siga a <strong>@sga_invest</strong>
+                                </a>
+                            </div>
+
+                            <!-- IBA ADVOGADOS -->
+                            <div class="glass-panel" data-track-cat="Partner" data-track-label="IBA_Advogados" 
+                                 style="padding: 2rem 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease; border-top: 3px solid #a78bfa; display: flex; flex-direction: column; align-items: center; justify-content: center;"
+                                 onclick="window.open('https://bio.site/ibaadvogados', '_blank')"
+                                 onmouseover="this.style.boxShadow='0 0 25px rgba(167,139,250,0.15)'; this.style.borderColor='#a78bfa';"
+                                 onmouseout="this.style.boxShadow=''; this.style.borderColor='#a78bfa';">
+                                <div style="background: #fff; border-radius: 10px; padding: 1rem 1.5rem; margin-bottom: 1rem; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                                    <img src="assets/Logotipo_Oficial_IBA_JPG.jpg" alt="IBA Advogados" style="max-width: 250px; width: 100%; height: auto; display: block;">
+                                </div>
+                                <h4 style="color: #a78bfa; font-size: 0.9rem; margin: 0.5rem 0; font-family: 'Outfit', sans-serif;">Assessoria Jurídica</h4>
+                                <a href="https://bio.site/ibaadvogados" target="_blank" rel="noopener" data-track-cat="Social" data-track-label="Site_IBA" style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; color: var(--text-muted); text-decoration: none; font-size: 0.8rem; margin-top: 1rem; opacity: 0.8; transition: opacity 0.2s;">
+                                    <i class="ph ph-scales" style="font-size: 1.2rem;"></i> Conheça a <strong>@ibaadvogados</strong>
                                 </a>
                             </div>
 
@@ -676,10 +694,545 @@
                                 </a>
                             </div>
 
+                            <!-- ESPAÇO PARA NOVO PARCEIRO -->
+                            <div class="glass-panel" style="padding: 2rem 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 2px dashed rgba(255,255,255,0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.2);" onclick="document.getElementById('btn-open-contact').click()" onmouseover="this.style.borderColor='rgba(255,255,255,0.3)'; this.style.background='rgba(0,0,0,0.4)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'; this.style.background='rgba(0,0,0,0.2)';">
+                                <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                                    <i class="ph ph-plus" style="font-size: 1.8rem; color: var(--text-muted);"></i>
+                                </div>
+                                <h4 style="color: var(--text-main); font-size: 0.95rem; margin: 0.5rem 0; font-family: 'Outfit', sans-serif;">Espaço Disponível</h4>
+                                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem; line-height: 1.4; max-width: 180px;">Sua marca apresentada para nossa comunidade de investidores.</p>
+                                <a href="#" onclick="event.preventDefault(); document.getElementById('btn-open-contact').click()" style="display: inline-block; margin-top: 1rem; padding: 0.4rem 1rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); color: var(--text-muted); font-size: 0.75rem; text-decoration: none; transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='var(--text-muted)';">Seja um Parceiro</a>
+                            </div>
+
                         </div>
                     </div>
 
                 </article>
+            </div>
+        </section>
+
+        <!-- View BÚSSOLA: Diagnóstico de Saúde Financeira -->
+        <section id="bussola-view" class="view-section" style="display: none;">
+            <style>
+                /* =========================================
+                   BÚSSOLA TRILHA - ESTILOS PREMIUM
+                   ========================================= */
+                .bussola-hero {
+                    text-align: center;
+                    padding: 2.5rem 1rem 1.5rem;
+                    margin-bottom: 2rem;
+                    background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.08) 0%, transparent 70%);
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                }
+                .bussola-hero .bussola-icon {
+                    font-size: 3.5rem;
+                    color: #f59e0b;
+                    display: block;
+                    margin-bottom: 0.75rem;
+                    filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.5));
+                    animation: compassSpin 20s linear infinite;
+                }
+                @keyframes compassSpin {
+                    from { transform: rotate(0deg); }
+                    to { transform: rotate(360deg); }
+                }
+                .bussola-hero h2 {
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 2rem;
+                    font-weight: 700;
+                    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                    margin-bottom: 0.5rem;
+                }
+                .bussola-hero p {
+                    color: var(--text-muted);
+                    font-size: 0.95rem;
+                    max-width: 550px;
+                    margin: 0 auto;
+                    line-height: 1.6;
+                }
+                .bussola-hero .compliance-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.4rem;
+                    margin-top: 1rem;
+                    font-size: 0.65rem;
+                    color: var(--neon-green);
+                    background: rgba(16, 185, 129, 0.08);
+                    border: 1px solid rgba(16, 185, 129, 0.2);
+                    padding: 4px 12px;
+                    border-radius: 20px;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                }
+                .bussola-grid {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 2rem;
+                    max-width: 1100px;
+                    margin: 0 auto;
+                }
+                @media (max-width: 860px) {
+                    .bussola-grid { grid-template-columns: 1fr; }
+                }
+                .bussola-form-panel {
+                    background: rgba(255, 255, 255, 0.03);
+                    border: 1px solid rgba(255, 255, 255, 0.07);
+                    border-top: 3px solid #f59e0b;
+                    border-radius: 12px;
+                    padding: 2rem;
+                }
+                .bussola-form-panel h3 {
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 1rem;
+                    color: #f59e0b;
+                    margin-bottom: 1.5rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                }
+                .bussola-input-group {
+                    margin-bottom: 1.25rem;
+                }
+                .bussola-input-group label {
+                    display: block;
+                    font-size: 0.78rem;
+                    color: var(--text-muted);
+                    margin-bottom: 0.4rem;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+                .bussola-input {
+                    width: 100%;
+                    padding: 0.75rem 1rem;
+                    background: rgba(0, 0, 0, 0.4);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 8px;
+                    color: var(--text-main);
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 0.95rem;
+                    transition: border-color 0.2s, box-shadow 0.2s;
+                    -moz-appearance: none;
+                    -webkit-appearance: none;
+                    appearance: none;
+                }
+                .bussola-input:focus {
+                    outline: none;
+                    border-color: #f59e0b;
+                    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+                }
+                select.bussola-input {
+                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23f59e0b' d='M8 11L2 5h12z'/%3E%3C/svg%3E");
+                    background-repeat: no-repeat;
+                    background-position: right 0.75rem center;
+                    background-size: 16px;
+                    padding-right: 2.5rem;
+                    cursor: pointer;
+                }
+                select.bussola-input option {
+                    background: #0f172a;
+                    color: var(--text-main);
+                }
+                .bussola-check-group {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 0.75rem;
+                    background: rgba(245, 158, 11, 0.05);
+                    border: 1px solid rgba(245, 158, 11, 0.2);
+                    border-radius: 8px;
+                    padding: 0.9rem 1rem;
+                    cursor: pointer;
+                    transition: background 0.2s;
+                }
+                .bussola-check-group:hover {
+                    background: rgba(245, 158, 11, 0.1);
+                }
+                .bussola-check-group input[type="checkbox"] {
+                    width: 18px;
+                    height: 18px;
+                    accent-color: #f59e0b;
+                    cursor: pointer;
+                    margin-top: 2px;
+                    flex-shrink: 0;
+                }
+                .bussola-check-group .check-label {
+                    font-size: 0.82rem;
+                    color: var(--text-muted);
+                    line-height: 1.4;
+                }
+                .bussola-check-group .check-label strong {
+                    color: #f59e0b;
+                    display: block;
+                    margin-bottom: 2px;
+                }
+                .btn-analyze {
+                    width: 100%;
+                    padding: 1rem;
+                    background: linear-gradient(135deg, #d97706, #f59e0b);
+                    color: #000;
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 1rem;
+                    font-weight: 700;
+                    border: none;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    margin-top: 1.5rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.5rem;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                }
+                .btn-analyze:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+                }
+                .btn-analyze:active {
+                    transform: translateY(0);
+                }
+                /* Painel de Resultados */
+                .bussola-results-panel {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1.25rem;
+                }
+                .results-placeholder-bussola {
+                    background: rgba(255, 255, 255, 0.02);
+                    border: 1px dashed rgba(255, 255, 255, 0.1);
+                    border-radius: 12px;
+                    padding: 3rem 2rem;
+                    text-align: center;
+                    color: var(--text-muted);
+                }
+                .results-placeholder-bussola i {
+                    font-size: 3rem;
+                    color: rgba(245, 158, 11, 0.3);
+                    display: block;
+                    margin-bottom: 1rem;
+                }
+                .results-placeholder-bussola p { font-size: 0.85rem; line-height: 1.5; }
+                /* Score Card */
+                .score-card {
+                    background: rgba(0, 0, 0, 0.4);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    border-radius: 12px;
+                    padding: 1.5rem;
+                    text-align: center;
+                }
+                .score-card h4 {
+                    font-size: 0.7rem;
+                    text-transform: uppercase;
+                    letter-spacing: 2px;
+                    color: var(--text-muted);
+                    margin-bottom: 0.75rem;
+                }
+                .score-display {
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 3.5rem;
+                    font-weight: 800;
+                    line-height: 1;
+                    margin-bottom: 0.5rem;
+                }
+                .score-good { color: var(--neon-green); text-shadow: 0 0 20px rgba(16, 185, 129, 0.5); }
+                .score-warning { color: #f59e0b; text-shadow: 0 0 20px rgba(245, 158, 11, 0.5); }
+                .score-danger { color: #ef4444; text-shadow: 0 0 20px rgba(239, 68, 68, 0.5); }
+                #health-desc {
+                    font-size: 0.82rem;
+                    color: var(--text-muted);
+                    line-height: 1.5;
+                    margin-top: 0.5rem;
+                }
+                /* Metrics Mini Grid */
+                .metrics-mini-grid {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 0.75rem;
+                }
+                .metric-mini-card {
+                    background: rgba(0, 0, 0, 0.3);
+                    border: 1px solid rgba(255, 255, 255, 0.06);
+                    border-radius: 8px;
+                    padding: 0.9rem;
+                }
+                .metric-mini-card .metric-label {
+                    font-size: 0.65rem;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    color: var(--text-muted);
+                    margin-bottom: 0.3rem;
+                    display: block;
+                }
+                .metric-mini-card .metric-value {
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 1.2rem;
+                    font-weight: 700;
+                    color: var(--text-main);
+                }
+                /* Alertas Táticos */
+                .alert-tatico {
+                    border-radius: 8px;
+                    padding: 1rem 1.25rem;
+                    display: none;
+                    font-size: 0.82rem;
+                    line-height: 1.5;
+                }
+                .alert-tatico.alert-balde {
+                    background: rgba(239, 68, 68, 0.08);
+                    border: 1px solid rgba(239, 68, 68, 0.3);
+                    border-left: 4px solid #ef4444;
+                    color: #fca5a5;
+                }
+                .alert-tatico.alert-prescricao {
+                    background: rgba(139, 92, 246, 0.08);
+                    border: 1px solid rgba(139, 92, 246, 0.3);
+                    border-left: 4px solid #8b5cf6;
+                    color: #c4b5fd;
+                }
+                .alert-tatico strong { display: block; margin-bottom: 4px; font-size: 0.88rem; }
+                /* Insight Card */
+                .insight-card {
+                    background: rgba(16, 185, 129, 0.04);
+                    border: 1px solid rgba(16, 185, 129, 0.15);
+                    border-left: 4px solid var(--neon-green);
+                    border-radius: 8px;
+                    padding: 1.25rem;
+                }
+                .insight-card h4 {
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 0.75rem;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    color: var(--neon-green);
+                    margin-bottom: 0.75rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.4rem;
+                }
+                #insight-text {
+                    font-size: 0.85rem;
+                    color: var(--text-muted);
+                    line-height: 1.7;
+                }
+                #insight-text strong { color: var(--text-main); }
+            </style>
+
+            <!-- Hero da Bússola -->
+            <div class="bussola-hero">
+                <i class="ph-fill ph-compass bussola-icon"></i>
+                <h2>Bússola Trilha</h2>
+                <p>Diagnóstico gratuito da sua saúde financeira. Em segundos, nossa IA analisa sua situação e aponta o caminho mais inteligente para você sair das dívidas e construir patrimônio.</p>
+                <span class="compliance-badge">
+                    <i class="ph-fill ph-shield-check"></i>
+                    Dados Locais · Nenhuma informação é transmitida · Padrão CVM
+                </span>
+            </div>
+
+            <!-- Grid Principal -->
+            <div class="bussola-grid">
+
+                <!-- COLUNA ESQUERDA: Formulário de Inputs -->
+                <div class="bussola-form-panel">
+                    <h3><i class="ph-fill ph-sliders"></i> Informe seus Dados</h3>
+
+                    <div class="bussola-input-group">
+                        <label for="inp-renda">💰 Renda Líquida Mensal (R$)</label>
+                        <input type="number" id="inp-renda" class="bussola-input" placeholder="Ex: 3500" min="0" step="100">
+                    </div>
+
+                    <div class="bussola-input-group">
+                        <label for="inp-divida">📛 Soma Total das Dívidas (R$)</label>
+                        <input type="number" id="inp-divida" class="bussola-input" placeholder="Ex: 12000" min="0" step="100">
+                    </div>
+
+                    <div class="bussola-input-group">
+                        <label for="inp-bens">🏠 Valor Estimado dos Seus Bens (R$)</label>
+                        <input type="number" id="inp-bens" class="bussola-input" placeholder="Ex: 80000" min="0" step="100">
+                        <small style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.3rem; display: block;">Inclua veículos, imóveis, investimentos, etc.</small>
+                    </div>
+
+                    <div class="bussola-input-group">
+                        <label for="sel-fluxo">📊 Como está seu orçamento mensal?</label>
+                        <select id="sel-fluxo" class="bussola-input">
+                            <option value="sobra">✅ Sobra dinheiro todo mês</option>
+                            <option value="empata">⚖️ Empata – gastamos tudo que entra</option>
+                            <option value="falta">⚠️ Falta – gasto mais do que ganho</option>
+                        </select>
+                    </div>
+
+                    <div class="bussola-input-group">
+                        <label for="sel-tipo-divida">🔥 Qual é a sua pior dívida?</label>
+                        <select id="sel-tipo-divida" class="bussola-input">
+                            <option value="nenhuma">🟢 Nenhuma dívida</option>
+                            <option value="cartao">🔴 Cartão de crédito / Cheque especial</option>
+                            <option value="consumo">🟠 Contas de consumo (luz, água, aluguel)</option>
+                            <option value="pessoal">🟡 Empréstimo pessoal / Consignado</option>
+                            <option value="financiamento">🔵 Financiamento (veículo ou imóvel)</option>
+                        </select>
+                    </div>
+
+                    <div class="bussola-input-group">
+                        <label class="bussola-check-group" for="chk-idade-divida">
+                            <input type="checkbox" id="chk-idade-divida">
+                            <span class="check-label">
+                                <strong>⚖️ Verificar Prescrição (STJ)</strong>
+                                Marque se alguma dívida tem mais de 5 anos sem contato oficial do credor.
+                            </span>
+                        </label>
+                    </div>
+
+                    <button id="btn-analyze" class="btn-analyze" data-track-cat="Bussola" data-track-label="Analisar_Diagnostico">
+                        <i class="ph-fill ph-magnifying-glass"></i>
+                        Analisar Minha Situação
+                    </button>
+
+                    <!-- Selo de Parceria -->
+                    <div style="margin-top: 1.5rem; text-align: center; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.08);">
+                        <p id="iba-text-sidebar" style="font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.8rem; opacity: 0.7; transition: all 0.5s ease;">
+                            Apoio Jurídico Especializado
+                        </p>
+                        <a href="https://bio.site/ibaadvogados" target="_blank" rel="noopener noreferrer" style="display: inline-block; transition: all 0.3s ease; text-decoration: none;">
+                            <img id="iba-logo-sidebar" src="assets/Logotipo_Oficial_IBA_JPG.jpg" alt="IBA Advogados" 
+                                 style="height: 45px; width: auto; max-width: 100%; border-radius: 8px; filter: grayscale(20%); opacity: 0.85; transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid rgba(255,255,255,0.1); padding: 4px; background: #fff;" 
+                                 onmouseover="this.style.opacity='1'; this.style.filter='grayscale(0%)'; this.style.boxShadow='0 4px 15px rgba(139, 92, 246, 0.3)'; this.style.borderColor='rgba(139, 92, 246, 0.5)'; this.style.transform='scale(1.05)';" 
+                                 onmouseout="if(this.style.height !== '75px') { this.style.opacity='0.85'; this.style.filter='grayscale(20%)'; this.style.boxShadow='none'; this.style.borderColor='rgba(255,255,255,0.1)'; this.style.transform='scale(1)'; } else { this.style.transform='scale(1)'; }">
+                        </a>
+                    </div>
+
+                    <!-- WIDGET DINÂMICO (Aparece após a análise) -->
+                    <div id="left-column-widget" style="display: none; margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem;">
+                        
+                        <!-- Termômetro de Urgência -->
+                        <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);">
+                            <p style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 6px;">
+                                <i class="ph-fill ph-gauge"></i> Nível de Criticidade
+                            </p>
+                            
+                            <!-- Barra de preenchimento dinâmico -->
+                            <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-bottom: 0.75rem;">
+                                <div id="criticidade-barra" style="width: 0%; height: 100%; transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); background: var(--neon-green);"></div>
+                            </div>
+                            
+                            <p id="criticidade-texto" style="font-size: 0.85rem; font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--text-main); margin: 0;">--</p>
+                            <p id="criticidade-subtexto" style="font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; line-height: 1.3;">--</p>
+                        </div>
+
+                        <!-- Badge de Confiança -->
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem; background: rgba(16, 185, 129, 0.04); border: 1px dashed rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 1rem; text-align: left;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="width: 6px; height: 6px; background: var(--neon-green); border-radius: 50%; box-shadow: 0 0 8px var(--neon-green);"></div>
+                                <span style="font-size: 0.7rem; font-weight: 700; color: var(--neon-green); text-transform: uppercase; letter-spacing: 1px;">Análise IA Criptografada</span>
+                            </div>
+                            <p style="font-size: 0.65rem; color: var(--text-muted); margin: 0; line-height: 1.4;">
+                                <i class="ph ph-lock-key"></i> Nenhum dado financeiro foi salvo. Processamento 100% anônimo efetuado localmente no seu dispositivo.
+                            </p>
+                            <p style="font-size: 0.55rem; color: rgba(255,255,255,0.3); margin: 0; margin-top: 4px; text-transform: uppercase;">
+                                Sistema Desenvolvido sob Padrões CVM.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUNA DIREITA: Painel de Resultados -->
+                <div class="bussola-results-panel">
+
+                    <!-- Placeholder inicial -->
+                    <div id="results-placeholder" class="results-placeholder-bussola">
+                        <i class="ph ph-compass"></i>
+                        <p><strong style="color: var(--text-main);">Aguardando Diagnóstico</strong><br>Preencha os campos ao lado e clique em <em>"Analisar"</em>. Nossa IA vai mapear sua situação e entregar um plano de ação personalizado.</p>
+                    </div>
+
+                    <!-- Resultados (injetados via JS) -->
+                    <div id="results-content" style="display: none; flex-direction: column; gap: 1rem;">
+
+                        <!-- Score de Saúde -->
+                        <div class="score-card">
+                            <h4><i class="ph ph-heart-beat"></i> Score de Saúde Financeira</h4>
+                            <div class="score-display" id="health-score">--</div>
+                            <p id="health-desc">Calculando...</p>
+                        </div>
+
+                        <!-- Métricas Calculadas -->
+                        <div class="metrics-mini-grid">
+                            <div class="metric-mini-card">
+                                <span class="metric-label">Patrimônio</span>
+                                <span class="metric-value" id="res-patrimonio">--</span>
+                            </div>
+                            <div class="metric-mini-card" style="position: relative; z-index: 50;">
+                                <span class="metric-label" style="display: flex; align-items: center; gap: 4px; overflow: visible; position: relative; z-index: 51;">
+                                    Tempo p/ Quitar Dívida
+                                    <span class="info-tooltip">
+                                        <i class="ph ph-info" style="font-size: 1rem; color: var(--brand-blue);"></i>
+                                        <span class="tooltip-text" style="text-transform: none; letter-spacing: normal; width: 220px; font-size: 0.7rem; font-weight: normal; padding: 0.8rem;">
+                                            Mostra quantos meses levariam se você destinasse <strong>100% do seu salário</strong> só para a dívida, sem gastar 1 centavo com contas de sobrevivência. Ajuda a medir a gravidade.
+                                        </span>
+                                    </span>
+                                </span>
+                                <span class="metric-value" id="res-meses">--</span>
+                            </div>
+                        </div>
+
+                        <!-- Alertas Táticos -->
+                        <div id="alert-balde-furado" class="alert-tatico alert-balde">
+                            <strong>🚨 Alerta: Balde Furado Detectado</strong>
+                            Seu orçamento está deficitário — você gasta mais do que ganha. Antes de qualquer outra estratégia, é preciso estancar o vazamento. Analise seus gastos fixos e elimine os supérfluos. Considere o apoio de um profissional para um orçamento de emergência.
+                        </div>
+
+                        <div id="alert-prescricao" class="alert-tatico alert-prescricao">
+                            <strong>⚖️ Atenção: Possível Prescrição (STJ)</strong>
+                            Dívidas com mais de 5 anos sem reconhecimento podem estar prescritas (art. 206 do CC). Isso significa que o credor <em>não pode mais cobrar judicialmente</em>. Consulte um advogado especializado antes de pagar qualquer valor nessa situação.
+                        </div>
+
+                        <!-- Insight Sênior -->
+                        <div class="insight-card">
+                            <h4><i class="ph-fill ph-strategy"></i> Plano de Ação Estratégico</h4>
+                            <div id="insight-text">Processando análise...</div>
+                        </div>
+
+                        <!-- CTAs de Parceiros Especializados -->
+                        <div style="background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.5rem;">
+                            <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 1.25rem; text-align: center; opacity: 0.7;">
+                                <i class="ph ph-handshake"></i> &nbsp;Parceiros Especializados
+                            </p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+
+                                <!-- IBA Advogados -->
+                                <a href="https://bio.site/ibaadvogados" target="_blank" rel="noopener noreferrer"
+                                   data-track-cat="Bussola" data-track-label="CTA_IBA_Advogados"
+                                   style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1rem 0.75rem; background: rgba(139, 92, 246, 0.07); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 10px; text-decoration: none; transition: all 0.25s ease; text-align: center;"
+                                   onmouseover="this.style.background='rgba(139,92,246,0.15)'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(139,92,246,0.2)'"
+                                   onmouseout="this.style.background='rgba(139,92,246,0.07)'; this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                                    <i class="ph-fill ph-scales" style="font-size: 1.8rem; color: #a78bfa;"></i>
+                                    <span style="font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 700; color: #a78bfa;">IBA Advogados</span>
+                                    <span style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.3;">Negociação de dívidas e defesa dos seus direitos</span>
+                                    <span style="font-size: 0.65rem; background: rgba(139,92,246,0.15); color: #a78bfa; padding: 2px 10px; border-radius: 10px; border: 1px solid rgba(139,92,246,0.3); margin-top: 4px;">Ver Contato →</span>
+                                </a>
+
+                                <!-- SGA Invest -->
+                                <a href="#"
+                                   onclick="event.preventDefault(); document.getElementById('btn-open-contact').click();"
+                                   data-track-cat="Bussola" data-track-label="CTA_SGA_Invest"
+                                   style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1rem 0.75rem; background: rgba(16, 185, 129, 0.07); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 10px; text-decoration: none; transition: all 0.25s ease; text-align: center;"
+                                   onmouseover="this.style.background='rgba(16,185,129,0.15)'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(16,185,129,0.15)'"
+                                   onmouseout="this.style.background='rgba(16,185,129,0.07)'; this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                                    <i class="ph-fill ph-trend-up" style="font-size: 1.8rem; color: var(--neon-green);"></i>
+                                    <span style="font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--neon-green);">SGA Invest</span>
+                                    <span style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.3;">Construa patrimônio após sair das dívidas</span>
+                                    <span style="font-size: 0.65rem; background: rgba(16,185,129,0.12); color: var(--neon-green); padding: 2px 10px; border-radius: 10px; border: 1px solid rgba(16,185,129,0.3); margin-top: 4px;">Falar com Assessor →</span>
+                                </a>
+
+                            </div>
+                            <p style="font-size: 0.6rem; color: var(--text-muted); text-align: center; margin-top: 1rem; opacity: 0.5;">
+                                Parceiros verificados · Conteúdo educativo · Padrão CVM
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -1513,6 +2066,7 @@
     <script src="js/treasury-service.js?v=432"></script>
     <script src="js/buying-power.js?v=432"></script>
     <script src="js/ui-controller.js?v=432"></script>
+    <script src="js/bussola.js?v=432"></script>
 
     <script>
         // --- SISTEMA DE ROTAÇÃO DOS DEPOIMENTOS ---

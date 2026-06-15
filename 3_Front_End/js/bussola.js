@@ -23,7 +23,19 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Exibir painel
         document.getElementById('results-placeholder').style.display = 'none';
-        document.getElementById('results-content').style.display = 'block';
+        document.getElementById('results-content').style.display = 'flex';
+
+        // Destacar a logo da parceira (IBA Advogados) na sidebar
+        const ibaLogo = document.getElementById('iba-logo-sidebar');
+        const ibaText = document.getElementById('iba-text-sidebar');
+        if (ibaLogo) {
+            ibaLogo.style.height = '75px';
+            ibaLogo.style.filter = 'grayscale(0%)';
+            ibaLogo.style.opacity = '1';
+            ibaLogo.style.borderColor = 'rgba(139, 92, 246, 0.4)';
+            ibaLogo.style.boxShadow = '0 0 20px rgba(139, 92, 246, 0.2)';
+            if (ibaText) ibaText.style.opacity = '1';
+        }
 
         // -------------------------------------------------------------
         // REGRA 01: O Balde Furado
@@ -88,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
             resPat.style.color = 'var(--neon-green)';
         }
 
-        document.getElementById('res-meses').innerText = divida === 0 ? "0 meses" : (mesesParaPagar > 120 ? "+ de 10 anos" : `${mesesParaPagar.toFixed(1)} meses`);
+        document.getElementById('res-meses').innerText = divida === 0 ? "0 meses" : (mesesParaPagar > 120 ? "+ de 10 anos" : `${Math.round(mesesParaPagar)} meses`);
 
         // -------------------------------------------------------------
         // INSIGHT SÊNIOR (Plano de Ação Estratégico)
@@ -113,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Prioridade 2: Liquidez e Patrimônio (Tonalidade Acolhedora)
             if (patrimonioLiquido > 0 && tipoDivida === 'cartao') {
-                conselho += "<br><br><strong>Visão de Esperança:</strong> A excelente notícia é que você possui Patrimônio Positivo. Seus bens são maiores que suas dívidas! Você não está no fundo do poço, pelo contrário, tem uma base sólida. O próximo passo é reorganizar essa estrutura sem pressa e sem pressão. Existem excelentes soluções jurídicas para proteger seu patrimônio dos juros abusivos. Recomendamos fortemente o apoio de um advogado de confiança para blindar o que é seu.";
+                conselho += "<br><br><strong>Visão de Esperança:</strong> A excelente notícia é que você possui Patrimônio Positivo. Seus bens são maiores que suas dívidas! Você não está no fundo do poço, pelo contrário, tem uma base sólida. O próximo passo é reorganizar essa estrutura sem pressa e sem pressão. Existem excelentes soluções jurídicas para proteger seu patrimônio dos juros abusivos. Recomendamos fortemente o apoio do nosso parceiro <strong>IBA Advogados</strong> (especialistas em defesa dos seus direitos) para blindar o que é seu e negociar de igual para igual com os bancos.";
             } else if (fluxo === 'falta' && bens > 0) {
                 conselho += "<br><br><strong>Proteção do seu Esforço:</strong> Entendemos que o orçamento está apertado, mas você construiu um patrimônio e ele precisa ser preservado. Não tome nenhuma decisão precipitada. A lei está do seu lado. Um bom planejamento jurídico pode suspender cobranças abusivas e te dar fôlego para reestruturar as contas mensais com calma e dignidade.";
             } else if (fluxo === 'sobra') {
@@ -127,5 +139,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
             insightText.innerHTML = conselho;
         }
-    });
-});
+
+
+        // -------------------------------------------------------------
+        // WIDGET ESQUERDO: Termômetro + Trust Badge
+        // -------------------------------------------------------------
+        const leftWidget = document.getElementById('left-column-widget');
+        const barraCrit = document.getElementById('criticidade-barra');
+        const txtCrit = document.getElementById('criticidade-texto');
+        const subCrit = document.getElementById('criticidade-subtexto');
+
+        if (leftWidget) {
+            leftWidget.style.display = 'block';
+            const criticidade = Math.max(5, 100 - score);
+
+            if (barraCrit) {
+                barraCrit.style.width = '0%';
+                setTimeout(() => { barraCrit.style.width = criticidade + '%'; }, 150);
+            }
+
+            if (score >= 70) {
+                if (barraCrit) { barraCrit.style.background = 'var(--neon-green)'; barraCrit.style.boxShadow = '0 0 10px rgba(16,185,129,0.5)'; }
+                if (txtCrit)  { txtCrit.innerText = 'Risco Baixo (Controlado)'; txtCrit.style.color = 'var(--neon-green)'; }
+                if (subCrit)    subCrit.innerText = 'Sua estrutura está segura. Foco total em construção de patrimônio.';
+            } else if (score >= 40) {
+                if (barraCrit) { barraCrit.style.background = '#f59e0b'; barraCrit.style.boxShadow = '0 0 10px rgba(245,158,11,0.5)'; }
+                if (txtCrit)  { txtCrit.innerText = 'Risco Moderado (Atenção)'; txtCrit.style.color = '#f59e0b'; }
+                if (subCrit)    subCrit.innerText = 'A luz amarela acendeu. O vazamento precisa ser estancado antes que piore.';
+            } else {
+                if (barraCrit) { barraCrit.style.background = 'var(--hazard-red)'; barraCrit.style.boxShadow = '0 0 10px rgba(239,68,68,0.5)'; }
+                if (txtCrit)  { txtCrit.innerText = 'Risco Máximo (Alerta Vermelho)'; txtCrit.style.color = 'var(--hazard-red)'; }
+                if (subCrit)    subCrit.innerText = 'Possibilidade de superendividamento. Ação jurídica fortemente recomendada.';
+            }
+        }
+
+    }); // Fim do click listener
+}); // Fim do DOMContentLoaded
