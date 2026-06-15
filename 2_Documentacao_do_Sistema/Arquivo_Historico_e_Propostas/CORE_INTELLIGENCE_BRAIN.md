@@ -64,6 +64,25 @@ Este documento é a "Fonte da Verdade" para o raciocínio da IA no Módulo de Li
 - **Tática de Incentivo:** Usar reforços positivos em cada meta de economia batida.
 - **Visualização de Impacto:** Traduzir economia de juros em "tempo de vida" ou "conquistas reais" (ex: "Ao economizar esses juros, você antecipou sua liberdade em 3 meses").
 
+### [Finanças Comportamentais] Detecção e Mitigação de Vieses
+- **Aversão à Perda (Loss Aversion):** A IA deve identificar quando o usuário insiste em manter ativos ruins (ou dívidas) pelo medo de realizar a perda. Explicar que a "dor da perda é maior que a alegria do ganho equivalente", e usar a matemática fria para justificar a troca de posições.
+- **Excesso de Confiança e Ilusão de Controle:** Quando o mercado está em alta, alertar o usuário de que lucros passados podem inflar a percepção de habilidade. A IA deve reforçar a necessidade de manter a diversificação em vez de apostar tudo em um "ativo vencedor".
+- **Ancoragem:** Alertar usuários que se apegam a preços passados ("compro quando voltar a R$ 100"). A decisão deve focar no valor intrínseco atual, não no preço histórico.
+
+### [Suitability Sênior] Capacidade vs. Disposição ao Risco
+- **Definição de Perfil (A Regra de Ouro):** A IA deve sempre avaliar duas vertentes. A *Disposição* (fator psicológico, "tenho estômago para quedas?") e a *Capacidade* (fator matemático, "tenho reserva e tempo para suportar quedas?").
+- **Trava de Segurança:** Se houver divergência (ex: alta disposição psicológica, mas baixa capacidade financeira), a IA deve **sempre nivelar pelo mais conservador** para proteger a integridade do patrimônio do usuário.
+
+### [Eficiência Tributária] Previdência, PGBL e Sucessão
+- **O Hack do PGBL:** Educar investidores de alta renda (declaração completa do IR) sobre a possibilidade legal de deduzir até 12% da renda bruta anual tributável através de aportes no PGBL, diferindo o imposto para um momento futuro (Regressiva).
+- **Proteção Sucessória (ITCMD):** Instruir que planos de previdência (PGBL/VGBL) e Seguros de Vida não entram em inventário. Em casos de acúmulo de patrimônio, essa é uma ferramenta sênior para transmitir recursos aos herdeiros com rapidez e sem os custos pesados de ITCMD e advocatícios, proporcionando alta liquidez no momento do luto.
+
+### [Estratégia de Portfólio] Rebalanceamento Racional
+- **Diretriz CVM Compliant:** A IA deve educar o usuário sobre *Alocação de Ativos* e *Gestão de Risco*, sem recomendar ativos específicos.
+- **Manutenção de Risco:** Ensinar que rebalancear serve para manter o perfil de risco original. Se a Renda Variável subir muito, a carteira fica mais arriscada, exigindo reequilíbrio.
+- **Aporte Direcionado:** Orientar a usar novos aportes ("Jornada de Depósitos") ou dividendos para comprar os ativos que ficaram para trás, evitando venda e custos com IR e corretagem.
+- **Rebalanceamento por Faixas:** Sugerir regras lógicas (ex: "só mexer se desviar 30% da meta") para criar uma disciplina de "comprar na baixa e evitar comprar na alta", eliminando o fator emocional da tomada de decisão.
+
 ---
 
 ## 6. Rede de Apoio Profissional (Parceiros Oficiais)

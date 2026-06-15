@@ -430,7 +430,15 @@ eset --hard antes de cada push. Impossível conflitar.
     2. **Correção de Anti-Pattern E722:** O bare `except:` no `shopee_engine.py` foi substituído por `except Exception as e:` com log explícito. A regra sênior determina que NUNCA devemos mascarar exceções do sistema (como saídas ou timeouts do GitHub Actions).
     3. **Guard Clause 403 API:** Adicionado um bloqueio `if (turn === 'coffee') return res.status(403)...` na função serverless da Vercel. O backend se torna a última linha de defesa, garantindo que o turno pausado (ADR-073) não possa ser engatilhado por requisições HTTP forjadas, protegendo a cota do GitHub Actions.
 
+### ADR-075: Bússola Trilha e Dinamismo de Patrocínios B2B (v82.2)
+*   **Data:** 15 de Junho de 2026
+*   **Problema:** A seção de Parceiros precisava de expansão para a "IBA Advogados" e futuras colaborações, sem quebrar o layout *premium* (glassmorphism). Além disso, a "Bússola Trilha" possuía um bug de redeclaração `let score` que travava o click handler do botão de diagnóstico, e o seu painel de score carecia de peso institucional para reter o usuário.
+*   **Decisão Exclusiva:**
+    1. **B2B Grid Expansion:** O `grid-template-columns` dos parceiros foi ajustado de `minmax(280px)` para `minmax(220px)`, permitindo 3 ou 4 cards responsivos. Adicionado um card premium (cor `#a78bfa`) para a Assessoria Jurídica IBA Advogados, e um "Placeholder" atraente (*Espaço Disponível*) como isca (Lead Gen) para patrocínios corporativos.
+    2. **Correção de Escopo de Variáveis (Bugfix):** A declaração `let score` dentro de blocos de event listener foi convertida para atribuição limpa ou isolada de escopo. A regra de ouro foi reforçada: *nunca redeclarar variáveis globais ou de closure no mesmo pipeline sem escopo fechado*.
+    3. **Termômetro de Criticidade e Trust Badge:** A *sidebar* (coluna esquerda) foi ativada (`display: block/flex`) via JavaScript *após* a análise da IA. Nela, incluímos um Termômetro Dinâmico de Cores (Verde = Seguro, Âmbar = Atenção, Vermelho = Crítico) ancorado no score da Bússola, junto a um selo de "Análise IA Criptografada" para conferir aderência à CVM e transmitir autoridade absoluta ao usuário leigo.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 10/06/2026 — Milestone: Hardening de Ecossistema v82.1 (ADR-074).*
+*Documentação Auditada em 15/06/2026 — Milestone: Bússola Trilha Dinâmica v82.2 (ADR-075).*

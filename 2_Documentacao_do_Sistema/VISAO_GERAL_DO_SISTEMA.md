@@ -1,4 +1,4 @@
-# Visão Geral do Sistema: Trilha dos Juros (v82.1)
+# Visão Geral do Sistema: Trilha dos Juros (v82.2)
 
 ## 1. O Propósito e a Identidade ("A Missão")
 O projeto **"Trilha dos Juros"** Ã© uma plataforma financeira estratÃ©gica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
@@ -90,6 +90,11 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 ### 2.11. Inteligência de Tráfego e Conversão (v70.0)
 *   **Rastreamento Declarativo:** Abordagem de arquitetura sênior que utiliza atributos `data-track` nos elementos HTML, permitindo o monitoramento granular de cliques sem poluir o código com scripts redundantes.
 *   **Event Delegation (GA4):** Motor global de captura de eventos que monitora cliques em parceiros (SGA/TopOne), conversão de leads (Assessoria) e interesse em produtos específicos no Arsenal, gerando dados acionáveis para otimização de comissões.
+
+### 2.12. Bússola Trilha e Ecossistema B2B (v82.2)
+*   **Diagnóstico Financeiro Gamificado:** Motor de Análise (Bússola Trilha) que processa dados do usuário e retorna um *Score* de Saúde Financeira, com feedback em tempo real.
+*   **Widget Dinâmico de Retenção:** Ao rodar a Bússola, a *sidebar* esquerda exibe um "Termômetro de Criticidade" animado (Verde/Âmbar/Vermelho) atrelado ao score, com um Trust Badge de "Análise IA Criptografada" seguindo normas CVM, ativando gatilhos de segurança e personalização.
+*   **Parcerias Estratégicas B2B:** Expansão do grid de Parceiros Oficiais para acomodar 3+ cards via CSS Grid (`minmax(220px)`). Integração da "IBA Advogados" com tratamento premium e logo animada. Inclusão de slot ativo "Espaço Disponível" para prospecção passiva de novos patrocínios (Modelo de Negócio).
 
 ## 3. Fluxo de Vida Prática de Uso
 1.  **A AtraÃ§Ã£o:** UsuÃ¡rio navega pelo celular atrÃ¡s de "Quanto rende R$ 1000 na poupanÃ§a?".
