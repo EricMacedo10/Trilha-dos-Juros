@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "12:30",
+      "time": "08:30",
       "country": "EUA",
-      "event": "IPC (MoM) (Maio)",
+      "event": "Pedidos Iniciais de Seguro-Desemprego",
       "atual": "---",
-      "proj": "0.5%",
-      "prev": "0.6%",
-      "date": "10/06",
+      "proj": "---",
+      "prev": "---",
+      "date": "15/06",
       "impact": "High"
     },
     {
-      "time": "12:30",
+      "time": "10:00",
       "country": "EUA",
-      "event": "IPC Núcleo (MoM) (Maio)",
+      "event": "Índice de Manufatura do Fed de Richmond",
       "atual": "---",
-      "proj": "0.3%",
-      "prev": "0.4%",
-      "date": "10/06",
+      "proj": "---",
+      "prev": "---",
+      "date": "15/06",
       "impact": "High"
     },
     {
-      "time": "12:30",
+      "time": "14:00",
       "country": "EUA",
-      "event": "IPC (YoY) (Maio)",
+      "event": "Leilão de Títulos do Tesouro de 5 Anos",
       "atual": "---",
-      "proj": "4.2%",
-      "prev": "3.8%",
-      "date": "10/06",
+      "proj": "---",
+      "prev": "---",
+      "date": "15/06",
       "impact": "High"
     },
     {
-      "time": "12:30",
-      "country": "EUA",
-      "event": "IPC Núcleo (YoY) (Maio)",
+      "time": "23:50",
+      "country": "Japão",
+      "event": "Índice de Preços ao Produtor (IPP)",
       "atual": "---",
-      "proj": "2.9%",
-      "prev": "2.8%",
-      "date": "10/06",
+      "proj": "---",
+      "prev": "---",
+      "date": "15/06",
       "impact": "High"
     }
   ],
-  "last_update": "10/06/2026 00:19:17"
+  "last_update": "15/06/2026 16:20:18"
 }

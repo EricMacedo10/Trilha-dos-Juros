@@ -1,5 +1,5 @@
 {
-    "last_update": "10/06/2026 10:53",
+    "last_update": "15/06/2026 13:09",
     "items": [
         {
             "ticker": "BBAS3",
@@ -184,6 +184,38 @@
             "pagamento": "26/06/26",
             "tipo": "JCP",
             "valor": "R$   0,22"
+        },
+        {
+            "ticker": "CGAS3",
+            "empresa": "Comgás",
+            "data_com": "15/06/26",
+            "pagamento": "25/06/26",
+            "tipo": "Dividendos",
+            "valor": "R$   2,29"
+        },
+        {
+            "ticker": "CGAS3",
+            "empresa": "Comgás",
+            "data_com": "15/06/26",
+            "pagamento": "25/06/26",
+            "tipo": "JCP",
+            "valor": "R$   1,70"
+        },
+        {
+            "ticker": "CGAS5",
+            "empresa": "Comgás",
+            "data_com": "15/06/26",
+            "pagamento": "25/06/26",
+            "tipo": "Dividendos",
+            "valor": "R$   2,52"
+        },
+        {
+            "ticker": "CGAS5",
+            "empresa": "Comgás",
+            "data_com": "15/06/26",
+            "pagamento": "25/06/26",
+            "tipo": "JCP",
+            "valor": "R$   1,87"
         },
         {
             "ticker": "ROMI3",
