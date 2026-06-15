@@ -2,44 +2,44 @@
   "events": [
     {
       "time": "08:30",
-      "country": "EUA",
-      "event": "Pedidos Iniciais de Seguro-Desemprego",
+      "country": "Estados Unidos",
+      "event": "Pedidos de Bens Duráveis (Mensal)",
       "atual": "---",
-      "proj": "---",
-      "prev": "---",
+      "proj": "-0.6%",
+      "prev": "0.8%",
       "date": "15/06",
       "impact": "High"
     },
     {
       "time": "10:00",
-      "country": "EUA",
-      "event": "Índice de Manufatura do Fed de Richmond",
+      "country": "Estados Unidos",
+      "event": "Confiança do Consumidor - Conference Board",
       "atual": "---",
-      "proj": "---",
-      "prev": "---",
+      "proj": "102.0",
+      "prev": "104.7",
       "date": "15/06",
       "impact": "High"
     },
     {
       "time": "14:00",
-      "country": "EUA",
-      "event": "Leilão de Títulos do Tesouro de 5 Anos",
+      "country": "Estados Unidos",
+      "event": "Vendas de Casas Pendentes (Mensal)",
       "atual": "---",
-      "proj": "---",
-      "prev": "---",
+      "proj": "0.5%",
+      "prev": "-7.7%",
       "date": "15/06",
       "impact": "High"
     },
     {
-      "time": "23:50",
-      "country": "Japão",
-      "event": "Índice de Preços ao Produtor (IPP)",
+      "time": "10:30",
+      "country": "Estados Unidos",
+      "event": "Índice de Atividade Nacional do Fed de Dallas",
       "atual": "---",
-      "proj": "---",
-      "prev": "---",
+      "proj": "-17.5",
+      "prev": "-19.4",
       "date": "15/06",
       "impact": "High"
     }
   ],
-  "last_update": "15/06/2026 16:20:18"
+  "last_update": "15/06/2026 20:28:25"
 }
