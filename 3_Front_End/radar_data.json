@@ -3,7 +3,7 @@
     {
       "time": "---",
       "country": "China",
-      "event": "Produção Industrial (YoY) (Maio)",
+      "event": "Produção Industrial (YoY) (Mai)",
       "atual": "4.5%",
       "proj": "4.4%",
       "prev": "4.1%",
@@ -13,7 +13,7 @@
     {
       "time": "---",
       "country": "China",
-      "event": "Taxa de Desemprego (Maio)",
+      "event": "Taxa de Desemprego (Mai)",
       "atual": "5.1%",
       "proj": "5.2%",
       "prev": "5.2%",
@@ -23,7 +23,7 @@
     {
       "time": "---",
       "country": "China",
-      "event": "Investimento em Ativos Fixos (YoY) (Maio)",
+      "event": "Investimento em Ativos Fixos (YoY) (Mai)",
       "atual": "-4.1%",
       "proj": "-2.3%",
       "prev": "-1.6%",
@@ -33,7 +33,7 @@
     {
       "time": "---",
       "country": "China",
-      "event": "Produção Industrial Chinesa YTD (YoY) (Maio)",
+      "event": "Produção Industrial Acumulada no Ano (YoY) (Mai)",
       "atual": "5.4%",
       "proj": "---",
       "prev": "5.6%",
@@ -41,5 +41,5 @@
       "impact": "High"
     }
   ],
-  "last_update": "16/06/2026 16:01:40"
+  "last_update": "16/06/2026 20:13:40"
 }
