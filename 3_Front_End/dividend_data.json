@@ -1,5 +1,5 @@
 {
-    "last_update": "15/06/2026 13:09",
+    "last_update": "16/06/2026 12:09",
     "items": [
         {
             "ticker": "BBAS3",
@@ -234,6 +234,22 @@
             "valor": "R$   0,18"
         },
         {
+            "ticker": "ITSA3",
+            "empresa": "Itaúsa",
+            "data_com": "18/06/26",
+            "pagamento": "31/08/26",
+            "tipo": "JCP",
+            "valor": "R$   0,14"
+        },
+        {
+            "ticker": "ITSA4",
+            "empresa": "Itaúsa",
+            "data_com": "18/06/26",
+            "pagamento": "31/08/26",
+            "tipo": "JCP",
+            "valor": "R$   0,14"
+        },
+        {
             "ticker": "ITUB3",
             "empresa": "Banco Itaú",
             "data_com": "18/06/26",
@@ -274,6 +290,14 @@
             "valor": "R$   0,20"
         },
         {
+            "ticker": "VIVT3",
+            "empresa": "Vivo - Telefônica Br...Vivo - Telefônica Brasil",
+            "data_com": "26/06/26",
+            "pagamento": "30/04/27",
+            "tipo": "JCP",
+            "valor": "R$   0,07"
+        },
+        {
             "ticker": "QUAL3",
             "empresa": "Qualicorp",
             "data_com": "29/06/26",
@@ -291,14 +315,6 @@
         },
         {
             "ticker": "ITUB3",
-            "empresa": "Banco Itaú",
-            "data_com": "30/06/26",
-            "pagamento": "03/08/26",
-            "tipo": "JCP",
-            "valor": "R$   0,02"
-        },
-        {
-            "ticker": "ITUB4",
             "empresa": "Banco Itaú",
             "data_com": "30/06/26",
             "pagamento": "03/08/26",
