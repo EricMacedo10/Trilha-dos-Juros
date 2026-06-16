@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "07:00",
-      "country": "Alemanha",
-      "event": "Índice de Preços ao Consumidor (IPC) Final (Mensal)",
-      "atual": "---",
-      "proj": "---",
-      "prev": "---",
-      "date": "15/06",
+      "time": "---",
+      "country": "China",
+      "event": "Produção Industrial (YoY) (Maio)",
+      "atual": "4.5%",
+      "proj": "4.4%",
+      "prev": "4.1%",
+      "date": "16/06",
       "impact": "High"
     },
     {
-      "time": "07:00",
-      "country": "Alemanha",
-      "event": "Índice de Preços ao Consumidor (IPC) Final (Anual)",
-      "atual": "---",
-      "proj": "---",
-      "prev": "---",
-      "date": "15/06",
+      "time": "---",
+      "country": "China",
+      "event": "Taxa de Desemprego (Maio)",
+      "atual": "5.1%",
+      "proj": "5.2%",
+      "prev": "5.2%",
+      "date": "16/06",
       "impact": "High"
     },
     {
-      "time": "07:00",
-      "country": "Reino Unido",
-      "event": "Índice de Preços ao Consumidor (IPC) (Anual)",
-      "atual": "---",
-      "proj": "---",
-      "prev": "---",
-      "date": "15/06",
+      "time": "---",
+      "country": "China",
+      "event": "Investimento em Ativos Fixos (YoY) (Maio)",
+      "atual": "-4.1%",
+      "proj": "-2.3%",
+      "prev": "-1.6%",
+      "date": "16/06",
       "impact": "High"
     },
     {
-      "time": "10:00",
-      "country": "EUA",
-      "event": "Índice de Manufatura Empire State",
-      "atual": "---",
+      "time": "---",
+      "country": "China",
+      "event": "Produção Industrial Chinesa YTD (YoY) (Maio)",
+      "atual": "5.4%",
       "proj": "---",
-      "prev": "---",
-      "date": "15/06",
+      "prev": "5.6%",
+      "date": "16/06",
       "impact": "High"
     }
   ],
-  "last_update": "15/06/2026 23:05:36"
+  "last_update": "16/06/2026 16:01:40"
 }
