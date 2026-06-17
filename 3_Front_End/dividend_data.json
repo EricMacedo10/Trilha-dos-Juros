@@ -1,5 +1,5 @@
 {
-    "last_update": "16/06/2026 12:09",
+    "last_update": "17/06/2026 11:44",
     "items": [
         {
             "ticker": "BBAS3",
@@ -118,6 +118,14 @@
             "empresa": "Banco Amazonia",
             "data_com": "09/06/26",
             "pagamento": "17/06/26",
+            "tipo": "Rend. Trib.",
+            "valor": "R$   0,71"
+        },
+        {
+            "ticker": "BAZA3",
+            "empresa": "Banco Amazonia",
+            "data_com": "09/06/26",
+            "pagamento": "17/06/26",
             "tipo": "JCP",
             "valor": "R$   7,50"
         },
@@ -128,14 +136,6 @@
             "pagamento": "17/06/26",
             "tipo": "Dividendos",
             "valor": "R$   3,77"
-        },
-        {
-            "ticker": "BAZA3",
-            "empresa": "Banco Amazonia",
-            "data_com": "09/06/26",
-            "pagamento": "17/06/26",
-            "tipo": "Rend. Trib.",
-            "valor": "R$   0,68"
         },
         {
             "ticker": "WLMM3",
@@ -266,6 +266,14 @@
             "valor": "R$   0,36"
         },
         {
+            "ticker": "WEGE3",
+            "empresa": "Weg",
+            "data_com": "19/06/26",
+            "pagamento": "10/03/27",
+            "tipo": "JCP",
+            "valor": "R$   0,10"
+        },
+        {
             "ticker": "ABEV3",
             "empresa": "Ambev",
             "data_com": "22/06/26",
@@ -280,6 +288,14 @@
             "pagamento": "30/06/26",
             "tipo": "Dividendos",
             "valor": "R$   0,03"
+        },
+        {
+            "ticker": "VBBR3",
+            "empresa": "Vibra Energia S.a....Vibra Energia S.a.",
+            "data_com": "22/06/26",
+            "pagamento": "15/10/27",
+            "tipo": "JCP",
+            "valor": "R$   0,47"
         },
         {
             "ticker": "ENJU3",
@@ -304,22 +320,6 @@
             "pagamento": "31/12/26",
             "tipo": "Dividendos",
             "valor": "R$   0,01"
-        },
-        {
-            "ticker": "IRBR3",
-            "empresa": "Irb",
-            "data_com": "30/06/26",
-            "pagamento": "31/07/26",
-            "tipo": "JCP",
-            "valor": "R$   0,32"
-        },
-        {
-            "ticker": "ITUB3",
-            "empresa": "Banco Itaú",
-            "data_com": "30/06/26",
-            "pagamento": "03/08/26",
-            "tipo": "JCP",
-            "valor": "R$   0,02"
         }
     ]
 }
