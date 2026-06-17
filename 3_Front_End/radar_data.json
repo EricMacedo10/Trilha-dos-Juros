@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "00:00",
-      "country": "Singapura",
-      "event": "Exportações Não-Petrolíferas (YoY) (Maio)",
-      "atual": "38.40%",
-      "proj": "30.00%",
-      "prev": "24.40%",
+      "time": "14:00",
+      "country": "EUA",
+      "event": "Decisão da Taxa de Juros do Fed",
+      "atual": "---",
+      "proj": "3.75%",
+      "prev": "3.75%",
       "date": "17/06",
       "impact": "High"
     },
     {
-      "time": "00:00",
-      "country": "Singapura",
-      "event": "Exportações Não-Petrolíferas (MoM) (Maio)",
-      "atual": "7.70%",
-      "proj": "---",
-      "prev": "11.00%",
+      "time": "08:30",
+      "country": "EUA",
+      "event": "Vendas no Varejo (Mensal) (Maio)",
+      "atual": "0.9%",
+      "proj": "0.5%",
+      "prev": "0.4%",
       "date": "17/06",
       "impact": "High"
     },
     {
-      "time": "00:00",
-      "country": "Austrália",
-      "event": "Índice Líder MI (MoM) (Maio)",
-      "atual": "-0.0%",
-      "proj": "---",
-      "prev": "0.1%",
+      "time": "10:00",
+      "country": "EUA",
+      "event": "Vendas de Casas Pendentes (Mensal) (Maio)",
+      "atual": "3.8%",
+      "proj": "0.8%",
+      "prev": "0.3%",
       "date": "17/06",
       "impact": "High"
     },
     {
-      "time": "00:00",
-      "country": "Singapura",
-      "event": "Balança Comercial (Maio)",
-      "atual": "5.573B",
-      "proj": "---",
-      "prev": "13.132B",
+      "time": "10:30",
+      "country": "EUA",
+      "event": "Estoques de Petróleo Bruto",
+      "atual": "-8.263M",
+      "proj": "-3.600M",
+      "prev": "-7.227M",
       "date": "17/06",
       "impact": "High"
     }
   ],
-  "last_update": "17/06/2026 14:27:47"
+  "last_update": "17/06/2026 17:50:45"
 }
