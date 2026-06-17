@@ -2,44 +2,44 @@
   "events": [
     {
       "time": "---",
-      "country": "China",
-      "event": "Produção Industrial (YoY) (Mai)",
-      "atual": "4.5%",
-      "proj": "4.4%",
-      "prev": "4.1%",
-      "date": "16/06",
+      "country": "Cingapura",
+      "event": "Exportações Não-Petrolíferas (YoY) (Mai)",
+      "atual": "---",
+      "proj": "30.00%",
+      "prev": "24.50%",
+      "date": "17/06",
       "impact": "High"
     },
     {
       "time": "---",
-      "country": "China",
-      "event": "Taxa de Desemprego (Mai)",
-      "atual": "5.1%",
-      "proj": "5.2%",
-      "prev": "5.2%",
-      "date": "16/06",
-      "impact": "High"
-    },
-    {
-      "time": "---",
-      "country": "China",
-      "event": "Investimento em Ativos Fixos (YoY) (Mai)",
-      "atual": "-4.1%",
-      "proj": "-2.3%",
-      "prev": "-1.6%",
-      "date": "16/06",
-      "impact": "High"
-    },
-    {
-      "time": "---",
-      "country": "China",
-      "event": "Preços de Imóveis (YoY) (Mai)",
-      "atual": "-3.5%",
+      "country": "Austrália",
+      "event": "Índice Líder MI (MoM) (Mai)",
+      "atual": "---",
       "proj": "---",
-      "prev": "-3.5%",
-      "date": "16/06",
+      "prev": "0.1%",
+      "date": "17/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Austrália",
+      "event": "Discurso do Vice-Governador do RBA Jones",
+      "atual": "---",
+      "proj": "---",
+      "prev": "---",
+      "date": "17/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Austrália",
+      "event": "Lançamento do Pacote de Gráficos do RBA",
+      "atual": "---",
+      "proj": "---",
+      "prev": "---",
+      "date": "17/06",
       "impact": "High"
     }
   ],
-  "last_update": "16/06/2026 22:54:31"
+  "last_update": "17/06/2026 00:22:31"
 }
