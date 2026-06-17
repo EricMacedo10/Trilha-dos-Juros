@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "---",
-      "country": "Cingapura",
-      "event": "Exportações Não-Petrolíferas (YoY) (Mai)",
-      "atual": "---",
+      "time": "00:00",
+      "country": "Singapura",
+      "event": "Exportações Não-Petrolíferas (YoY) (Maio)",
+      "atual": "38.40%",
       "proj": "30.00%",
-      "prev": "24.50%",
+      "prev": "24.40%",
       "date": "17/06",
       "impact": "High"
     },
     {
-      "time": "---",
+      "time": "00:00",
+      "country": "Singapura",
+      "event": "Exportações Não-Petrolíferas (MoM) (Maio)",
+      "atual": "7.70%",
+      "proj": "---",
+      "prev": "11.00%",
+      "date": "17/06",
+      "impact": "High"
+    },
+    {
+      "time": "00:00",
       "country": "Austrália",
-      "event": "Índice Líder MI (MoM) (Mai)",
-      "atual": "---",
+      "event": "Índice Líder MI (MoM) (Maio)",
+      "atual": "-0.0%",
       "proj": "---",
       "prev": "0.1%",
       "date": "17/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Austrália",
-      "event": "Discurso do Vice-Governador do RBA Jones",
-      "atual": "---",
+      "time": "00:00",
+      "country": "Singapura",
+      "event": "Balança Comercial (Maio)",
+      "atual": "5.573B",
       "proj": "---",
-      "prev": "---",
-      "date": "17/06",
-      "impact": "High"
-    },
-    {
-      "time": "---",
-      "country": "Austrália",
-      "event": "Lançamento do Pacote de Gráficos do RBA",
-      "atual": "---",
-      "proj": "---",
-      "prev": "---",
+      "prev": "13.132B",
       "date": "17/06",
       "impact": "High"
     }
   ],
-  "last_update": "17/06/2026 00:22:31"
+  "last_update": "17/06/2026 14:27:47"
 }
