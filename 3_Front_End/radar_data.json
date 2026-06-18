@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "---",
-      "country": "Reino Unido",
-      "event": "Taxa de Desemprego",
-      "atual": "---",
-      "proj": "5.0%",
-      "prev": "5.0%",
+      "time": "07:30",
+      "country": "Suíça",
+      "event": "Decisão da Taxa de Juros do SNB",
+      "atual": "0.00%",
+      "proj": "0.00%",
+      "prev": "0.00%",
       "date": "18/06",
       "impact": "High"
     },
     {
-      "time": "---",
+      "time": "11:00",
       "country": "Reino Unido",
-      "event": "Variação do Emprego 3M/3M",
-      "atual": "---",
-      "proj": "---",
-      "prev": "148K",
+      "event": "Decisão da Taxa de Juros do BoE",
+      "atual": "3.75%",
+      "proj": "3.75%",
+      "prev": "3.75%",
       "date": "18/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Reino Unido",
-      "event": "Índice de Salários Médios +Bônus",
-      "atual": "---",
-      "proj": "4.0%",
-      "prev": "4.1%",
+      "time": "12:30",
+      "country": "Estados Unidos",
+      "event": "Índice de Manufatura do Fed de Filadélfia (Jun)",
+      "atual": "10.3",
+      "proj": "9.8",
+      "prev": "-0.4",
       "date": "18/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Reino Unido",
-      "event": "Variação no Número de Pedidos de Auxílio-Desemprego",
-      "atual": "---",
-      "proj": "25.8K",
-      "prev": "26.5K",
+      "time": "12:30",
+      "country": "Estados Unidos",
+      "event": "Pedidos Iniciais de Seguro-Desemprego",
+      "atual": "226K",
+      "proj": "225K",
+      "prev": "230K",
       "date": "18/06",
       "impact": "High"
     }
   ],
-  "last_update": "18/06/2026 00:18:42"
+  "last_update": "18/06/2026 14:13:34"
 }
