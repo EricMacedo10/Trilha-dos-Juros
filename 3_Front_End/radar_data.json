@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "05:00",
-      "country": "União Europeia",
-      "event": "IPC (YoY) (Mai)",
-      "atual": "3.2%",
-      "proj": "3.2%",
-      "prev": "3.0%",
-      "date": "17/06",
+      "time": "---",
+      "country": "Reino Unido",
+      "event": "Taxa de Desemprego",
+      "atual": "---",
+      "proj": "5.0%",
+      "prev": "5.0%",
+      "date": "18/06",
       "impact": "High"
     },
     {
-      "time": "08:30",
-      "country": "EUA",
-      "event": "Vendas no Varejo (MoM) (Mai)",
-      "atual": "0.9%",
-      "proj": "0.5%",
-      "prev": "0.4%",
-      "date": "17/06",
-      "impact": "High"
-    },
-    {
-      "time": "14:00",
-      "country": "EUA",
-      "event": "Decisão de Taxa de Juros do Fed",
-      "atual": "3.75%",
-      "proj": "3.75%",
-      "prev": "3.75%",
-      "date": "17/06",
-      "impact": "High"
-    },
-    {
-      "time": "14:30",
-      "country": "EUA",
-      "event": "Coletiva de Imprensa do FOMC",
+      "time": "---",
+      "country": "Reino Unido",
+      "event": "Variação do Emprego 3M/3M",
       "atual": "---",
       "proj": "---",
-      "prev": "---",
-      "date": "17/06",
+      "prev": "148K",
+      "date": "18/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Reino Unido",
+      "event": "Índice de Salários Médios +Bônus",
+      "atual": "---",
+      "proj": "4.0%",
+      "prev": "4.1%",
+      "date": "18/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "Reino Unido",
+      "event": "Variação no Número de Pedidos de Auxílio-Desemprego",
+      "atual": "---",
+      "proj": "25.8K",
+      "prev": "26.5K",
+      "date": "18/06",
       "impact": "High"
     }
   ],
-  "last_update": "17/06/2026 21:13:33"
+  "last_update": "18/06/2026 00:18:42"
 }
