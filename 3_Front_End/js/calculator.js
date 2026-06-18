@@ -6,9 +6,9 @@
 const FinMath = (function () {
 
     // Taxas Base Iniciais (Sincronizadas com macro_context.json - Maio/2026)
-    const SELIC_PISO_HISTORICO = 14.50; // Trava de segurança contra delay de APIs
-    let SELIC_ANUAL_DEFAULT = 14.50; 
-    let CDI_ANUAL_DEFAULT = 14.40; 
+    const SELIC_PISO_HISTORICO = 14.25; // Trava de segurança contra delay de APIs
+    let SELIC_ANUAL_DEFAULT = 14.25; 
+    let CDI_ANUAL_DEFAULT = 14.15; 
     let IPCA_PROJETADO_DEFAULT = 4.10; 
     let POUPANCA_ANUAL = SELIC_ANUAL_DEFAULT > 8.5 ? 6.17 : (SELIC_ANUAL_DEFAULT * 0.7);
 
