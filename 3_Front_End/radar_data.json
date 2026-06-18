@@ -3,7 +3,7 @@
     {
       "time": "07:30",
       "country": "Suíça",
-      "event": "Decisão da Taxa de Juros do SNB",
+      "event": "Decisão da Taxa de Juros do SNB (Q2)",
       "atual": "0.00%",
       "proj": "0.00%",
       "prev": "0.00%",
@@ -13,7 +13,7 @@
     {
       "time": "11:00",
       "country": "Reino Unido",
-      "event": "Decisão da Taxa de Juros do BoE",
+      "event": "Decisão da Taxa de Juros do BoE (Jun)",
       "atual": "3.75%",
       "proj": "3.75%",
       "prev": "3.75%",
@@ -22,8 +22,8 @@
     },
     {
       "time": "12:30",
-      "country": "Estados Unidos",
-      "event": "Índice de Manufatura do Fed de Filadélfia (Jun)",
+      "country": "EUA",
+      "event": "Índice de Manufatura da Filadélfia (Jun)",
       "atual": "10.3",
       "proj": "9.8",
       "prev": "-0.4",
@@ -32,7 +32,7 @@
     },
     {
       "time": "12:30",
-      "country": "Estados Unidos",
+      "country": "EUA",
       "event": "Pedidos Iniciais de Seguro-Desemprego",
       "atual": "226K",
       "proj": "225K",
@@ -41,5 +41,5 @@
       "impact": "High"
     }
   ],
-  "last_update": "18/06/2026 14:13:34"
+  "last_update": "18/06/2026 18:07:32"
 }
