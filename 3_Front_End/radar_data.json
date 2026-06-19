@@ -3,7 +3,7 @@
     {
       "time": "---",
       "country": "Alemanha",
-      "event": "PPI Alemão (Mensal) (Mai)",
+      "event": "PPI Alemão (Mensal) (Maio)",
       "atual": "0.3%",
       "proj": "0.7%",
       "prev": "1.2%",
@@ -13,7 +13,7 @@
     {
       "time": "---",
       "country": "Reino Unido",
-      "event": "Vendas no Varejo (Anual) (Mai)",
+      "event": "Vendas no Varejo (Anual) (Maio)",
       "atual": "3.2%",
       "proj": "1.9%",
       "prev": "0.1%",
@@ -23,7 +23,7 @@
     {
       "time": "---",
       "country": "Reino Unido",
-      "event": "Vendas no Varejo Principal (Mensal) (Mai)",
+      "event": "Vendas no Varejo Principal (Mensal) (Maio)",
       "atual": "1.2%",
       "proj": "0.4%",
       "prev": "-0.1%",
@@ -33,7 +33,7 @@
     {
       "time": "---",
       "country": "Reino Unido",
-      "event": "Vendas no Varejo Principal (Anual) (Mai)",
+      "event": "Vendas no Varejo Principal (Anual) (Maio)",
       "atual": "4.6%",
       "proj": "3.3%",
       "prev": "1.1%",
@@ -41,5 +41,5 @@
       "impact": "High"
     }
   ],
-  "last_update": "19/06/2026 20:27:31"
+  "last_update": "19/06/2026 22:08:56"
 }
