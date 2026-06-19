@@ -1,9 +1,9 @@
 {
   "events": [
     {
-      "time": "06:00",
+      "time": "---",
       "country": "Reino Unido",
-      "event": "Vendas no Varejo (YoY) (Maio)",
+      "event": "Vendas no Varejo (Anual) (Mai)",
       "atual": "3.2%",
       "proj": "1.9%",
       "prev": "0.1%",
@@ -11,35 +11,35 @@
       "impact": "High"
     },
     {
-      "time": "06:00",
+      "time": "---",
       "country": "Reino Unido",
-      "event": "Vendas no Varejo (MoM) (Maio)",
+      "event": "Vendas no Varejo (Mensal) (Mai)",
       "atual": "1.2%",
-      "proj": "0.5%",
-      "prev": "-1.0%",
+      "proj": "0.4%",
+      "prev": "-0.1%",
       "date": "19/06",
       "impact": "High"
     },
     {
-      "time": "10:30",
-      "country": "Rússia",
-      "event": "Decisão da Taxa de Juros (Junho)",
-      "atual": "14.25%",
-      "proj": "14.00%",
-      "prev": "14.50%",
+      "time": "---",
+      "country": "Reino Unido",
+      "event": "Vendas no Varejo Essencial (Anual) (Mai)",
+      "atual": "4.6%",
+      "proj": "3.3%",
+      "prev": "1.1%",
       "date": "19/06",
       "impact": "High"
     },
     {
-      "time": "12:30",
-      "country": "Canadá",
-      "event": "Vendas no Varejo (MoM) (Abril)",
-      "atual": "0.5%",
-      "proj": "0.6%",
-      "prev": "0.9%",
+      "time": "---",
+      "country": "Alemanha",
+      "event": "Índice de Preços ao Produtor (IPP) (Mensal) (Mai)",
+      "atual": "0.3%",
+      "proj": "0.7%",
+      "prev": "1.2%",
       "date": "19/06",
       "impact": "High"
     }
   ],
-  "last_update": "19/06/2026 14:14:29"
+  "last_update": "19/06/2026 17:21:35"
 }
