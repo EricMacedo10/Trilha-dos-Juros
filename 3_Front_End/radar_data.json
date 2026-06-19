@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "11:00",
+      "time": "07:00",
+      "country": "Alemanha",
+      "event": "Índice de Preços ao Produtor (PPI) (Mensal)",
+      "atual": "---",
+      "proj": "---",
+      "prev": "---",
+      "date": "19/06",
+      "impact": "High"
+    },
+    {
+      "time": "09:30",
       "country": "Reino Unido",
-      "event": "Decisão da Taxa de Juros do BoE",
-      "atual": "3.75%",
-      "proj": "3.75%",
-      "prev": "3.75%",
-      "date": "18/06",
+      "event": "Índice de Preços ao Consumidor (IPC) (Anual)",
+      "atual": "---",
+      "proj": "---",
+      "prev": "---",
+      "date": "19/06",
       "impact": "High"
     },
     {
-      "time": "07:30",
-      "country": "Suíça",
-      "event": "Decisão da Taxa de Juros do SNB",
-      "atual": "0.00%",
-      "proj": "0.00%",
-      "prev": "0.00%",
-      "date": "18/06",
+      "time": "11:00",
+      "country": "Zona do Euro",
+      "event": "Índice de Preços ao Consumidor (IPC) (Anual)",
+      "atual": "---",
+      "proj": "---",
+      "prev": "---",
+      "date": "19/06",
       "impact": "High"
     },
     {
-      "time": "12:30",
-      "country": "EUA",
-      "event": "Índice de Manufatura do Fed de Filadélfia",
-      "atual": "10.3",
-      "proj": "9.8",
-      "prev": "-0.4",
-      "date": "18/06",
-      "impact": "High"
-    },
-    {
-      "time": "12:30",
-      "country": "EUA",
-      "event": "Pedidos Iniciais de Seguro-Desemprego",
-      "atual": "226K",
-      "proj": "225K",
-      "prev": "230K",
-      "date": "18/06",
+      "time": "14:30",
+      "country": "Estados Unidos",
+      "event": "Pedidos Iniciais por Seguro-Desemprego",
+      "atual": "---",
+      "proj": "---",
+      "prev": "---",
+      "date": "19/06",
       "impact": "High"
     }
   ],
-  "last_update": "18/06/2026 21:23:29"
+  "last_update": "19/06/2026 01:46:25"
 }
