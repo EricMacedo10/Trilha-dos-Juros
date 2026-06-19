@@ -1,5 +1,5 @@
 {
-    "last_update": "18/06/2026 11:06",
+    "last_update": "19/06/2026 11:17",
     "items": [
         {
             "ticker": "BBAS3",
@@ -7,7 +7,7 @@
             "data_com": "01/06/26",
             "pagamento": "11/06/26",
             "tipo": "JCP",
-            "valor": "R$   0,06"
+            "valor": "R$  0,06"
         },
         {
             "ticker": "BBAS3",
@@ -15,7 +15,7 @@
             "data_com": "01/06/26",
             "pagamento": "11/06/26",
             "tipo": "JCP",
-            "valor": "R$   0,08"
+            "valor": "R$  0,08"
         },
         {
             "ticker": "BBDC3",
@@ -23,7 +23,7 @@
             "data_com": "01/06/26",
             "pagamento": "01/07/26",
             "tipo": "JCP",
-            "valor": "R$   0,02"
+            "valor": "R$  0,02"
         },
         {
             "ticker": "BBDC4",
@@ -31,7 +31,7 @@
             "data_com": "01/06/26",
             "pagamento": "01/07/26",
             "tipo": "JCP",
-            "valor": "R$   0,02"
+            "valor": "R$  0,02"
         },
         {
             "ticker": "BEES3",
@@ -39,7 +39,7 @@
             "data_com": "01/06/26",
             "pagamento": "01/07/26",
             "tipo": "JCP",
-            "valor": "R$   0,03"
+            "valor": "R$  0,03"
         },
         {
             "ticker": "BEES4",
@@ -47,7 +47,7 @@
             "data_com": "01/06/26",
             "pagamento": "01/07/26",
             "tipo": "JCP",
-            "valor": "R$   0,03"
+            "valor": "R$  0,03"
         },
         {
             "ticker": "EVEN3",
@@ -55,7 +55,7 @@
             "data_com": "01/06/26",
             "pagamento": "12/06/26",
             "tipo": "Dividendos",
-            "valor": "R$   0,15"
+            "valor": "R$  0,15"
         },
         {
             "ticker": "MTRE3",
@@ -63,7 +63,7 @@
             "data_com": "01/06/26",
             "pagamento": "12/06/26",
             "tipo": "Dividendos",
-            "valor": "R$   0,04"
+            "valor": "R$  0,04"
         },
         {
             "ticker": "PETR3",
@@ -71,7 +71,7 @@
             "data_com": "01/06/26",
             "pagamento": "20/08/26",
             "tipo": "JCP",
-            "valor": "R$   0,35"
+            "valor": "R$  0,35"
         },
         {
             "ticker": "PETR3",
@@ -79,7 +79,7 @@
             "data_com": "01/06/26",
             "pagamento": "21/09/26",
             "tipo": "JCP",
-            "valor": "R$   0,35"
+            "valor": "R$  0,35"
         },
         {
             "ticker": "PETR4",
@@ -87,7 +87,7 @@
             "data_com": "01/06/26",
             "pagamento": "20/08/26",
             "tipo": "JCP",
-            "valor": "R$   0,35"
+            "valor": "R$  0,35"
         },
         {
             "ticker": "PETR4",
@@ -95,7 +95,7 @@
             "data_com": "01/06/26",
             "pagamento": "21/09/26",
             "tipo": "JCP",
-            "valor": "R$   0,35"
+            "valor": "R$  0,35"
         },
         {
             "ticker": "SIMH3",
@@ -103,7 +103,7 @@
             "data_com": "03/06/26",
             "pagamento": "15/06/26",
             "tipo": "Dividendos",
-            "valor": "R$   0,17"
+            "valor": "R$  0,17"
         },
         {
             "ticker": "SMFT3",
@@ -111,7 +111,7 @@
             "data_com": "03/06/26",
             "pagamento": "31/07/26",
             "tipo": "JCP",
-            "valor": "R$   0,07"
+            "valor": "R$  0,07"
         },
         {
             "ticker": "BAZA3",
@@ -119,7 +119,7 @@
             "data_com": "09/06/26",
             "pagamento": "17/06/26",
             "tipo": "Rend. Trib.",
-            "valor": "R$   0,48"
+            "valor": "R$  0,48"
         },
         {
             "ticker": "BAZA3",
@@ -127,7 +127,7 @@
             "data_com": "09/06/26",
             "pagamento": "17/06/26",
             "tipo": "Rend. Trib.",
-            "valor": "R$   0,24"
+            "valor": "R$  0,24"
         },
         {
             "ticker": "BAZA3",
@@ -135,7 +135,7 @@
             "data_com": "09/06/26",
             "pagamento": "17/06/26",
             "tipo": "JCP",
-            "valor": "R$   7,50"
+            "valor": "R$  7,50"
         },
         {
             "ticker": "BAZA3",
@@ -143,7 +143,7 @@
             "data_com": "09/06/26",
             "pagamento": "17/06/26",
             "tipo": "Dividendos",
-            "valor": "R$   3,77"
+            "valor": "R$  3,77"
         },
         {
             "ticker": "WLMM3",
@@ -151,7 +151,7 @@
             "data_com": "10/06/26",
             "pagamento": "19/06/26",
             "tipo": "JCP",
-            "valor": "R$   0,26"
+            "valor": "R$  0,26"
         },
         {
             "ticker": "WLMM4",
@@ -159,7 +159,7 @@
             "data_com": "10/06/26",
             "pagamento": "19/06/26",
             "tipo": "JCP",
-            "valor": "R$   0,29"
+            "valor": "R$  0,29"
         },
         {
             "ticker": "LOGG3",
@@ -167,7 +167,7 @@
             "data_com": "11/06/26",
             "pagamento": "01/07/26",
             "tipo": "Dividendos",
-            "valor": "R$   2,86"
+            "valor": "R$  2,86"
         },
         {
             "ticker": "BRSR3",
@@ -175,7 +175,7 @@
             "data_com": "12/06/26",
             "pagamento": "26/06/26",
             "tipo": "JCP",
-            "valor": "R$   0,22"
+            "valor": "R$  0,22"
         },
         {
             "ticker": "BRSR5",
@@ -183,7 +183,7 @@
             "data_com": "12/06/26",
             "pagamento": "26/06/26",
             "tipo": "JCP",
-            "valor": "R$   0,22"
+            "valor": "R$  0,22"
         },
         {
             "ticker": "BRSR6",
@@ -191,7 +191,7 @@
             "data_com": "12/06/26",
             "pagamento": "26/06/26",
             "tipo": "JCP",
-            "valor": "R$   0,22"
+            "valor": "R$  0,22"
         },
         {
             "ticker": "CGAS3",
@@ -199,7 +199,7 @@
             "data_com": "15/06/26",
             "pagamento": "25/06/26",
             "tipo": "Dividendos",
-            "valor": "R$   2,29"
+            "valor": "R$  2,29"
         },
         {
             "ticker": "CGAS3",
@@ -207,7 +207,7 @@
             "data_com": "15/06/26",
             "pagamento": "25/06/26",
             "tipo": "JCP",
-            "valor": "R$   1,70"
+            "valor": "R$  1,70"
         },
         {
             "ticker": "CGAS5",
@@ -215,7 +215,7 @@
             "data_com": "15/06/26",
             "pagamento": "25/06/26",
             "tipo": "Dividendos",
-            "valor": "R$   2,52"
+            "valor": "R$  2,52"
         },
         {
             "ticker": "CGAS5",
@@ -223,7 +223,7 @@
             "data_com": "15/06/26",
             "pagamento": "25/06/26",
             "tipo": "JCP",
-            "valor": "R$   1,87"
+            "valor": "R$  1,87"
         },
         {
             "ticker": "ROMI3",
@@ -231,7 +231,7 @@
             "data_com": "15/06/26",
             "pagamento": "31/12/27",
             "tipo": "JCP",
-            "valor": "R$   0,06"
+            "valor": "R$  0,06"
         },
         {
             "ticker": "TOTS3",
@@ -239,7 +239,7 @@
             "data_com": "15/06/26",
             "pagamento": "10/07/26",
             "tipo": "JCP",
-            "valor": "R$   0,18"
+            "valor": "R$  0,18"
         },
         {
             "ticker": "ITSA3",
@@ -247,7 +247,7 @@
             "data_com": "18/06/26",
             "pagamento": "31/08/26",
             "tipo": "JCP",
-            "valor": "R$   0,14"
+            "valor": "R$  0,14"
         },
         {
             "ticker": "ITSA4",
@@ -255,7 +255,7 @@
             "data_com": "18/06/26",
             "pagamento": "31/08/26",
             "tipo": "JCP",
-            "valor": "R$   0,14"
+            "valor": "R$  0,14"
         },
         {
             "ticker": "ITUB3",
@@ -263,7 +263,7 @@
             "data_com": "18/06/26",
             "pagamento": "31/08/26",
             "tipo": "JCP",
-            "valor": "R$   0,36"
+            "valor": "R$  0,36"
         },
         {
             "ticker": "ITUB4",
@@ -271,7 +271,7 @@
             "data_com": "18/06/26",
             "pagamento": "31/08/26",
             "tipo": "JCP",
-            "valor": "R$   0,36"
+            "valor": "R$  0,36"
         },
         {
             "ticker": "WEGE3",
@@ -279,7 +279,7 @@
             "data_com": "19/06/26",
             "pagamento": "10/03/27",
             "tipo": "JCP",
-            "valor": "R$   0,10"
+            "valor": "R$  0,10"
         },
         {
             "ticker": "ABEV3",
@@ -287,7 +287,7 @@
             "data_com": "22/06/26",
             "pagamento": "Provisionado",
             "tipo": "JCP",
-            "valor": "R$   0,04"
+            "valor": "R$  0,04"
         },
         {
             "ticker": "ALOS3",
@@ -295,7 +295,7 @@
             "data_com": "22/06/26",
             "pagamento": "02/07/26",
             "tipo": "Dividendos",
-            "valor": "R$   0,29"
+            "valor": "R$  0,29"
         },
         {
             "ticker": "MDIA3",
@@ -303,7 +303,7 @@
             "data_com": "22/06/26",
             "pagamento": "30/06/26",
             "tipo": "Dividendos",
-            "valor": "R$   0,03"
+            "valor": "R$  0,03"
         },
         {
             "ticker": "PSSA3",
@@ -311,7 +311,7 @@
             "data_com": "22/06/26",
             "pagamento": "30/04/27",
             "tipo": "JCP",
-            "valor": "R$   0,51"
+            "valor": "R$  0,51"
         },
         {
             "ticker": "TIMS3",
@@ -319,7 +319,7 @@
             "data_com": "22/06/26",
             "pagamento": "22/07/26",
             "tipo": "JCP",
-            "valor": "R$   0,17"
+            "valor": "R$  0,17"
         }
     ]
 }
