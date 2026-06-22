@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "---",
-      "country": "China",
-      "event": "China Loan Prime Rate 5Y",
-      "atual": "3.50%",
-      "proj": "3.50%",
-      "prev": "3.50%",
+      "time": "12:30",
+      "country": "Canadá",
+      "event": "CPI (Mensal)",
+      "atual": "1.0%",
+      "proj": "0.7%",
+      "prev": "0.4%",
       "date": "22/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "China",
-      "event": "PBoC Loan Prime Rate",
-      "atual": "3.00%",
-      "proj": "3.00%",
-      "prev": "3.00%",
+      "time": "12:30",
+      "country": "Canadá",
+      "event": "CPI (Anual)",
+      "atual": "3.2%",
+      "proj": "---",
+      "prev": "2.8%",
       "date": "22/06",
       "impact": "High"
     },
     {
-      "time": "---",
-      "country": "Euro Zone",
-      "event": "Discurso da Presidente do BCE Lagarde",
+      "time": "14:00",
+      "country": "União Europeia",
+      "event": "Confiança do Consumidor",
+      "atual": "-17.7",
+      "proj": "-18.0",
+      "prev": "-19.0",
+      "date": "22/06",
+      "impact": "High"
+    },
+    {
+      "time": "10:00",
+      "country": "União Europeia",
+      "event": "Discurso da Presidente do BCE, Lagarde",
       "atual": "---",
       "proj": "---",
       "prev": "---",
       "date": "22/06",
       "impact": "High"
-    },
-    {
-      "time": "---",
-      "country": "Nova Zelândia",
-      "event": "Gastos com Cartão de Crédito (YoY)",
-      "atual": "5.1%",
-      "proj": "---",
-      "prev": "3.1%",
-      "date": "22/06",
-      "impact": "High"
     }
   ],
-  "last_update": "22/06/2026 15:57:45"
+  "last_update": "22/06/2026 20:10:01"
 }
