@@ -1,45 +1,4 @@
 {
-  "events": [
-    {
-      "time": "12:30",
-      "country": "Canadá",
-      "event": "CPI (Mensal)",
-      "atual": "1.0%",
-      "proj": "0.7%",
-      "prev": "0.4%",
-      "date": "22/06",
-      "impact": "High"
-    },
-    {
-      "time": "12:30",
-      "country": "Canadá",
-      "event": "CPI (Anual)",
-      "atual": "3.2%",
-      "proj": "---",
-      "prev": "2.8%",
-      "date": "22/06",
-      "impact": "High"
-    },
-    {
-      "time": "14:00",
-      "country": "União Europeia",
-      "event": "Confiança do Consumidor",
-      "atual": "-17.7",
-      "proj": "-18.0",
-      "prev": "-19.0",
-      "date": "22/06",
-      "impact": "High"
-    },
-    {
-      "time": "10:00",
-      "country": "União Europeia",
-      "event": "Discurso da Presidente do BCE, Lagarde",
-      "atual": "---",
-      "proj": "---",
-      "prev": "---",
-      "date": "22/06",
-      "impact": "High"
-    }
-  ],
-  "last_update": "22/06/2026 20:10:01"
+  "events": [],
+  "last_update": "22/06/2026 22:49:37"
 }
