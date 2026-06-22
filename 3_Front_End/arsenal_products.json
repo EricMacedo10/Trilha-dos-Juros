@@ -1,113 +1,8 @@
 {
     "version": "v62.0-NUCLEAR",
-    "last_update": "22/06/2026 08:48 BRT",
+    "last_update": "22/06/2026 13:51 BRT",
     "more_options_url": "https://shopee.com.br/search?keyword=livros%20investimentos%20finanças&utm_source=an_18318830863",
     "products": [
-        {
-            "name": "Livro O Investidor De Bom Senso - John C. Bogle",
-            "image": "https://cf.shopee.com.br/file/sg-11134201-7rbmc-lozue296b0nc64",
-            "price": "64,37",
-            "link": "https://s.shopee.com.br/7AbLz4UVfi?utm_source=an_18318830863",
-            "rating": 4.9
-        },
-        {
-            "name": "Candlestick Steve Nison",
-            "image": "assets/loja_bundle_mockup.png",
-            "price": "Consultar",
-            "link": "https://shopee.com.br/search?keyword=Livro%20Candlestick%20Steve%20Nison&utm_source=an_18318830863",
-            "rating": 5.0
-        },
-        {
-            "name": "Livro As práticas para a prosperidade de o homem mais rico da Babilônia de George S. Clason, Autor Karen McCreadie, Edit",
-            "image": "https://cf.shopee.com.br/file/sg-11134201-7rdvn-mcumfervlwhja5",
-            "price": "21,16",
-            "link": "https://s.shopee.com.br/1LdZQLEwcQ?utm_source=an_18318830863",
-            "rating": 5.0
-        },
-        {
-            "name": "Livro Essencialismo A Disciplinada Busca por Menos Greg McKeown",
-            "image": "https://cf.shopee.com.br/file/br-11134207-81zu1-ml597i64dqmc93",
-            "price": "59,90",
-            "link": "https://s.shopee.com.br/Ll3xrvlSM?utm_source=an_18318830863",
-            "rating": 4.8
-        },
-        {
-            "name": "Livro Faça Fortuna Com Ações - Decio Bazin",
-            "image": "https://cf.shopee.com.br/file/sg-11134201-7rbmh-lo6cllmvm9ulec",
-            "price": "77,77",
-            "link": "https://s.shopee.com.br/902zb8ZfJb?utm_source=an_18318830863",
-            "rating": 5.0
-        },
-        {
-            "name": "Livro Digital - Mindset, a nova psicologia do sucesso - Carol S. Dweck - Ebook - Livro em PDF",
-            "image": "https://cf.shopee.com.br/file/br-11134207-820mc-mo5u4jmpfgu83e",
-            "price": "25,00",
-            "link": "https://s.shopee.com.br/7VEAOUKd13?utm_source=an_18318830863",
-            "rating": 4.9
-        },
-        {
-            "name": "Livro Chefe De Mim: Liberdade Financeira + Me Poupe! - Nathalia Arcuri | Sextante",
-            "image": "https://cf.shopee.com.br/file/sg-11134201-7rcda-m69wrtl9mxsncd",
-            "price": "120,78",
-            "link": "https://s.shopee.com.br/7KuoIjZec6?utm_source=an_18318830863",
-            "rating": 4.9
-        },
-        {
-            "name": "Livro Guia Suno Fundos De Investimentos",
-            "image": "https://cf.shopee.com.br/file/br-11134201-7r98o-lyf8oha96v51eb",
-            "price": "44,63",
-            "link": "https://s.shopee.com.br/2BCe2hNtJG?utm_source=an_18318830863",
-            "rating": 4.9
-        },
-        {
-            "name": "Do mil ao milhão, se cortar o cafezinho - Thiago Nigro - Ebooks - Livro digital em PDF",
-            "image": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjeegfg2kgsh18",
-            "price": "25,00",
-            "link": "https://s.shopee.com.br/3qKu0wkdXy?utm_source=an_18318830863",
-            "rating": 4.8
-        },
-        {
-            "name": "Livro Warren Buffett e a Análise de Balanços - Mary Buffett, David Clark",
-            "image": "https://cf.shopee.com.br/file/sg-11134201-7rbnd-lobjx2yvy7v559",
-            "price": "57,70",
-            "link": "https://s.shopee.com.br/AUrnxCZQ2r?utm_source=an_18318830863",
-            "rating": 4.8
-        },
-        {
-            "name": "Livro: Mercado financeiro  - Alexandre ASSAF NETO - 13ª Edição",
-            "image": "https://cf.shopee.com.br/file/br-11134207-7r98o-m4xocf6n13dc5d",
-            "price": "104,00",
-            "link": "https://s.shopee.com.br/3B5DDix4fo?utm_source=an_18318830863",
-            "rating": 5.0
-        },
-        {
-            "name": "Fora da Curva Florian Bartunek",
-            "image": "assets/loja_bundle_mockup.png",
-            "price": "Consultar",
-            "link": "https://shopee.com.br/search?keyword=Livro%20Fora%20da%20Curva%20Florian%20Bartunek&utm_source=an_18318830863",
-            "rating": 5.0
-        },
-        {
-            "name": "LIVRO ANALISE DO SEMEN - Manual Roca Técnicas de Laboratório - Paulo Neves",
-            "image": "https://cf.shopee.com.br/file/434a1398e68e700c19f60b468a2ebbbe",
-            "price": "59,90",
-            "link": "https://s.shopee.com.br/60POavTabF?utm_source=an_18318830863",
-            "rating": 4.8
-        },
-        {
-            "name": "Casais inteligentes enriquecem juntos - Gustavo Cerbasi - Ebook - Livros digitais em PDF - Promoção",
-            "image": "https://cf.shopee.com.br/file/br-11134207-81z1k-mgr4nm2itwjr6f",
-            "price": "20,00",
-            "link": "https://s.shopee.com.br/60POauqxDl?utm_source=an_18318830863",
-            "rating": 4.8
-        },
-        {
-            "name": "Renda Fixa Marcio Loper",
-            "image": "assets/loja_bundle_mockup.png",
-            "price": "Consultar",
-            "link": "https://shopee.com.br/search?keyword=Livro%20Renda%20Fixa%20Marcio%20Loper&utm_source=an_18318830863",
-            "rating": 5.0
-        },
         {
             "name": "Livro A lógica do cisne negro - Nassim Nicholas Taleb",
             "image": "https://cf.shopee.com.br/file/br-11134207-820m8-mo8efejnf3t0c2",
@@ -130,20 +25,6 @@
             "rating": 5.0
         },
         {
-            "name": "Livro Guia Suno Dividendos - Estrategia Para Investir",
-            "image": "https://cf.shopee.com.br/file/c1a05d112db214760f2ad89bd6eafeaf",
-            "price": "44,63",
-            "link": "https://s.shopee.com.br/qhIpPy9Iw?utm_source=an_18318830863",
-            "rating": 4.8
-        },
-        {
-            "name": "Livro Pai Rico Pai Pobre | Nova Edição | Robert T. Kiyosaki",
-            "image": "https://cf.shopee.com.br/file/sg-11134201-81zw6-mmuolc2ak9oj63",
-            "price": "68,84",
-            "link": "https://s.shopee.com.br/1LdZi9TrBh?utm_source=an_18318830863",
-            "rating": 4.8
-        },
-        {
             "name": "Livro Rapido E Devagar",
             "image": "https://cf.shopee.com.br/file/493cdde34da0af16a81ec734224c2e61",
             "price": "73,06",
@@ -151,10 +32,115 @@
             "rating": 4.9
         },
         {
+            "name": "Candlestick Steve Nison",
+            "image": "assets/loja_bundle_mockup.png",
+            "price": "Consultar",
+            "link": "https://shopee.com.br/search?keyword=Livro%20Candlestick%20Steve%20Nison&utm_source=an_18318830863",
+            "rating": 5.0
+        },
+        {
+            "name": "Livro Warren Buffett e a Análise de Balanços - Mary Buffett, David Clark",
+            "image": "https://cf.shopee.com.br/file/sg-11134201-7rbnd-lobjx2yvy7v559",
+            "price": "57,70",
+            "link": "https://s.shopee.com.br/AUrnxCZQ2r?utm_source=an_18318830863",
+            "rating": 4.8
+        },
+        {
+            "name": "Fora da Curva Florian Bartunek",
+            "image": "assets/loja_bundle_mockup.png",
+            "price": "Consultar",
+            "link": "https://shopee.com.br/search?keyword=Livro%20Fora%20da%20Curva%20Florian%20Bartunek&utm_source=an_18318830863",
+            "rating": 5.0
+        },
+        {
+            "name": "Livro Investindo em Ações no Longo Prazo - Jeremy J. Siegel",
+            "image": "https://cf.shopee.com.br/file/sg-11134201-7rbl6-loarlgedkj5vf7",
+            "price": "224,00",
+            "link": "https://s.shopee.com.br/8KnJlCMnX3?utm_source=an_18318830863",
+            "rating": 4.9
+        },
+        {
+            "name": "Mercado Financeiro Assaf Neto",
+            "image": "assets/loja_bundle_mockup.png",
+            "price": "Consultar",
+            "link": "https://shopee.com.br/search?keyword=Livro%20Mercado%20Financeiro%20Assaf%20Neto&utm_source=an_18318830863",
+            "rating": 5.0
+        },
+        {
+            "name": "Os Segredos Da Mente Milionária - T. Harv Eker - Livro Físico",
+            "image": "https://cf.shopee.com.br/file/488302637c6bd9856d6c2a209a91e35f",
+            "price": "60,72",
+            "link": "https://s.shopee.com.br/80ASyasHFE?utm_source=an_18318830863",
+            "rating": 4.9
+        },
+        {
             "name": "Trabalhe 4 horas por semanaLivros MK",
             "image": "https://cf.shopee.com.br/file/sg-11134201-7req6-m2iny2nazm39d6",
             "price": "98,18",
             "link": "https://s.shopee.com.br/3Vi3cKrGfz?utm_source=an_18318830863",
+            "rating": 4.9
+        },
+        {
+            "name": "O jeito Warren Buffett de investirLivros MK",
+            "image": "https://cf.shopee.com.br/file/sg-11134201-7ra35-m54ralzcplrfc7",
+            "price": "104,92",
+            "link": "https://s.shopee.com.br/4LHAbqrw9j?utm_source=an_18318830863",
+            "rating": 4.9
+        },
+        {
+            "name": "Kit O Investidor Inteligente/A Psicologia Financeira/Do Mil ao milhãoLivros MK",
+            "image": "https://cf.shopee.com.br/file/sg-11134201-7rd4i-m7l8jqmiv8st3a",
+            "price": "199,67",
+            "link": "https://s.shopee.com.br/7VED3T7kRE?utm_source=an_18318830863",
+            "rating": 4.9
+        },
+        {
+            "name": "LIVRO ANALISE DO SEMEN - Manual Roca Técnicas de Laboratório - Paulo Neves",
+            "image": "https://cf.shopee.com.br/file/434a1398e68e700c19f60b468a2ebbbe",
+            "price": "59,90",
+            "link": "https://s.shopee.com.br/60POavTabF?utm_source=an_18318830863",
+            "rating": 4.9
+        },
+        {
+            "name": "Livro Chefe De Mim: Liberdade Financeira + Me Poupe! - Nathalia Arcuri | Sextante",
+            "image": "https://cf.shopee.com.br/file/sg-11134201-7rcda-m69wrtl9mxsncd",
+            "price": "120,78",
+            "link": "https://s.shopee.com.br/7KuoIjZec6?utm_source=an_18318830863",
+            "rating": 4.9
+        },
+        {
+            "name": "Livro - A Ascensâo do Dinheiro: A História FInanceira do Mundo autor Niall Ferguson",
+            "image": "https://cf.shopee.com.br/file/br-11134207-81ztc-miu6kfglhq8140",
+            "price": "129,90",
+            "link": "https://s.shopee.com.br/7fXaRT8GAn?utm_source=an_18318830863",
+            "rating": 4.9
+        },
+        {
+            "name": "Livro Faça Fortuna Com Ações - Decio Bazin",
+            "image": "https://cf.shopee.com.br/file/sg-11134201-7rbmh-lo6cllmvm9ulec",
+            "price": "77,77",
+            "link": "https://s.shopee.com.br/902zb8ZfJb?utm_source=an_18318830863",
+            "rating": 4.8
+        },
+        {
+            "name": "Livro Guia Suno Fundos De Investimentos",
+            "image": "https://cf.shopee.com.br/file/br-11134201-7r98o-lyf8oha96v51eb",
+            "price": "44,63",
+            "link": "https://s.shopee.com.br/2BCe2hNtJG?utm_source=an_18318830863",
+            "rating": 4.9
+        },
+        {
+            "name": "Renda Fixa Marcio Loper",
+            "image": "assets/loja_bundle_mockup.png",
+            "price": "Consultar",
+            "link": "https://shopee.com.br/search?keyword=Livro%20Renda%20Fixa%20Marcio%20Loper&utm_source=an_18318830863",
+            "rating": 5.0
+        },
+        {
+            "name": "Antifrágil Nassim Taleb",
+            "image": "assets/loja_bundle_mockup.png",
+            "price": "Consultar",
+            "link": "https://shopee.com.br/search?keyword=Livro%20Antifrágil%20Nassim%20Taleb&utm_source=an_18318830863",
             "rating": 5.0
         },
         {
@@ -162,13 +148,27 @@
             "image": "https://cf.shopee.com.br/file/br-11134207-820lg-moogxhu0zsp2ff",
             "price": "49,90",
             "link": "https://s.shopee.com.br/7pr2mIID5u?utm_source=an_18318830863",
-            "rating": 4.9
+            "rating": 5.0
         },
         {
-            "name": "Os Segredos Da Mente Milionária - T. Harv Eker - Livro Físico",
-            "image": "https://cf.shopee.com.br/file/488302637c6bd9856d6c2a209a91e35f",
-            "price": "60,72",
-            "link": "https://s.shopee.com.br/80ASyasHFE?utm_source=an_18318830863",
+            "name": "Livro Princípios, por Ray Dalio - Intrínseca",
+            "image": "https://cf.shopee.com.br/file/br-11134207-7r98o-luxo8wf2qwrkd4",
+            "price": "118,92",
+            "link": "https://s.shopee.com.br/BRbeCHYpc?utm_source=an_18318830863",
+            "rating": 5.0
+        },
+        {
+            "name": "Livro O Investidor De Bom Senso - John C. Bogle",
+            "image": "https://cf.shopee.com.br/file/sg-11134201-7rbmc-lozue296b0nc64",
+            "price": "64,37",
+            "link": "https://s.shopee.com.br/7AbLz4UVfi?utm_source=an_18318830863",
+            "rating": 4.8
+        },
+        {
+            "name": "Casais inteligentes enriquecem juntos - Gustavo Cerbasi - Ebook - Livros digitais em PDF - Promoção",
+            "image": "https://cf.shopee.com.br/file/br-11134207-81z1k-mgr4nm2itwjr6f",
+            "price": "20,00",
+            "link": "https://s.shopee.com.br/60POauqxDl?utm_source=an_18318830863",
             "rating": 4.9
         }
     ]
