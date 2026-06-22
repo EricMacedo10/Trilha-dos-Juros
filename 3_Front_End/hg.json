@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 349466.838,
-                "sell": 349466.838,
-                "variation": 1.389
+                "buy": 349718.825,
+                "sell": 349718.825,
+                "variation": 1.462
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 64016.64,
-                "buy": 64016.64,
-                "sell": 64016.64,
-                "variation": 1.389
+                "last": 63995.34,
+                "buy": 63995.34,
+                "sell": 63995.34,
+                "variation": 1.355
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 64026.35,
-                "buy": 64026.36,
-                "sell": 64026.35,
-                "variation": 1.44
+                "last": 64045.86,
+                "buy": 64029.53,
+                "sell": 64029.52,
+                "variation": 1.471
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 331258.0,
-                "variation": 1.561
+                "last": 330788.0,
+                "variation": 1.417
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 330930.0,
+                "last": 330472.0,
                 "buy": 326153.0,
                 "sell": 326329.0,
-                "variation": 1.534
+                "variation": 1.394
             }
         },
         "taxes": [
@@ -175,10 +175,10 @@
                 "bookkeeper": "BTG PACTUAL SERVIÇOS FINANC. S.A. DTVM",
                 "logo": null,
                 "financials": {
-                    "equity": 4316748113,
+                    "equity": 4313692471,
                     "quota_count": 460269531,
-                    "equity_per_share": 9.379,
-                    "price_to_book_ratio": 1.034,
+                    "equity_per_share": 9.372,
+                    "price_to_book_ratio": 1.035,
                     "dividends": {
                         "yield_12m": 12.32,
                         "yield_12m_sum": 1.195,
@@ -197,7 +197,7 @@
                 "change_percent": 0.1032,
                 "change_price": 0.01,
                 "volume": 1523174,
-                "updated_at": "2026-06-20 20:46:52"
+                "updated_at": "2026-06-21 20:46:38"
             },
             "HGLG11": {
                 "kind": "fii",
@@ -219,10 +219,10 @@
                 "bookkeeper": "BANCO GENIAL S.A.",
                 "logo": null,
                 "financials": {
-                    "equity": 7234911197,
+                    "equity": 7570056166,
                     "quota_count": 45601884,
-                    "equity_per_share": 158.654,
-                    "price_to_book_ratio": 0.949,
+                    "equity_per_share": 166.003,
+                    "price_to_book_ratio": 0.907,
                     "dividends": {
                         "yield_12m": 8.771,
                         "yield_12m_sum": 13.2,
@@ -241,7 +241,7 @@
                 "change_percent": 0.1331,
                 "change_price": 0.2,
                 "volume": 78593,
-                "updated_at": "2026-06-20 20:46:52"
+                "updated_at": "2026-06-21 20:46:38"
             },
             "XPML11": {
                 "kind": "fii",
@@ -285,7 +285,7 @@
                 "change_percent": 0.0862,
                 "change_price": 0.09,
                 "volume": 170074,
-                "updated_at": "2026-06-20 20:46:58"
+                "updated_at": "2026-06-21 20:46:43"
             },
             "BTLG11": {
                 "kind": "fii",
@@ -307,10 +307,10 @@
                 "bookkeeper": "BTG PACTUAL SERVIÇOS FINANCEIROS S.A. DTVM",
                 "logo": null,
                 "financials": {
-                    "equity": 5462668094,
+                    "equity": 7105228967,
                     "quota_count": 53310352,
-                    "equity_per_share": 102.469,
-                    "price_to_book_ratio": 0.999,
+                    "equity_per_share": 133.28,
+                    "price_to_book_ratio": 0.768,
                     "dividends": {
                         "yield_12m": 9.316,
                         "yield_12m_sum": 9.54,
@@ -329,7 +329,7 @@
                 "change_percent": 0.1565,
                 "change_price": 0.16,
                 "volume": 66208,
-                "updated_at": "2026-06-20 20:46:56"
+                "updated_at": "2026-06-21 20:46:41"
             },
             "KNCR11": {
                 "kind": "fii",
@@ -351,9 +351,9 @@
                 "bookkeeper": "ITAU CORRETORA ACOES",
                 "logo": null,
                 "financials": {
-                    "equity": 10964349587,
+                    "equity": 10963961899,
                     "quota_count": 107089622,
-                    "equity_per_share": 102.385,
+                    "equity_per_share": 102.381,
                     "price_to_book_ratio": 1.047,
                     "dividends": {
                         "yield_12m": 13.566,
@@ -373,7 +373,7 @@
                 "change_percent": 0.2244,
                 "change_price": 0.24,
                 "volume": 228908,
-                "updated_at": "2026-06-20 20:46:57"
+                "updated_at": "2026-06-21 20:46:43"
             },
             "PETR4": {
                 "kind": "stock",
@@ -420,7 +420,7 @@
                 "change_percent": -0.2831,
                 "change_price": -0.11,
                 "volume": 25877400,
-                "updated_at": "2026-06-20 20:46:51"
+                "updated_at": "2026-06-21 20:46:37"
             },
             "VALE3": {
                 "kind": "stock",
@@ -467,7 +467,7 @@
                 "change_percent": 0.8631,
                 "change_price": 0.69,
                 "volume": 10126300,
-                "updated_at": "2026-06-20 20:46:51"
+                "updated_at": "2026-06-21 20:46:37"
             },
             "ITUB4": {
                 "kind": "stock",
@@ -514,7 +514,7 @@
                 "change_percent": -0.4762,
                 "change_price": -0.19,
                 "volume": 39632800,
-                "updated_at": "2026-06-20 20:46:51"
+                "updated_at": "2026-06-21 20:46:37"
             }
         }
     },
