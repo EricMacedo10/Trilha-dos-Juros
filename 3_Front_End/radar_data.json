@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "09:15",
-      "country": "França",
-      "event": "PMI Composto S&P Global",
-      "atual": "---",
-      "proj": "47.2",
-      "prev": "46.9",
-      "date": "20/06",
+      "time": "---",
+      "country": "China",
+      "event": "China Loan Prime Rate 5Y",
+      "atual": "3.50%",
+      "proj": "3.50%",
+      "prev": "3.50%",
+      "date": "22/06",
       "impact": "High"
     },
     {
-      "time": "09:30",
-      "country": "Alemanha",
-      "event": "PMI Composto S&P Global",
-      "atual": "---",
-      "proj": "51.5",
-      "prev": "50.4",
-      "date": "20/06",
+      "time": "---",
+      "country": "China",
+      "event": "PBoC Loan Prime Rate",
+      "atual": "3.00%",
+      "proj": "3.00%",
+      "prev": "3.00%",
+      "date": "22/06",
       "impact": "High"
     },
     {
-      "time": "10:00",
-      "country": "Zona do Euro",
-      "event": "PMI Composto S&P Global",
+      "time": "---",
+      "country": "Euro Zone",
+      "event": "Discurso da Presidente do BCE Lagarde",
       "atual": "---",
-      "proj": "51.2",
-      "prev": "50.2",
-      "date": "20/06",
+      "proj": "---",
+      "prev": "---",
+      "date": "22/06",
       "impact": "High"
     },
     {
-      "time": "15:00",
-      "country": "EUA",
-      "event": "Vendas de Casas Existentes",
-      "atual": "---",
-      "proj": "4.19M",
-      "prev": "4.26M",
-      "date": "20/06",
+      "time": "---",
+      "country": "Nova Zelândia",
+      "event": "Gastos com Cartão de Crédito (YoY)",
+      "atual": "5.1%",
+      "proj": "---",
+      "prev": "3.1%",
+      "date": "22/06",
       "impact": "High"
     }
   ],
-  "last_update": "20/06/2026 00:14:37"
+  "last_update": "22/06/2026 15:57:45"
 }
