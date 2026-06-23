@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 346433.289,
-                "sell": 346433.289,
-                "variation": -1.031
+                "buy": 340096.112,
+                "sell": 340096.112,
+                "variation": -2.842
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 63650.08,
-                "buy": 63650.08,
-                "sell": 63650.08,
-                "variation": -0.91
+                "last": 62409.14,
+                "buy": 62409.14,
+                "sell": 62409.14,
+                "variation": -2.842
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 63541.39,
-                "buy": 63541.39,
-                "sell": 63541.38,
-                "variation": -1.083
+                "last": 62388.41,
+                "buy": 62388.41,
+                "sell": 62388.4,
+                "variation": -2.878
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 328155.0,
-                "variation": -0.761
+                "last": 323993.0,
+                "variation": -2.019
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,15 +138,15 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 328236.0,
+                "last": 324027.0,
                 "buy": 326153.0,
                 "sell": 326329.0,
-                "variation": -0.818
+                "variation": -2.09
             }
         },
         "taxes": [
             {
-                "date": "2026-06-22",
+                "date": "2026-06-23",
                 "cdi": 14.25,
                 "selic": 14.25,
                 "daily_factor": 0.0,
@@ -222,9 +222,9 @@
                     "equity": 7570056166,
                     "quota_count": 45601884,
                     "equity_per_share": 166.003,
-                    "price_to_book_ratio": 0.907,
+                    "price_to_book_ratio": 0.906,
                     "dividends": {
-                        "yield_12m": 8.77,
+                        "yield_12m": 8.776,
                         "yield_12m_sum": 13.2,
                         "last_payment": 1.1
                     }
@@ -266,9 +266,9 @@
                     "equity": 7081112753,
                     "quota_count": 64308055,
                     "equity_per_share": 110.112,
-                    "price_to_book_ratio": 0.943,
+                    "price_to_book_ratio": 0.944,
                     "dividends": {
-                        "yield_12m": 10.628,
+                        "yield_12m": 10.616,
                         "yield_12m_sum": 11.04,
                         "last_payment": 0.92
                     }
@@ -310,9 +310,9 @@
                     "equity": 7105228967,
                     "quota_count": 53310352,
                     "equity_per_share": 133.28,
-                    "price_to_book_ratio": 0.765,
+                    "price_to_book_ratio": 0.763,
                     "dividends": {
-                        "yield_12m": 9.359,
+                        "yield_12m": 9.376,
                         "yield_12m_sum": 9.54,
                         "last_payment": 0.81
                     }
