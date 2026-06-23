@@ -1,5 +1,5 @@
 {
-    "last_update": "22/06/2026 12:45",
+    "last_update": "23/06/2026 10:33",
     "items": [
         {
             "ticker": "BBAS3",
@@ -282,6 +282,14 @@
             "valor": "R$  0,10"
         },
         {
+            "ticker": "CATA3",
+            "empresa": "Cia Industrial Catag...Cia Industrial Cataguases",
+            "data_com": "20/06/26",
+            "pagamento": "20/08/26",
+            "tipo": "JCP",
+            "valor": "R$  10,32"
+        },
+        {
             "ticker": "ABEV3",
             "empresa": "Ambev",
             "data_com": "22/06/26",
@@ -312,14 +320,6 @@
             "pagamento": "30/04/27",
             "tipo": "JCP",
             "valor": "R$  0,51"
-        },
-        {
-            "ticker": "TIMS3",
-            "empresa": "Tim",
-            "data_com": "22/06/26",
-            "pagamento": "22/07/26",
-            "tipo": "JCP",
-            "valor": "R$  0,17"
         }
     ]
 }
