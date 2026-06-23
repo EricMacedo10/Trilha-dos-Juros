@@ -1,4 +1,45 @@
 {
-  "events": [],
-  "last_update": "22/06/2026 22:49:37"
+  "events": [
+    {
+      "time": "---",
+      "country": "EU",
+      "event": "PMI Composto HCOB da Zona do Euro (Jun)",
+      "atual": "---",
+      "proj": "49.1",
+      "prev": "48.5",
+      "date": "23/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "EU",
+      "event": "PMI de Serviços HCOB da Zona do Euro (Jun)",
+      "atual": "---",
+      "proj": "48.6",
+      "prev": "47.7",
+      "date": "23/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "EU",
+      "event": "PMI Industrial HCOB da Zona do Euro (Jun)",
+      "atual": "---",
+      "proj": "51.6",
+      "prev": "51.6",
+      "date": "23/06",
+      "impact": "High"
+    },
+    {
+      "time": "---",
+      "country": "US",
+      "event": "Índice Industrial de Richmond (Jun)",
+      "atual": "---",
+      "proj": "8",
+      "prev": "13",
+      "date": "23/06",
+      "impact": "High"
+    }
+  ],
+  "last_update": "23/06/2026 00:12:41"
 }
