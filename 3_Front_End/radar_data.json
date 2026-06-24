@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "12:30",
-      "country": "Estados Unidos",
-      "event": "Conta Corrente (T1)",
-      "atual": "-226.8B",
-      "proj": "-212.0B",
-      "prev": "-221.1B",
+      "time": "",
+      "country": "Austrália",
+      "event": "Índice de Preços ao Consumidor Mensal (YoY) (Maio)",
+      "atual": "4.00%",
+      "proj": "4.30%",
+      "prev": "4.20%",
       "date": "24/06",
       "impact": "High"
     },
     {
-      "time": "12:30",
+      "time": "",
       "country": "Estados Unidos",
-      "event": "Licenças de Construção (Mai)",
+      "event": "Índice de Atividade Nacional do Fed de Chicago (Maio)",
+      "atual": "---",
+      "proj": "---",
+      "prev": "---",
+      "date": "24/06",
+      "impact": "High"
+    },
+    {
+      "time": "",
+      "country": "Estados Unidos",
+      "event": "Vendas de Casas Novas (Maio)",
+      "atual": "580K",
+      "proj": "638K",
+      "prev": "626K",
+      "date": "24/06",
+      "impact": "High"
+    },
+    {
+      "time": "",
+      "country": "Estados Unidos",
+      "event": "Permissões de Construção (Maio)",
       "atual": "1.410M",
       "proj": "1.413M",
       "prev": "1.423M",
       "date": "24/06",
       "impact": "High"
-    },
-    {
-      "time": "12:30",
-      "country": "Estados Unidos",
-      "event": "Licenças de Construção (MoM) (Mai)",
-      "atual": "-0.9%",
-      "proj": "-0.7%",
-      "prev": "4.4%",
-      "date": "24/06",
-      "impact": "High"
-    },
-    {
-      "time": "14:30",
-      "country": "Estados Unidos",
-      "event": "Estoques de Petróleo Bruto",
-      "atual": "---",
-      "proj": "-3.900M",
-      "prev": "-8.263M",
-      "date": "24/06",
-      "impact": "High"
     }
   ],
-  "last_update": "24/06/2026 13:25:42"
+  "last_update": "24/06/2026 17:08:41"
 }
