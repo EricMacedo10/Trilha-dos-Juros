@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "08:30",
-      "country": "Reino Unido",
-      "event": "Índice de Gerentes de Compras (PMI) do Setor de Serviços S&P Global (Jun)",
-      "atual": "48.7",
-      "proj": "50.1",
-      "prev": "49.3",
-      "date": "23/06",
+      "time": "08:00",
+      "country": "Alemanha",
+      "event": "Índice de Clima de Negócios IFO (Jun)",
+      "atual": "---",
+      "proj": "85.6",
+      "prev": "84.9",
+      "date": "24/06",
       "impact": "High"
     },
     {
-      "time": "13:45",
-      "country": "Estados Unidos",
-      "event": "Índice de Gerentes de Compras (PMI) do Setor de Serviços S&P Global (Jun)",
-      "atual": "51.3",
-      "proj": "51.1",
-      "prev": "50.7",
-      "date": "23/06",
-      "impact": "High"
-    },
-    {
-      "time": "13:45",
-      "country": "Estados Unidos",
-      "event": "Índice de Gerentes de Compras (PMI) Industrial S&P Global (Jun)",
-      "atual": "55.7",
-      "proj": "54.6",
-      "prev": "55.1",
-      "date": "23/06",
+      "time": "12:30",
+      "country": "EUA",
+      "event": "Permissões de Construção (Mai)",
+      "atual": "---",
+      "proj": "1.413M",
+      "prev": "1.423M",
+      "date": "24/06",
       "impact": "High"
     },
     {
       "time": "14:00",
-      "country": "Estados Unidos",
-      "event": "Índice Industrial de Richmond (Jun)",
-      "atual": "4",
-      "proj": "8",
-      "prev": "13",
-      "date": "23/06",
+      "country": "EUA",
+      "event": "Vendas de Novas Casas (Mai)",
+      "atual": "---",
+      "proj": "638K",
+      "prev": "622K",
+      "date": "24/06",
+      "impact": "High"
+    },
+    {
+      "time": "14:30",
+      "country": "EUA",
+      "event": "Estoques de Petróleo Bruto",
+      "atual": "---",
+      "proj": "-5.100M",
+      "prev": "-8.263M",
+      "date": "24/06",
       "impact": "High"
     }
   ],
-  "last_update": "23/06/2026 21:02:24"
+  "last_update": "24/06/2026 00:03:13"
 }
