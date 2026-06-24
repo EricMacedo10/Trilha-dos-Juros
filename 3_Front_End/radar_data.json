@@ -1,7 +1,17 @@
 {
   "events": [
     {
-      "time": "08:00",
+      "time": "",
+      "country": "Austrália",
+      "event": "Indicador Mensal de CPI (YoY) (Mai)",
+      "atual": "4.00%",
+      "proj": "4.30%",
+      "prev": "4.20%",
+      "date": "24/06",
+      "impact": "High"
+    },
+    {
+      "time": "",
       "country": "Alemanha",
       "event": "Índice de Clima de Negócios Ifo (Jun)",
       "atual": "85.6",
@@ -11,35 +21,25 @@
       "impact": "High"
     },
     {
-      "time": "12:30",
-      "country": "EUA",
-      "event": "Balança Comercial Corrente (Q1)",
-      "atual": "-226.8B",
-      "proj": "-212.0B",
-      "prev": "-221.1B",
+      "time": "",
+      "country": "Alemanha",
+      "event": "Expectativas de Negócios Alemãs (Jun)",
+      "atual": "84.1",
+      "proj": "85.0",
+      "prev": "83.9",
       "date": "24/06",
       "impact": "High"
     },
     {
-      "time": "12:30",
-      "country": "EUA",
-      "event": "Licenças de Construção (Mai)",
-      "atual": "1.410M",
-      "proj": "1.413M",
-      "prev": "1.423M",
-      "date": "24/06",
-      "impact": "High"
-    },
-    {
-      "time": "14:00",
-      "country": "EUA",
-      "event": "Vendas de Casas Novas (Mai)",
-      "atual": "580K",
-      "proj": "638K",
-      "prev": "626K",
+      "time": "",
+      "country": "Alemanha",
+      "event": "Avaliação Atual Alemã (Jun)",
+      "atual": "87.0",
+      "proj": "86.0",
+      "prev": "86.1",
       "date": "24/06",
       "impact": "High"
     }
   ],
-  "last_update": "24/06/2026 20:50:39"
+  "last_update": "24/06/2026 22:22:39"
 }
