@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "08:00",
-      "country": "Alemanha",
-      "event": "Índice de Clima de Negócios IFO (Jun)",
-      "atual": "---",
-      "proj": "85.6",
-      "prev": "84.9",
+      "time": "12:30",
+      "country": "Estados Unidos",
+      "event": "Conta Corrente (T1)",
+      "atual": "-226.8B",
+      "proj": "-212.0B",
+      "prev": "-221.1B",
       "date": "24/06",
       "impact": "High"
     },
     {
       "time": "12:30",
-      "country": "EUA",
-      "event": "Permissões de Construção (Mai)",
-      "atual": "---",
+      "country": "Estados Unidos",
+      "event": "Licenças de Construção (Mai)",
+      "atual": "1.410M",
       "proj": "1.413M",
       "prev": "1.423M",
       "date": "24/06",
       "impact": "High"
     },
     {
-      "time": "14:00",
-      "country": "EUA",
-      "event": "Vendas de Novas Casas (Mai)",
-      "atual": "---",
-      "proj": "638K",
-      "prev": "622K",
+      "time": "12:30",
+      "country": "Estados Unidos",
+      "event": "Licenças de Construção (MoM) (Mai)",
+      "atual": "-0.9%",
+      "proj": "-0.7%",
+      "prev": "4.4%",
       "date": "24/06",
       "impact": "High"
     },
     {
       "time": "14:30",
-      "country": "EUA",
+      "country": "Estados Unidos",
       "event": "Estoques de Petróleo Bruto",
       "atual": "---",
-      "proj": "-5.100M",
+      "proj": "-3.900M",
       "prev": "-8.263M",
       "date": "24/06",
       "impact": "High"
     }
   ],
-  "last_update": "24/06/2026 00:03:13"
+  "last_update": "24/06/2026 13:25:42"
 }
