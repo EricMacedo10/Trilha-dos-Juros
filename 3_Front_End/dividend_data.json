@@ -1,5 +1,5 @@
 {
-    "last_update": "23/06/2026 10:33",
+    "last_update": "24/06/2026 10:18",
     "items": [
         {
             "ticker": "BBAS3",
@@ -293,7 +293,7 @@
             "ticker": "ABEV3",
             "empresa": "Ambev",
             "data_com": "22/06/26",
-            "pagamento": "Provisionado",
+            "pagamento": "31/12/26",
             "tipo": "JCP",
             "valor": "R$  0,04"
         },
