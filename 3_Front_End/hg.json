@@ -6,21 +6,21 @@
             "source": "BRL",
             "USD": {
                 "name": "Dollar",
-                "buy": 5.1761,
-                "sell": 5.1933,
-                "variation": -0.327
+                "buy": 5.1808,
+                "sell": 5.1942,
+                "variation": -0.237
             },
             "EUR": {
                 "name": "Euro",
-                "buy": 5.8841,
+                "buy": 5.8916,
                 "sell": 5.9067,
-                "variation": -0.176
+                "variation": -0.049
             },
             "GBP": {
                 "name": "Pound Sterling",
-                "buy": 6.8279,
+                "buy": 6.8361,
                 "sell": null,
-                "variation": -0.113
+                "variation": 0.007
             },
             "ARS": {
                 "name": "Argentine Peso",
@@ -30,15 +30,15 @@
             },
             "CAD": {
                 "name": "Canadian Dollar",
-                "buy": 3.6437,
+                "buy": 3.6489,
                 "sell": null,
-                "variation": -0.099
+                "variation": 0.044
             },
             "AUD": {
                 "name": "Australian Dollar",
-                "buy": 3.5737,
+                "buy": 3.5774,
                 "sell": null,
-                "variation": -0.207
+                "variation": -0.103
             },
             "JPY": {
                 "name": "Japanese Yen",
@@ -48,15 +48,15 @@
             },
             "CNY": {
                 "name": "Renminbi",
-                "buy": 0.7603,
+                "buy": 0.7614,
                 "sell": null,
-                "variation": -0.367
+                "variation": -0.223
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 325241.44,
-                "sell": 325241.44,
-                "variation": -2.407
+                "buy": 328498.302,
+                "sell": 328498.302,
+                "variation": -1.519
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 59278.52,
-                "buy": 59278.52,
-                "sell": 59278.52,
-                "variation": -2.407
+                "last": 59852.13,
+                "buy": 59852.13,
+                "sell": 59852.13,
+                "variation": -1.462
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 59312.47,
-                "buy": 59302.4,
-                "sell": 59302.39,
-                "variation": -2.37
+                "last": 59726.0,
+                "buy": 59727.58,
+                "sell": 59727.57,
+                "variation": -1.689
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 310787.0,
-                "variation": -2.853
+                "last": 313451.0,
+                "variation": -2.021
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,10 +138,10 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 310920.0,
+                "last": 312937.0,
                 "buy": 326153.0,
                 "sell": 326329.0,
-                "variation": -2.685
+                "variation": -2.054
             }
         },
         "taxes": [
@@ -197,7 +197,7 @@
                 "change_percent": -0.5417,
                 "change_price": -0.05,
                 "volume": 2460871,
-                "updated_at": "2026-06-25 18:00:00"
+                "updated_at": "2026-06-25 18:08:26"
             },
             "HGLG11": {
                 "kind": "fii",
@@ -241,7 +241,7 @@
                 "change_percent": 0.4139,
                 "change_price": 0.62,
                 "volume": 72155,
-                "updated_at": "2026-06-25 18:00:00"
+                "updated_at": "2026-06-25 18:08:26"
             },
             "XPML11": {
                 "kind": "fii",
@@ -285,7 +285,7 @@
                 "change_percent": -0.0097,
                 "change_price": -0.01,
                 "volume": 130722,
-                "updated_at": "2026-06-25 18:00:00"
+                "updated_at": "2026-06-25 18:08:34"
             },
             "BTLG11": {
                 "kind": "fii",
@@ -329,7 +329,7 @@
                 "change_percent": 0.9172,
                 "change_price": 0.93,
                 "volume": 79095,
-                "updated_at": "2026-06-25 18:00:00"
+                "updated_at": "2026-06-25 18:08:31"
             },
             "KNCR11": {
                 "kind": "fii",
@@ -373,7 +373,7 @@
                 "change_percent": 0.513,
                 "change_price": 0.55,
                 "volume": 236795,
-                "updated_at": "2026-06-25 18:00:00"
+                "updated_at": "2026-06-25 18:08:34"
             },
             "PETR4": {
                 "kind": "stock",
@@ -420,7 +420,7 @@
                 "change_percent": 0.3656,
                 "change_price": 0.14,
                 "volume": 21502600,
-                "updated_at": "2026-06-25 18:00:00"
+                "updated_at": "2026-06-25 18:08:25"
             },
             "VALE3": {
                 "kind": "stock",
@@ -467,7 +467,7 @@
                 "change_percent": 1.0292,
                 "change_price": 0.8,
                 "volume": 11620800,
-                "updated_at": "2026-06-25 18:00:00"
+                "updated_at": "2026-06-25 18:08:25"
             },
             "ITUB4": {
                 "kind": "stock",
@@ -514,7 +514,7 @@
                 "change_percent": 1.8794,
                 "change_price": 0.77,
                 "volume": 15950900,
-                "updated_at": "2026-06-25 18:00:00"
+                "updated_at": "2026-06-25 18:08:25"
             }
         }
     },
