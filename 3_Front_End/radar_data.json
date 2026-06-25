@@ -1,9 +1,9 @@
 {
   "events": [
     {
-      "time": "",
+      "time": "08:30",
       "country": "Estados Unidos",
-      "event": "Núcleo do PCE (YoY) (Mai)",
+      "event": "Índice de Preços PCE Básico (YoY) (Mai)",
       "atual": "3.4%",
       "proj": "3.4%",
       "prev": "3.3%",
@@ -11,7 +11,7 @@
       "impact": "High"
     },
     {
-      "time": "",
+      "time": "08:30",
       "country": "Estados Unidos",
       "event": "PIB (QoQ) (Q1)",
       "atual": "2.1%",
@@ -21,7 +21,7 @@
       "impact": "High"
     },
     {
-      "time": "",
+      "time": "08:30",
       "country": "Estados Unidos",
       "event": "Pedidos de Bens Duráveis (MoM) (Mai)",
       "atual": "-4.5%",
@@ -31,7 +31,7 @@
       "impact": "High"
     },
     {
-      "time": "",
+      "time": "08:30",
       "country": "Estados Unidos",
       "event": "Pedidos Iniciais de Seguro-Desemprego",
       "atual": "215K",
@@ -41,5 +41,5 @@
       "impact": "High"
     }
   ],
-  "last_update": "25/06/2026 13:22:32"
+  "last_update": "25/06/2026 17:16:00"
 }
