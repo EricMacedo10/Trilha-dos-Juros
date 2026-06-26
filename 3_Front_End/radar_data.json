@@ -3,43 +3,43 @@
     {
       "time": "12:30",
       "country": "Estados Unidos",
-      "event": "Balança Comercial de Bens (Mai)",
-      "atual": "---",
+      "event": "Balança Comercial de Bens (Maio)",
+      "atual": "-105.80B",
       "proj": "-85.00B",
       "prev": "-83.01B",
       "date": "26/06",
       "impact": "High"
     },
     {
-      "time": "14:00",
+      "time": "12:30",
       "country": "Estados Unidos",
-      "event": "Índice de Sentimento do Consumidor de Michigan (Jun)",
-      "atual": "---",
-      "proj": "48.9",
-      "prev": "44.8",
+      "event": "Estoques no Varejo Excluindo Automóveis (Maio)",
+      "atual": "0.4%",
+      "proj": "---",
+      "prev": "0.7%",
       "date": "26/06",
       "impact": "High"
     },
     {
-      "time": "14:00",
-      "country": "Estados Unidos",
-      "event": "Expectativas de Inflação de Michigan em 1 Ano (Jun)",
-      "atual": "---",
-      "proj": "4.6%",
-      "prev": "4.8%",
+      "time": "12:30",
+      "country": "Canadá",
+      "event": "Vendas no Atacado (Mensal) (Maio)",
+      "atual": "-0.7%",
+      "proj": "---",
+      "prev": "0.6%",
       "date": "26/06",
       "impact": "High"
     },
     {
-      "time": "12:00",
+      "time": "11:30",
       "country": "Brasil",
-      "event": "Taxa de Desemprego (Mai)",
-      "atual": "---",
-      "proj": "5.6%",
-      "prev": "5.8%",
+      "event": "Investimento Estrangeiro Direto (USD) (Maio)",
+      "atual": "7.97B",
+      "proj": "5.75B",
+      "prev": "8.91B",
       "date": "26/06",
       "impact": "High"
     }
   ],
-  "last_update": "26/06/2026 00:15:00"
+  "last_update": "26/06/2026 13:15:09"
 }
