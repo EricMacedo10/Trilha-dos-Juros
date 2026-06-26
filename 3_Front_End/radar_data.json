@@ -2,8 +2,8 @@
   "events": [
     {
       "time": "12:30",
-      "country": "Estados Unidos",
-      "event": "Balança Comercial de Mercadorias (Maio)",
+      "country": "EUA",
+      "event": "Balança Comercial de Bens (Maio)",
       "atual": "-105.80B",
       "proj": "-85.00B",
       "prev": "-83.01B",
@@ -12,8 +12,8 @@
     },
     {
       "time": "14:00",
-      "country": "Estados Unidos",
-      "event": "Confiança do Consumidor de Michigan (Jun)",
+      "country": "EUA",
+      "event": "Sentimento do Consumidor Michigan (Jun)",
       "atual": "49.5",
       "proj": "48.9",
       "prev": "44.8",
@@ -22,8 +22,8 @@
     },
     {
       "time": "14:00",
-      "country": "Estados Unidos",
-      "event": "Expectativas de Inflação de Michigan em 1 Ano (Jun)",
+      "country": "EUA",
+      "event": "Expectativas de Inflação Michigan 1 Ano (Jun)",
       "atual": "4.6%",
       "proj": "4.6%",
       "prev": "4.8%",
@@ -31,15 +31,15 @@
       "impact": "High"
     },
     {
-      "time": "12:30",
-      "country": "Estados Unidos",
-      "event": "Inventários no Atacado (MoM) (Maio)",
-      "atual": "0.3%",
-      "proj": "0.3%",
-      "prev": "0.7%",
+      "time": "14:00",
+      "country": "EUA",
+      "event": "Condições Atuais Michigan (Jun)",
+      "atual": "47.7",
+      "proj": "48.4",
+      "prev": "45.8",
       "date": "26/06",
       "impact": "High"
     }
   ],
-  "last_update": "26/06/2026 17:04:16"
+  "last_update": "26/06/2026 20:49:21"
 }
