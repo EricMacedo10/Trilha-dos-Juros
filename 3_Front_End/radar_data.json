@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "08:30",
+      "time": "12:30",
       "country": "Estados Unidos",
-      "event": "Índice de Preços de Gastos com Consumo Pessoal (Núcleo) (YoY) (Mai)",
-      "atual": "3.4%",
-      "proj": "3.4%",
-      "prev": "3.3%",
-      "date": "25/06",
+      "event": "Balança Comercial de Bens (Mai)",
+      "atual": "---",
+      "proj": "-85.00B",
+      "prev": "-83.01B",
+      "date": "26/06",
       "impact": "High"
     },
     {
-      "time": "08:30",
+      "time": "14:00",
       "country": "Estados Unidos",
-      "event": "PIB (QoQ) (1º Tri)",
-      "atual": "2.1%",
-      "proj": "1.6%",
-      "prev": "0.5%",
-      "date": "25/06",
+      "event": "Índice de Sentimento do Consumidor de Michigan (Jun)",
+      "atual": "---",
+      "proj": "48.9",
+      "prev": "44.8",
+      "date": "26/06",
       "impact": "High"
     },
     {
-      "time": "08:30",
+      "time": "14:00",
       "country": "Estados Unidos",
-      "event": "Pedidos de Bens Duráveis (MoM) (Mai)",
-      "atual": "-4.5%",
-      "proj": "-5.0%",
-      "prev": "8.5%",
-      "date": "25/06",
+      "event": "Expectativas de Inflação de Michigan em 1 Ano (Jun)",
+      "atual": "---",
+      "proj": "4.6%",
+      "prev": "4.8%",
+      "date": "26/06",
       "impact": "High"
     },
     {
-      "time": "08:30",
-      "country": "Estados Unidos",
-      "event": "Pedidos Iniciais de Seguro-Desemprego",
-      "atual": "215K",
-      "proj": "225K",
-      "prev": "227K",
-      "date": "25/06",
+      "time": "12:00",
+      "country": "Brasil",
+      "event": "Taxa de Desemprego (Mai)",
+      "atual": "---",
+      "proj": "5.6%",
+      "prev": "5.8%",
+      "date": "26/06",
       "impact": "High"
     }
   ],
-  "last_update": "25/06/2026 22:41:18"
+  "last_update": "26/06/2026 00:15:00"
 }
