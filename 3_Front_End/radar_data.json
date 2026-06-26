@@ -21,25 +21,25 @@
       "impact": "High"
     },
     {
-      "time": "14:00",
+      "time": "12:30",
       "country": "EUA",
-      "event": "Expectativas de Inflação Michigan 1 Ano (Jun)",
-      "atual": "4.6%",
-      "proj": "4.6%",
-      "prev": "4.8%",
+      "event": "Estoques no Atacado (Mensal) (Maio)",
+      "atual": "0.3%",
+      "proj": "0.3%",
+      "prev": "0.7%",
       "date": "26/06",
       "impact": "High"
     },
     {
-      "time": "14:00",
+      "time": "12:30",
       "country": "EUA",
-      "event": "Condições Atuais Michigan (Jun)",
-      "atual": "47.7",
-      "proj": "48.4",
-      "prev": "45.8",
+      "event": "Estoques no Varejo Excluindo Automóveis (Maio)",
+      "atual": "0.4%",
+      "proj": "---",
+      "prev": "0.7%",
       "date": "26/06",
       "impact": "High"
     }
   ],
-  "last_update": "26/06/2026 20:49:21"
+  "last_update": "26/06/2026 22:18:22"
 }
