@@ -1,45 +1,25 @@
 {
   "events": [
     {
-      "time": "12:30",
-      "country": "EUA",
-      "event": "Balança Comercial de Bens (Maio)",
-      "atual": "-105.80B",
-      "proj": "-85.00B",
-      "prev": "-83.01B",
-      "date": "26/06",
-      "impact": "High"
-    },
-    {
-      "time": "14:00",
-      "country": "EUA",
-      "event": "Sentimento do Consumidor Michigan (Jun)",
-      "atual": "49.5",
-      "proj": "48.9",
-      "prev": "44.8",
-      "date": "26/06",
-      "impact": "High"
-    },
-    {
-      "time": "12:30",
-      "country": "EUA",
-      "event": "Estoques no Atacado (Mensal) (Maio)",
-      "atual": "0.3%",
-      "proj": "0.3%",
-      "prev": "0.7%",
-      "date": "26/06",
-      "impact": "High"
-    },
-    {
-      "time": "12:30",
-      "country": "EUA",
-      "event": "Estoques no Varejo Excluindo Automóveis (Maio)",
-      "atual": "0.4%",
+      "time": "",
+      "country": "China",
+      "event": "Lucro Industrial Chinês YTD (Maio)",
+      "atual": "---",
       "proj": "---",
-      "prev": "0.7%",
-      "date": "26/06",
+      "prev": "18.2%",
+      "date": "27/06",
+      "impact": "High"
+    },
+    {
+      "time": "",
+      "country": "Zona do Euro",
+      "event": "Discurso de Schnabel do BCE",
+      "atual": "---",
+      "proj": "---",
+      "prev": "---",
+      "date": "27/06",
       "impact": "High"
     }
   ],
-  "last_update": "26/06/2026 22:18:22"
+  "last_update": "27/06/2026 00:13:40"
 }
