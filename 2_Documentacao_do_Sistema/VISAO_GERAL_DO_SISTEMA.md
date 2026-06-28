@@ -1,49 +1,25 @@
-# Visão Geral do Sistema: Trilha dos Juros (v82.2)
+# Visão Geral do Sistema: Trilha dos Juros (v83.0)
 
 ## 1. O Propósito e a Identidade ("A Missão")
-O projeto **"Trilha dos Juros"** Ã© uma plataforma financeira estratÃ©gica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
-*   **MatemÃ¡tica Financeira ImpecÃ¡vel ("Resgate Exato"):** Oferecer aos usuÃ¡rios o valor real e lÃ­quido de seus investimentos, cravando as projeÃ§Ãµes de juros compostos, abatendo IOF e a Tabela Regressiva Tradicional de IR, com precisÃ£o absoluta nos rendimentos como CDI (base em 252 dias Ãºteis).
-*   **Design Premium ("Faria Lima" / Fintech):** Distanciar-se dos velhos formulÃ¡rios estÃ¡ticos e aborrecidos e da UI engessada institucional, utilizando *Dark Mode* sofisticado, sliders intuitivos de neon, Ã¡reas analÃ­ticas e *Glassmorphism* moderno, gerando a sensaÃ§Ã£o de "terminal de investimentos de elite".
-*   **MÃ¡quina de RetenÃ§Ã£o e MonetizaÃ§Ã£o (AdSense):** Estruturado logicamente via SEO extremo e "TrÃ¡fego Recorrente". A grande revoluÃ§Ã£o da "Trilha dos Juros" Ã© gamificar a rotina financeira do brasileiro por meio de uma "**Jornada de DepÃ³sitos DinÃ¢mica**" â€” onde o prÃ³prio usuÃ¡rio define sua Meta e Quantidade de Etapas, instigando-o a retornar religiosamente para bater metas personalizadas e garantindo um engajamento estrondoso nas visualizaÃ§Ãµes (RPM/CPC).
-*   **Autonomia com IA (OperaÃ§Ãµes Zero-Toque):** Arquitetura "Self-Driving". O front-end puxa dados via orquestraÃ§Ã£o de APIs (Yahoo Finance Proxy, Banco Central SGS), atualizando Tickers e indicadores financeiros (Selic, CDI, IPCA) de forma sÃ­ncrona e resiliente, anulando a necessidade de manutenÃ§Ã£o manual.
-*   **Hub Editorial IA Intraday:** Motor Python (DeepSeek) gera 3 turnos editoriais autÃ´nomos (Morning Call â†’ Coffee Break â†’ Resumo do Dia) e um CalendÃ¡rio EconÃ´mico alimentado por dados reais. O sistema utiliza um **Proxy Local Server-side (`/api/news`)** para feeds RSS, eliminando dependÃªncias de proxies de terceiros instÃ¡veis.
+O projeto **"Trilha dos Juros"** é uma plataforma financeira estratégica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
+*   **Matemática Financeira Impecável ("Resgate Exato"):** Oferecer aos usuários o valor real e líquido de seus investimentos, cravando as projeções de juros compostos, abatendo IOF e a Tabela Regressiva Tradicional de IR, com precisão absoluta nos rendimentos como CDI (base em 252 dias úteis).
+*   **Design Premium ("Faria Lima" / Fintech):** Distanciar-se dos velhos formulários estáticos e aborrecidos e da UI engessada institucional, utilizando *Dark Mode* sofisticado, sliders intuitivos de neon, áreas analíticas e *Glassmorphism* moderno, gerando a sensação de "terminal de investimentos de elite".
+*   **Máquina de Retenção e Monetização (AdSense):** Estruturado logicamente via SEO extremo e "Tráfego Recorrente". A grande revolução da "Trilha dos Juros" é gamificar a rotina financeira do brasileiro por meio de uma "**Jornada de Depósitos Dinâmica**" — onde o próprio usuário define sua Meta e Quantidade de Etapas, instigando-o a retornar religiosamente para bater metas personalizadas e garantindo um engajamento estrondoso nas visualizações (RPM/CPC).
+*   **Autonomia com IA (Operações Zero-Toque):** Arquitetura "Self-Driving". O front-end puxa dados via orquestração de APIs (Yahoo Finance Proxy, Banco Central SGS), atualizando Tickers e indicadores financeiros (Selic, CDI, IPCA) de forma síncrona e resiliente, anulando a necessidade de manutenção manual.
+*   **Hub Editorial IA Intraday:** Motor Python (DeepSeek) gera 3 turnos editoriais autônomos (Morning Call → Coffee Break → Resumo do Dia) e um Calendário Econômico alimentado por dados reais. O sistema utiliza um **Proxy Local Server-side (`/api/news`)** para feeds RSS, eliminando dependências de proxies de terceiros instáveis.
+*   **SSG & Notícias Archive (v83.0 - ADR-075):** O motor editorial injeta estaticamente o texto gerado direto no `index.html` (sob comentários TRILHA_STATIC) para indexação livre de JS por robôs do AdSense/Googlebot. Também gera páginas de notícias individuais e autônomas no diretório `/noticias/` mapeadas automaticamente em `sitemap.xml` com Schema.org `NewsArticle` e blocos nativos de AdSense.
 
 ## 2. A Arquitetura do Sistema
-O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unicamente para velocidade (Vitals) e escalabilidade.
+O sistema opera em uma estrutura ágil, blindada de gargalos, e otimizada unicamente para velocidade (Vitals) e escalabilidade.
 
 ### 2.1. O Front-end ("O Palco Principal")
-*   **A "Interface Fintech":** SPA/PWA responsiva projetada Mobile-First. ConstruÃ­da para deslizar perfeitamente no toque do dedo do celular.
-*   **MÃ³dulos de CÃ¡lculos:** O motor javascript nativo, isolado para proteger e executar centenas de iteraÃ§Ãµes do simulador temporal de juros, com alternÃ¢ncia de modelo PÃ³s-Fixado (% CDI) e PrÃ©-Fixado (% a.a.). 
-*   **Motor Fantasma de Contraste:** O simulador roda uma via invisÃ­vel permanente da PoupanÃ§a para plotar o benchmark no GrÃ¡fico `Chart.js`, esfregando na cara do usuÃ¡rio (contraste visual) a ineficiÃªncia daquele modelo arcaico em contraponto ao CDB/LCI.
+*   **A "Interface Fintech":** SPA/PWA responsiva projetada Mobile-First. Construída para deslizar perfeitamente no toque do dedo do celular.
+*   **Módulos de Cálculos:** O motor javascript nativo, isolado para proteger e executar centenas de iterações do simulador temporal de juros, com alternância de modelo Pós-Fixado (% CDI) e Pré-Fixado (% a.a.). 
+*   **Motor Fantasma de Contraste:** O simulador roda uma via invisível permanente da Poupança para plotar o benchmark no Gráfico `Chart.js`, esfregando na cara do usuário (contraste visual) a ineficiência daquele modelo arcaico em contraponto ao CDB/LCI.
 
-### 2.2. A MatemÃ¡tica (O Motor de Juros Compostos)
-*   **Algoritmo de ConversÃ£o de Taxa Equivalente:** ConversÃ£o matemÃ¡tica exata (ao Ano <> ao MÃªs, e ao Dia Ãštil para CDI).
-*   **Regras do Imposto de Renda AutomÃ¡ticas:** ParametrizaÃ§Ã£o estrita. Prazo selecionado => Gatilho imediato do desconto condicional correspondente (22.5%, 20%, 17.5%, 15%) em cima unicamente da variÃ¡vel de *Lucro LÃ­quido*, ou anulaÃ§Ã£o para Cestas Isentas.
-
-### 2.3. Cibersegurança e Infraestrutura (A Nuvem Vercel Edge)
-*   **Hospedagem Zero-Config Integrada (Vercel):** Frontend servido via CDN Global ultra-rápida. Subverte atritos antigos do FTP legados trazendo deploy em segundos sob Criptografia TLS padrão de fábrica.
-*   **Backend Proxy First (API Functions):** O sistema isola chamadas propensas a falhas de CORS através de funções Node.js (`/api/tesouro`, `/api/news`, `/api/hg`). Isso blinda as chaves de API, garante estabilidade contra bloqueios de origem e permite processamento de dados brutos (como CSV do Tesouro) antes de chegar ao cliente.
-# VisÃ£o Geral do Sistema: Trilha dos Juros
-
-## 1. O PropÃ³sito e a Identidade ("A MissÃ£o")
-O projeto **"Trilha dos Juros"** Ã© uma plataforma financeira estratÃ©gica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
-*   **MatemÃ¡tica Financeira ImpecÃ¡vel ("Resgate Exato"):** Oferecer aos usuÃ¡rios o valor real e lÃ­quido de seus investimentos, cravando as projeÃ§Ãµes de juros compostos, abatendo IOF e a Tabela Regressiva Tradicional de IR, com precisÃ£o absoluta nos rendimentos como CDI (base em 252 dias Ãºteis).
-*   **Design Premium ("Faria Lima" / Fintech):** Distanciar-se dos velhos formulÃ¡rios estÃ¡ticos e aborrecidos e da UI engessada institucional, utilizando *Dark Mode* sofisticado, sliders intuitivos de neon, Ã¡reas analÃ­ticas e *Glassmorphism* moderno, gerando a sensaÃ§Ã£o de "terminal de investimentos de elite".
-*   **MÃ¡quina de RetenÃ§Ã£o e MonetizaÃ§Ã£o (AdSense):** Estruturado logicamente via SEO extremo e "TrÃ¡fego Recorrente". A grande revoluÃ§Ã£o da "Trilha dos Juros" Ã© gamificar a rotina financeira do brasileiro por meio de uma "**Jornada de DepÃ³sitos DinÃ¢mica**" â€” onde o prÃ³prio usuÃ¡rio define sua Meta e Quantidade de Etapas, instigando-o a retornar religiosamente para bater metas personalizadas e garantindo um engajamento estrondoso nas visualizaÃ§Ãµes (RPM/CPC).
-*   **Autonomia com IA (OperaÃ§Ãµes Zero-Toque):** Arquitetura "Self-Driving". O front-end puxa dados via orquestraÃ§Ã£o de APIs (Yahoo Finance Proxy, Banco Central SGS), atualizando Tickers e indicadores financeiros (Selic, CDI, IPCA) de forma sÃ­ncrona e resiliente, anulando a necessidade de manutenÃ§Ã£o manual.
-*   **Hub Editorial IA Intraday:** Motor Python (DeepSeek) gera 3 turnos editoriais autÃ´nomos (Morning Call â†’ Coffee Break â†’ Resumo do Dia) e um CalendÃ¡rio EconÃ´mico alimentado por dados reais. O sistema utiliza um **Proxy Local Server-side (`/api/news`)** para feeds RSS, eliminando dependÃªncias de proxies de terceiros instÃ¡veis.
-
-## 2. A Arquitetura do Sistema
-O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unicamente para velocidade (Vitals) e escalabilidade.
-
-### 2.1. O Front-end ("O Palco Principal")
-*   **A "Interface Fintech":** SPA/PWA responsiva projetada Mobile-First. ConstruÃ­da para deslizar perfeitamente no toque do dedo do celular.
-*   **MÃ³dulos de CÃ¡lculos:** O motor javascript nativo, isolado para proteger e executar centenas de iteraÃ§Ãµes do simulador temporal de juros, com alternÃ¢ncia de modelo PÃ³s-Fixado (% CDI) e PrÃ©-Fixado (% a.a.). 
-*   **Motor Fantasma de Contraste:** O simulador roda uma via invisÃ­vel permanente da PoupanÃ§a para plotar o benchmark no GrÃ¡fico `Chart.js`, esfregando na cara do usuÃ¡rio (contraste visual) a ineficiÃªncia daquele modelo arcaico em contraponto ao CDB/LCI.
-
-### 2.2. A MatemÃ¡tica (O Motor de Juros Compostos)
-*   **Algoritmo de ConversÃ£o de Taxa Equivalente:** ConversÃ£o matemÃ¡tica exata (ao Ano <> ao MÃªs, e ao Dia Ãštil para CDI).
-*   **Regras do Imposto de Renda AutomÃ¡ticas:** ParametrizaÃ§Ã£o estrita. Prazo selecionado => Gatilho imediato do desconto condicional correspondente (22.5%, 20%, 17.5%, 15%) em cima unicamente da variÃ¡vel de *Lucro LÃ­quido*, ou anulaÃ§Ã£o para Cestas Isentas.
+### 2.2. A Matemática (O Motor de Juros Compostos)
+*   **Algoritmo de Conversão de Taxa Equivalente:** Conversão matemática exata (ao Ano <> ao Mês, e ao Dia Útil para CDI).
+*   **Regras do Imposto de Renda Automáticas:** Parametrização estrita. Prazo selecionado => Gatilho imediato do desconto condicional correspondente (22.5%, 20%, 17.5%, 15%) em cima unicamente da variável de *Lucro Líquido*, ou anulação para Cestas Isentas.
 
 ### 2.3. Cibersegurança e Infraestrutura (A Nuvem Vercel Edge)
 *   **Hospedagem Zero-Config Integrada (Vercel):** Frontend servido via CDN Global ultra-rápida. Subverte atritos antigos do FTP legados trazendo deploy em segundos sob Criptografia TLS padrão de fábrica.
@@ -59,13 +35,13 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
     6.  **Escudo Temporal Dinâmico (ADR-036 - v52):** Implementação de sanitização por Regex que intercepta o `macro_context.json` e substitui automaticamente datas e dias da semana obsoletos pela data real do sistema, eliminando a necessidade de manutenção manual da cronologia e erradicando alucinações temporais da IA.
 
 ### 2.4. Arquitetura de Dados Oficiais (Tesouro Direto)
-*   **Fonte da Verdade:** MigraÃ§Ã£o total para o portal oficial **Tesouro Transparente (Dados Abertos/CKAN API)**. O site consome dados brutos do governo, garantindo taxas reais e oficiais.
-*   **LÃ³gica Inteligente D-1:** ImplementaÃ§Ã£o de algoritmo de detecÃ§Ã£o automÃ¡tica do Ãºltimo dia Ãºtil fechado. O sistema "pula" feriados e fins de semana automaticamente para mostrar sempre a cotaÃ§Ã£o oficial mais recente.
-*   **Nuclear Safety Rendering:** RefatoraÃ§Ã£o do motor de renderizaÃ§Ã£o do Tesouro com proteÃ§Ã£o contra dados malformados (null-checks e optional chaining), garantindo estabilidade total na UI.
+*   **Fonte da Verdade:** Migração total para o portal oficial **Tesouro Transparente (Dados Abertos/CKAN API)**. O site consome dados brutos do governo, garantindo taxas reais e oficiais.
+*   **Lógica Inteligente D-1:** Implementação de algoritmo de detecção automática do último dia útil fechado. O sistema "pula" feriados e fins de semana automaticamente para mostrar sempre a cotação oficial mais recente.
+*   **Nuclear Safety Rendering:** Refatoração do motor de renderização do Tesouro com proteção contra dados malformados (null-checks e optional chaining), garantindo estabilidade total na UI.
 
-### 2.5. MÃ³dulo de Mercado Global e Radar de FIIs
-*   **IntegraÃ§Ã£o HG Brasil Finance:** O sistema utiliza um motor centralizado (`MarketGlobalService.js`) para orquestrar dados de moedas, Ã­ndices globais e ativos da B3.
-*   **Arquitetura "Member Mode" (Cache de 10 min):** Para preservar a cota diÃ¡ria de 1.000 requisiÃ§Ãµes do plano do usuÃ¡rio, implementamos um sistema de persistÃªncia em `sessionStorage`. O site consome dados reais da API apenas uma vez a cada 10 minutos, compartilhando essa informaÃ§Ã£o entre o Ticker superior e o Painel de Mercado.
+### 2.5. Módulo de Mercado Global e Radar de FIIs
+*   **Integração HG Brasil Finance:** O sistema utiliza um motor centralizado (`MarketGlobalService.js`) para orquestrar dados de moedas, índices globais e ativos da B3.
+*   **Arquitetura "Member Mode" (Cache de 10 min):** Para preservar a cota diária de 1.000 requisições do plano do usuário, implementamos um sistema de persistência em `sessionStorage`. O site consome dados reais da API apenas uma vez a cada 10 minutos, compartilhando essa informação entre o Ticker superior e o Painel de Mercado.
 *   **Terminal de Consulta B3:** Implementação de um campo de busca dinâmico que permite ao usuário consultar qualquer ticker da bolsa brasileira (Ações/FIIs) em tempo real.
 *   **Nuclear Safety Fallback (FIIs):** Devido à restrição de 1 símbolo por requisição no plano HG Brasil, o sistema adota um modelo híbrido: as GitHub Actions pré-carregam os principais FIIs no arquivo hg.json a cada 15 minutos. O frontend prioriza esses dados estáticos, recorrendo à API dinâmica apenas como última instância, garantindo 100% de disponibilidade visual.
 
@@ -96,18 +72,24 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 *   **Widget Dinâmico de Retenção:** Ao rodar a Bússola, a *sidebar* esquerda exibe um "Termômetro de Criticidade" animado (Verde/Âmbar/Vermelho) atrelado ao score, com um Trust Badge de "Análise IA Criptografada" seguindo normas CVM, ativando gatilhos de segurança e personalização.
 *   **Parcerias Estratégicas B2B:** Expansão do grid de Parceiros Oficiais para acomodar 3+ cards via CSS Grid (`minmax(220px)`). Integração da "IBA Advogados" com tratamento premium e logo animada. Inclusão de slot ativo "Espaço Disponível" para prospecção passiva de novos patrocínios (Modelo de Negócio).
 
-## 3. Fluxo de Vida Prática de Uso
-1.  **A AtraÃ§Ã£o:** UsuÃ¡rio navega pelo celular atrÃ¡s de "Quanto rende R$ 1000 na poupanÃ§a?".
-2.  **O Choque de UI:** Encontra o Painel do Tesouro com disclaimers claros sobre a fonte oficial e dados D-1, elevando a percepÃ§Ã£o de seguranÃ§a.
-3.  **A RetenÃ§Ã£o AdSense:** Descobre a ferramenta mÃ¡gica de gamificaÃ§Ã£o e retorna com frequÃªncia para preencher os *envelopes virtuais*.
+### 2.13. Ecossistema SSG e Otimização AdSense (v83.0 - ADR-075)
+Para resolver a rejeição de "Conteúdo de baixo valor" do AdSense, implementamos um ecossistema de geração estática de site (SSG):
+*   **Injeção Estática Mandatória:** O script Python sanitiza e insere o Morning Call e Resumo do Dia diretamente dentro do `index.html` em blocos de contingência estáticos. Os crawlers agora leem o texto puro imediatamente, sem dependência de processamento assíncrono de JS.
+*   **Arquivo de Notícias e Histórico:** Geração dinâmica de artigos em `/noticias/` a cada turno editorial, usando dados estruturados Schema.org `NewsArticle`, meta descriptions limpas por regex e slots de anúncios integrados.
+*   **Indexação Resiliente (Sitemap.xml):** Atualizador automático de sitemap que anexa novas páginas criadas à estrutura de busca com prioridade 0.7 e data de modificação real.
 
-## 4. O Marco de EvoluÃ§Ã£o (Abr/2026)
-1.  **EstabilizaÃ§Ã£o Tesouro 2.0:** TransiÃ§Ã£o para API CKAN do governo e lÃ³gica de D-1. **[CONCLUÃDO]**
-2.  **Proxy de NotÃ­cias Local:** EliminaÃ§Ã£o do AllOrigins em favor de `/api/news`. **[CONCLUÃDO]**
-3.  **TransparÃªncia AdSense:** InjeÃ§Ã£o de disclaimers oficiais e conformidade de dados governamentais. **[CONCLUÃDO]**
-4.  **ResiliÃªncia PWA:** Cache-busting (`v=30`) e Service Worker otimizado para mÃ­dia externa. **[CONCLUÃDO]**
-5.  **Painel de Mercado & Radar FIIs:** IntegraÃ§Ã£o HG Brasil com cache inteligente de 10 minutos. **[CONCLUÃDO]**
-6. **EstabilizaÃ§Ã£o de Chaves & Sincronia de AutomaÃ§Ã£o:** PadronizaÃ§Ã£o de HG_API_KEY e correÃ§Ã£o de injeÃ§Ã£o de segredos via Dotenv. **[CONCLUÃDO - 27/04/2026]**
+## 3. Fluxo de Vida Prática de Uso
+1.  **A Atração:** Usuário navega pelo celular atrás de "Quanto rende R$ 1000 na poupança?".
+2.  **O Choque de UI:** Encontra o Painel do Tesouro com disclaimers claros sobre a fonte oficial e dados D-1, elevando a percepção de segurança.
+3.  **A Retenção AdSense:** Descobre a ferramenta mágica de gamificação e retorna com frequência para preencher os *envelopes virtuais*.
+
+## 4. O Marco de Evolução (Abr/2026)
+1.  **Estabilização Tesouro 2.0:** Transição para API CKAN do governo e lógica de D-1. **[CONCLUÃDO]**
+2.  **Proxy de Notícias Local:** Eliminação do AllOrigins em favor de `/api/news`. **[CONCLUÃDO]**
+3.  **Transparência AdSense:** Injeção de disclaimers oficiais e conformidade de dados governamentais. **[CONCLUÃDO]**
+4.  **Resiliência PWA:** Cache-busting (`v=30`) e Service Worker otimizado para mídia externa. **[CONCLUÃDO]**
+5.  **Painel de Mercado & Radar FIIs:** Integração HG Brasil com cache inteligente de 10 minutos. **[CONCLUÃDO]**
+6. **Estabilização de Chaves & Sincronia de Automação:** Padronização de HG_API_KEY e correção de injeção de segredos via Dotenv. **[CONCLUÃDO - 27/04/2026]**
 7. **Defesa em Profundidade (Cyber-Defense Stack):** Gitleaks pre-commit hook + GitHub Push Protection + Secret Scanning + Dependabot ativo. **[CONCLUÍDO - 28/04/2026]**
 8. **Blindagem Macroeditorial (IA Hardening):** Injeção de "Verdade Absoluta" (Selic/CDI) no motor editorial, resiliência a atrasos de cron e cache-busting v31 para correção instantânea de dados macro. **[CONCLUÍDO - 28/04/2026]**
 9. **Resiliência de Mercado v32 (Nuclear Fallback):** Implementação de busca individualizada de FIIs via GitHub Actions para contornar limites de API e fallback automático para dados estáticos em caso de erro 500 ou cota esgotada. **[CONCLUÍDO - 29/04/2026]**
@@ -152,5 +134,7 @@ O sistema opera em uma estrutura Ã¡gil, blindada de gargalos, e otimizada unic
 148. **UX de Mercado Fechado v81.0 (ADR-072):** Identificado e corrigido bug de experiência de usuário onde o painel "Calls do Mercado" exibia "Carregando Morning Call..." em fins de semana, feriados e qualquer situação de conteúdo anterior ao dia atual. O `editorial_feed.json` continha dados válidos de sexta-feira, mas o frontend não possuía lógica para tratar esse estado. Implementação de três camadas no `editorial-service.js`: (1) **`checkMarketStatus()`** detecta fim de semana via fuso BRT e injeta banner âmbar "Mercado B3 Fechado • Análise de [data] — Próximos Calls: Segunda-feira"; (2) **Badge `Último Pregão`** adicionado dinamicamente em cada aba (Morning, Coffee, Evening) quando o conteúdo é de dia anterior; (3) **`renderMarketClosedState()`** como fallback de emergência para erros de rede/cache, eliminando definitivamente o estado infinito de "Carregando...". CSS correspondente adicionado ao `index.html`. **[CONCLUÍDO - 30/05/2026]**
 149. **Pausa Estratégica Coffee Break v82.0 (ADR-073):** Desativação temporária do turno Coffee Break para concentrar recursos (GitHub Actions, créditos DeepSeek) nos 2 turnos de maior valor estratégico. O Morning Call atrasava cronicamente até ~13:30 BRT por gargalos de fila do GitHub Actions, colidindo com o Coffee Break (15:07 BRT) mesmo após separação de 5h20m (ADR-060). Implementadas 4 camadas de blindagem: (1) crons do `editorial-coffee.yml` comentadas; (2) Watchdog ciente da pausa; (3) aba "Coffee Break" oculta via comentário HTML no `index.html`; (4) self-healing e delay-check removidos do `editorial-service.js` com guard de segurança para cache antigo de navegadores. Todos os artefatos preservados via comentário de código para reativação imediata. **[CONCLUÍDO - 10/06/2026]**
 150. **Ecosystem Hardening & Dependency Pinning v82.1 (ADR-074):** Auditoria profunda e hardening do ecossistema. Implementado o `dependency pinning` (engessamento de versão mínima segura com `>=`) no `requirements.txt` (openai, curl_cffi, yfinance) adicionando documentação via comentário (defense against breaking changes). O anti-pattern E722 (`bare except:`) foi corrigido no motor Shopee para prevenir o mascaramento de exceções sistêmicas (OS interrupts). Por fim, o endpoint serverless da Vercel (`trigger-editorial.js`) recebeu um *Guard Clause* HTTP 403, rejeitando explícitamente disparos externos para o turno 'coffee' e fechando as brechas de consumo acidental de GitHub Actions enquanto o turno permanecer pausado. **[CONCLUÍDO - 10/06/2026]**
+151. **Correção Global de Exceções Silenciosas v82.2 (System Hardening):** Conclusão do ADR-074 com a varredura e substituição completa de todas as ocorrências de bare `except:` nos motores `editorial_engine.py`, `hotmart_engine.py`, `monetizze_engine.py` e `cabeca_brain.py`. Adicionado logging explícito para debugar falhas ocultas no GitHub Actions. **[CONCLUÍDO - 28/06/2026]**
+152. **Ecossistema SSG e Arquivo de Notícias v83.0 (ADR-075 - AdSense Compliance):** Implementação de injeção de conteúdo estático nos marcadores do `index.html` (resolvendo a dependência de renderização JS na indexação do AdSense). Criação do pipeline de arquivo de notícias dinâmico em `/noticias/` com dados estruturados Schema.org `NewsArticle` e atualização automática no `sitemap.xml`. Os loops de retry dos workflows editoriais foram robustecidos para suportar a re-escrita segura destes novos arquivos. **[CONCLUÍDO - 28/06/2026]**
 
-*Documentação atualizada em 10/06/2026 — Milestone: Hardening de Ecossistema v82.1 (ADR-074).*
+*Documentação atualizada em 28/06/2026 — Milestone: Ecossistema SSG v83.0 (ADR-075).*
