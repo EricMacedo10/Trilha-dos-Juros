@@ -70,7 +70,11 @@ jobs:
           git config --global user.name "EricMacedo10"
           git config --global user.email "ericmacedo10@gmail.com"
 
+          # Salva todos os artefatos gerados em local seguro antes de qualquer operação git
           cp 3_Front_End/editorial_feed.json /tmp/editorial_feed_generated.json
+          cp 3_Front_End/index.html /tmp/index_generated.html
+          if [ -d 3_Front_End/noticias ]; then cp -r 3_Front_End/noticias /tmp/noticias_generated; fi
+          if [ -f 3_Front_End/sitemap.xml ]; then cp 3_Front_End/sitemap.xml /tmp/sitemap_generated.xml; fi
 
           for i in 1 2 3; do
             echo "-> Tentativa de push $i/3..."
@@ -79,8 +83,12 @@ jobs:
             git reset --hard origin/main
 
             cp /tmp/editorial_feed_generated.json 3_Front_End/editorial_feed.json
+            cp /tmp/index_generated.html 3_Front_End/index.html
+            if [ -d /tmp/noticias_generated ]; then cp -r /tmp/noticias_generated/. 3_Front_End/noticias/; fi
+            if [ -f /tmp/sitemap_generated.xml ]; then cp /tmp/sitemap_generated.xml 3_Front_End/sitemap.xml; fi
 
-            git add 3_Front_End/editorial_feed.json
+            git add 3_Front_End/editorial_feed.json 3_Front_End/index.html 3_Front_End/sitemap.xml
+            git add 3_Front_End/noticias/ 2>/dev/null || true
             if git diff --staged --quiet; then
               echo "✅ Conteúdo idêntico ao remoto (já publicado por outra instância). Nada a commitar."
               exit 0

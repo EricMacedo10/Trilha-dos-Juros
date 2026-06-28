@@ -189,6 +189,333 @@ def fetch_premium_wisdom(mode):
         
     return ""
 
+# =============================================================================
+# [SSG v83.0] INJEÇÃO ESTÁTICA DE CONTEÚDO NO HTML (Compatibilidade AdSense)
+# ADR-075: Garante que o Googlebot/AdSense leia o texto editorial sem JS.
+# =============================================================================
+
+def inject_static_content(feed_data: dict, html_path: str) -> int:
+    """
+    Injeta o conteúdo editorial diretamente no HTML estático via marcadores
+    TRILHA_STATIC:turno:START/END. Isso permite que robôs de indexação
+    (AdSense, Googlebot) leiam o texto sem executar JavaScript.
+
+    Retorna o número de turnos injetados com sucesso (0 se nenhum).
+    """
+    if not os.path.exists(html_path):
+        print(f"   [SSG] ERRO: index.html não encontrado em '{html_path}'.")
+        return 0
+
+    with open(html_path, 'r', encoding='utf-8') as f:
+        html = f.read()
+
+    turns_injected = 0
+
+    for turn in ['morning', 'evening']:
+        article = feed_data.get(turn)
+        if not article or not article.get('title') or not article.get('body'):
+            continue  # Turno ausente ou incompleto — pula sem erro
+
+        start_marker = f'<!-- TRILHA_STATIC:{turn}:START -->'
+        end_marker   = f'<!-- TRILHA_STATIC:{turn}:END -->'
+
+        if start_marker not in html or end_marker not in html:
+            print(f"   [SSG] AVISO: Marcadores de '{turn}' ausentes no HTML. Pule este turno.")
+            continue
+
+        # Constrói o bloco estático, preservando os IDs para o JS atualizar depois
+        new_block = (
+            f"{start_marker}\n"
+            f'                                <div id="{turn}-date" '
+            f'style="display: flex; align-items: center; gap: 0.5rem; '
+            f'margin-bottom: 1rem; color: var(--text-muted); font-size: 0.7rem;">\n'
+            f'                                    <i class="ph ph-calendar"></i> {article["date"]}\n'
+            f'                                </div>\n'
+            f'                                <h4 id="{turn}-title" '
+            f'style="color: var(--text-main); font-size: 1.1rem; margin-bottom: 1rem;">'
+            f'{article["title"]}</h4>\n'
+            f'                                <div id="{turn}-body" '
+            f'style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">\n'
+            f'                                    {article["body"]}\n'
+            f'                                </div>\n'
+            f'                                {end_marker}'
+        )
+
+        # Substituição segura: exige exatamente 1 ocorrência para não corromper o HTML
+        pattern = re.compile(
+            re.escape(start_marker) + r'.*?' + re.escape(end_marker),
+            re.DOTALL
+        )
+        new_html, n_subs = pattern.subn(new_block, html)
+
+        if n_subs == 1:
+            html = new_html
+            turns_injected += 1
+            body_len = len(article['body'])
+            print(f"   [SSG] '{turn}' injetado no HTML ({body_len} chars no corpo).")
+        else:
+            print(f"   [SSG] AVISO: {n_subs} substituições para '{turn}' (esperado 1). Turno ignorado.")
+
+    if turns_injected > 0:
+        with open(html_path, 'w', encoding='utf-8') as f:
+            f.write(html)
+        print(f"   [SSG] ✓ {turns_injected} turno(s) gravados no HTML estático.")
+
+    return turns_injected
+
+
+def _update_sitemap(sitemap_path: str, new_url: str, date_str: str) -> None:
+    """Adiciona uma nova URL ao sitemap.xml se ainda não estiver presente."""
+    if not os.path.exists(sitemap_path):
+        print(f"   [Sitemap] AVISO: sitemap.xml não encontrado em '{sitemap_path}'.")
+        return
+
+    with open(sitemap_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+
+    if new_url in content:
+        print(f"   [Sitemap] URL já indexada: {new_url}")
+        return
+
+    new_entry = (
+        f'\n  <url>\n'
+        f'    <loc>{new_url}</loc>\n'
+        f'    <lastmod>{date_str}</lastmod>\n'
+        f'    <changefreq>monthly</changefreq>\n'
+        f'    <priority>0.7</priority>\n'
+        f'  </url>'
+    )
+
+    updated = content.replace('</urlset>', new_entry + '\n</urlset>')
+
+    with open(sitemap_path, 'w', encoding='utf-8') as f:
+        f.write(updated)
+
+    print(f"   [Sitemap] ✓ URL adicionada: {new_url}")
+
+
+def generate_news_archive(article: dict, turn: str, noticias_dir: str, sitemap_path: str):
+    """
+    Gera uma página HTML estática, SEO-otimizada e AdSense-ready para cada
+    turno editorial, construindo o histórico de notícias do site.
+    Schema.org NewsArticle garante indexação premium pelo Google.
+
+    Retorna a URL relativa gerada, ou None se já existia ou houve falha.
+    """
+    if not article or not article.get('title') or not article.get('body'):
+        return None
+
+    today_brt  = datetime.now(BRT)
+    date_slug  = today_brt.strftime('%Y-%m-%d')
+
+    turn_slugs  = {'morning': 'morning-call', 'coffee': 'coffee-break', 'evening': 'resumo-do-dia'}
+    turn_labels = {'morning': 'Morning Call', 'coffee': 'Coffee Break', 'evening': 'Resumo do Dia'}
+    turn_slug   = turn_slugs.get(turn, turn)
+    turn_label  = turn_labels.get(turn, turn)
+
+    filename = f"{turn_slug}-{date_slug}.html"
+    filepath = os.path.join(noticias_dir, filename)
+    full_url = f"https://trilhadosjuros.com.br/noticias/{filename}"
+
+    if os.path.exists(filepath):
+        print(f"   [Arquivo] Página já existe: {filename}. Pulando.")
+        return None
+
+    os.makedirs(noticias_dir, exist_ok=True)
+
+    title        = article['title']
+    body_html    = article['body']
+    date_display = article.get('date', today_brt.strftime('%d/%m/%Y'))
+
+    # Meta description: texto limpo, máximo 160 chars
+    meta_desc = re.sub(r'<[^>]+>', '', body_html)[:160].strip().replace('"', '&quot;')
+
+    # Bloco de anúncio reutilizável (AdSense auto-format)
+    adsense_block = (
+        '<div style="margin: 2rem 0; text-align: center; min-height: 90px;">\n'
+        '                <ins class="adsbygoogle"\n'
+        '                     style="display:block"\n'
+        '                     data-ad-client="ca-pub-9241818899468539"\n'
+        '                     data-ad-slot="auto"\n'
+        '                     data-ad-format="auto"\n'
+        '                     data-full-width-responsive="true"></ins>\n'
+        '                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>\n'
+        '            </div>'
+    )
+
+    page_html = f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title} | Trilha dos Juros</title>
+    <meta name="description" content="{meta_desc}">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{full_url}">
+    <meta property="og:title" content="{title} | Trilha dos Juros">
+    <meta property="og:description" content="{meta_desc}">
+    <meta property="og:image" content="https://trilhadosjuros.com.br/assets/favicon.png">
+    <link rel="canonical" href="{full_url}">
+    <meta name="google-adsense-account" content="ca-pub-9241818899468539">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9241818899468539" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <style>
+        *, *::before, *::after {{ box-sizing: border-box; margin: 0; padding: 0; }}
+        :root {{
+            --bg-deep: #0a0f1a;
+            --bg-card: rgba(255,255,255,0.04);
+            --border: rgba(255,255,255,0.08);
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --neon-green: #10b981;
+            --brand-blue: #3b82f6;
+        }}
+        body {{
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+        }}
+        .page-header {{
+            background: rgba(0,0,0,0.5);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }}
+        .logo-link {{
+            color: var(--neon-green);
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: opacity 0.2s;
+        }}
+        .logo-link:hover {{ opacity: 0.8; }}
+        .breadcrumb {{ color: var(--text-muted); font-size: 0.82rem; }}
+        main {{ max-width: 820px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }}
+        .article-header {{ margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }}
+        .article-tag {{
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            background: rgba(59,130,246,0.12); color: var(--brand-blue);
+            border: 1px solid rgba(59,130,246,0.25);
+            font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+            padding: 0.3rem 0.8rem; border-radius: 20px; margin-bottom: 1rem;
+        }}
+        h1 {{
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }}
+        .article-meta {{
+            color: var(--text-muted); font-size: 0.8rem;
+            display: flex; gap: 1.5rem; flex-wrap: wrap;
+        }}
+        .article-body {{
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }}
+        .article-body p {{ margin-bottom: 1.1rem; }}
+        .article-body strong {{ color: var(--text-main); font-weight: 600; }}
+        .article-body h2, .article-body h3 {{
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-main);
+            margin: 1.8rem 0 0.8rem;
+        }}
+        .back-cta {{
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            color: var(--neon-green); text-decoration: none;
+            border: 1px solid rgba(16,185,129,0.3);
+            padding: 0.7rem 1.5rem; border-radius: 8px;
+            font-size: 0.9rem; font-weight: 500;
+            transition: background 0.2s;
+            margin-top: 3rem;
+        }}
+        .back-cta:hover {{ background: rgba(16,185,129,0.08); }}
+        footer {{
+            text-align: center; padding: 2rem 1rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted); font-size: 0.78rem;
+            margin-top: 4rem;
+        }}
+        footer a {{ color: var(--neon-green); text-decoration: none; }}
+        footer a:hover {{ text-decoration: underline; }}
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <a href="../index.html" class="logo-link">&#x2197; Trilha dos Juros</a>
+        <span class="breadcrumb">/ Not&iacute;cias / {turn_label}</span>
+    </header>
+
+    <main>
+        <article itemscope itemtype="https://schema.org/NewsArticle">
+            <meta itemprop="datePublished" content="{date_slug}">
+            <meta itemprop="dateModified" content="{date_slug}">
+            <meta itemprop="url" content="{full_url}">
+
+            <div class="article-header">
+                <div class="article-tag">&#x26A1; {turn_label} &mdash; Curadoria IA</div>
+                <h1 itemprop="headline">{title}</h1>
+                <div class="article-meta">
+                    <span>&#x1F4C5; {date_display}</span>
+                    <span itemprop="author" itemscope itemtype="https://schema.org/Organization">
+                        <span itemprop="name">Curadoria Trilha dos Juros</span>
+                    </span>
+                    <span>trilhadosjuros.com.br</span>
+                </div>
+            </div>
+
+            {adsense_block}
+
+            <div class="article-body" itemprop="articleBody">
+                {body_html}
+            </div>
+
+            {adsense_block}
+
+            <a href="../index.html" class="back-cta">&#x2190; Voltar ao Simulador</a>
+        </article>
+    </main>
+
+    <footer>
+        <p>
+            &copy; 2026 <a href="../index.html">Trilha dos Juros</a> &mdash; Intelig&ecirc;ncia Financeira.<br>
+            Conte&uacute;do gerado por IA (DeepSeek) para fins educativos.
+            N&atilde;o constitui recomenda&ccedil;&atilde;o de investimento.
+        </p>
+    </footer>
+</body>
+</html>"""
+
+    with open(filepath, 'w', encoding='utf-8') as f:
+        f.write(page_html)
+
+    print(f"   [Arquivo] ✓ Página estática gerada: {filename}")
+
+    # Atualiza o sitemap.xml automaticamente
+    _update_sitemap(sitemap_path, full_url, date_slug)
+
+    return f"/noticias/{filename}"
+
+
 def clean_json_response(text):
     """Extrai e limpa o JSON da resposta da IA de forma robusta."""
     try:
@@ -608,7 +935,28 @@ def main(forced_turn=None):
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(feed_data, f, ensure_ascii=False, indent=2)
     
-    print(f"Sucesso! Feed atualizado via DeepSeek em: {output_path}")
+    print(f"Sucesso! Feed gravado em: {output_path}")
+
+    # =========================================================================
+    # [SSG v83.0] INJEÇÃO ESTÁTICA + GERAÇÃO DE ARQUIVO DE NOTÍCIAS
+    # Encapsulado em try/except: uma falha aqui NUNCA aborta o feed principal.
+    # =========================================================================
+    try:
+        html_path    = os.path.abspath(os.path.join(script_dir, "..", "3_Front_End", "index.html"))
+        noticias_dir = os.path.abspath(os.path.join(script_dir, "..", "3_Front_End", "noticias"))
+        sitemap_path = os.path.abspath(os.path.join(script_dir, "..", "3_Front_End", "sitemap.xml"))
+
+        print("\n[SSG] Iniciando injeção estática de conteúdo no HTML...")
+        inject_static_content(feed_data, html_path)
+
+        print("[Arquivo] Gerando páginas de notícias para indexação...")
+        for turn in ["morning", "evening"]:
+            article = feed_data.get(turn)
+            if article:
+                generate_news_archive(article, turn, noticias_dir, sitemap_path)
+    except Exception as e:
+        print(f"   [SSG] AVISO NÃO-CRÍTICO: Falha no bloco SSG/Arquivo: {e}")
+        print("   [SSG] O feed principal já foi gravado. Continuando sem SSG.")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Motor Editorial DeepSeek - Trilha dos Juros")
