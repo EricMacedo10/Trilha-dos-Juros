@@ -204,7 +204,8 @@ def clean_json_response(text):
         print(f"Erro ao extrair JSON: {e}")
         try:
             return json.loads(text.strip())
-        except:
+        except Exception as e:
+            print(f"   [editorial_engine] Falha no fallback JSON parse: {e}")
             return None
 
 def ask_llm(prompt, system_prompt="Você é um assistente especializado em finanças."):

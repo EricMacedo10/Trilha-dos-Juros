@@ -22,7 +22,9 @@ def get_token():
     try:
         r = requests.post(url, headers=headers)
         return r.json().get("access_token")
-    except: return None
+    except Exception as e:
+        print(f"   [hotmart_engine][get_token] Falha na autenticação OAuth: {e}")
+        return None
 
 def validate_link(url):
     """Verifica se o link está ativo e não redireciona para domínios suspeitos/estacionados."""
@@ -42,7 +44,8 @@ def validate_link(url):
             return False
             
         return r.status_code == 200
-    except:
+    except Exception as e:
+        print(f"   [hotmart_engine][validate_link] Falha de rede ao validar '{url}': {e}")
         return False
 
 def sync_hotmart():

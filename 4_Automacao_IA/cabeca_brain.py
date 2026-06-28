@@ -107,7 +107,8 @@ class CabecaHandler(BaseHTTPRequestHandler):
                         if diff_min > 60 and 9 <= now.hour <= 19:
                             status = "STALE"
                             alert = f"DADOS ESTAGNADOS NA PRODUÇÃO HÁ {int(diff_min)} MINUTOS."
-                    except:
+                    except Exception as e:
+                        print(f"   [cabeca_brain] Falha ao parsear timestamp de update: {e}")
                         pass
                 
                 self.reply_json({

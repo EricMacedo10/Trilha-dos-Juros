@@ -45,7 +45,8 @@ class MonetizzeService:
             if response.status_code == 200:
                 return response.json().get("data", [])
             return []
-        except:
+        except Exception as e:
+            print(f"   [monetizze_engine][get_products] Falha de rede na API Monetizze: {e}")
             return []
 
 if __name__ == "__main__":
