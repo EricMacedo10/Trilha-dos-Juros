@@ -54,9 +54,9 @@
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 332823.059,
-                "sell": 332823.059,
-                "variation": 1.69
+                "buy": 327794.751,
+                "sell": 327794.751,
+                "variation": 0.154
             }
         },
         "stocks": {
@@ -107,10 +107,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 60715.31,
-                "buy": 60715.31,
-                "sell": 60715.31,
-                "variation": 1.67
+                "last": 59763.82,
+                "buy": 59763.82,
+                "sell": 59763.82,
+                "variation": 0.077
             },
             "bitstamp": {
                 "name": "BitStamp",
@@ -118,10 +118,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 60697.99,
-                "buy": 60698.0,
-                "sell": 60697.99,
-                "variation": 1.684
+                "last": 59793.98,
+                "buy": 59793.99,
+                "sell": 59793.98,
+                "variation": 0.17
             },
             "foxbit": {
                 "name": "FoxBit",
@@ -129,8 +129,8 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 319009.0,
-                "variation": 1.83
+                "last": 313236.0,
+                "variation": -0.013
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -138,15 +138,15 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 319051.0,
+                "last": 313368.0,
                 "buy": 326153.0,
                 "sell": 326329.0,
-                "variation": 1.823
+                "variation": 0.009
             }
         },
         "taxes": [
             {
-                "date": "2026-06-26",
+                "date": "2026-06-29",
                 "cdi": 14.25,
                 "selic": 14.25,
                 "daily_factor": 0.0,
@@ -197,7 +197,7 @@
                 "change_percent": 0.8307,
                 "change_price": 0.08,
                 "volume": 1972069,
-                "updated_at": "2026-06-26 20:47:31"
+                "updated_at": "2026-06-27 20:46:56"
             },
             "HGLG11": {
                 "kind": "fii",
@@ -241,7 +241,7 @@
                 "change_percent": -0.0864,
                 "change_price": -0.13,
                 "volume": 101378,
-                "updated_at": "2026-06-26 20:47:31"
+                "updated_at": "2026-06-27 20:46:56"
             },
             "XPML11": {
                 "kind": "fii",
@@ -285,7 +285,7 @@
                 "change_percent": 0.9515,
                 "change_price": 0.98,
                 "volume": 126384,
-                "updated_at": "2026-06-26 20:47:37"
+                "updated_at": "2026-06-27 20:47:03"
             },
             "BTLG11": {
                 "kind": "fii",
@@ -329,7 +329,7 @@
                 "change_percent": -0.2052,
                 "change_price": -0.21,
                 "volume": 87825,
-                "updated_at": "2026-06-26 20:47:35"
+                "updated_at": "2026-06-27 20:46:59"
             },
             "KNCR11": {
                 "kind": "fii",
@@ -373,7 +373,7 @@
                 "change_percent": -0.0371,
                 "change_price": -0.04,
                 "volume": 172222,
-                "updated_at": "2026-06-26 20:47:36"
+                "updated_at": "2026-06-27 20:47:02"
             },
             "PETR4": {
                 "kind": "stock",
@@ -420,7 +420,7 @@
                 "change_percent": -1.2744,
                 "change_price": -0.49,
                 "volume": 19271400,
-                "updated_at": "2026-06-26 20:47:30"
+                "updated_at": "2026-06-27 20:46:55"
             },
             "VALE3": {
                 "kind": "stock",
@@ -467,7 +467,7 @@
                 "change_percent": -0.9408,
                 "change_price": -0.74,
                 "volume": 23319700,
-                "updated_at": "2026-06-26 20:47:30"
+                "updated_at": "2026-06-27 20:46:55"
             },
             "ITUB4": {
                 "kind": "stock",
@@ -514,7 +514,7 @@
                 "change_percent": 1.5588,
                 "change_price": 0.65,
                 "volume": 19447000,
-                "updated_at": "2026-06-26 20:47:30"
+                "updated_at": "2026-06-27 20:46:55"
             }
         }
     },
