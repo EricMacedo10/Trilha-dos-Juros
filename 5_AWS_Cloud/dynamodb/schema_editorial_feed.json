@@ -1,0 +1,28 @@
+{
+  "_comment": "Schema IaC da tabela DynamoDB: trilha-editorial-feed",
+  "_description": "Tabela de persistência dos editoriais gerados por IA (Morning Call, Coffee Break, Evening). Substitui o arquivo editorial_feed.json commitado no Git.",
+  "TableName": "trilha-editorial-feed",
+  "BillingMode": "PAY_PER_REQUEST",
+  "AttributeDefinitions": [
+    { "AttributeName": "edition_type", "AttributeType": "S" },
+    { "AttributeName": "date_key",     "AttributeType": "S" }
+  ],
+  "KeySchema": [
+    { "AttributeName": "edition_type", "KeyType": "HASH"  },
+    { "AttributeName": "date_key",     "KeyType": "RANGE" }
+  ],
+  "TimeToLiveSpecification": {
+    "AttributeName": "ttl",
+    "Enabled": true
+  },
+  "Tags": [
+    { "Key": "Project",     "Value": "TrilhaDosjuros" },
+    { "Key": "Environment", "Value": "Production"     },
+    { "Key": "ManagedBy",   "Value": "IaC-CLI"        }
+  ],
+  "_edition_types": {
+    "morning": "Morning Call (08:05 BRT)",
+    "coffee":  "Coffee Break (14:05 BRT)",
+    "evening": "Resumo do Dia (17:05 BRT)"
+  }
+}

@@ -1,0 +1,27 @@
+# ☁️ Trilha dos Juros - AWS Cloud Architecture
+
+Este diretório contém toda a infraestrutura em nuvem (Serverless) do ecossistema Trilha dos Juros.
+A arquitetura foi desenhada para ter **alta disponibilidade, zero manutenção de servidores (NoOps) e custo praticamente nulo** através do AWS Free Tier e níveis Always Free.
+
+## 🏗️ Filosofia da Arquitetura (Side-by-Side)
+
+A infraestrutura AWS atua como o **Back-end e Banco de Dados** oficial do sistema.
+*   **Front-end (Vercel):** Continua intacto. O site estático e as Serverless Functions da Vercel farão `fetch` dos dados expostos pela AWS.
+*   **Versionamento (Git):** O Git deixa de armazenar arquivos `.json` mutáveis com cotações (evitando rebase conflicts) e volta a armazenar apenas código-fonte.
+
+## 📂 Estrutura do Diretório
+
+A organização segue os padrões Enterprise para projetos Python na AWS:
+
+*   `/lambdas`: Contém as funções Serverless (os antigos robôs Python locais) empacotadas.
+*   `/dynamodb`: Definições de schema (IaC) das tabelas NoSQL.
+*   `/api_gateway`: Definições OpenAPI das rotas públicas que a Vercel vai consumir.
+*   `/eventbridge`: Agendamentos de tempo (Cron jobs) que disparam os Lambdas.
+*   `/infrastructure`: Scripts automatizados bash (`.sh`) para fazer o deploy com 1 comando.
+*   `/docs`: Documentação de arquitetura (ADRs) e guias de deploy.
+
+## 🚀 Account Info
+
+*   **Account ID:** 376129883634
+*   **Region:** us-east-1 (N. Virginia)
+*   **Deploy User:** ericmacedo10aws (IAM Admin)

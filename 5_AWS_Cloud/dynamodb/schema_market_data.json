@@ -1,0 +1,27 @@
+{
+  "_comment": "Schema IaC da tabela DynamoDB: trilha-market-data",
+  "_description": "Tabela unificada para dados de mercado (HG Brasil) e commodities (Yahoo Finance). Substitui os arquivos hg.json e cota_hoje.json do repositório Git.",
+  "TableName": "trilha-market-data",
+  "BillingMode": "PAY_PER_REQUEST",
+  "AttributeDefinitions": [
+    { "AttributeName": "record_type", "AttributeType": "S" },
+    { "AttributeName": "date_key",    "AttributeType": "S" }
+  ],
+  "KeySchema": [
+    { "AttributeName": "record_type", "KeyType": "HASH"  },
+    { "AttributeName": "date_key",    "KeyType": "RANGE" }
+  ],
+  "TimeToLiveSpecification": {
+    "AttributeName": "ttl",
+    "Enabled": true
+  },
+  "Tags": [
+    { "Key": "Project",     "Value": "TrilhaDosjuros" },
+    { "Key": "Environment", "Value": "Production"     },
+    { "Key": "ManagedBy",   "Value": "IaC-CLI"        }
+  ],
+  "_record_types": {
+    "MARKET_DATA":    "Cotações HG Brasil (câmbio, ibovespa, selic, FIIs)",
+    "COMMODITY_DATA": "Cotações Yahoo Finance (gold, silver, oil, coffee, iron)"
+  }
+}

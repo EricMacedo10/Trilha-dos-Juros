@@ -1,0 +1,26 @@
+{
+  "_comment": "Schema IaC da tabela DynamoDB: trilha-radar-data",
+  "_description": "Tabela de persistência do radar econômico (eventos do calendário financeiro Investing.com). Substitui o arquivo radar_data.json commitado no Git.",
+  "TableName": "trilha-radar-data",
+  "BillingMode": "PAY_PER_REQUEST",
+  "AttributeDefinitions": [
+    { "AttributeName": "record_type", "AttributeType": "S" },
+    { "AttributeName": "date_key",    "AttributeType": "S" }
+  ],
+  "KeySchema": [
+    { "AttributeName": "record_type", "KeyType": "HASH"  },
+    { "AttributeName": "date_key",    "KeyType": "RANGE" }
+  ],
+  "TimeToLiveSpecification": {
+    "AttributeName": "ttl",
+    "Enabled": true
+  },
+  "Tags": [
+    { "Key": "Project",     "Value": "TrilhaDosjuros" },
+    { "Key": "Environment", "Value": "Production"     },
+    { "Key": "ManagedBy",   "Value": "IaC-CLI"        }
+  ],
+  "_record_types": {
+    "RADAR_DATA": "Calendário econômico: 4 eventos de alto impacto do dia"
+  }
+}

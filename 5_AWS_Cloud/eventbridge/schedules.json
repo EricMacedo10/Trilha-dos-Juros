@@ -1,0 +1,71 @@
+{
+  "_comment": "Agendamentos EventBridge que substituem os cron: dos GitHub Actions",
+  "_description": "Cada regra dispara um Lambda específico no horário exato (BRT). EventBridge usa UTC internamente — offsets aplicados abaixo.",
+  "_timezone_note": "BRT = UTC-3. Ex: 08:00 BRT = 11:00 UTC.",
+  "schedules": [
+    {
+      "name": "trilha-commodity-scraper",
+      "description": "Coleta cotações de commodities antes da abertura do mercado",
+      "lambda_target": "commodity_scraper",
+      "cron_utc": "cron(45 10 ? * MON-FRI *)",
+      "cron_brt_human": "07:45 BRT — Segunda a Sexta",
+      "payload": {}
+    },
+    {
+      "name": "trilha-radar-runner",
+      "description": "Extrai calendário econômico (eventos de alto impacto do dia)",
+      "lambda_target": "radar_runner",
+      "cron_utc": "cron(50 10 ? * MON-FRI *)",
+      "cron_brt_human": "07:50 BRT — Segunda a Sexta",
+      "payload": {}
+    },
+    {
+      "name": "trilha-market-updater-morning",
+      "description": "Atualização de cotações — abertura do mercado",
+      "lambda_target": "market_updater",
+      "cron_utc": "cron(0 11 ? * MON-FRI *)",
+      "cron_brt_human": "08:00 BRT — Segunda a Sexta",
+      "payload": {}
+    },
+    {
+      "name": "trilha-editorial-morning",
+      "description": "Geração do Morning Call via IA",
+      "lambda_target": "editorial_runner",
+      "cron_utc": "cron(5 11 ? * MON-FRI *)",
+      "cron_brt_human": "08:05 BRT — Segunda a Sexta",
+      "payload": { "edition": "morning" }
+    },
+    {
+      "name": "trilha-market-updater-midday",
+      "description": "Atualização de cotações — meio do pregão",
+      "lambda_target": "market_updater",
+      "cron_utc": "cron(0 15 ? * MON-FRI *)",
+      "cron_brt_human": "12:00 BRT — Segunda a Sexta",
+      "payload": {}
+    },
+    {
+      "name": "trilha-editorial-coffee",
+      "description": "Geração do Coffee Break via IA",
+      "lambda_target": "editorial_runner",
+      "cron_utc": "cron(5 17 ? * MON-FRI *)",
+      "cron_brt_human": "14:05 BRT — Segunda a Sexta",
+      "payload": { "edition": "coffee" }
+    },
+    {
+      "name": "trilha-market-updater-closing",
+      "description": "Atualização de cotações — fechamento do mercado",
+      "lambda_target": "market_updater",
+      "cron_utc": "cron(0 21 ? * MON-FRI *)",
+      "cron_brt_human": "18:00 BRT — Segunda a Sexta",
+      "payload": {}
+    },
+    {
+      "name": "trilha-editorial-evening",
+      "description": "Geração do Resumo do Dia via IA",
+      "lambda_target": "editorial_runner",
+      "cron_utc": "cron(5 20 ? * MON-FRI *)",
+      "cron_brt_human": "17:05 BRT — Segunda a Sexta",
+      "payload": { "edition": "evening" }
+    }
+  ]
+}

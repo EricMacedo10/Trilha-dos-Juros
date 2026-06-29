@@ -70,7 +70,7 @@ class MarketGlobalService {
         }
 
         try {
-            const response = await fetch('/api/hg');
+            const response = await fetch('https://vn08xobog4.execute-api.us-east-1.amazonaws.com/v1/market');
             if (!response.ok) throw new Error('API offline');
             const data = await response.json();
             

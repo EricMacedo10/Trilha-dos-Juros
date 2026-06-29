@@ -27,7 +27,7 @@ const FinMath = (function () {
             };
 
             // 1. Tenta carregar o hg.json (Padrão Nuclear Safety - Dados Sincronizados)
-            const staticRes = await fetch('./hg.json?v=' + Date.now()).then(r => r.ok ? r.json() : null);
+            const staticRes = await fetch('https://vn08xobog4.execute-api.us-east-1.amazonaws.com/v1/market').then(r => r.ok ? r.json() : null);
             if (staticRes && staticRes.results && staticRes.results.taxes) {
                 const taxes = staticRes.results.taxes[0];
                 if (taxes.selic) SELIC_ANUAL_DEFAULT = parseFloat(taxes.selic);

@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const grid = document.getElementById('commodities-grid');
     if (!grid) return;
 
-    // CONFIGURAÇÃO: O Proxy PHP gerencia o cache e esconde sua API Key.
-    const GIST_URL = 'https://gist.githubusercontent.com/EricMacedo10/09e0576859ee449aec8218405293db20/raw/cota_hoje.json';
+    // CONFIGURAÇÃO: Agora buscando da API Serverless na AWS
+    const AWS_API_URL = 'https://vn08xobog4.execute-api.us-east-1.amazonaws.com/v1/commodities';
 
     const commoditiesConfig = [
         { id: 'gold', name: 'Ouro', key: 'gold', icon: 'ph-coins', unit: 'oz' },
@@ -29,8 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         try {
-            // Cache busting via URL é suficiente e evita erro de CORS (Preflight)
-            const res = await fetch(`${GIST_URL}?t=${new Date().getTime()}&r=${Math.random()}`);
+            const res = await fetch(AWS_API_URL);
 
             if (!res.ok) throw new Error('Falha ao carregar Gist');
             const data = await res.json();
@@ -40,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Sincronização Sênior: Se o Gist estiver vazio ou for antigo, loga no console
             if (!data.gold || !data.last_update) {
-                console.warn('[Commodities] Gist carregado mas incompleto. Verifique o Scraper.');
+                console.warn('[Commodities] Dados carregados mas incompletos. Verifique o Scraper na AWS.');
             }
 
             const processedQuotes = commoditiesConfig.map(config => {
@@ -66,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
             updateUpdateStatus(data.last_update);
 
         } catch (error) {
-            console.error('[Commodities] Erro ao buscar cotações do Gist:', error);
+            console.error('[Commodities] Erro ao buscar cotações da AWS:', error);
             showError();
         }
     }
@@ -129,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     fetchCommodities();
-    // Atualiza a cada 5 minutos (leitura do Gist sincronizado via GitHub Action a cada 1h)
+    // Atualiza a cada 5 minutos (leitura do DynamoDB via API Gateway)
     setInterval(fetchCommodities, 300000);
 });
 

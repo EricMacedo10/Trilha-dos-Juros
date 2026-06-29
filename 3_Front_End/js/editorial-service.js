@@ -5,7 +5,7 @@
 const EditorialService = {
     async loadFeed() {
         try {
-            const editorialResponse = await fetch('editorial_feed.json?v=' + new Date().getTime());
+            const editorialResponse = await fetch('https://vn08xobog4.execute-api.us-east-1.amazonaws.com/v1/editorial');
             if (editorialResponse.ok) {
                 const editorialData = await editorialResponse.json();
                 this.checkMarketStatus(editorialData);
@@ -15,7 +15,7 @@ const EditorialService = {
                 throw new Error('JSON não encontrado');
             }
 
-            const radarResponse = await fetch('radar_data.json?v=' + new Date().getTime());
+            const radarResponse = await fetch('https://vn08xobog4.execute-api.us-east-1.amazonaws.com/v1/radar');
             if (radarResponse.ok) {
                 const radarData = await radarResponse.json();
                 this.renderCalendar(radarData);

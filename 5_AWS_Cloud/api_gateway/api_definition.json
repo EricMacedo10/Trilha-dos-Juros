@@ -1,0 +1,126 @@
+{
+  "_comment": "Definição OpenAPI 3.0 dos endpoints públicos da API Trilha dos Juros",
+  "_description": "Esta API Gateway expõe os dados do DynamoDB para o Front-End Vercel. Substitui a leitura direta de arquivos JSON do repositório.",
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Trilha dos Juros API",
+    "description": "API pública de dados financeiros do ecossistema Trilha dos Juros",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Eric Macedo",
+      "email": "ericmacedo10aws"
+    }
+  },
+  "servers": [
+    { "url": "https://api.trilhadosjuros.com.br/v1", "description": "Produção (AWS API Gateway)" }
+  ],
+  "paths": {
+    "/market": {
+      "get": {
+        "summary": "Cotações de Mercado",
+        "description": "Retorna os dados de mercado mais recentes (câmbio, Ibovespa, Selic, CDI, FIIs e Ações). Fonte: HG Brasil API via Lambda market_updater.",
+        "operationId": "getMarketData",
+        "responses": {
+          "200": {
+            "description": "Payload de mercado consolidado",
+            "content": {
+              "application/json": {
+                "example": {
+                  "record_type": "MARKET_DATA",
+                  "date_key": "2026-06-29",
+                  "last_update": "2026-06-29 08:00:00 BRT",
+                  "payload": "{ ... dados HG Brasil ... }"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/commodities": {
+      "get": {
+        "summary": "Cotações de Commodities",
+        "description": "Retorna cotações de Gold, Silver, Brent Oil, Coffee e Iron Ore. Fonte: Yahoo Finance via Lambda commodity_scraper.",
+        "operationId": "getCommodityData",
+        "responses": {
+          "200": {
+            "description": "Payload de commodities",
+            "content": {
+              "application/json": {
+                "example": {
+                  "gold": { "price": 2350.50, "variation": 0.42 },
+                  "oil":  { "price": 85.30,   "variation": -0.15 },
+                  "last_update": "2026-06-29 07:45:00"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/editorial/{edition}": {
+      "get": {
+        "summary": "Editorial Financeiro",
+        "description": "Retorna o último editorial gerado por IA para a edição especificada. Fonte: Lambda editorial_runner + DeepSeek.",
+        "operationId": "getEditorial",
+        "parameters": [
+          {
+            "name": "edition",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["morning", "coffee", "evening"]
+            },
+            "description": "Tipo da edição: morning (08:05), coffee (14:05), evening (17:05)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Editorial gerado por IA",
+            "content": {
+              "application/json": {
+                "example": {
+                  "edition_type": "morning",
+                  "title": "☀️ Morning Call — 29/06/2026",
+                  "content": "Bom dia, investidor! ...",
+                  "generated_at": "2026-06-29 08:05:30 BRT"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/radar": {
+      "get": {
+        "summary": "Radar Econômico",
+        "description": "Retorna os 4 eventos de alto impacto do calendário econômico do dia. Fonte: Investing.com via Lambda radar_runner + DeepSeek.",
+        "operationId": "getRadarData",
+        "responses": {
+          "200": {
+            "description": "Eventos de alto impacto do dia",
+            "content": {
+              "application/json": {
+                "example": {
+                  "events": [
+                    {
+                      "time": "09:30",
+                      "country": "EUA",
+                      "event": "Relatório de Empregos (NFP)",
+                      "atual": "200K",
+                      "proj": "185K",
+                      "prev": "175K",
+                      "impact": "High"
+                    }
+                  ],
+                  "last_update": "29/06/2026 07:50:00"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
