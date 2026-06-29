@@ -134,6 +134,30 @@ const EditorialService = {
             }
         };
 
+        // Helper para converter Markdown básico gerado pela IA (DeepSeek)
+        const parseMarkdown = (text) => {
+            if (!text) return '';
+            let parsed = text;
+            
+            // Corrige negritos (**texto**)
+            parsed = parsed.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            
+            // Corrige itálicos (*texto*)
+            parsed = parsed.replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*(?!\*)/g, '<em>$1</em>');
+            
+            // Corrige quebras de linha para parágrafos
+            parsed = parsed.split('\n\n').map(p => {
+                if (p.trim() === '') return '';
+                // Se o parágrafo parece um item de lista, adiciona margem
+                if (p.trim().startsWith('- ') || p.trim().startsWith('• ')) {
+                    return `<div style="margin-left: 1rem; margin-bottom: 0.8rem;">${p.replace(/\n/g, '<br>')}</div>`;
+                }
+                return `<p style="margin-bottom: 1rem; line-height: 1.6;">${p.replace(/\n/g, '<br>')}</p>`;
+            }).join('');
+            
+            return parsed;
+        };
+
         // Render sections logic
         ['morning', 'coffee', 'evening'].forEach(key => {
             if (data[key]) {
@@ -146,7 +170,7 @@ const EditorialService = {
                     applyBadge(dateEl.parentElement, data[key].date);
                 }
                 if (titleEl) titleEl.innerHTML = data[key].title;
-                if (bodyEl) bodyEl.innerHTML = data[key].body;
+                if (bodyEl) bodyEl.innerHTML = parseMarkdown(data[key].body);
             }
         });
 
