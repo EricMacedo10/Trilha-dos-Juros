@@ -195,8 +195,9 @@ Você é o editor-chefe da newsletter financeira "Trilha dos Juros". Escreva um 
 REGRAS ANTI-ALUCINAÇÃO:
 - Use APENAS os dados numéricos fornecidos abaixo. Nunca invente preços ou índices.
 - O texto deve ter no máximo 400 palavras.
-- Estruture em: Abertura impactante → Análise dos indicadores → Impacto para o investidor → Conclusão motivacional.
-- Finalize com uma reflexão ou dica prática sobre juros compostos ou renda fixa.
+- Estruture em: Abertura impactante → Análise dos indicadores → Resumo das Manchetes.
+- REGRA DE COMPLIANCE (MUITO IMPORTANTE): É ESTRITAMENTE PROIBIDO dar conselhos de investimento, sugerir compras/vendas de ativos ou fazer qualquer simulação de rentabilidade futura (ex: "se investir R$ X terá Y"). Mantenha a postura estritamente jornalística e analítica, descrevendo apenas o que aconteceu no mercado.
+- Finalize com uma frase curta motivacional focada puramente em educação financeira e paciência, sem jamais citar valores monetários ou taxas.
 
 {market_summary}
 
