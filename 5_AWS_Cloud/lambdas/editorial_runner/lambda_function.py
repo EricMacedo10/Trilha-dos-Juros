@@ -46,6 +46,12 @@ DIAS_SEMANA = {
     "Thursday": "Quinta-feira", "Friday": "Sexta-feira", "Saturday": "Sábado", "Sunday": "Domingo",
 }
 
+MESES = {
+    "January": "Janeiro", "February": "Fevereiro", "March": "Março", "April": "Abril",
+    "May": "Maio", "June": "Junho", "July": "Julho", "August": "Agosto",
+    "September": "Setembro", "October": "Outubro", "November": "Novembro", "December": "Dezembro"
+}
+
 # Fontes RSS idênticas ao editorial_engine.py original
 NEWS_SOURCES = {
     "Brasil_Investing": "https://br.investing.com/rss/market_overview.rss",
@@ -165,7 +171,8 @@ def build_editorial_prompt(edition: str, market_ctx: dict, commodity_ctx: dict, 
     config = EDITION_CONFIG.get(edition, EDITION_CONFIG["morning"])
     now_brt = datetime.now(BRT)
     day_name = DIAS_SEMANA.get(now_brt.strftime("%A"), now_brt.strftime("%A"))
-    date_str = now_brt.strftime(f"{day_name}, %d de %B de %Y")
+    month_name = MESES.get(now_brt.strftime("%B"), now_brt.strftime("%B"))
+    date_str = f"{day_name}, {now_brt.strftime('%d')} de {month_name} de {now_brt.strftime('%Y')}"
 
     # Extrai indicadores-chave do contexto de mercado
     results = market_ctx.get("results", {})
@@ -194,6 +201,7 @@ Você é o editor-chefe da newsletter financeira "Trilha dos Juros". Escreva um 
 
 REGRAS ANTI-ALUCINAÇÃO:
 - Use APENAS os dados numéricos fornecidos abaixo. Nunca invente preços ou índices.
+- A data de hoje é rigorosamente {date_str}. Inicie o texto com essa data exata e não invente dias futuros ou passados.
 - O texto deve ter no máximo 400 palavras.
 - Estruture em: Abertura impactante → Análise dos indicadores → Resumo das Manchetes.
 - REGRA DE COMPLIANCE (MUITO IMPORTANTE): É ESTRITAMENTE PROIBIDO dar conselhos de investimento, sugerir compras/vendas de ativos ou fazer qualquer simulação de rentabilidade futura (ex: "se investir R$ X terá Y"). Mantenha a postura estritamente jornalística e analítica, descrevendo apenas o que aconteceu no mercado.
