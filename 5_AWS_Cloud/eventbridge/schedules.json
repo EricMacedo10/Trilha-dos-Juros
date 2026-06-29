@@ -29,10 +29,10 @@
     },
     {
       "name": "trilha-editorial-morning",
-      "description": "Geração do Morning Call via IA",
+      "description": "Aciona Morning Call às 09:38 BRT (12:38 UTC) Seg-Sex",
       "lambda_target": "editorial_runner",
-      "cron_utc": "cron(5 11 ? * MON-FRI *)",
-      "cron_brt_human": "08:05 BRT — Segunda a Sexta",
+      "cron_utc": "cron(38 12 ? * MON-FRI *)",
+      "cron_brt_human": "09:38 BRT — Segunda a Sexta",
       "payload": { "edition": "morning" }
     },
     {
@@ -61,10 +61,10 @@
     },
     {
       "name": "trilha-editorial-evening",
-      "description": "Geração do Resumo do Dia via IA",
+      "description": "Aciona Resumo do Dia às 18:37 BRT (21:37 UTC) Seg-Sex",
       "lambda_target": "editorial_runner",
-      "cron_utc": "cron(5 20 ? * MON-FRI *)",
-      "cron_brt_human": "17:05 BRT — Segunda a Sexta",
+      "cron_utc": "cron(37 21 ? * MON-FRI *)",
+      "cron_brt_human": "18:37 BRT — Segunda a Sexta",
       "payload": { "edition": "evening" }
     }
   ]
