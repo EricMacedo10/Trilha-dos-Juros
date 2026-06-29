@@ -24,9 +24,10 @@ Author: Trilha dos Juros — Arquitetura AWS v1.0 | Account: 376129883634
 import json
 import logging
 import os
+import urllib.request
+import urllib.error
 from datetime import datetime, timedelta, timezone
 import boto3
-from openai import OpenAI
 import requests
 import feedparser
 
@@ -81,12 +82,38 @@ market_table = dynamodb.Table(MARKET_TABLE)
 editorial_table = dynamodb.Table(EDITORIAL_TABLE)
 
 
-def get_deepseek_client() -> OpenAI | None:
+def call_deepseek(prompt: str) -> str | None:
+    """Chama a API DeepSeek via HTTP puro (sem SDK openai/pydantic)."""
     api_key = os.environ.get("DEEPSEEK_API_KEY")
     if not api_key:
         logger.error("DEEPSEEK_API_KEY não configurada.")
         return None
-    return OpenAI(api_key=api_key, base_url="https://api.deepseek.com")
+
+    payload = json.dumps({
+        "model": "deepseek-chat",
+        "messages": [
+            {"role": "system", "content": "Você é um editor financeiro sênior, preciso e didático."},
+            {"role": "user", "content": prompt},
+        ],
+        "stream": False,
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        "https://api.deepseek.com/chat/completions",
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return data["choices"][0]["message"]["content"].strip()
+    except Exception as e:
+        logger.error(f"Erro na chamada DeepSeek: {e}")
+        return None
 
 
 def fetch_market_context_from_dynamo() -> dict:
@@ -208,10 +235,6 @@ def lambda_handler(event, context):
         f"{datetime.now(BRT).strftime('%Y-%m-%d %H:%M:%S BRT')}"
     )
 
-    deepseek = get_deepseek_client()
-    if not deepseek:
-        return {"statusCode": 500, "body": "DEEPSEEK_API_KEY não configurada."}
-
     # 1. Busca contexto de mercado e commodities do DynamoDB
     market_ctx = fetch_market_context_from_dynamo()
     commodity_ctx = fetch_commodity_context_from_dynamo()
@@ -222,20 +245,16 @@ def lambda_handler(event, context):
     # 3. Constrói e executa o prompt
     prompt = build_editorial_prompt(edition, market_ctx, commodity_ctx, news)
 
+    deepseek_result = call_deepseek(prompt)
+    if not deepseek_result:
+        return {"statusCode": 500, "body": "Erro ao gerar editorial via DeepSeek."}
+
     try:
-        response = deepseek.chat.completions.create(
-            model="deepseek-reasoner",
-            messages=[
-                {"role": "system", "content": "Você é um editor financeiro sênior, preciso e didático."},
-                {"role": "user", "content": prompt},
-            ],
-            stream=False,
-        )
-        generated_text = response.choices[0].message.content.strip()
+        generated_text = deepseek_result
         logger.info(f"Editorial gerado com sucesso ({len(generated_text)} caracteres).")
     except Exception as e:
-        logger.error(f"Erro na chamada DeepSeek: {e}")
-        return {"statusCode": 500, "body": f"Erro ao gerar editorial: {e}"}
+        logger.error(f"Erro ao processar resposta DeepSeek: {e}")
+        return {"statusCode": 500, "body": f"Erro ao processar editorial: {e}"}
 
     # 4. Persiste no DynamoDB
     title = f"{config['emoji']} {config['label']} — {datetime.now(BRT).strftime('%d/%m/%Y')}"
