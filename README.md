@@ -6,7 +6,7 @@
 [![Backend](https://img.shields.io/badge/Engine-Python%203.11-gold?style=for-the-badge)]()
 [![Security](https://img.shields.io/badge/Cyber--Defense-Gitleaks%20|%20Dependabot-red?style=for-the-badge)]()
 
-**Trilha dos Juros** (v82.2) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode & Glassmorphism).
+**Trilha dos Juros** (v82.3) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode & Glassmorphism). E agora, 100% integrado ao **Google AdSense** para monetização contínua.
 
 ---
 

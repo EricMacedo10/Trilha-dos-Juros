@@ -133,11 +133,18 @@ def lambda_handler(event, context):
 
         # 2. Busca cotações individuais de FIIs e Ações
         fii_quotes = {}
-        for ticker in TICKERS:
-            quote = fetch_ticker_quote(api_key, ticker)
-            if quote:
-                fii_quotes[ticker] = quote
-                logger.info(f"  ✓ {ticker} sincronizado.")
+        import concurrent.futures
+        
+        def _fetch_wrap(t):
+            return t, fetch_ticker_quote(api_key, t)
+            
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
+            futures = [executor.submit(_fetch_wrap, ticker) for ticker in TICKERS]
+            for future in concurrent.futures.as_completed(futures):
+                t, quote = future.result()
+                if quote:
+                    fii_quotes[t] = quote
+                    logger.info(f"  ✓ {t} sincronizado.")
         market_data["results"]["fii_quotes"] = fii_quotes
         logger.info(f"Total de {len(fii_quotes)}/{len(TICKERS)} tickers sincronizados.")
 

@@ -23,17 +23,26 @@ def update_hg_data():
         tickers = ["MXRF11", "HGLG11", "XPML11", "BTLG11", "KNCR11", "PETR4", "VALE3", "ITUB4"]
         data["results"]["fii_quotes"] = {}
         
-        for ticker in tickers:
+        def _fetch_local(ticker):
             try:
                 STOCKS_URL = f"https://api.hgbrasil.com/finance/stock_price?key={API_KEY}&symbol={ticker}"
                 stocks_res = requests.get(STOCKS_URL, timeout=10)
                 if stocks_res.ok:
                     stocks_data = stocks_res.json()
                     if "results" in stocks_data and ticker in stocks_data["results"]:
-                        data["results"]["fii_quotes"][ticker] = stocks_data["results"][ticker]
-                        print(f"   - {ticker} sincronizado.")
+                        return ticker, stocks_data["results"][ticker]
             except Exception as se:
                 print(f"   - Falha ao buscar {ticker}: {se}")
+            return ticker, None
+
+        import concurrent.futures
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
+            futures = [executor.submit(_fetch_local, t) for t in tickers]
+            for future in concurrent.futures.as_completed(futures):
+                t, res_data = future.result()
+                if res_data:
+                    data["results"]["fii_quotes"][t] = res_data
+                    print(f"   - {t} sincronizado.")
         
         print(f"[Trilha dos Juros] Total de {len(data['results']['fii_quotes'])} FIIs sincronizados.")
 
