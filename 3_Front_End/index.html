@@ -98,9 +98,20 @@
             padding: 0 2rem !important;
         }
 
+        .treasury-sim-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
         @media (max-width: 768px) {
             .container {
                 padding: 0 1rem !important;
+            }
+            .treasury-sim-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1.5rem !important;
             }
         }
 
@@ -1204,7 +1215,7 @@
                             <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 1.25rem; text-align: center; opacity: 0.7;">
                                 <i class="ph ph-handshake"></i> &nbsp;Parceiros Especializados
                             </p>
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem;">
 
                                 <!-- IBA Advogados -->
                                 <a href="https://bio.site/ibaadvogados" target="_blank" rel="noopener noreferrer"
@@ -1460,7 +1471,7 @@
 
                 <!-- NOVO: Simulador Integrado do Tesouro -->
                 <div class="glass-panel" style="margin-bottom: 3rem; padding: 2rem; border: 1px solid rgba(16, 185, 129, 0.2);">
-                    <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 2.5rem; align-items: start;">
+                    <div class="treasury-sim-grid">
                         <!-- Parâmetros -->
                         <div class="simulation-controls">
                             <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
@@ -1524,7 +1535,7 @@
                             </div>
 
                             <!-- KPI Cards do Tesouro -->
-                            <div class="kpi-grid" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div class="kpi-grid" style="margin-bottom: 1.5rem;">
                                 <div class="glass-card kpi-card highlight" style="padding: 1rem;">
                                     <span class="kpi-label" style="font-size: 0.7rem;">Valor Total Líquido</span>
                                     <strong class="kpi-value neon-text" id="treasury-res-net-total" style="font-size: 1.2rem;">R$ 0,00</strong>
@@ -1534,7 +1545,7 @@
                                     <strong class="kpi-value" id="treasury-res-total-invested" style="font-size: 1.2rem;">R$ 0,00</strong>
                                 </div>
                             </div>
-                            <div class="kpi-grid secondary" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div class="kpi-grid secondary" style="margin-bottom: 1.5rem;">
                                 <div class="glass-card kpi-card" style="padding: 1rem;">
                                     <span class="kpi-label" style="font-size: 0.7rem;">Total Ganho Juros</span>
                                     <strong class="kpi-value positive" id="treasury-res-total-interest" style="font-size: 1.2rem;">R$ 0,00</strong>
