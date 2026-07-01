@@ -18,10 +18,11 @@ Author: Trilha dos Juros — Arquitetura AWS v1.0 | Account: 376129883634
 import json
 import logging
 import os
+import urllib.request
+import urllib.error
 from datetime import datetime, timedelta, timezone
 import boto3
 import requests
-from openai import OpenAI
 
 # Logging estruturado para CloudWatch
 logger = logging.getLogger()
@@ -38,13 +39,39 @@ dynamodb = boto3.resource("dynamodb", region_name=REGION)
 table = dynamodb.Table(TABLE_NAME)
 
 
-def get_deepseek_client() -> OpenAI | None:
-    """Inicializa o cliente DeepSeek a partir das variáveis de ambiente do Lambda."""
+def call_deepseek(prompt: str) -> str | None:
+    """Chama DeepSeek via urllib.request puro — sem SDK, sem pydantic, compatível com Lambda Linux."""
     api_key = os.environ.get("DEEPSEEK_API_KEY")
     if not api_key:
         logger.error("DEEPSEEK_API_KEY não configurada nas variáveis do Lambda.")
         return None
-    return OpenAI(api_key=api_key, base_url="https://api.deepseek.com")
+
+    payload = json.dumps({
+        "model": "deepseek-chat",
+        "messages": [
+            {"role": "system", "content": "Você é um extrator JSON preciso."},
+            {"role": "user", "content": prompt},
+        ],
+        "stream": False,
+        "response_format": {"type": "json_object"},
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        "https://api.deepseek.com/chat/completions",
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return data["choices"][0]["message"]["content"].strip()
+    except Exception as e:
+        logger.error(f"Erro na chamada DeepSeek: {e}")
+        return None
 
 
 def fetch_html_motor1(url: str) -> str | None:
@@ -107,7 +134,7 @@ def fetch_html_motor3(url: str) -> str | None:
     return None
 
 
-def extract_with_deepseek(html_content: str, client: OpenAI) -> dict | None:
+def extract_with_deepseek(html_content: str) -> dict | None:
     """Processa o HTML bruto com DeepSeek para extrair JSON de eventos econômicos."""
     # Otimiza o buffer para economizar tokens (espelha o original)
     if 'id="economicCalendarData"' in html_content:
@@ -136,18 +163,10 @@ def extract_with_deepseek(html_content: str, client: OpenAI) -> dict | None:
     {html_content}
     """
 
-    logger.info("Chamando DeepSeek para processar o HTML...")
-    response = client.chat.completions.create(
-        model="deepseek-chat",
-        messages=[
-            {"role": "system", "content": "Você é um extrator JSON preciso."},
-            {"role": "user", "content": prompt},
-        ],
-        stream=False,
-        response_format={"type": "json_object"},
-    )
-
-    text_response = response.choices[0].message.content.strip()
+    logger.info("Chamando DeepSeek (urllib puro) para processar o HTML...")
+    text_response = call_deepseek(prompt)
+    if not text_response:
+        return None
 
     # Limpeza de markdown por precaução
     if "```json" in text_response:
@@ -178,8 +197,8 @@ def lambda_handler(event, context):
         f"[radar_runner] Iniciando — {datetime.now(BRT).strftime('%Y-%m-%d %H:%M:%S BRT')}"
     )
 
-    deepseek_client = get_deepseek_client()
-    if not deepseek_client:
+    # Valida configuração do DeepSeek antes de qualquer coisa
+    if not os.environ.get("DEEPSEEK_API_KEY"):
         return {"statusCode": 500, "body": "DeepSeek não configurado."}
 
     # Cascata de motores de extração (espelha o radar_engine.py original)
@@ -194,7 +213,7 @@ def lambda_handler(event, context):
         return {"statusCode": 502, "body": "Falha total na extração do calendário econômico."}
 
     try:
-        radar_data = extract_with_deepseek(html_content, deepseek_client)
+        radar_data = extract_with_deepseek(html_content)
     except Exception as e:
         logger.error(f"Erro no processamento DeepSeek: {e}")
         return {"statusCode": 500, "body": f"Erro no DeepSeek: {e}"}

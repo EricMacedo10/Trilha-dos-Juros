@@ -35,17 +35,17 @@ Arquitetura robusta para maximização de *Yield* de conversão:
 
 ---
 
-## 🏗️ Arquitetura de Fluxo de Dados (v82.4)
+## 🏗️ Arquitetura de Fluxo de Dados (v82.5)
 
 ```mermaid
 graph TD
-    A[Fontes Oficiais: Tesouro, B3, Ágora] -->|PyMuPDF / Scraper| B(Python DeepSeek Engine)
+    A[Fontes Oficiais: Tesouro, B3, Ágora] -->|PyMuPDF / Scraper| B(AWS Lambdas - Python)
+    B -->|Persistência Serverless| C[(DynamoDB - trilha-market-data)]
+    C -->|API Gateway REST| E[Frontend Glassmorphism SPA]
     I[HG Brasil / AwesomeAPI] -->|Market & FII Fallback| M(Market Global Service)
-    B -->|Watchdog & CI/CD| C[editorial_feed.json & radar_data.json]
+    M -->|Redundância Multi-Fonte| E
     S[Shopee / Hotmart] -->|Auditoria / Tag Guard| G(Shopee / Hotmart Engines)
     G -->|Validado & Rastreado| H[arsenal_products.json]
-    C -->|Fetch dinâmico + Cache v=XX| E[Frontend Glassmorphism SPA]
-    M -->|Redundância Multi-Fonte| E
     H -->|Ticker Dourado| E
     E -->|Bússola Trilha & Relatórios| F[Investidor High-Net-Worth]
 ```
@@ -54,15 +54,14 @@ graph TD
 
 ## 🛠️ Stack Tecnológica & Cyber-Defense
 
-- **Frontend:** Vanilla JS (ES6+), CSS3 Nativo (Sem frameworks inflados), PWA nativo.
-  - *Mobile Layout Hardening:* Regras globais avançadas de CSS aplicadas diretamente às raízes de UI (Grid e Flexbox bounded constraints) para assegurar que `<canvas>` do Chart.js e componentes `.glass-card` jamais extrapolem 100vw no mobile.
-- **Backend (Edge):** Node.js via Vercel Serverless Functions (`/api/news`, `/api/tesouro`, `/api/hg`).
-- **Automação (Actions):** Python 3.11, PyMuPDF, curl_cffi.
-- **Cyber-Defense (ADR-014 / v82.4):**
-    1. **Local:** `Gitleaks v8.30` configurado no pre-commit bloqueando qualquer padrão `sk-`, `ghp_`, senhas e `.env`.
+- **Frontend:** Vanilla JS (ES6+), CSS3 Nativo, PWA Resiliente.
+- **Backend (API):** AWS API Gateway roteando para Lambda Functions (`api_handler`).
+- **Automação (Data Pipelines):** AWS Lambdas (`radar_runner`, `editorial_runner`, `market_updater`, `commodity_scraper`) programadas via EventBridge (Cron).
+- **Engenharia de Deploy Nuvem (Serverless Fix):** Sistema de empacotamento em PowerShell forçando compilação `manylinux2014_x86_64` (via PIP). Essa estratégia sênior elimina 100% o risco de *ImportModuleError* ao empacotar dependências pesadas em C/Rust (ex: `pydantic-core`) a partir do Windows, garantindo estabilidade nativa no Amazon Linux da AWS. Além disso, as integrações LLM foram otimizadas de SDKs pesados (`openai`) para requisições nativas ultra-rápidas (`urllib.request`).
+- **Cyber-Defense:**
+    1. **Local:** `Gitleaks v8.30` configurado no pre-commit bloqueando qualquer padrão de credenciais.
     2. **Remoto:** *GitHub Push Protection* + *Secret Scanning* contínuo.
-    3. **Resolução Contínua de Vulnerabilidades:** Atualização dinâmica de dependências Python (ex: Bump do pacote *requests* nas Lambdas) garantindo Zero Alertas no Dependabot do GitHub.
-    4. **Integridade Git:** Watchdog Editorial que elimina colisões silenciosas de *rebase* e resolve loops infinitos na fila do GitHub Actions.
+    3. **DevSecOps:** Atualização contínua pelo Dependabot com deploy blindado multi-arquitetura na AWS.
 
 ---
 

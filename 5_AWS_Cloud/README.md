@@ -20,6 +20,22 @@ A organização segue os padrões Enterprise para projetos Python na AWS:
 *   `/infrastructure`: Scripts automatizados bash (`.sh`) para fazer o deploy com 1 comando.
 *   `/docs`: Documentação de arquitetura (ADRs) e guias de deploy.
 
+## 🚀 Deploy e CI/CD Blindado
+
+Para evitar problemas de *ImportModuleError* devido a binários compilados para Windows (como extensões em C/Rust do pacote `pydantic-core` usado em LLMs), a arquitetura adotou um **deploy script customizado**.
+
+### Como fazer Deploy Seguro
+Sempre que atualizar código ou bibliotecas (`requirements.txt`), execute na raiz do projeto:
+
+```powershell
+.\build_and_deploy.ps1
+```
+
+O que o script faz:
+1. Faz o build de cada Lambda localmente na pasta `5_AWS_Cloud\.build`.
+2. Força o `pip` a usar a flag `--platform manylinux2014_x86_64`, que baixa as dependências pré-compiladas especificamente para Amazon Linux 2 (o sistema operacional da AWS Lambda).
+3. Compacta o código em `.zip` e faz o *Hot-Swap* (update) na AWS instantaneamente via AWS CLI.
+
 ## 🚀 Account Info
 
 *   **Account ID:** 376129883634

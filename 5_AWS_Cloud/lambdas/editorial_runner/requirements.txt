@@ -1,6 +1,7 @@
 # Dependências do Lambda: editorial_runner
 # Nota: boto3 pré-instalado no runtime Python da AWS Lambda — não listar aqui
+# IMPORTANTE: openai SDK removido — DeepSeek é chamado via urllib.request puro
+#             para evitar incompatibilidade de binários pydantic no Lambda Linux.
 
 requests==2.34.2
-openai==1.35.0
 feedparser==6.0.11
