@@ -506,7 +506,9 @@
 .chart-container {
     position: relative;
     height: 450px;
-    width: 100%;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
     padding: 1rem;
 }
 
@@ -1234,7 +1236,8 @@
 
 .chart-wrapper {
     height: 350px;
-    width: 100%;
+    width: 100% !important;
+    max-width: 100% !important;
     position: relative;
     z-index: 1;
     background: rgba(0, 0, 0, 0.4);
@@ -1243,7 +1246,7 @@
     padding: 1.5rem;
     border: 1px solid rgba(16, 185, 129, 0.1);
     box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
-    overflow: hidden;
+    overflow: hidden !important;
     /* Animação de respiração atmosférica */
     animation: chart-breathing 6s ease-in-out infinite;
 }
