@@ -1,4 +1,4 @@
 # Dependências do Lambda: commodity_scraper
 # Nota: boto3 pré-instalado no runtime Python da AWS Lambda — não listar aqui
 
-requests==2.31.0
+requests==2.32.4
