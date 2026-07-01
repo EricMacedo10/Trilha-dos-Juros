@@ -6,7 +6,7 @@
 [![Backend](https://img.shields.io/badge/Engine-Python%203.11-gold?style=for-the-badge)]()
 [![Security](https://img.shields.io/badge/Cyber--Defense-Gitleaks%20|%20Dependabot-red?style=for-the-badge)]()
 
-**Trilha dos Juros** (v82.3) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode & Glassmorphism). E agora, 100% integrado ao **Google AdSense** para monetização contínua.
+**Trilha dos Juros** (v82.4) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode & Glassmorphism). E agora, 100% integrado ao **Google AdSense** para monetização contínua.
 
 ---
 
@@ -35,7 +35,7 @@ Arquitetura robusta para maximização de *Yield* de conversão:
 
 ---
 
-## 🏗️ Arquitetura de Fluxo de Dados (v82.2)
+## 🏗️ Arquitetura de Fluxo de Dados (v82.4)
 
 ```mermaid
 graph TD
@@ -55,12 +55,14 @@ graph TD
 ## 🛠️ Stack Tecnológica & Cyber-Defense
 
 - **Frontend:** Vanilla JS (ES6+), CSS3 Nativo (Sem frameworks inflados), PWA nativo.
+  - *Mobile Layout Hardening:* Regras globais avançadas de CSS aplicadas diretamente às raízes de UI (Grid e Flexbox bounded constraints) para assegurar que `<canvas>` do Chart.js e componentes `.glass-card` jamais extrapolem 100vw no mobile.
 - **Backend (Edge):** Node.js via Vercel Serverless Functions (`/api/news`, `/api/tesouro`, `/api/hg`).
 - **Automação (Actions):** Python 3.11, PyMuPDF, curl_cffi.
-- **Cyber-Defense (ADR-014 / v82.1):**
+- **Cyber-Defense (ADR-014 / v82.4):**
     1. **Local:** `Gitleaks v8.30` configurado no pre-commit bloqueando qualquer padrão `sk-`, `ghp_`, senhas e `.env`.
     2. **Remoto:** *GitHub Push Protection* + *Secret Scanning* contínuo.
-    3. **Integridade Git:** Watchdog Editorial que elimina colisões silenciosas de *rebase* e resolve loops infinitos na fila do GitHub Actions.
+    3. **Resolução Contínua de Vulnerabilidades:** Atualização dinâmica de dependências Python (ex: Bump do pacote *requests* nas Lambdas) garantindo Zero Alertas no Dependabot do GitHub.
+    4. **Integridade Git:** Watchdog Editorial que elimina colisões silenciosas de *rebase* e resolve loops infinitos na fila do GitHub Actions.
 
 ---
 
