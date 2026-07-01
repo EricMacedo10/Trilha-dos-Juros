@@ -1,325 +1,149 @@
 {
-    "last_update": "30/06/2026 10:29",
+    "last_update": "01/07/2026 10:39",
     "items": [
-        {
-            "ticker": "BBAS3",
-            "empresa": "Banco Do Brasil...Banco Do Brasil",
-            "data_com": "01/06/26",
-            "pagamento": "11/06/26",
-            "tipo": "JCP",
-            "valor": "R$  0,06"
-        },
-        {
-            "ticker": "BBAS3",
-            "empresa": "Banco Do Brasil...Banco Do Brasil",
-            "data_com": "01/06/26",
-            "pagamento": "11/06/26",
-            "tipo": "JCP",
-            "valor": "R$  0,08"
-        },
         {
             "ticker": "BBDC3",
             "empresa": "Banco Bradesco",
-            "data_com": "01/06/26",
-            "pagamento": "01/07/26",
+            "data_com": "01/07/26",
+            "pagamento": "03/08/26",
             "tipo": "JCP",
             "valor": "R$  0,02"
         },
         {
             "ticker": "BBDC4",
             "empresa": "Banco Bradesco",
-            "data_com": "01/06/26",
-            "pagamento": "01/07/26",
+            "data_com": "01/07/26",
+            "pagamento": "03/08/26",
             "tipo": "JCP",
             "valor": "R$  0,02"
         },
         {
             "ticker": "BEES3",
             "empresa": "Banco Banestes",
-            "data_com": "01/06/26",
-            "pagamento": "01/07/26",
+            "data_com": "01/07/26",
+            "pagamento": "03/08/26",
             "tipo": "JCP",
             "valor": "R$  0,03"
         },
         {
             "ticker": "BEES4",
             "empresa": "Banco Banestes",
-            "data_com": "01/06/26",
-            "pagamento": "01/07/26",
+            "data_com": "01/07/26",
+            "pagamento": "03/08/26",
             "tipo": "JCP",
             "valor": "R$  0,03"
         },
         {
-            "ticker": "EVEN3",
-            "empresa": "Even",
-            "data_com": "01/06/26",
-            "pagamento": "12/06/26",
+            "ticker": "JHSF3",
+            "empresa": "Jhsf",
+            "data_com": "01/07/26",
+            "pagamento": "10/07/26",
             "tipo": "Dividendos",
-            "valor": "R$  0,15"
+            "valor": "R$  0,07"
         },
         {
-            "ticker": "MTRE3",
-            "empresa": "Mitre Realty",
-            "data_com": "01/06/26",
-            "pagamento": "12/06/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,04"
-        },
-        {
-            "ticker": "PETR3",
-            "empresa": "Petrobras",
-            "data_com": "01/06/26",
-            "pagamento": "20/08/26",
-            "tipo": "JCP",
-            "valor": "R$  0,35"
-        },
-        {
-            "ticker": "PETR3",
-            "empresa": "Petrobras",
-            "data_com": "01/06/26",
-            "pagamento": "21/09/26",
-            "tipo": "JCP",
-            "valor": "R$  0,35"
-        },
-        {
-            "ticker": "PETR4",
-            "empresa": "Petrobras",
-            "data_com": "01/06/26",
-            "pagamento": "20/08/26",
-            "tipo": "JCP",
-            "valor": "R$  0,35"
-        },
-        {
-            "ticker": "PETR4",
-            "empresa": "Petrobras",
-            "data_com": "01/06/26",
-            "pagamento": "21/09/26",
-            "tipo": "JCP",
-            "valor": "R$  0,35"
-        },
-        {
-            "ticker": "SIMH3",
-            "empresa": "Simpar S.a.",
-            "data_com": "03/06/26",
-            "pagamento": "15/06/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,17"
-        },
-        {
-            "ticker": "SMFT3",
-            "empresa": "Smartfit",
-            "data_com": "03/06/26",
-            "pagamento": "31/07/26",
+            "ticker": "BEES3",
+            "empresa": "Banco Banestes",
+            "data_com": "02/07/26",
+            "pagamento": "20/07/26",
             "tipo": "JCP",
             "valor": "R$  0,07"
         },
         {
-            "ticker": "BAZA3",
-            "empresa": "Banco Amazonia",
-            "data_com": "09/06/26",
-            "pagamento": "17/06/26",
-            "tipo": "Rend. Trib.",
-            "valor": "R$  0,48"
-        },
-        {
-            "ticker": "BAZA3",
-            "empresa": "Banco Amazonia",
-            "data_com": "09/06/26",
-            "pagamento": "17/06/26",
-            "tipo": "Rend. Trib.",
-            "valor": "R$  0,24"
-        },
-        {
-            "ticker": "BAZA3",
-            "empresa": "Banco Amazonia",
-            "data_com": "09/06/26",
-            "pagamento": "17/06/26",
+            "ticker": "BEES4",
+            "empresa": "Banco Banestes",
+            "data_com": "02/07/26",
+            "pagamento": "20/07/26",
             "tipo": "JCP",
-            "valor": "R$  7,50"
+            "valor": "R$  0,07"
         },
         {
-            "ticker": "BAZA3",
-            "empresa": "Banco Amazonia",
-            "data_com": "09/06/26",
-            "pagamento": "17/06/26",
+            "ticker": "CSUD3",
+            "empresa": "Csu Digital",
+            "data_com": "02/07/26",
+            "pagamento": "14/07/26",
+            "tipo": "JCP",
+            "valor": "R$  0,17"
+        },
+        {
+            "ticker": "BBDC3",
+            "empresa": "Banco Bradesco",
+            "data_com": "03/07/26",
+            "pagamento": "29/01/27",
+            "tipo": "JCP",
+            "valor": "R$  0,32"
+        },
+        {
+            "ticker": "BBDC4",
+            "empresa": "Banco Bradesco",
+            "data_com": "03/07/26",
+            "pagamento": "29/01/27",
+            "tipo": "JCP",
+            "valor": "R$  0,35"
+        },
+        {
+            "ticker": "IGTI11",
+            "empresa": "Jereissati",
+            "data_com": "15/07/26",
+            "pagamento": "29/07/26",
             "tipo": "Dividendos",
-            "valor": "R$  3,77"
+            "valor": "R$  0,17"
         },
         {
-            "ticker": "WLMM3",
-            "empresa": "Wlm Indústria E Comé...Wlm Indústria E Comércio",
-            "data_com": "10/06/26",
-            "pagamento": "19/06/26",
-            "tipo": "JCP",
-            "valor": "R$  0,26"
-        },
-        {
-            "ticker": "WLMM4",
-            "empresa": "Wlm Indústria E Comé...Wlm Indústria E Comércio",
-            "data_com": "10/06/26",
-            "pagamento": "19/06/26",
-            "tipo": "JCP",
-            "valor": "R$  0,29"
-        },
-        {
-            "ticker": "LOGG3",
-            "empresa": "Log",
-            "data_com": "11/06/26",
-            "pagamento": "01/07/26",
+            "ticker": "IGTI3",
+            "empresa": "Jereissati",
+            "data_com": "15/07/26",
+            "pagamento": "29/07/26",
             "tipo": "Dividendos",
-            "valor": "R$  2,86"
+            "valor": "R$  0,02"
         },
         {
-            "ticker": "BRSR3",
-            "empresa": "Banco Banrisul",
-            "data_com": "12/06/26",
-            "pagamento": "26/06/26",
-            "tipo": "JCP",
-            "valor": "R$  0,22"
-        },
-        {
-            "ticker": "BRSR5",
-            "empresa": "Banco Banrisul",
-            "data_com": "12/06/26",
-            "pagamento": "26/06/26",
-            "tipo": "JCP",
-            "valor": "R$  0,22"
-        },
-        {
-            "ticker": "BRSR6",
-            "empresa": "Banco Banrisul",
-            "data_com": "12/06/26",
-            "pagamento": "26/06/26",
-            "tipo": "JCP",
-            "valor": "R$  0,22"
-        },
-        {
-            "ticker": "CGAS3",
-            "empresa": "Comgás",
-            "data_com": "15/06/26",
-            "pagamento": "25/06/26",
+            "ticker": "IGTI4",
+            "empresa": "Jereissati",
+            "data_com": "15/07/26",
+            "pagamento": "29/07/26",
             "tipo": "Dividendos",
-            "valor": "R$  2,29"
-        },
-        {
-            "ticker": "CGAS3",
-            "empresa": "Comgás",
-            "data_com": "15/06/26",
-            "pagamento": "25/06/26",
-            "tipo": "JCP",
-            "valor": "R$  1,70"
-        },
-        {
-            "ticker": "CGAS5",
-            "empresa": "Comgás",
-            "data_com": "15/06/26",
-            "pagamento": "25/06/26",
-            "tipo": "Dividendos",
-            "valor": "R$  2,52"
-        },
-        {
-            "ticker": "CGAS5",
-            "empresa": "Comgás",
-            "data_com": "15/06/26",
-            "pagamento": "25/06/26",
-            "tipo": "JCP",
-            "valor": "R$  1,87"
-        },
-        {
-            "ticker": "ROMI3",
-            "empresa": "Romi S.a.",
-            "data_com": "15/06/26",
-            "pagamento": "31/12/27",
-            "tipo": "JCP",
-            "valor": "R$  0,06"
-        },
-        {
-            "ticker": "TOTS3",
-            "empresa": "Totvs",
-            "data_com": "15/06/26",
-            "pagamento": "10/07/26",
-            "tipo": "JCP",
-            "valor": "R$  0,18"
-        },
-        {
-            "ticker": "ITSA3",
-            "empresa": "Itaúsa",
-            "data_com": "18/06/26",
-            "pagamento": "31/08/26",
-            "tipo": "JCP",
-            "valor": "R$  0,14"
-        },
-        {
-            "ticker": "ITSA4",
-            "empresa": "Itaúsa",
-            "data_com": "18/06/26",
-            "pagamento": "31/08/26",
-            "tipo": "JCP",
-            "valor": "R$  0,14"
-        },
-        {
-            "ticker": "ITUB3",
-            "empresa": "Banco Itaú",
-            "data_com": "18/06/26",
-            "pagamento": "31/08/26",
-            "tipo": "JCP",
-            "valor": "R$  0,36"
-        },
-        {
-            "ticker": "ITUB4",
-            "empresa": "Banco Itaú",
-            "data_com": "18/06/26",
-            "pagamento": "31/08/26",
-            "tipo": "JCP",
-            "valor": "R$  0,36"
-        },
-        {
-            "ticker": "WEGE3",
-            "empresa": "Weg",
-            "data_com": "19/06/26",
-            "pagamento": "10/03/27",
-            "tipo": "JCP",
-            "valor": "R$  0,10"
-        },
-        {
-            "ticker": "ABEV3",
-            "empresa": "Ambev",
-            "data_com": "22/06/26",
-            "pagamento": "31/12/26",
-            "tipo": "JCP",
-            "valor": "R$  0,04"
+            "valor": "R$  0,07"
         },
         {
             "ticker": "ALOS3",
             "empresa": "Allos",
-            "data_com": "22/06/26",
-            "pagamento": "02/07/26",
+            "data_com": "23/07/26",
+            "pagamento": "04/08/26",
             "tipo": "Dividendos",
             "valor": "R$  0,29"
         },
         {
             "ticker": "MDIA3",
             "empresa": "M. Dias Branco",
-            "data_com": "22/06/26",
-            "pagamento": "30/06/26",
+            "data_com": "23/07/26",
+            "pagamento": "31/07/26",
             "tipo": "Dividendos",
             "valor": "R$  0,03"
         },
         {
-            "ticker": "PSSA3",
-            "empresa": "Porto Seguro",
-            "data_com": "22/06/26",
-            "pagamento": "30/04/27",
-            "tipo": "JCP",
-            "valor": "R$  0,51"
+            "ticker": "JHSF3",
+            "empresa": "Jhsf",
+            "data_com": "30/07/26",
+            "pagamento": "10/08/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,07"
         },
         {
-            "ticker": "TIMS3",
-            "empresa": "Tim",
-            "data_com": "22/06/26",
-            "pagamento": "22/07/26",
+            "ticker": "ITUB3",
+            "empresa": "Banco Itaú",
+            "data_com": "31/07/26",
+            "pagamento": "01/09/26",
             "tipo": "JCP",
-            "valor": "R$  0,17"
+            "valor": "R$  0,02"
+        },
+        {
+            "ticker": "ITUB4",
+            "empresa": "Banco Itaú",
+            "data_com": "31/07/26",
+            "pagamento": "01/09/26",
+            "tipo": "JCP",
+            "valor": "R$  0,02"
         }
     ]
 }
