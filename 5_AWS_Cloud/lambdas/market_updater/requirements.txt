@@ -2,4 +2,4 @@
 # Empacotadas junto com o código no arquivo .zip de deploy
 # Nota: boto3 NÃO é listado pois já está pré-instalado no runtime Python da AWS Lambda
 
-requests==2.32.4
+requests==2.33.0

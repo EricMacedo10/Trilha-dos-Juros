@@ -1,6 +1,6 @@
 # Dependências do Lambda: editorial_runner
 # Nota: boto3 pré-instalado no runtime Python da AWS Lambda — não listar aqui
 
-requests==2.32.4
+requests==2.33.0
 openai==1.35.0
 feedparser==6.0.11
