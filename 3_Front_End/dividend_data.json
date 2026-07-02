@@ -1,5 +1,5 @@
 {
-    "last_update": "01/07/2026 10:39",
+    "last_update": "02/07/2026 09:58",
     "items": [
         {
             "ticker": "BBDC3",
@@ -80,6 +80,22 @@
             "pagamento": "29/01/27",
             "tipo": "JCP",
             "valor": "R$  0,35"
+        },
+        {
+            "ticker": "RADL3",
+            "empresa": "Raia Drogasil",
+            "data_com": "03/07/26",
+            "pagamento": "01/12/26",
+            "tipo": "JCP",
+            "valor": "R$  0,09"
+        },
+        {
+            "ticker": "RADL3",
+            "empresa": "Raia Drogasil",
+            "data_com": "03/07/26",
+            "pagamento": "01/12/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,03"
         },
         {
             "ticker": "IGTI11",
