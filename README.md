@@ -6,7 +6,7 @@
 [![Backend](https://img.shields.io/badge/Engine-Python%203.11-gold?style=for-the-badge)]()
 [![Security](https://img.shields.io/badge/Cyber--Defense-Gitleaks%20|%20Dependabot-red?style=for-the-badge)]()
 
-**Trilha dos Juros** (v82.4) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode & Glassmorphism). E agora, 100% integrado ao **Google AdSense** para monetização contínua.
+**Trilha dos Juros** (v82.6) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode & Glassmorphism). E agora, 100% integrado ao **Google AdSense** para monetização contínua.
 
 ---
 
@@ -16,7 +16,7 @@
 O cérebro do portal é operado por motores Python orquestrados via GitHub Actions:
 - **Extração In-House Sênior (Zero Custo):** Substituição de APIs pagas por extração direta via `PyMuPDF` (Sabedoria Premium) e roteamento seguro com `curl_cffi` para bypass de proteções anti-bot (TLS Impersonation).
 - **Motor Triplo de Contingência (Triple Engine):** Arquitetura de fallback em cascata no `radar_engine.py` e `editorial_engine.py` (Nativo -> Jina Reader -> Firecrawl) garantindo uptime de conteúdo.
-- **DeepSeek AI (Zero Alucinação):** A IA atua como Editor Chefe, gerando os turnos (Morning Call, Evening). O motor conta com "Blindagem Temporal" (fuso BRT forçado) e "Trava Macro" alimentada pelo `macro_context.json` para imposição da "Verdade Absoluta" (como a Selic oficial, independente das notícias).
+- **DeepSeek AI (Zero Alucinação):** A IA atua como Editor Chefe, gerando os turnos (Morning Call, Coffee Break às 12:47 BRT, Evening). O motor conta com "Blindagem Temporal" (fuso BRT forçado) e "Trava Macro" alimentada pelo `market_data` do DynamoDB para imposição da "Verdade Absoluta" (como a Selic oficial, independente das notícias).
 
 ### 2. Motor Comercial: Arsenal Shopee Elite & Hotmart
 Arquitetura robusta para maximização de *Yield* de conversão:
@@ -24,7 +24,8 @@ Arquitetura robusta para maximização de *Yield* de conversão:
 - **Blindagem Nuclear de Comissões:** O sistema `global_tag_guard` garante a injeção obrigatória das UTMs e IDs de afiliado antes de compilar o banco de dados `arsenal_products.json`.
 - **Auditoria de Qualidade:** Motor Sentinela (`arsenal_guard.py`) detecta links *offline* (erro 404/500) e os remove instantaneamente da interface via *auto-hide*.
 
-### 3. PWA Resiliente & UX Fintech
+### 3. PWA Resiliente & UX Fintech Premium
+- **Experiência Fluída:** Navegação em Single Page Application (SPA) ultra-rápida com *smooth scroll* instantâneo para retorno ao topo.
 - **Service Worker Stale-While-Revalidate:** Cache otimizado e versionamento de payload dinâmico (`auto_versioning.py`) que erradica problemas de *cache trap*.
 - **Member Mode (Economia de API):** Proteção inteligente das cotas da HG Brasil. O site persiste os dados globais em `sessionStorage` a cada 10 minutos para blindar os limites e acelerar a renderização do Painel de Mercado e Ticker.
 - **Redundância Multi-Fonte:** Se a fonte primária (HG Brasil) falhar na pré-abertura, o frontend aciona o Yahoo Finance e AwesomeAPI automaticamente (Failover Architecture).
@@ -35,7 +36,7 @@ Arquitetura robusta para maximização de *Yield* de conversão:
 
 ---
 
-## 🏗️ Arquitetura de Fluxo de Dados (v82.5)
+## 🏗️ Arquitetura de Fluxo de Dados (v82.6)
 
 ```mermaid
 graph TD
