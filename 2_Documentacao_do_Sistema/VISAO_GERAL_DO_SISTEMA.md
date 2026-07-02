@@ -1,4 +1,4 @@
-# Visão Geral do Sistema: Trilha dos Juros (v83.0)
+# Visão Geral do Sistema: Trilha dos Juros (v84.0)
 
 ## 1. O Propósito e a Identidade ("A Missão")
 O projeto **"Trilha dos Juros"** é uma plataforma financeira estratégica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
@@ -137,4 +137,6 @@ Para resolver a rejeição de "Conteúdo de baixo valor" do AdSense, implementam
 151. **Correção Global de Exceções Silenciosas v82.2 (System Hardening):** Conclusão do ADR-074 com a varredura e substituição completa de todas as ocorrências de bare `except:` nos motores `editorial_engine.py`, `hotmart_engine.py`, `monetizze_engine.py` e `cabeca_brain.py`. Adicionado logging explícito para debugar falhas ocultas no GitHub Actions. **[CONCLUÍDO - 28/06/2026]**
 152. **Ecossistema SSG e Arquivo de Notícias v83.0 (ADR-075 - AdSense Compliance):** Implementação de injeção de conteúdo estático nos marcadores do `index.html` (resolvendo a dependência de renderização JS na indexação do AdSense). Criação do pipeline de arquivo de notícias dinâmico em `/noticias/` com dados estruturados Schema.org `NewsArticle` e atualização automática no `sitemap.xml`. Os loops de retry dos workflows editoriais foram robustecidos para suportar a re-escrita segura destes novos arquivos. **[CONCLUÍDO - 28/06/2026]**
 
-*Documentação atualizada em 28/06/2026 — Milestone: Ecossistema SSG v83.0 (ADR-075).*
+153. **Resiliência de Pré-Abertura v84.0 (API Fallback D-3):** Identificado e corrigido comportamento de 404 e travamento de interface ("Sincronizando...") antes dos motores IA dispararem (08:05h). Implementado algoritmo de busca temporal (Fallback D-1 a D-3) diretamente na Lambda (`api_handler`) para todos os endpoints, injetando metadados `is_fallback`. Reescrita total do `editorial-service.js` (Promise.allSettled) garantindo independência de módulos (Radar vs Editorial) e renderização inteligente dos estados "Preparando o Morning Call..." e "Último Pregão". **[CONCLUÍDO - 02/07/2026]**
+
+*Documentação atualizada em 02/07/2026 — Milestone: Resiliência de Pré-Abertura v84.0.*

@@ -1,4 +1,4 @@
-# Mapa de Arquivos: Trilha dos Juros (Abril/2026)
+# Mapa de Arquivos: Trilha dos Juros (Julho/2026)
 
 Este mapa descreve a hierarquia e a função de cada componente vital do sistema para garantir manutenção rápida e escalabilidade.
 
@@ -85,6 +85,6 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 30 de Maio de 2026.
-*Status: Sistema Blindado (v81.0), Banner de Mercado Fechado + Badge Último Pregão (ADR-072), Solução Definitiva Anti-Conflito + Watchdog Editorial (ADR-070.5), HA Cron Strategy (ADR-070.5), Separação Temporal Anti-Colisão (ADR-060).*
+**Última Auditoria:** 02 de Julho de 2026.
+*Status: Sistema Blindado (v84.0), Fallback Temporal API D-3 + Editorial Resiliente (v84.0), Ecossistema SSG (v83.0), Banner de Mercado Fechado + Badge Último Pregão (ADR-072).*
 
