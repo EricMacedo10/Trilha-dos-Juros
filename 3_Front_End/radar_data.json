@@ -1,45 +1,45 @@
 {
   "events": [
     {
-      "time": "07:00",
-      "country": "Espanha",
-      "event": "IPC (Anual) (Jun)",
-      "atual": "3.2%",
-      "proj": "3.2%",
-      "prev": "3.2%",
-      "date": "29/06",
+      "time": "",
+      "country": "Austrália",
+      "event": "Balança Comercial (Maio)",
+      "atual": "-3.018B",
+      "proj": "2.190B",
+      "prev": "1.383B",
+      "date": "02/07",
       "impact": "High"
     },
     {
-      "time": "08:00",
-      "country": "União Europeia",
-      "event": "Oferta de M3 Moeda (Anual) (Mai)",
-      "atual": "3.2%",
-      "proj": "2.7%",
-      "prev": "2.7%",
-      "date": "29/06",
+      "time": "",
+      "country": "Suíça",
+      "event": "IPC (Mensal) (Jun)",
+      "atual": "0.0%",
+      "proj": "0.1%",
+      "prev": "0.2%",
+      "date": "02/07",
       "impact": "High"
     },
     {
-      "time": "09:00",
-      "country": "União Europeia",
-      "event": "Confiança do Consumidor (Jun)",
-      "atual": "-17.7",
-      "proj": "-17.7",
-      "prev": "-17.7",
-      "date": "29/06",
-      "impact": "High"
-    },
-    {
-      "time": "17:30",
-      "country": "União Europeia",
-      "event": "Discurso da Presidente do BCE Lagarde",
-      "atual": "---",
+      "time": "",
+      "country": "Japão",
+      "event": "Leilão de Títulos de 10 Anos",
+      "atual": "2.730%",
       "proj": "---",
-      "prev": "---",
-      "date": "29/06",
+      "prev": "2.649%",
+      "date": "02/07",
+      "impact": "High"
+    },
+    {
+      "time": "",
+      "country": "Austrália",
+      "event": "Exportações (Mensal) (Maio)",
+      "atual": "-6.9%",
+      "proj": "---",
+      "prev": "7.2%",
+      "date": "02/07",
       "impact": "High"
     }
   ],
-  "last_update": "29/06/2026 14:49:46"
+  "last_update": "02/07/2026 07:58:15"
 }
