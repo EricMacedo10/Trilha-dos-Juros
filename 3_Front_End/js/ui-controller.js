@@ -25,6 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             targetView.style.display = 'block';
             
+            // Rola a página para o topo suavemente ao trocar de aba (Perfeição Sênior)
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
             // Inicializa dados do Tesouro se for o target
             if (targetId === 'treasury-view' && typeof TreasuryService !== 'undefined') {
                 TreasuryService.init();

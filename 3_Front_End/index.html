@@ -11,7 +11,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9241818899468539" crossorigin="anonymous"></script>
 
     <!-- Favicon & PWA -->
-    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="icon" type="image/png" href="assets/logo_trilha.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#10b981">
 
@@ -21,7 +21,7 @@
     <meta property="og:title" content="Trilha dos Juros | Simulador Premium de Renda Fixa">
     <meta property="og:description"
         content="Simulação exata de investimentos com comparativo real contra poupança e jornada gamificada de depósitos.">
-    <meta property="og:image" content="https://trilhadosjuros.com.br/assets/favicon.png">
+    <meta property="og:image" content="https://trilhadosjuros.com.br/assets/logo_trilha.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
@@ -29,7 +29,7 @@
     <meta property="twitter:title" content="Trilha dos Juros | Simulador Premium de Renda Fixa">
     <meta property="twitter:description"
         content="Simulação exata de investimentos com comparativo real contra poupança e jornada gamificada de depósitos.">
-    <meta property="twitter:image" content="https://trilhadosjuros.com.br/assets/favicon.png">
+    <meta property="twitter:image" content="https://trilhadosjuros.com.br/assets/logo_trilha.png">
 
     <!-- Google Fonts: Outfit (Headings) and Inter (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,6 +120,38 @@
             .grid-layout {
                 grid-template-columns: 360px 1fr !important; /* Sidebar ajustada para 360px */
                 gap: 2rem !important;
+                align-items: start !important; /* Vital para o position: sticky funcionar em Grid */
+            }
+
+            /* Sidebar fixada e com rolagem independente (Dashboard Terminal) */
+            .sidebar-layout {
+                position: sticky;
+                top: 90px; 
+                height: calc(100vh - 110px);
+                overflow-y: auto;
+                padding-right: 10px; /* Margem para a barra de rolagem */
+                
+                /* Estilo premium da barra de rolagem Firefox */
+                scrollbar-width: thin;
+                scrollbar-color: var(--brand-blue) rgba(255, 255, 255, 0.02);
+            }
+
+            /* Estilo premium da barra de rolagem Webkit (Chrome/Edge/Safari) */
+            .sidebar-layout::-webkit-scrollbar {
+                width: 4px;
+            }
+            .sidebar-layout::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.02);
+                border-radius: 4px;
+            }
+            .sidebar-layout::-webkit-scrollbar-thumb {
+                background: var(--brand-blue);
+                border-radius: 4px;
+            }
+
+            /* Reseta qualquer regra sticky interna, pois a sidebar inteira assumiu essa função */
+            .sticky-column {
+                position: static !important;
             }
 
             /* Alinha o painel de Calls com o Radar de Eventos na sidebar */
@@ -616,9 +648,7 @@
                             </h3>
                             <div class="call-tabs" style="display: flex; background: rgba(0,0,0,0.3); padding: 4px; border-radius: 8px;">
                                 <button class="call-tab-btn active" onclick="switchCallTab('morning')" id="btn-tab-morning" style="padding: 6px 14px; border:none; background: var(--brand-blue); color: white; border-radius: 6px; font-size: 0.7rem; cursor: pointer; transition: all 0.2s;">Morning Call</button>
-                                <!-- ⏸️ Coffee Break pausado temporariamente
                                 <button class="call-tab-btn" onclick="switchCallTab('coffee')" id="btn-tab-coffee" style="padding: 6px 14px; border:none; background: transparent; color: var(--text-muted); border-radius: 6px; font-size: 0.7rem; cursor: pointer; transition: all 0.2s;">Coffee Break</button>
-                                -->
                                 <button class="call-tab-btn" onclick="switchCallTab('evening')" id="btn-tab-evening" style="padding: 6px 14px; border:none; background: transparent; color: var(--text-muted); border-radius: 6px; font-size: 0.7rem; cursor: pointer; transition: all 0.2s;">Resumo do Dia</button>
                             </div>
                         </header>
@@ -640,8 +670,8 @@
                                 <!-- TRILHA_STATIC:morning:END -->
                             </article>
 
-                            <!-- ⏸️ Coffee Break pausado temporariamente (10/06/2026)
                             <article id="call-coffee" class="call-article" style="display: none;">
+                                <!-- TRILHA_STATIC:coffee:START -->
                                 <div id="coffee-date" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.7rem;">
                                     <i class="ph ph-calendar"></i> Sincronizando...
                                 </div>
@@ -649,8 +679,8 @@
                                 <div id="coffee-body" style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">
                                     <p>Consolidando o que aconteceu na primeira metade do pregão.</p>
                                 </div>
+                                <!-- TRILHA_STATIC:coffee:END -->
                             </article>
-                            -->
 
                             <!-- Resumo do Dia -->
                             <article id="call-evening" class="call-article" style="display: none;">

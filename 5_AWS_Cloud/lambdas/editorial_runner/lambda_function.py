@@ -13,7 +13,7 @@ Responsabilidade:
 
 Acionamento: Amazon EventBridge
   - morning:  08:05 BRT
-  - coffee:   14:05 BRT
+  - coffee:   12:47 BRT
   - evening:  17:05 BRT
 
 Custo estimado: ~$0.00 (Free Tier Lambda) + custo de tokens DeepSeek
