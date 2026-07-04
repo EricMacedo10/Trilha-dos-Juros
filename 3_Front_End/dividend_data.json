@@ -1,5 +1,5 @@
 {
-    "last_update": "03/07/2026 09:53",
+    "last_update": "04/07/2026 09:19",
     "items": [
         {
             "ticker": "BBDC3",
@@ -96,6 +96,14 @@
             "pagamento": "01/12/26",
             "tipo": "Dividendos",
             "valor": "R$  0,03"
+        },
+        {
+            "ticker": "SMTO3",
+            "empresa": "São Martinho",
+            "data_com": "03/07/26",
+            "pagamento": "21/07/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,22"
         },
         {
             "ticker": "IGTI11",
