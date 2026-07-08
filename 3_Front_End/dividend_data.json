@@ -1,5 +1,5 @@
 {
-    "last_update": "07/07/2026 10:22",
+    "last_update": "08/07/2026 09:22",
     "items": [
         {
             "ticker": "BBDC3",
@@ -106,6 +106,22 @@
             "valor": "R$  0,22"
         },
         {
+            "ticker": "PINE3",
+            "empresa": "Banco Pine",
+            "data_com": "14/07/26",
+            "pagamento": "22/07/26",
+            "tipo": "JCP",
+            "valor": "R$  0,27"
+        },
+        {
+            "ticker": "PINE4",
+            "empresa": "Banco Pine",
+            "data_com": "14/07/26",
+            "pagamento": "22/07/26",
+            "tipo": "JCP",
+            "valor": "R$  0,27"
+        },
+        {
             "ticker": "IGTI11",
             "empresa": "Jereissati",
             "data_com": "15/07/26",
@@ -128,6 +144,14 @@
             "pagamento": "29/07/26",
             "tipo": "Dividendos",
             "valor": "R$  0,07"
+        },
+        {
+            "ticker": "MTRE3",
+            "empresa": "Mitre Realty",
+            "data_com": "15/07/26",
+            "pagamento": "24/07/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,03"
         },
         {
             "ticker": "ALOS3",
