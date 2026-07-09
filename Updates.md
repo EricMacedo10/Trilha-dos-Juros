@@ -1,0 +1,36 @@
+# Updates & Backlog: Trilha dos Juros
+
+## [09/07/2026] Infraestrutura Sênior & Correções de Deploy
+- **Deploy Automático Sênior (`deploy.ps1`):** Criado script em PowerShell para realizar fetch, merge seguro (sem risco de sobrescrita local via rebase) e verificação de staging, garantindo deploys para a Vercel 100% seguros e sem corrupção de encoding UTF-8.
+- **Vercel Config (`vercel.json`):** Adicionado arquivo de configuração nativo da Vercel para roteamento correto da pasta `/api` e assets estáticos.
+- **API Yahoo (Correção ES Module):** O arquivo `api/yahoo.js` foi padronizado de `export default` para `module.exports` (CommonJS), alinhando com a sintaxe exigida pelo ambiente Node.js Serverless da Vercel para evitar SyntaxErrors.
+- **Navbar Responsiva (Single Line):** Refatoração no CSS (`style.css` v616) para garantir que todos os 10 botões do cabeçalho cabem perfeitamente em uma única linha no desktop, sem barra de rolagem e sem quebrar elementos, ajustando dinamicamente `font-size` e `padding`.
+
+## [08/07/2026] Planejamento: Reversão de Rejeição do AdSense (Thin Content)
+
+**Contexto:**
+O Google AdSense rejeitou a monetização do site com a flag "Conteúdo de baixo valor" (Thin Content). A próxima revisão pode ser solicitada a partir de 15 de julho de 2026.
+
+**Diagnóstico:**
+O AdSense penaliza single-page apps, ferramentas e calculadoras que não possuem texto contextual em volta. Como as páginas "Sobre Nós", "Política de Privacidade" e "FAQ" já existem no site, o problema está concentrado na ausência de texto explicativo denso (Thick Content) na própria ferramenta/aba do Tesouro.
+
+**Ação Necessária (Engorda de Conteúdo para AdSense):**
+Adicionar uma seção de "Texto Educacional Ancorado" abaixo do simulador na aba Tesouro, contendo entre 400 e 600 palavras ricas em keywords financeiras.
+
+**Estrutura Proposta para Implementação:**
+
+1. **Metodologia da Simulação:**
+   - Explicar matematicamente como a conta é feita.
+   - Citar a dedução da taxa B3 (0,20% a.a.) e a isenção para Selic até R$ 10.000.
+   - Detalhar a tabela regressiva do Imposto de Renda (22,5% a 15%).
+
+2. **Anatomia dos Títulos (Guia Rápido):**
+   - *Tesouro Selic:* Liquidez, reserva de emergência e baixa volatilidade.
+   - *Tesouro IPCA+:* Proteção contra a inflação, foco em longo prazo e aposentadoria.
+   - *Tesouro Prefixado:* Fixação de rentabilidade antes da queda de juros (riscos e oportunidades).
+
+3. **Aviso Legal e Fontes (Disclaimer):**
+   - Texto afirmando que os dados são capturados diariamente da API oficial do Tesouro Transparente.
+   - Reforçar o caráter educativo da ferramenta (não é recomendação direta de investimento).
+
+*Meta: Implementar esta estrutura antes do dia 15/07 para submeter a uma nova avaliação do Google AdSense.*
