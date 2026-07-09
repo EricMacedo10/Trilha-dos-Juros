@@ -157,27 +157,30 @@ const TreasuryService = (function () {
 
         const rates = FinMath.getRates();
         
-        // Pegamos os títulos selecionados ou os primeiros da lista como default
-        const selicBond = selectedBonds.selic || currentBondsData.selic[0];
-        const ipcaBond = selectedBonds.ipca || currentBondsData.ipca[0];
-        const preBond = selectedBonds.pre || currentBondsData.pre[0];
+        // Usa os títulos selecionados — se null (desmarcado), a linha some do gráfico
+        // Se nenhum foi selecionado manualmente ainda, usa o primeiro como default
+        const selicBond = selectedBonds.selic !== undefined ? selectedBonds.selic : currentBondsData.selic[0];
+        const ipcaBond  = selectedBonds.ipca  !== undefined ? selectedBonds.ipca  : currentBondsData.ipca[0];
+        const preBond   = selectedBonds.pre   !== undefined ? selectedBonds.pre   : currentBondsData.pre[0];
 
-        // Se não houver dados, aborta
-        if (!selicBond || !ipcaBond || !preBond) return;
+        // Se não houver nenhum título ativo, aborta
+        if (!selicBond && !ipcaBond && !preBond) return;
 
         const results = {
-            selic: simulateTreasury(initial, monthly, months, (rates.selic + selicBond.annlRenmRate), 'selic'),
-            ipca: simulateTreasury(initial, monthly, months, ((1 + (rates.ipca/100)) * (1 + (ipcaBond.annlRenmRate/100)) - 1) * 100, 'ipca'),
-            pre: simulateTreasury(initial, monthly, months, preBond.annlRenmRate, 'pre'),
+            selic:    selicBond ? simulateTreasury(initial, monthly, months, (rates.selic + selicBond.annlRenmRate), 'selic') : null,
+            ipca:     ipcaBond  ? simulateTreasury(initial, monthly, months, ((1 + (rates.ipca/100)) * (1 + (ipcaBond.annlRenmRate/100)) - 1) * 100, 'ipca') : null,
+            pre:      preBond   ? simulateTreasury(initial, monthly, months, preBond.annlRenmRate, 'pre') : null,
             poupanca: FinMath.simulate('poupanca', initial, monthly, months, 100, 'pos')
         };
 
-        // Identifica o Vencedor (Melhor Rendimento Líquido)
+        // Identifica o Vencedor apenas entre os títulos ativos
         const candidates = [
-            { id: 'selic', name: selicBond.TrsuryBondTyp.nm, res: results.selic },
-            { id: 'ipca', name: ipcaBond.TrsuryBondTyp.nm, res: results.ipca },
-            { id: 'pre', name: preBond.TrsuryBondTyp.nm, res: results.pre }
-        ];
+            selicBond && { id: 'selic', name: selicBond.TrsuryBondTyp.nm, res: results.selic },
+            ipcaBond  && { id: 'ipca',  name: ipcaBond.TrsuryBondTyp.nm,  res: results.ipca  },
+            preBond   && { id: 'pre',   name: preBond.TrsuryBondTyp.nm,   res: results.pre   }
+        ].filter(Boolean);
+
+        if (candidates.length === 0) return;
         
         const winner = candidates.reduce((prev, current) => 
             (prev.res.valorLiquido > current.res.valorLiquido) ? prev : current
@@ -202,10 +205,12 @@ const TreasuryService = (function () {
         };
 
         if (treasuryChartInstance) {
-            treasuryChartInstance.data.labels = results.selic.historicoMensal.map(h => `Mês ${h.mes}`);
-            treasuryChartInstance.data.datasets[0].data = results.selic.historicoMensal.map(h => h.saldo);
-            treasuryChartInstance.data.datasets[1].data = results.ipca.historicoMensal.map(h => h.saldo);
-            treasuryChartInstance.data.datasets[2].data = results.pre.historicoMensal.map(h => h.saldo);
+            // Linha some do gráfico quando o título está desmarcado (array vazio = linha invisível)
+            const emptyData = [];
+            treasuryChartInstance.data.labels = (results.selic || results.ipca || results.pre).historicoMensal.map(h => `Mês ${h.mes}`);
+            treasuryChartInstance.data.datasets[0].data = results.selic   ? results.selic.historicoMensal.map(h   => h.saldo) : emptyData;
+            treasuryChartInstance.data.datasets[1].data = results.ipca    ? results.ipca.historicoMensal.map(h    => h.saldo) : emptyData;
+            treasuryChartInstance.data.datasets[2].data = results.pre     ? results.pre.historicoMensal.map(h     => h.saldo) : emptyData;
             treasuryChartInstance.data.datasets[3].data = results.poupanca.historicoMensal.map(h => h.saldo);
             treasuryChartInstance.update();
         }
@@ -312,8 +317,12 @@ const TreasuryService = (function () {
                     <td>R$ ${(b.invstmtVal || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
                     <td>R$ ${(b.minInvestAmt || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
                     <td>
-                        <button class="btn-table-action" onclick="TreasuryService.selectBond('${b.TrsuryBondTyp.nm}', '${b.type}')">
-                            ${isSelected ? '<i class="ph-fill ph-check-circle"></i>' : '<i class="ph ph-plus-circle"></i>'} 
+                        <button 
+                            class="btn-table-action ${isSelected ? 'btn-selected' : ''}" 
+                            onclick="TreasuryService.selectBond('${b.TrsuryBondTyp.nm}', '${b.type}')"
+                            title="${isSelected ? 'Clique para remover do gráfico' : 'Clique para adicionar ao gráfico'}"
+                        >
+                            ${isSelected ? '<i class="ph-fill ph-check-circle" style="color:#00ff88;"></i>' : '<i class="ph ph-plus-circle"></i>'} 
                         </button>
                     </td>
                 </tr>
@@ -324,13 +333,21 @@ const TreasuryService = (function () {
     }
 
     function selectBond(bondName, type) {
-        const bond = currentBondsData[type].find(b => b.TrsuryBondTyp.nm === bondName);
-        if (bond) {
-            selectedBonds[type] = bond;
-            renderExplorer();
-            updateSimulation();
-            window.scrollTo({ top: document.querySelector('.treasury-panel').offsetTop, behavior: 'smooth' });
+        const bond = currentBondsData[type]?.find(b => b.TrsuryBondTyp.nm === bondName);
+        if (!bond) return;
+
+        // TOGGLE: se o título já está selecionado, deseleciona (remove do gráfico)
+        const alreadySelected = selectedBonds[type] && selectedBonds[type].TrsuryBondTyp.nm === bondName;
+        if (alreadySelected) {
+            selectedBonds[type] = null; // remove a linha do gráfico
+        } else {
+            selectedBonds[type] = bond; // seleciona o novo título
+            // Scroll suave até o painel apenas ao selecionar, não ao desmarcar
+            window.scrollTo({ top: document.querySelector('.treasury-panel').offsetTop - 20, behavior: 'smooth' });
         }
+
+        renderExplorer();
+        updateSimulation();
     }
 
     return {
