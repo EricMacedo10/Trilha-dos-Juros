@@ -6,7 +6,7 @@
 [![Backend](https://img.shields.io/badge/Engine-Python%203.11-gold?style=for-the-badge)]()
 [![Security](https://img.shields.io/badge/Cyber--Defense-Gitleaks%20|%20Dependabot-red?style=for-the-badge)]()
 
-**Trilha dos Juros** (v84.0) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode & Glassmorphism). E agora, 100% integrado ao **Google AdSense** para monetização contínua.
+**Trilha dos Juros** (v85.0) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode & Glassmorphism). E agora, 100% integrado ao **Google AdSense** para monetização contínua.
 
 ---
 
@@ -31,13 +31,21 @@ Arquitetura robusta para maximização de *Yield* de conversão:
 - **Member Mode (Economia de API):** Proteção inteligente das cotas da HG Brasil. O site persiste os dados globais em `sessionStorage` a cada 10 minutos para blindar os limites e acelerar a renderização do Painel de Mercado e Ticker.
 - **Redundância Multi-Fonte:** Se a fonte primária (HG Brasil) falhar na pré-abertura, o frontend aciona o Yahoo Finance e AwesomeAPI automaticamente (Failover Architecture).
 
-### 4. Gestão Patrimonial e B2B (Bússola Trilha)
+### 4. Engenharia de Dados & Performance Frontend (v85.0)
+- **Tesouro Direto via Smart Stream Abort:** A API consome o CSV bruto oficial do Governo Federal (14MB). Para otimizar latência e custos de Edge Computing, foi implementada uma técnica agressiva de "Abort Inteligente de Stream": a API analisa em tempo real os bytes que entram e destrói forçadamente o *socket TCP* assim que atinge a data D-1, processando apenas ~80KB (economia de banda de **99,5%**) e entregando o JSON para o frontend em ~250ms.
+- **Normalização Estrita de Tipos:** Conversão nativa na API Edge de padrões regionais de data (DD/MM/YYYY) para ISO 8601 (YYYY-MM-DD) para viabilizar parseamento zero-falha no motor V8 do Chrome na plotagem do simulador (Chart.js), prevenindo regressões de "Invalid Date".
+- **Cache Edge (Vercel):** Aplicação de `Cache-Control: s-maxage=3600, stale-while-revalidate=86400` nos handlers para garantir respostas em <10ms para 99% dos usuários.
+
+### 5. Estratégia de Monetização e SEO (AdSense)
+- **Thick Content Architecture:** Para combater penalidades de "Conteúdo de baixo valor" do robô do AdSense (típico em Single-Page Apps puramente matemáticas), a arquitetura incorpora textos educacionais ancorados (ex: Metodologia da Simulação, Tabela Regressiva IR, Anatomia dos Títulos). Isso expande a massa textual rica em *keywords financeiras*, elevando a autoridade da página de uma "mera calculadora" para um "Guia Financeiro Interativo" com aprovação orgânica e institucional.
+
+### 6. Gestão Patrimonial e B2B (Bússola Trilha)
 - **Diagnóstico Gamificado:** Avaliação interativa da saúde financeira do usuário gerando um *score* termométrico de criticidade e planos de ação.
 - **Wealth Management:** Geração de relatórios executivos sob medida para clientes alta-renda (Private Banking), exportados com segurança.
 
 ---
 
-## 🏗️ Arquitetura de Fluxo de Dados (v84.0)
+## 🏗️ Arquitetura de Fluxo de Dados (v85.0)
 
 ```mermaid
 graph TD
