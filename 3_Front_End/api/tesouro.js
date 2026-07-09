@@ -10,6 +10,14 @@ const CSV_URL = 'https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-48
 const REQUEST_TIMEOUT_MS = 15000;
 const LINES_TO_SCAN = 1200; // ~80KB de download — garante cobertura de 3+ dias úteis
 
+/** Converte DD/MM/YYYY → YYYY-MM-DD (ISO 8601) que o JS new Date() entende corretamente */
+function ddmmToISO(dateStr) {
+    if (!dateStr) return null;
+    const parts = dateStr.split('/');
+    if (parts.length !== 3) return dateStr;
+    return `${parts[2]}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}`;
+}
+
 /** Converte data DD/MM/YYYY para inteiro YYYYMMDD para comparação simples */
 function dateToInt(dateStr) {
     const parts = dateStr.split('/');
@@ -93,7 +101,7 @@ module.exports = async (req, res) => {
                                : 'pre';
                     return {
                         nm:           e.name,
-                        ltapnmDate:   e.maturity,
+                        ltapnmDate:   ddmmToISO(e.maturity), // YYYY-MM-DD para new Date() funcionar
                         annlRenmRate: e.rate,
                         invstmtVal:   e.price,
                         minInvestAmt: Math.max(parseFloat((e.price * 0.01).toFixed(2)), 30.00),
