@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Trilha dos Juros - Simulador premium de renda fixa, c├ílculo exato de CDI, Tesouro, Poupan├ºa e Desafio Gamificado dos 102 dep├│sitos.">
+        content="Trilha dos Juros - Simulador premium de renda fixa, cálculo exato de CDI, Tesouro, Poupança e Desafio Gamificado dos 102 depósitos.">
     <title>Trilha dos Juros | Simulador Premium de Renda Fixa</title>
     <meta name="google-adsense-account" content="ca-pub-9241818899468539">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9241818899468539" crossorigin="anonymous"></script>
@@ -20,7 +20,7 @@
     <meta property="og:url" content="https://trilhadosjuros.com.br/">
     <meta property="og:title" content="Trilha dos Juros | Simulador Premium de Renda Fixa">
     <meta property="og:description"
-        content="Simula├º├úo exata de investimentos com comparativo real contra poupan├ºa e jornada gamificada de dep├│sitos.">
+        content="Simulação exata de investimentos com comparativo real contra poupança e jornada gamificada de depósitos.">
     <meta property="og:image" content="https://trilhadosjuros.com.br/assets/logo_trilha.png">
 
     <!-- Twitter -->
@@ -28,7 +28,7 @@
     <meta property="twitter:url" content="https://trilhadosjuros.com.br/">
     <meta property="twitter:title" content="Trilha dos Juros | Simulador Premium de Renda Fixa">
     <meta property="twitter:description"
-        content="Simula├º├úo exata de investimentos com comparativo real contra poupan├ºa e jornada gamificada de dep├│sitos.">
+        content="Simulação exata de investimentos com comparativo real contra poupança e jornada gamificada de depósitos.">
     <meta property="twitter:image" content="https://trilhadosjuros.com.br/assets/logo_trilha.png">
 
     <!-- Google Fonts: Outfit (Headings) and Inter (Body) -->
@@ -63,7 +63,7 @@
         crossorigin="anonymous"></script>
 
     <style>
-        /* Corre├º├úo de Sobreposi├º├úo - Padr├úo S├¬nior */
+        /* Correção de Sobreposição - Padrão Sênior */
         .main-header {
             z-index: 1100 !important; /* Acima de tudo */
         }
@@ -71,7 +71,7 @@
             z-index: 1101 !important;
         }
         
-        /* Ajuste do Radar para permitir bot├Áes flutuantes */
+        /* Ajuste do Radar para permitir botões flutuantes */
         .radar-grid {
             overflow: visible !important;
         }
@@ -90,7 +90,7 @@
             z-index: 100;
         }
 
-        /* Ajuste de equil├¡brio: Mant├®m 1140px centralizado com ornamenta├º├úo s├¬nior */
+        /* Ajuste de equilíbrio: Mantém 1140px centralizado com ornamentação sênior */
         .container {
             max-width: 1140px !important; 
             margin-left: auto !important; 
@@ -149,7 +149,7 @@
                 border-radius: 4px;
             }
 
-            /* Reseta qualquer regra sticky interna, pois a sidebar inteira assumiu essa fun├º├úo */
+            /* Reseta qualquer regra sticky interna, pois a sidebar inteira assumiu essa função */
             .sticky-column {
                 position: static !important;
             }
@@ -160,7 +160,7 @@
             }
         }
 
-        /* Ornamenta├º├úo das Camadas (Cinza Claro / Escuro) */
+        /* Ornamentação das Camadas (Cinza Claro / Escuro) */
         .radar-panel {
             background: rgba(0, 0, 0, 0.3) !important; /* Camada Cinza Escuro interna */
             border: 1px solid rgba(255, 255, 255, 0.03) !important;
@@ -193,7 +193,7 @@
             text-shadow: 0 0 10px rgba(131, 58, 180, 0.3); /* Sutil brilho Instagram */
         }
 
-        /* Limpeza de sobreposi├º├úo */
+        /* Limpeza de sobreposição */
         .radar-grid {
             overflow: hidden !important; /* Nada sai da caixa do Radar */
         }
@@ -320,7 +320,7 @@
             border: 1px solid rgba(251, 191, 36, 0.25);
             color: #fbbf24;
         }
-        /* Badge de "├Ültimo Preg├úo" nos calls */
+        /* Badge de "Último Pregão" nos calls */
         .last-trading-badge {
             display: inline-block;
             font-size: 0.65rem;
@@ -356,13 +356,13 @@
             </h1>
             <nav class="pill-nav">
                 <button class="nav-btn active" data-target="calculator-view" data-track-cat="Navigation" data-track-label="Simulador">Simulador</button>
-                <button class="nav-btn" data-target="gamification-view" data-track-cat="Navigation" data-track-label="Depositos">Dep├│sitos</button>
+                <button class="nav-btn" data-target="gamification-view" data-track-cat="Navigation" data-track-label="Depositos">Depósitos</button>
                 <button class="nav-btn" data-target="treasury-view" data-track-cat="Navigation" data-track-label="Tesouro">Tesouro</button>
                 <button class="nav-btn" data-target="dividend-view" data-track-cat="Navigation" data-track-label="Dividendos">Dividendos</button>
-                <button class="nav-btn" data-target="market-view" data-track-cat="Navigation" data-track-label="Cotacoes">Cota├º├Áes</button>
-                <button class="nav-btn" data-target="budget-view" data-track-cat="Navigation" data-track-label="Orcamento">Or├ºamento</button>
+                <button class="nav-btn" data-target="market-view" data-track-cat="Navigation" data-track-label="Cotacoes">Cotações</button>
+                <button class="nav-btn" data-target="budget-view" data-track-cat="Navigation" data-track-label="Orcamento">Orçamento</button>
                 <button class="nav-btn" data-target="bussola-view" data-track-cat="Navigation" data-track-label="Bussola" style="color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3);">
-                    <i class="ph-fill ph-compass"></i> <span class="hide-mobile">B├║ssola Trilha</span><span class="show-mobile">B├║ssola</span>
+                    <i class="ph-fill ph-compass"></i> <span class="hide-mobile">Bússola Trilha</span><span class="show-mobile">Bússola</span>
                 </button>
                 <a href="artigos.html" class="nav-btn" data-track-cat="Navigation" data-track-label="Aprenda" style="color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.3); text-decoration: none; display: flex; align-items: center; gap: 5px;">
                     <i class="ph-fill ph-book-open"></i> <span class="hide-mobile">Aprenda (Blog)</span><span class="show-mobile">Blog</span>
@@ -387,7 +387,7 @@
                 <!-- Painel de Inputs (Esquerda Desktop / Topo Mobile) -->
                 <aside class="sidebar-layout">
                     <div class="glass-panel inputs-panel">
-                        <h2 class="section-title">Par├ómetros</h2>
+                        <h2 class="section-title">Parâmetros</h2>
     
                         <!-- Tipo de Investimento -->
                         <div class="input-group">
@@ -403,7 +403,7 @@
                                 </label>
                                 <label class="radio-pill">
                                     <input type="radio" name="invest-type" value="poupanca">
-                                    <span>Poupan├ºa</span>
+                                    <span>Poupança</span>
                                 </label>
                             </div>
                             <div class="fgc-badge">
@@ -411,7 +411,7 @@
                                 <span>Investimento protegido pelo <strong><a href="https://fgc.org.br/" target="_blank"
                                             rel="noopener noreferrer"
                                             style="color: inherit; text-decoration: underline; text-decoration-color: rgba(16, 185, 129, 0.4); text-underline-offset: 2px;">FGC</a></strong>
-                                    at├® R$ 250 mil</span>
+                                    até R$ 250 mil</span>
                             </div>
                         </div>
     
@@ -451,19 +451,19 @@
                             <div class="radio-pills" style="margin-bottom: 0.5rem;">
                                 <label class="radio-pill">
                                     <input type="radio" name="rate-type" value="pos" checked>
-                                    <span>P├│s-fixada (% do CDI)</span>
+                                    <span>Pós-fixada (% do CDI)</span>
                                 </label>
                                 <label class="radio-pill">
                                     <input type="radio" name="rate-type" value="pre">
-                                    <span>Pr├®-fixada (% a.a.)</span>
+                                    <span>Pré-fixada (% a.a.)</span>
                                 </label>
                             </div>
                         </div>
     
-                        <!-- Rentabilidade P├│s -->
+                        <!-- Rentabilidade Pós -->
                         <div class="input-group slider-group" id="rentabilidade-pos-group">
                             <div class="slider-header" id="rate-pos-header">
-                                <label for="interest-rate-pos">Taxa P├│s-fixada (% do CDI)</label>
+                                <label for="interest-rate-pos">Taxa Pós-fixada (% do CDI)</label>
                                 <span class="value-display" id="val-rate-pos">100%</span>
                             </div>
                             <input type="range" id="interest-rate-pos" min="70" max="150" step="1" value="100"
@@ -471,10 +471,10 @@
                             <small class="helper-text" id="cdi-helper">Sincronizando taxas oficiais...</small>
                         </div>
     
-                        <!-- Rentabilidade Pr├® -->
+                        <!-- Rentabilidade Pré -->
                         <div class="input-group slider-group" id="rentabilidade-pre-group" style="display: none;">
                             <div class="slider-header" id="rate-pre-header">
-                                <label for="interest-rate-pre">Taxa Pr├®-fixada (% a.a.)</label>
+                                <label for="interest-rate-pre">Taxa Pré-fixada (% a.a.)</label>
                                 <span class="value-display" id="val-rate-pre">12,0%</span>
                             </div>
                             <input type="range" id="interest-rate-pre" min="1" max="25" step="0.1" value="12"
@@ -483,17 +483,17 @@
                                 investimento.</small>
                         </div>
     
-                        <!-- Card Informativo da Poupan├ºa (Oculto por padr├úo) -->
+                        <!-- Card Informativo da Poupança (Oculto por padrão) -->
                         <div class="input-group" id="poupanca-info" style="display: none; margin-top: 1rem;">
                             <div
                                 style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 8px; padding: 1rem;">
                                 <h4
                                     style="color: var(--brand-blue); font-size: 0.85rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                                    <i class="ph-fill ph-info"></i> Regra da Poupan├ºa
+                                    <i class="ph-fill ph-info"></i> Regra da Poupança
                                 </h4>
                                 <p style="color: var(--text-muted); font-size: 0.75rem; line-height: 1.4; margin: 0;"
                                     id="poupanca-rule-text">
-                                    Como a Selic est├í acima de 8,5% ao ano, o rendimento fixo ├® de <strong>0,5% ao m├¬s +
+                                    Como a Selic está acima de 8,5% ao ano, o rendimento fixo é de <strong>0,5% ao mês +
                                         Taxa Referencial (TR)</strong>. (Aprox. 6.17% a.a.)
                                 </p>
                             </div>
@@ -519,24 +519,24 @@
                             </div>
                         </div>
 
-                        <!-- Radar de C├ómbio e Mercado Global (API HG Brasil - Safe Data) -->
+                        <!-- Radar de Câmbio e Mercado Global (API HG Brasil - Safe Data) -->
                         <div class="glass-panel radar-panel" id="market-global-panel" style="margin-top: 0; border-left: 3px solid var(--brand-blue);">
                             <h4 style="color: var(--brand-blue); font-size: 0.85rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem;">
-                                <i class="ph-fill ph-globe"></i> C├ómbio e Mercado Global
+                                <i class="ph-fill ph-globe"></i> Câmbio e Mercado Global
                                 <span style="margin-left:auto; font-size:0.65rem; background: rgba(59, 130, 246, 0.1); padding: 2px 6px; border-radius: 4px; font-weight:normal;">Real-time</span>
                             </h4>
                             <div id="market-global-list" class="market-global-list" style="display: flex; flex-direction: column; gap: 0.6rem;">
                                 <div class="loading-market" style="text-align: center; padding: 1rem; color: var(--text-muted); font-size: 0.75rem;">
                                     <i class="ph ph-circle-notch ph-spin" style="font-size: 1.2rem; margin-bottom: 0.5rem; display: block;"></i>
-                                    Sincronizando C├ómbio...
+                                    Sincronizando Câmbio...
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Radar de Bolsas e ├ìndices (API HG Brasil) -->
+                        <!-- Radar de Bolsas e Índices (API HG Brasil) -->
                         <div class="glass-panel radar-panel" id="stock-indices-panel" style="margin-top: 0; border-left: 3px solid #8b5cf6;">
                             <h4 style="color: #8b5cf6; font-size: 0.85rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem;">
-                                <i class="ph-fill ph-chart-line-up"></i> ├ìndices e Bolsas Globais
+                                <i class="ph-fill ph-chart-line-up"></i> Índices e Bolsas Globais
                                 <span style="margin-left:auto; font-size:0.65rem; background: rgba(139, 92, 246, 0.1); padding: 2px 6px; border-radius: 4px; font-weight:normal;">HG API</span>
                             </h4>
                             <div id="stock-indices-list" class="stock-indices-list" style="display: flex; flex-direction: column; gap: 0.6rem;">
@@ -550,7 +550,7 @@
                             </div>
                         </div>
 
-                        <!-- Radar de Eventos (Agenda Econ├┤mica) -->
+                        <!-- Radar de Eventos (Agenda Econômica) -->
                         <div class="glass-panel radar-panel economic-calendar-panel" id="calendar-panel" style="margin-top: 0;">
                             <h4 style="color: var(--brand-blue); font-size: 0.85rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem;">
                                 <i class="ph-fill ph-calendar-blank"></i> Radar de Eventos
@@ -572,11 +572,11 @@
                     <!-- Main KPI Cards -->
                     <div class="kpi-grid">
                         <div class="glass-card kpi-card highlight">
-                            <span class="kpi-label">Valor Total L├¡quido
+                            <span class="kpi-label">Valor Total Líquido
                                 <span class="info-tooltip">
                                     <i class="ph ph-info"></i>
-                                    <span class="tooltip-text">Este ├® o valor final que sobra na sua m├úo. J├í calculamos
-                                        e subtra├¡mos automaticamente o Imposto de Renda (IR) conforme o prazo
+                                    <span class="tooltip-text">Este é o valor final que sobra na sua mão. Já calculamos
+                                        e subtraímos automaticamente o Imposto de Renda (IR) conforme o prazo
                                         escolhido.</span>
                                 </span>
                             </span>
@@ -600,23 +600,23 @@
                         </div>
                     </div>
 
-                    <!-- Parecer Financeiro Din├ómico (SEO / AdSense) -->
+                    <!-- Parecer Financeiro Dinâmico (SEO / AdSense) -->
                     <div id="financial-opinion-container" class="glass-panel" style="margin-top: 1.5rem; padding: 1.5rem; border-left: 4px solid var(--neon-green); box-shadow: 0 8px 20px rgba(0,0,0,0.4);">
                         <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; color: var(--text-main);">
                             <i class="ph-fill ph-file-text neon-text"></i>
                             Parecer Financeiro Inteligente
                         </h3>
                         <p id="financial-opinion-text" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin: 0;">
-                            Preencha os valores ao lado para visualizar a an├ílise detalhada do seu investimento, considerando o ganho real de capital e o impacto dos juros compostos ao longo do tempo.
+                            Preencha os valores ao lado para visualizar a análise detalhada do seu investimento, considerando o ganho real de capital e o impacto dos juros compostos ao longo do tempo.
                         </p>
                     </div>
 
-                    <!-- Gr├ífico -->
+                    <!-- Gráfico -->
                     <div class="glass-card chart-container">
                         <canvas id="growthChart"></canvas>
                     </div>
 
-                    <!-- M├│dulo de Not├¡cias (Ocupando o espa├ºo vago) -->
+                    <!-- Módulo de Notícias (Ocupando o espaço vago) -->
                     <div id="news-section" class="glass-panel"
                         style="margin-top: 1.5rem; padding: 1.5rem; display: none;">
                         <div
@@ -624,7 +624,7 @@
                             <h3
                                 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin: 0; display: flex; align-items: center; gap: 0.6rem;">
                                 <i class="ph-fill ph-newspaper-clipping neon-text"></i>
-                                ├Ültimas Not├¡cias do Mercado Financeiro
+                                Últimas Notícias do Mercado Financeiro
                             </h3>
                             <span class="helper-text" style="font-size: 0.7rem; opacity: 0.7;">Atualizado em tempo
                                 real</span>
@@ -635,19 +635,19 @@
                                 style="text-align: center; padding: 2rem; color: var(--text-muted);">
                                 <i class="ph ph-circle-notch ph-spin"
                                     style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
-                                <p>Sincronizando not├¡cias...</p>
+                                <p>Sincronizando notícias...</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- P├¡lula de Conhecimento (Dicion├írio Din├ómico) -->
+                    <!-- Pílula de Conhecimento (Dicionário Dinâmico) -->
                     <div id="educational-tip" class="glass-panel" style="margin-top: 1.5rem; border-left: 4px solid var(--brand-blue); padding: 1.5rem; display: none;">
                         <div style="display: flex; align-items: flex-start; gap: 1rem;">
                             <div style="background: rgba(59, 130, 246, 0.1); padding: 0.75rem; border-radius: 50%; color: var(--brand-blue);">
                                 <i class="ph-fill ph-lightbulb" style="font-size: 1.5rem;"></i>
                             </div>
                             <div style="flex: 1;">
-                                <h4 style="font-family: 'Outfit', sans-serif; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">P├¡lula de Conhecimento</h4>
+                                <h4 style="font-family: 'Outfit', sans-serif; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">Pílula de Conhecimento</h4>
                                 <h3 id="term-title" style="margin: 0 0 0.5rem 0; font-size: 1.25rem; color: var(--text-main);">--</h3>
                                 <p id="term-definition" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin: 0;"></p>
                             </div>
@@ -676,11 +676,11 @@
                             <article id="call-morning" class="call-article" style="display: block;">
                                 <!-- TRILHA_STATIC:morning:START -->
                                 <div id="morning-date" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.7rem;">
-                                    <i class="ph ph-calendar"></i> 02/07/2026 ÔÇó 08:30h
+                                    <i class="ph ph-calendar"></i> 02/07/2026 • 08:30h
                                 </div>
-                                <h4 id="morning-title" style="color: var(--text-main); font-size: 1.1rem; margin-bottom: 1rem;">V├®spera de Payroll: Mercado Redescobre o Risco Brasil e Ibovespa Sente o Baque</h4>
+                                <h4 id="morning-title" style="color: var(--text-main); font-size: 1.1rem; margin-bottom: 1rem;">Véspera de Payroll: Mercado Redescobre o Risco Brasil e Ibovespa Sente o Baque</h4>
                                 <div id="morning-body" style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">
-                                    <p><strong>Bom dia, investidor.</strong> A quinta-feira come├ºa com o mercado global em modo de espera, com todos os olhos voltados para o <strong>payroll americano</strong> que ser├í divulgado amanh├ú. A agenda de hoje ├® esvaziada nos Estados Unidos, mas o tom ├® de cautela ap├│s a fala do presidente do <strong>Federal Reserve, Kevin Warsh</strong>, em Sintra, que refor├ºou a possibilidade de alta de juros ainda este ano. O d├│lar se fortalece frente ├ás principais moedas, e os rendimentos dos <strong>Treasuries</strong> sobem. Os futuros de Nova York operam em leve baixa, enquanto as bolsas europeias recuam e a ├üsia fechou sem dire├º├úo ├║nica. O petr├│leo Brent tenta se estabilizar ao redor dos <strong>US$ 72</strong> por barril, ap├│s o forte tombo recente.</p><p>No Brasil, o clima ├® de <strong>redescoberta do risco</strong>. O mercado volta a precificar com mais cautela os ativos locais, pressionado pela deteriora├º├úo fiscal e pelo ru├¡do pol├¡tico. A pesquisa <strong>AtlasIntel</strong> trouxe ├á tona o impacto das investiga├º├Áes da PF contra o senador <strong>Jaques Wagner</strong> (PT) e a crise entre <strong>Fl├ívio Bolsonaro</strong> e <strong>Michelle Bolsonaro</strong>, que enfraquecem a pr├®-candidatura do senador. O cen├írio pol├¡tico incerto adiciona pr├¬mio de risco aos juros futuros e ao c├ómbio. O <strong>d├│lar comercial</strong> circula pr├│ximo de <strong>R$ 5,16</strong>, enquanto os contratos de juros longos sobem.</p><p>Para o <strong>Ibovespa</strong>, a expectativa ├® de um dia de <strong>busca por rea├º├úo</strong> ap├│s a queda recente. O ├¡ndice futuro opera perto dos <strong>173 mil pontos</strong>, ainda abaixo da resist├¬ncia dos 174 mil. O peso das commodities continua sendo um fator de press├úo: a <strong>Petrobras</strong> est├í no radar ap├│s o an├║ncio da redu├º├úo do pre├ºo do diesel com a retirada da subven├º├úo, enquanto a <strong>Vale</strong> acompanha a queda do min├®rio de ferro na China, que recuou 1,68% para <strong>US$ 108,02</strong> a tonelada. Os ADRs das duas empresas caem no pr├®-mercado, e o <strong>ETF EWZ</strong> tamb├®m opera em leve baixa.</p><p>Em meio a esse cen├írio, a orienta├º├úo de gestores como a <strong>Janus Henderson</strong> ├® de <strong>foco no b├ísico</strong>: reduzir riscos excessivos e priorizar ativos de qualidade. O mercado de <strong>day trade</strong> aponta suportes no mini-├¡ndice em torno dos 172.500 pontos, enquanto o minid├│lar testa resist├¬ncia nos <strong>R$ 5,18</strong>. A cautela deve dominar at├® a divulga├º├úo do payroll, que pode ditar o rumo dos ativos nas pr├│ximas semanas.</p>
+                                    <p><strong>Bom dia, investidor.</strong> A quinta-feira começa com o mercado global em modo de espera, com todos os olhos voltados para o <strong>payroll americano</strong> que será divulgado amanhã. A agenda de hoje é esvaziada nos Estados Unidos, mas o tom é de cautela após a fala do presidente do <strong>Federal Reserve, Kevin Warsh</strong>, em Sintra, que reforçou a possibilidade de alta de juros ainda este ano. O dólar se fortalece frente às principais moedas, e os rendimentos dos <strong>Treasuries</strong> sobem. Os futuros de Nova York operam em leve baixa, enquanto as bolsas europeias recuam e a Ásia fechou sem direção única. O petróleo Brent tenta se estabilizar ao redor dos <strong>US$ 72</strong> por barril, após o forte tombo recente.</p><p>No Brasil, o clima é de <strong>redescoberta do risco</strong>. O mercado volta a precificar com mais cautela os ativos locais, pressionado pela deterioração fiscal e pelo ruído político. A pesquisa <strong>AtlasIntel</strong> trouxe à tona o impacto das investigações da PF contra o senador <strong>Jaques Wagner</strong> (PT) e a crise entre <strong>Flávio Bolsonaro</strong> e <strong>Michelle Bolsonaro</strong>, que enfraquecem a pré-candidatura do senador. O cenário político incerto adiciona prêmio de risco aos juros futuros e ao câmbio. O <strong>dólar comercial</strong> circula próximo de <strong>R$ 5,16</strong>, enquanto os contratos de juros longos sobem.</p><p>Para o <strong>Ibovespa</strong>, a expectativa é de um dia de <strong>busca por reação</strong> após a queda recente. O índice futuro opera perto dos <strong>173 mil pontos</strong>, ainda abaixo da resistência dos 174 mil. O peso das commodities continua sendo um fator de pressão: a <strong>Petrobras</strong> está no radar após o anúncio da redução do preço do diesel com a retirada da subvenção, enquanto a <strong>Vale</strong> acompanha a queda do minério de ferro na China, que recuou 1,68% para <strong>US$ 108,02</strong> a tonelada. Os ADRs das duas empresas caem no pré-mercado, e o <strong>ETF EWZ</strong> também opera em leve baixa.</p><p>Em meio a esse cenário, a orientação de gestores como a <strong>Janus Henderson</strong> é de <strong>foco no básico</strong>: reduzir riscos excessivos e priorizar ativos de qualidade. O mercado de <strong>day trade</strong> aponta suportes no mini-índice em torno dos 172.500 pontos, enquanto o minidólar testa resistência nos <strong>R$ 5,18</strong>. A cautela deve dominar até a divulgação do payroll, que pode ditar o rumo dos ativos nas próximas semanas.</p>
                                 </div>
                                 <!-- TRILHA_STATIC:morning:END -->
                             </article>
@@ -692,7 +692,7 @@
                                 </div>
                                 <h4 id="coffee-title" style="color: var(--text-main); font-size: 1.1rem; margin-bottom: 1rem;">Carregando Coffee Break...</h4>
                                 <div id="coffee-body" style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">
-                                    <p>Consolidando o que aconteceu na primeira metade do preg├úo.</p>
+                                    <p>Consolidando o que aconteceu na primeira metade do pregão.</p>
                                 </div>
                                 <!-- TRILHA_STATIC:coffee:END -->
                             </article>
@@ -717,7 +717,7 @@
                         </footer>
                     </div>
 
-                    <!-- NOVO: Parceiros Oficiais (Ocupando o espa├ºo vago abaixo dos Calls) -->
+                    <!-- NOVO: Parceiros Oficiais (Ocupando o espaço vago abaixo dos Calls) -->
                     <div id="partners-section" style="margin-top: 1.5rem;">
                         <span style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; display: block; opacity: 0.8; text-align: center;">Parceiros Oficiais</span>
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
@@ -740,9 +740,9 @@
                                 <div style="background: #fff; border-radius: 10px; padding: 1rem 1.5rem; margin-bottom: 1rem; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
                                     <img src="assets/Logotipo_Oficial_IBA_JPG.jpg" alt="IBA Advogados" style="max-width: 250px; width: 100%; height: auto; display: block;">
                                 </div>
-                                <h4 style="color: #a78bfa; font-size: 0.9rem; margin: 0.5rem 0; font-family: 'Outfit', sans-serif;">Assessoria Jur├¡dica</h4>
+                                <h4 style="color: #a78bfa; font-size: 0.9rem; margin: 0.5rem 0; font-family: 'Outfit', sans-serif;">Assessoria Jurídica</h4>
                                 <a href="https://bio.site/ibaadvogados" target="_blank" rel="noopener" data-track-cat="Social" data-track-label="Site_IBA" style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; color: var(--text-muted); text-decoration: none; font-size: 0.8rem; margin-top: 1rem; opacity: 0.8; transition: opacity 0.2s;">
-                                    <i class="ph ph-scales" style="font-size: 1.2rem;"></i> Conhe├ºa a <strong>@ibaadvogados</strong>
+                                    <i class="ph ph-scales" style="font-size: 1.2rem;"></i> Conheça a <strong>@ibaadvogados</strong>
                                 </a>
                             </div>
 
@@ -751,16 +751,16 @@
                                 <img src="assets/toponeav-logonova.jpeg" alt="Top One AV" style="max-width: 190px; width: 100%; height: auto; margin: 0 auto 1rem; display: block; filter: drop-shadow(0 0 10px rgba(0,0,0,0.3));">
                                 <h4 style="color: #f59e0b; font-size: 0.9rem; margin: 0.5rem 0; font-family: 'Outfit', sans-serif;">Automobilismo Virtual</h4>
                                 <a href="https://www.instagram.com/toponeav/" target="_blank" rel="noopener" data-track-cat="Social" data-track-label="Instagram_TopOne" style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; color: var(--text-muted); text-decoration: none; font-size: 0.8rem; margin-top: 1rem; opacity: 0.8; transition: opacity 0.2s;">
-                                    <i class="ph ph-instagram-logo" style="font-size: 1.2rem;"></i> Conhe├ºa a <strong>@toponeav_oficial</strong>
+                                    <i class="ph ph-instagram-logo" style="font-size: 1.2rem;"></i> Conheça a <strong>@toponeav_oficial</strong>
                                 </a>
                             </div>
 
-                            <!-- ESPA├çO PARA NOVO PARCEIRO -->
+                            <!-- ESPAÇO PARA NOVO PARCEIRO -->
                             <div class="glass-panel" style="padding: 2rem 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 2px dashed rgba(255,255,255,0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.2);" onclick="document.getElementById('btn-open-contact').click()" onmouseover="this.style.borderColor='rgba(255,255,255,0.3)'; this.style.background='rgba(0,0,0,0.4)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'; this.style.background='rgba(0,0,0,0.2)';">
                                 <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
                                     <i class="ph ph-plus" style="font-size: 1.8rem; color: var(--text-muted);"></i>
                                 </div>
-                                <h4 style="color: var(--text-main); font-size: 0.95rem; margin: 0.5rem 0; font-family: 'Outfit', sans-serif;">Espa├ºo Dispon├¡vel</h4>
+                                <h4 style="color: var(--text-main); font-size: 0.95rem; margin: 0.5rem 0; font-family: 'Outfit', sans-serif;">Espaço Disponível</h4>
                                 <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem; line-height: 1.4; max-width: 180px;">Sua marca apresentada para nossa comunidade de investidores.</p>
                                 <a href="#" onclick="event.preventDefault(); document.getElementById('btn-open-contact').click()" style="display: inline-block; margin-top: 1rem; padding: 0.4rem 1rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); color: var(--text-muted); font-size: 0.75rem; text-decoration: none; transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='var(--text-muted)';">Seja um Parceiro</a>
                             </div>
@@ -772,11 +772,11 @@
             </div>
         </section>
 
-        <!-- View B├ÜSSOLA: Diagn├│stico de Sa├║de Financeira -->
+        <!-- View BÚSSOLA: Diagnóstico de Saúde Financeira -->
         <section id="bussola-view" class="view-section" style="display: none;">
             <style>
                 /* =========================================
-                   B├ÜSSOLA TRILHA - ESTILOS PREMIUM
+                   BÚSSOLA TRILHA - ESTILOS PREMIUM
                    ========================================= */
                 .bussola-hero {
                     text-align: center;
@@ -1035,7 +1035,7 @@
                     font-weight: 700;
                     color: var(--text-main);
                 }
-                /* Alertas T├íticos */
+                /* Alertas Táticos */
                 .alert-tatico {
                     border-radius: 8px;
                     padding: 1rem 1.25rem;
@@ -1083,57 +1083,57 @@
                 #insight-text strong { color: var(--text-main); }
             </style>
 
-            <!-- Hero da B├║ssola -->
+            <!-- Hero da Bússola -->
             <div class="bussola-hero">
                 <i class="ph-fill ph-compass bussola-icon"></i>
-                <h2>B├║ssola Trilha</h2>
-                <p>Diagn├│stico gratuito da sua sa├║de financeira. Em segundos, nossa IA analisa sua situa├º├úo e aponta o caminho mais inteligente para voc├¬ sair das d├¡vidas e construir patrim├┤nio.</p>
+                <h2>Bússola Trilha</h2>
+                <p>Diagnóstico gratuito da sua saúde financeira. Em segundos, nossa IA analisa sua situação e aponta o caminho mais inteligente para você sair das dívidas e construir patrimônio.</p>
                 <span class="compliance-badge">
                     <i class="ph-fill ph-shield-check"></i>
-                    Dados Locais ┬À Nenhuma informa├º├úo ├® transmitida ┬À Padr├úo CVM
+                    Dados Locais · Nenhuma informação é transmitida · Padrão CVM
                 </span>
             </div>
 
             <!-- Grid Principal -->
             <div class="bussola-grid">
 
-                <!-- COLUNA ESQUERDA: Formul├írio de Inputs -->
+                <!-- COLUNA ESQUERDA: Formulário de Inputs -->
                 <div class="bussola-form-panel">
                     <h3><i class="ph-fill ph-sliders"></i> Informe seus Dados</h3>
 
                     <div class="bussola-input-group">
-                        <label for="inp-renda">­ƒÆ░ Renda L├¡quida Mensal (R$)</label>
+                        <label for="inp-renda">💰 Renda Líquida Mensal (R$)</label>
                         <input type="number" id="inp-renda" class="bussola-input" placeholder="Ex: 3500" min="0" step="100">
                     </div>
 
                     <div class="bussola-input-group">
-                        <label for="inp-divida">­ƒôø Soma Total das D├¡vidas (R$)</label>
+                        <label for="inp-divida">📛 Soma Total das Dívidas (R$)</label>
                         <input type="number" id="inp-divida" class="bussola-input" placeholder="Ex: 12000" min="0" step="100">
                     </div>
 
                     <div class="bussola-input-group">
-                        <label for="inp-bens">­ƒÅá Valor Estimado dos Seus Bens (R$)</label>
+                        <label for="inp-bens">🏠 Valor Estimado dos Seus Bens (R$)</label>
                         <input type="number" id="inp-bens" class="bussola-input" placeholder="Ex: 80000" min="0" step="100">
-                        <small style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.3rem; display: block;">Inclua ve├¡culos, im├│veis, investimentos, etc.</small>
+                        <small style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.3rem; display: block;">Inclua veículos, imóveis, investimentos, etc.</small>
                     </div>
 
                     <div class="bussola-input-group">
-                        <label for="sel-fluxo">­ƒôè Como est├í seu or├ºamento mensal?</label>
+                        <label for="sel-fluxo">📊 Como está seu orçamento mensal?</label>
                         <select id="sel-fluxo" class="bussola-input">
-                            <option value="sobra">Ô£à Sobra dinheiro todo m├¬s</option>
-                            <option value="empata">ÔÜû´©Å Empata ÔÇô gastamos tudo que entra</option>
-                            <option value="falta">ÔÜá´©Å Falta ÔÇô gasto mais do que ganho</option>
+                            <option value="sobra">✅ Sobra dinheiro todo mês</option>
+                            <option value="empata">⚖️ Empata – gastamos tudo que entra</option>
+                            <option value="falta">⚠️ Falta – gasto mais do que ganho</option>
                         </select>
                     </div>
 
                     <div class="bussola-input-group">
-                        <label for="sel-tipo-divida">­ƒöÑ Qual ├® a sua pior d├¡vida?</label>
+                        <label for="sel-tipo-divida">🔥 Qual é a sua pior dívida?</label>
                         <select id="sel-tipo-divida" class="bussola-input">
-                            <option value="nenhuma">­ƒƒó Nenhuma d├¡vida</option>
-                            <option value="cartao">­ƒö┤ Cart├úo de cr├®dito / Cheque especial</option>
-                            <option value="consumo">­ƒƒá Contas de consumo (luz, ├ígua, aluguel)</option>
-                            <option value="pessoal">­ƒƒí Empr├®stimo pessoal / Consignado</option>
-                            <option value="financiamento">­ƒöÁ Financiamento (ve├¡culo ou im├│vel)</option>
+                            <option value="nenhuma">🟢 Nenhuma dívida</option>
+                            <option value="cartao">🔴 Cartão de crédito / Cheque especial</option>
+                            <option value="consumo">🟠 Contas de consumo (luz, água, aluguel)</option>
+                            <option value="pessoal">🟡 Empréstimo pessoal / Consignado</option>
+                            <option value="financiamento">🔵 Financiamento (veículo ou imóvel)</option>
                         </select>
                     </div>
 
@@ -1141,21 +1141,21 @@
                         <label class="bussola-check-group" for="chk-idade-divida">
                             <input type="checkbox" id="chk-idade-divida">
                             <span class="check-label">
-                                <strong>ÔÜû´©Å Verificar Prescri├º├úo (STJ)</strong>
-                                Marque se alguma d├¡vida tem mais de 5 anos sem contato oficial do credor.
+                                <strong>⚖️ Verificar Prescrição (STJ)</strong>
+                                Marque se alguma dívida tem mais de 5 anos sem contato oficial do credor.
                             </span>
                         </label>
                     </div>
 
                     <button id="btn-analyze" class="btn-analyze" data-track-cat="Bussola" data-track-label="Analisar_Diagnostico">
                         <i class="ph-fill ph-magnifying-glass"></i>
-                        Analisar Minha Situa├º├úo
+                        Analisar Minha Situação
                     </button>
 
                     <!-- Selo de Parceria -->
                     <div style="margin-top: 1.5rem; text-align: center; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.08);">
                         <p id="iba-text-sidebar" style="font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.8rem; opacity: 0.7; transition: all 0.5s ease;">
-                            Apoio Jur├¡dico Especializado
+                            Apoio Jurídico Especializado
                         </p>
                         <a href="https://bio.site/ibaadvogados" target="_blank" rel="noopener noreferrer" style="display: inline-block; transition: all 0.3s ease; text-decoration: none;">
                             <img id="iba-logo-sidebar" src="assets/Logotipo_Oficial_IBA_JPG.jpg" alt="IBA Advogados" 
@@ -1165,16 +1165,16 @@
                         </a>
                     </div>
 
-                    <!-- WIDGET DIN├éMICO (Aparece ap├│s a an├ílise) -->
+                    <!-- WIDGET DINÂMICO (Aparece após a análise) -->
                     <div id="left-column-widget" style="display: none; margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem;">
                         
-                        <!-- Term├┤metro de Urg├¬ncia -->
+                        <!-- Termômetro de Urgência -->
                         <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);">
                             <p style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 6px;">
-                                <i class="ph-fill ph-gauge"></i> N├¡vel de Criticidade
+                                <i class="ph-fill ph-gauge"></i> Nível de Criticidade
                             </p>
                             
-                            <!-- Barra de preenchimento din├ómico -->
+                            <!-- Barra de preenchimento dinâmico -->
                             <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-bottom: 0.75rem;">
                                 <div id="criticidade-barra" style="width: 0%; height: 100%; transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); background: var(--neon-green);"></div>
                             </div>
@@ -1183,17 +1183,17 @@
                             <p id="criticidade-subtexto" style="font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; line-height: 1.3;">--</p>
                         </div>
 
-                        <!-- Badge de Confian├ºa -->
+                        <!-- Badge de Confiança -->
                         <div style="display: flex; flex-direction: column; gap: 0.5rem; background: rgba(16, 185, 129, 0.04); border: 1px dashed rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 1rem; text-align: left;">
                             <div style="display: flex; align-items: center; gap: 8px;">
                                 <div style="width: 6px; height: 6px; background: var(--neon-green); border-radius: 50%; box-shadow: 0 0 8px var(--neon-green);"></div>
-                                <span style="font-size: 0.7rem; font-weight: 700; color: var(--neon-green); text-transform: uppercase; letter-spacing: 1px;">An├ílise IA Criptografada</span>
+                                <span style="font-size: 0.7rem; font-weight: 700; color: var(--neon-green); text-transform: uppercase; letter-spacing: 1px;">Análise IA Criptografada</span>
                             </div>
                             <p style="font-size: 0.65rem; color: var(--text-muted); margin: 0; line-height: 1.4;">
-                                <i class="ph ph-lock-key"></i> Nenhum dado financeiro foi salvo. Processamento 100% an├┤nimo efetuado localmente no seu dispositivo.
+                                <i class="ph ph-lock-key"></i> Nenhum dado financeiro foi salvo. Processamento 100% anônimo efetuado localmente no seu dispositivo.
                             </p>
                             <p style="font-size: 0.55rem; color: rgba(255,255,255,0.3); margin: 0; margin-top: 4px; text-transform: uppercase;">
-                                Sistema Desenvolvido sob Padr├Áes CVM.
+                                Sistema Desenvolvido sob Padrões CVM.
                             </p>
                         </div>
                     </div>
@@ -1205,32 +1205,32 @@
                     <!-- Placeholder inicial -->
                     <div id="results-placeholder" class="results-placeholder-bussola">
                         <i class="ph ph-compass"></i>
-                        <p><strong style="color: var(--text-main);">Aguardando Diagn├│stico</strong><br>Preencha os campos ao lado e clique em <em>"Analisar"</em>. Nossa IA vai mapear sua situa├º├úo e entregar um plano de a├º├úo personalizado.</p>
+                        <p><strong style="color: var(--text-main);">Aguardando Diagnóstico</strong><br>Preencha os campos ao lado e clique em <em>"Analisar"</em>. Nossa IA vai mapear sua situação e entregar um plano de ação personalizado.</p>
                     </div>
 
                     <!-- Resultados (injetados via JS) -->
                     <div id="results-content" style="display: none; flex-direction: column; gap: 1rem;">
 
-                        <!-- Score de Sa├║de -->
+                        <!-- Score de Saúde -->
                         <div class="score-card">
-                            <h4><i class="ph ph-heart-beat"></i> Score de Sa├║de Financeira</h4>
+                            <h4><i class="ph ph-heart-beat"></i> Score de Saúde Financeira</h4>
                             <div class="score-display" id="health-score">--</div>
                             <p id="health-desc">Calculando...</p>
                         </div>
 
-                        <!-- M├®tricas Calculadas -->
+                        <!-- Métricas Calculadas -->
                         <div class="metrics-mini-grid">
                             <div class="metric-mini-card">
-                                <span class="metric-label">Patrim├┤nio</span>
+                                <span class="metric-label">Patrimônio</span>
                                 <span class="metric-value" id="res-patrimonio">--</span>
                             </div>
                             <div class="metric-mini-card" style="position: relative; z-index: 50;">
                                 <span class="metric-label" style="display: flex; align-items: center; gap: 4px; overflow: visible; position: relative; z-index: 51;">
-                                    Tempo p/ Quitar D├¡vida
+                                    Tempo p/ Quitar Dívida
                                     <span class="info-tooltip">
                                         <i class="ph ph-info" style="font-size: 1rem; color: var(--brand-blue);"></i>
                                         <span class="tooltip-text" style="text-transform: none; letter-spacing: normal; width: 220px; font-size: 0.7rem; font-weight: normal; padding: 0.8rem;">
-                                            Mostra quantos meses levariam se voc├¬ destinasse <strong>100% do seu sal├írio</strong> s├│ para a d├¡vida, sem gastar 1 centavo com contas de sobreviv├¬ncia. Ajuda a medir a gravidade.
+                                            Mostra quantos meses levariam se você destinasse <strong>100% do seu salário</strong> só para a dívida, sem gastar 1 centavo com contas de sobrevivência. Ajuda a medir a gravidade.
                                         </span>
                                     </span>
                                 </span>
@@ -1238,21 +1238,21 @@
                             </div>
                         </div>
 
-                        <!-- Alertas T├íticos -->
+                        <!-- Alertas Táticos -->
                         <div id="alert-balde-furado" class="alert-tatico alert-balde">
-                            <strong>­ƒÜ¿ Alerta: Balde Furado Detectado</strong>
-                            Seu or├ºamento est├í deficit├írio ÔÇö voc├¬ gasta mais do que ganha. Antes de qualquer outra estrat├®gia, ├® preciso estancar o vazamento. Analise seus gastos fixos e elimine os sup├®rfluos. Considere o apoio de um profissional para um or├ºamento de emerg├¬ncia.
+                            <strong>🚨 Alerta: Balde Furado Detectado</strong>
+                            Seu orçamento está deficitário — você gasta mais do que ganha. Antes de qualquer outra estratégia, é preciso estancar o vazamento. Analise seus gastos fixos e elimine os supérfluos. Considere o apoio de um profissional para um orçamento de emergência.
                         </div>
 
                         <div id="alert-prescricao" class="alert-tatico alert-prescricao">
-                            <strong>ÔÜû´©Å Aten├º├úo: Poss├¡vel Prescri├º├úo (STJ)</strong>
-                            D├¡vidas com mais de 5 anos sem reconhecimento podem estar prescritas (art. 206 do CC). Isso significa que o credor <em>n├úo pode mais cobrar judicialmente</em>. Consulte um advogado especializado antes de pagar qualquer valor nessa situa├º├úo.
+                            <strong>⚖️ Atenção: Possível Prescrição (STJ)</strong>
+                            Dívidas com mais de 5 anos sem reconhecimento podem estar prescritas (art. 206 do CC). Isso significa que o credor <em>não pode mais cobrar judicialmente</em>. Consulte um advogado especializado antes de pagar qualquer valor nessa situação.
                         </div>
 
-                        <!-- Insight S├¬nior -->
+                        <!-- Insight Sênior -->
                         <div class="insight-card">
-                            <h4><i class="ph-fill ph-strategy"></i> Plano de A├º├úo Estrat├®gico</h4>
-                            <div id="insight-text">Processando an├ílise...</div>
+                            <h4><i class="ph-fill ph-strategy"></i> Plano de Ação Estratégico</h4>
+                            <div id="insight-text">Processando análise...</div>
                         </div>
 
                         <!-- CTAs de Parceiros Especializados -->
@@ -1270,8 +1270,8 @@
                                    onmouseout="this.style.background='rgba(139,92,246,0.07)'; this.style.transform='translateY(0)'; this.style.boxShadow='none'">
                                     <i class="ph-fill ph-scales" style="font-size: 1.8rem; color: #a78bfa;"></i>
                                     <span style="font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 700; color: #a78bfa;">IBA Advogados</span>
-                                    <span style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.3;">Negocia├º├úo de d├¡vidas e defesa dos seus direitos</span>
-                                    <span style="font-size: 0.65rem; background: rgba(139,92,246,0.15); color: #a78bfa; padding: 2px 10px; border-radius: 10px; border: 1px solid rgba(139,92,246,0.3); margin-top: 4px;">Ver Contato ÔåÆ</span>
+                                    <span style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.3;">Negociação de dívidas e defesa dos seus direitos</span>
+                                    <span style="font-size: 0.65rem; background: rgba(139,92,246,0.15); color: #a78bfa; padding: 2px 10px; border-radius: 10px; border: 1px solid rgba(139,92,246,0.3); margin-top: 4px;">Ver Contato →</span>
                                 </a>
 
                                 <!-- SGA Invest -->
@@ -1283,13 +1283,13 @@
                                    onmouseout="this.style.background='rgba(16,185,129,0.07)'; this.style.transform='translateY(0)'; this.style.boxShadow='none'">
                                     <i class="ph-fill ph-trend-up" style="font-size: 1.8rem; color: var(--neon-green);"></i>
                                     <span style="font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--neon-green);">SGA Invest</span>
-                                    <span style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.3;">Construa patrim├┤nio ap├│s sair das d├¡vidas</span>
-                                    <span style="font-size: 0.65rem; background: rgba(16,185,129,0.12); color: var(--neon-green); padding: 2px 10px; border-radius: 10px; border: 1px solid rgba(16,185,129,0.3); margin-top: 4px;">Falar com Assessor ÔåÆ</span>
+                                    <span style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.3;">Construa patrimônio após sair das dívidas</span>
+                                    <span style="font-size: 0.65rem; background: rgba(16,185,129,0.12); color: var(--neon-green); padding: 2px 10px; border-radius: 10px; border: 1px solid rgba(16,185,129,0.3); margin-top: 4px;">Falar com Assessor →</span>
                                 </a>
 
                             </div>
                             <p style="font-size: 0.6rem; color: var(--text-muted); text-align: center; margin-top: 1rem; opacity: 0.5;">
-                                Parceiros verificados ┬À Conte├║do educativo ┬À Padr├úo CVM
+                                Parceiros verificados · Conteúdo educativo · Padrão CVM
                             </p>
                         </div>
                     </div>
@@ -1297,10 +1297,10 @@
             </div>
         </section>
 
-        <!-- View 2: Gamifica├º├úo -->
+        <!-- View 2: Gamificação -->
         <section id="gamification-view" class="view-section" style="display: none;">
             <div class="glass-panel gamification-panel">
-                <!-- V├¡deo de Destaque Premium -->
+                <!-- Vídeo de Destaque Premium -->
                 <div class="hero-video-container">
                     <video autoplay loop muted playsinline poster="img/brain_bg.png" class="hero-video">
                         <source src="assets/Golden_money_bag_glowing_arrow_delpmaspu_.mp4" type="video/mp4">
@@ -1311,23 +1311,23 @@
                     <div class="challenge-info">
                         <div
                             style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 0.5rem;">
-                            <h2 style="margin-bottom: 0;">Jornada dos Dep├│sitos</h2>
+                            <h2 style="margin-bottom: 0;">Jornada dos Depósitos</h2>
                             <span class="info-tooltip">
                                 <i class="ph-fill ph-info" style="font-size: 1.4rem;"></i>
-                                <span class="tooltip-text">A Jornada utiliza uma Progress├úo Aritm├®tica para dividir sua
-                                    meta em dep├│sitos crescentes. O saldo acumulado rende 100% do CDI diariamente,
-                                    ajudando voc├¬ a chegar no objetivo muito mais r├ípido que na poupan├ºa!</span>
+                                <span class="tooltip-text">A Jornada utiliza uma Progressão Aritmética para dividir sua
+                                    meta em depósitos crescentes. O saldo acumulado rende 100% do CDI diariamente,
+                                    ajudando você a chegar no objetivo muito mais rápido que na poupança!</span>
                             </span>
                         </div>
-                        <p>Defina o valor da sua meta e em quantas etapas (dep├│sitos) deseja chegar l├í. Seu dinheiro
+                        <p>Defina o valor da sua meta e em quantas etapas (depósitos) deseja chegar lá. Seu dinheiro
                             rende a cada passo.</p>
                     </div>
 
-                    <!-- Configura├º├úo da Jornada -->
+                    <!-- Configuração da Jornada -->
                     <div class="journey-config" id="journey-setup-panel"
                         style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: var(--radius-md); border: var(--glass-border); margin: 1.5rem 0; display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;">
                         <div class="input-group" style="flex: 2; min-width: 200px;">
-                            <label for="chal-val-meta">Qual ├® a sua Meta Financeira? (R$)</label>
+                            <label for="chal-val-meta">Qual é a sua Meta Financeira? (R$)</label>
                             <input type="number" id="chal-val-meta" class="cyber-input" value="10000" min="100"
                                 step="100"
                                 style="width: 100%; padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: var(--text-main); font-family: var(--font-body);">
@@ -1355,7 +1355,7 @@
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <span class="progress-label" style="margin-bottom: 0;">Meta: R$ <span class="neon-text glow" id="chal-display-meta">0,00</span></span>
                             
-                            <!-- NOVO: Seletor Din├ómico durante a Jornada -->
+                            <!-- NOVO: Seletor Dinâmico durante a Jornada -->
                             <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
                                 <span style="font-size: 0.7rem; color: var(--text-muted);">Rentabilidade Atual: <strong id="chal-yield-current" class="neon-text">100%</strong> do CDI</span>
                                 <input type="range" id="chal-yield-slider-active" class="neon-slider" min="80" max="150" value="100" step="1" style="width: 120px; height: 4px;">
@@ -1364,7 +1364,7 @@
                         <div class="progress-bar-bg">
                             <div class="progress-bar-fill" id="challenge-progress-fill" style="width: 0%;"></div>
                         </div>
-                        <span class="progress-status" id="challenge-status-text">0 / X dep├│sitos completados</span>
+                        <span class="progress-status" id="challenge-status-text">0 / X depósitos completados</span>
                     </div>
                 </header>
 
@@ -1386,7 +1386,7 @@
                 <div class="gamification-actions" id="gamification-actions"
                     style="display: none; justify-content: center; gap: 1rem;">
                     <button class="btn btn-outline" id="btn-reset-challenge" style="flex: 1; max-width: 250px;">Zerar
-                        Dep├│sitos</button>
+                        Depósitos</button>
                     <button class="btn btn-primary" id="btn-new-journey" style="flex: 1; max-width: 250px;">Criar Nova
                         Jornada</button>
                 </div>
@@ -1398,7 +1398,7 @@
             <div class="glass-panel dividend-panel">
                 <header class="dividend-header" style="text-align: center; margin-bottom: 2rem;">
                     <h2 style="font-size: 1.8rem; color: var(--text-main); margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
-                        <i class="ph-fill ph-hand-coins" style="color: var(--neon-green);"></i> Pr├│ximos Dividendos
+                        <i class="ph-fill ph-hand-coins" style="color: var(--neon-green);"></i> Próximos Dividendos
                     </h2>
                     <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 600px; margin: 0 auto;">Agenda consolidada de proventos das principais empresas da B3. Dados capturados via <strong>Fontes de Mercado (Ref: Investidor10)</strong>.</p>
                     <div style="margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 4px 12px; border-radius: 20px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); font-size: 0.75rem;">
@@ -1434,18 +1434,18 @@
                 <!-- GUIA EDUCACIONAL DE DIVIDENDOS -->
                 <div class="dividend-education-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem;">
                     
-                    <!-- Card 1: O que s├úo -->
+                    <!-- Card 1: O que são -->
                     <div class="glass-panel" style="padding: 1.5rem; border: 1px solid rgba(59, 130, 246, 0.2); background: rgba(59, 130, 246, 0.03);">
                         <h3 style="color: var(--brand-blue); font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-                            <i class="ph-fill ph-question"></i> O que s├úo Dividendos?
+                            <i class="ph-fill ph-question"></i> O que são Dividendos?
                         </h3>
                         <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;">
-                            Representam a distribui├º├úo de uma parte dos <strong>lucros</strong> de uma empresa aos seus acionistas. Essa pr├ítica permite que investidores sejam remunerados regularmente, sem precisar vender suas a├º├Áes.
+                            Representam a distribuição de uma parte dos <strong>lucros</strong> de uma empresa aos seus acionistas. Essa prática permite que investidores sejam remunerados regularmente, sem precisar vender suas ações.
                         </p>
                         <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05);">
                             <ul style="list-style: none; padding: 0; font-size: 0.8rem; color: var(--text-muted);">
-                                <li style="margin-bottom: 0.5rem;"><i class="ph ph-check-circle" style="color: var(--neon-green);"></i> <strong>Ordin├írios:</strong> Pagos do lucro acumulado.</li>
-                                <li><i class="ph ph-check-circle" style="color: var(--neon-green);"></i> <strong>Extraordin├írios:</strong> Resultados excepcionais.</li>
+                                <li style="margin-bottom: 0.5rem;"><i class="ph ph-check-circle" style="color: var(--neon-green);"></i> <strong>Ordinários:</strong> Pagos do lucro acumulado.</li>
+                                <li><i class="ph ph-check-circle" style="color: var(--neon-green);"></i> <strong>Extraordinários:</strong> Resultados excepcionais.</li>
                             </ul>
                         </div>
                     </div>
@@ -1466,7 +1466,7 @@
                             </div>
                             <div style="display: flex; gap: 0.75rem;">
                                 <span style="background: var(--neon-green); color: #000; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: bold; flex-shrink: 0;">3</span>
-                                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;"><strong>Cr├®dito:</strong> O valor cai automaticamente na sua conta da corretora.</p>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;"><strong>Crédito:</strong> O valor cai automaticamente na sua conta da corretora.</p>
                             </div>
                         </div>
                     </div>
@@ -1474,22 +1474,22 @@
                     <!-- Card 3: Como Calcular -->
                     <div class="glass-panel" style="padding: 1.5rem; border: 1px solid rgba(251, 191, 36, 0.2); background: rgba(251, 191, 36, 0.03);">
                         <h3 style="color: #fbbf24; font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-                            <i class="ph-fill ph-calculator"></i> F├│rmulas de Sucesso
+                            <i class="ph-fill ph-calculator"></i> Fórmulas de Sucesso
                         </h3>
                         <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
-                            <span style="font-size: 0.65rem; color: #fbbf24; text-transform: uppercase; letter-spacing: 1px;">Dividendo por A├º├úo</span>
-                            <p style="font-family: monospace; font-size: 0.85rem; color: var(--text-main); margin: 5px 0 0 0;">Lucro L├¡quido ├À N┬║ de A├º├Áes</p>
+                            <span style="font-size: 0.65rem; color: #fbbf24; text-transform: uppercase; letter-spacing: 1px;">Dividendo por Ação</span>
+                            <p style="font-family: monospace; font-size: 0.85rem; color: var(--text-main); margin: 5px 0 0 0;">Lucro Líquido ÷ Nº de Ações</p>
                         </div>
                         <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px;">
                             <span style="font-size: 0.65rem; color: #fbbf24; text-transform: uppercase; letter-spacing: 1px;">Dividend Yield (DY)</span>
-                            <p style="font-family: monospace; font-size: 0.85rem; color: var(--text-main); margin: 5px 0 0 0;">(Dividendo ├À Pre├ºo) ├ù 100</p>
+                            <p style="font-family: monospace; font-size: 0.85rem; color: var(--text-main); margin: 5px 0 0 0;">(Dividendo ÷ Preço) × 100</p>
                         </div>
-                        <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 1rem; font-style: italic;">Ex: R$ 5,00 pagos por uma a├º├úo de R$ 100,00 = 5% de Yield.</p>
+                        <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 1rem; font-style: italic;">Ex: R$ 5,00 pagos por uma ação de R$ 100,00 = 5% de Yield.</p>
                     </div>
 
                 </div>
 
-                <!-- BOT├âO FONTE OFICIAL B3 -->
+                <!-- BOTÃO FONTE OFICIAL B3 -->
                 <div style="margin-top: 2rem; text-align: center;">
                     <a href="https://b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/acoes/consultas/dividendos-e-outros-eventos-corporativos/" 
                        target="_blank" 
@@ -1507,7 +1507,7 @@
                     <h2 style="font-size: 1.8rem; color: var(--text-main); margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
                         <i class="ph-fill ph-bank" style="color: var(--neon-green);"></i> Painel do Tesouro Direto
                     </h2>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 600px; margin: 0 auto;">Simula├º├úo baseada em taxas oficiais do portal <strong>Tesouro Transparente</strong>. Pre├ºos e taxas para fins de proje├º├úo gr├ífica (Dados D-1, n├úo on-line).</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 600px; margin: 0 auto;">Simulação baseada em taxas oficiais do portal <strong>Tesouro Transparente</strong>. Preços e taxas para fins de projeção gráfica (Dados D-1, não on-line).</p>
                     <div id="market-status-badge" style="margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 4px 12px; border-radius: 20px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); font-size: 0.75rem; font-weight: 600;">
                         <i class="ph-fill ph-circle" id="status-icon" style="color: #10b981;"></i>
                         <span id="status-text">Sincronizando...</span>
@@ -1517,11 +1517,11 @@
                 <!-- NOVO: Simulador Integrado do Tesouro -->
                 <div class="glass-panel" style="margin-bottom: 3rem; padding: 2rem; border: 1px solid rgba(16, 185, 129, 0.2);">
                     <div class="treasury-sim-grid">
-                        <!-- Par├ómetros -->
+                        <!-- Parâmetros -->
                         <div class="simulation-controls">
                             <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
                                 <i class="ph-fill ph-sliders-horizontal neon-text"></i>
-                                Configurar Simula├º├úo
+                                Configurar Simulação
                             </h3>
 
                             <div class="input-group" style="margin-bottom: 1.5rem;">
@@ -1551,11 +1551,11 @@
                             <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 1.5rem;">
                                 <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; margin: 0;">
                                     <i class="ph ph-info" style="color: var(--brand-blue);"></i> 
-                                    A simula├º├úo considera a <strong>Taxa B3 de 0,20% a.a.</strong> e o <strong>IR Regressivo</strong> (15% a 22,5%) sobre os ganhos de todos os t├¡tulos p├║blicos.
+                                    A simulação considera a <strong>Taxa B3 de 0,20% a.a.</strong> e o <strong>IR Regressivo</strong> (15% a 22,5%) sobre os ganhos de todos os títulos públicos.
                                 </p>
                             </div>
 
-                            <!-- V├¡deo Educativo Oficial -->
+                            <!-- Vídeo Educativo Oficial -->
                             <div class="video-container" style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); background: #000;">
                                 <div class="youtube-preview-card" onclick="loadYoutubeVideo(this)">
                                     <!-- Custom Cover Image -->
@@ -1568,7 +1568,7 @@
                                         </div>
                                         <div style="display: flex; flex-direction: column;">
                                             <span style="color: #fff; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.95rem; text-shadow: 0 2px 4px rgba(0,0,0,0.5); line-height: 1.2;">Como investir no Tesouro Direto</span>
-                                            <span style="color: rgba(255,255,255,0.7); font-size: 0.75rem; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">Passo a passo ┬À ├ügora Investimentos</span>
+                                            <span style="color: rgba(255,255,255,0.7); font-size: 0.75rem; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">Passo a passo · Ágora Investimentos</span>
                                         </div>
                                     </div>
 
@@ -1586,9 +1586,9 @@
                             </div>
                         </div>
 
-                        <!-- Gr├ífico Comparativo -->
+                        <!-- Gráfico Comparativo -->
                         <div class="simulation-result">
-                            <!-- Label do T├¡tulo Vencedor -->
+                            <!-- Label do Título Vencedor -->
                             <div id="winner-badge-container" style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); padding: 6px 12px; border-radius: 6px; width: fit-content;">
                                 <i class="ph-fill ph-medal" style="color: var(--neon-green);"></i>
                                 <span style="font-size: 0.75rem; color: var(--text-muted);">Melhor rendimento projetado:</span>
@@ -1598,7 +1598,7 @@
                             <!-- KPI Cards do Tesouro -->
                             <div class="kpi-grid" style="margin-bottom: 1.5rem;">
                                 <div class="glass-card kpi-card highlight" style="padding: 1rem;">
-                                    <span class="kpi-label" style="font-size: 0.7rem;">Valor Total L├¡quido</span>
+                                    <span class="kpi-label" style="font-size: 0.7rem;">Valor Total Líquido</span>
                                     <strong class="kpi-value neon-text" id="treasury-res-net-total" style="font-size: 1.2rem;">R$ 0,00</strong>
                                 </div>
                                 <div class="glass-card kpi-card" style="padding: 1rem;">
@@ -1619,7 +1619,7 @@
 
                             <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
                                 <i class="ph-fill ph-chart-line-up neon-text"></i>
-                                Comparativo: Tesouro vs Poupan├ºa
+                                Comparativo: Tesouro vs Poupança
                             </h3>
                             <div class="glass-card chart-container" style="height: 350px; padding: 1rem; background: rgba(0,0,0,0.3);">
                                 <canvas id="treasuryGrowthChart"></canvas>
@@ -1634,7 +1634,7 @@
                         <div>
                             <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.2rem; margin: 0; display: flex; align-items: center; gap: 0.6rem;">
                                 <i class="ph-fill ph-magnifying-glass neon-text"></i>
-                                Explorador de T├¡tulos
+                                Explorador de Títulos
                             </h3>
                             <p style="font-size: 0.75rem; color: var(--text-muted); margin: 4px 0 0 0;">Filtre por nome, tipo ou ano de vencimento.</p>
                         </div>
@@ -1657,12 +1657,12 @@
                         <table class="premium-table" id="treasury-market-table">
                             <thead>
                                 <tr>
-                                    <th style="text-align: left;">T├¡tulo</th>
+                                    <th style="text-align: left;">Título</th>
                                     <th>Vencimento</th>
                                     <th>Taxa Compra</th>
-                                    <th>Pre├ºo Compra</th>
-                                    <th>Inv. M├¡nimo</th>
-                                    <th>A├º├úo</th>
+                                    <th>Preço Compra</th>
+                                    <th>Inv. Mínimo</th>
+                                    <th>Ação</th>
                                 </tr>
                             </thead>
                             <tbody id="treasury-market-body">
@@ -1673,12 +1673,12 @@
                 </div>
 
                 <div class="treasury-footer" style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05); text-align: center;">
-                    <p style="font-size: 0.7rem; color: var(--text-muted);">As taxas exibidas s├úo para compra. Os pre├ºos e taxas podem variar durante o dia conforme a marca├º├úo a mercado. Fonte oficial: B3 / Tesouro Nacional.</p>
+                    <p style="font-size: 0.7rem; color: var(--text-muted);">As taxas exibidas são para compra. Os preços e taxas podem variar durante o dia conforme a marcação a mercado. Fonte oficial: B3 / Tesouro Nacional.</p>
                 </div>
             </div>
         </section>
 
-        <!-- View 4: Mercado e Cota├º├Áes (HG Brasil Premium) -->
+        <!-- View 4: Mercado e Cotações (HG Brasil Premium) -->
         <section id="market-view" class="view-section" style="display: none;">
             <div class="glass-panel">
                 <header class="section-header-market" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
@@ -1686,7 +1686,7 @@
                         <h2 class="section-title" style="border:none; margin:0; display: flex; align-items: center; gap: 0.75rem;">
                             <i class="ph-fill ph-chart-bar neon-text"></i> Painel de Mercado
                         </h2>
-                        <p class="text-muted" style="font-size: 0.8rem; margin-top: 4px;">Dados HG Brasil Finance ÔÇó Atualizado a cada 10 min</p>
+                        <p class="text-muted" style="font-size: 0.8rem; margin-top: 4px;">Dados HG Brasil Finance • Atualizado a cada 10 min</p>
                     </div>
                     <div class="api-badge" style="padding: 0.4rem 0.8rem; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 20px; font-size: 0.7rem; color: var(--neon-green); font-weight: 600;">
                         <i class="ph ph-crown"></i> Dados Oficiais HG Brasil
@@ -1696,18 +1696,18 @@
                 <div class="market-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
                     <div class="market-col">
                         <h3 style="font-size: 0.9rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; color: var(--text-main);">
-                            <i class="ph-bold ph-currency-circle-dollar neon-text"></i> C├ómbio e Moedas
+                            <i class="ph-bold ph-currency-circle-dollar neon-text"></i> Câmbio e Moedas
                         </h3>
                         <div id="market-view-currencies" class="market-list-view" style="display: flex; flex-direction: column; gap: 0.75rem;">
-                            <p class="text-muted" style="font-size: 0.8rem; text-align: center; padding: 2rem;">Sincronizando cota├º├Áes...</p>
+                            <p class="text-muted" style="font-size: 0.8rem; text-align: center; padding: 2rem;">Sincronizando cotações...</p>
                         </div>
                     </div>
                     <div class="market-col">
                         <h3 style="font-size: 0.9rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; color: var(--text-main);">
-                            <i class="ph-bold ph-chart-line-up neon-text"></i> ├ìndices e Bolsas
+                            <i class="ph-bold ph-chart-line-up neon-text"></i> Índices e Bolsas
                         </h3>
                         <div id="market-view-stocks" class="market-list-view" style="display: flex; flex-direction: column; gap: 0.75rem;">
-                            <p class="text-muted" style="font-size: 0.8rem; text-align: center; padding: 2rem;">Sincronizando ├¡ndices...</p>
+                            <p class="text-muted" style="font-size: 0.8rem; text-align: center; padding: 2rem;">Sincronizando índices...</p>
                         </div>
                     </div>
                 </div>
@@ -1715,7 +1715,7 @@
                 <div class="fii-section">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                         <h3 style="font-size: 0.9rem; margin:0; display: flex; align-items: center; gap: 0.5rem; color: var(--text-main);">
-                            <i class="ph-bold ph-buildings neon-text"></i> Radar de FIIs e A├º├Áes
+                            <i class="ph-bold ph-buildings neon-text"></i> Radar de FIIs e Ações
                         </h3>
                         <div class="search-asset-box" style="display: flex; gap: 0.5rem; background: rgba(0,0,0,0.2); padding: 4px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
                             <input type="text" id="asset-search-input" placeholder="Buscar ticker (ex: ITUB4)..." style="background: transparent; border: none; color: white; padding: 0.4rem 0.8rem; font-size: 0.8rem; outline: none; width: 180px;">
@@ -1731,8 +1731,8 @@
                                 <tr>
                                     <th style="text-align: left;">Ativo</th>
                                     <th>Nome</th>
-                                    <th>Cota├º├úo</th>
-                                    <th>Varia├º├úo</th>
+                                    <th>Cotação</th>
+                                    <th>Variação</th>
                                 </tr>
                             </thead>
                             <tbody id="market-view-fiis">
@@ -1744,34 +1744,34 @@
             </div>
         </section>
 
-        <!-- View 7: Dashboard de Or├ºamento Mensal -->
+        <!-- View 7: Dashboard de Orçamento Mensal -->
         <section id="budget-view" class="view-section" style="display: none;">
             <div class="dashboard-grid">
 
-                <!-- Navega├º├úo de Tempo (Meses / Vis├úo Anual) -->
+                <!-- Navegação de Tempo (Meses / Visão Anual) -->
                 <div class="budget-time-nav glass-panel" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; border-radius: 12px; margin-bottom: 0.5rem;">
                     <div style="display: flex; align-items: center; gap: 1rem;">
-                        <button id="btn-prev-month" class="btn-time-nav" title="M├¬s Anterior"><i class="ph-bold ph-caret-left"></i></button>
-                        <h2 id="budget-current-month-display" style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 1.4rem; color: var(--text-main); min-width: 140px; text-align: center;">M├¬s Ano</h2>
-                        <button id="btn-next-month" class="btn-time-nav" title="Pr├│ximo M├¬s"><i class="ph-bold ph-caret-right"></i></button>
+                        <button id="btn-prev-month" class="btn-time-nav" title="Mês Anterior"><i class="ph-bold ph-caret-left"></i></button>
+                        <h2 id="budget-current-month-display" style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 1.4rem; color: var(--text-main); min-width: 140px; text-align: center;">Mês Ano</h2>
+                        <button id="btn-next-month" class="btn-time-nav" title="Próximo Mês"><i class="ph-bold ph-caret-right"></i></button>
                     </div>
                     <button id="btn-toggle-annual" class="btn btn-outline" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;">
-                        <i class="ph-bold ph-calendar-blank"></i> <span id="annual-btn-text">Vis├úo Anual</span>
+                        <i class="ph-bold ph-calendar-blank"></i> <span id="annual-btn-text">Visão Anual</span>
                     </button>
                 </div>
 
                 <!-- Bloco Educacional & Privacidade -->
                 <div class="glass-panel" style="padding: 1.5rem; border-left: 4px solid var(--neon-green); margin-bottom: 0.5rem;">
-                    <h3 style="margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif; display: flex; align-items: center; gap: 0.5rem; color: var(--text-main);"><i class="ph-fill ph-lightbulb neon-text"></i> Como funciona o Or├ºamento Inteligente?</h3>
+                    <h3 style="margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif; display: flex; align-items: center; gap: 0.5rem; color: var(--text-main);"><i class="ph-fill ph-lightbulb neon-text"></i> Como funciona o Orçamento Inteligente?</h3>
                     <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0 0 1rem 0;">
-                        Registre suas receitas e despesas na lista abaixo. O sistema cria os gr├íficos automaticamente, projeta o futuro com despesas recorrentes e calcula seu <span style="color: var(--brand-blue);">Saldo Dispon├¡vel</span>.
+                        Registre suas receitas e despesas na lista abaixo. O sistema cria os gráficos automaticamente, projeta o futuro com despesas recorrentes e calcula seu <span style="color: var(--brand-blue);">Saldo Disponível</span>.
                     </p>
                     <details style="background: rgba(255,255,255,0.02); padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); cursor: pointer;">
                         <summary style="color: var(--text-main); font-size: 0.9rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-lock-key" style="color: var(--brand-blue);"></i> Sobre a Privacidade e Armazenamento (Leia Mais)</summary>
                         <div style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; cursor: text;">
-                            <p style="margin-bottom: 0.5rem;"><strong>­ƒöÆ 100% Privado:</strong> Seus dados financeiros s├úo processados e armazenados <b>exclusivamente no seu dispositivo</b> (celular ou computador) usando uma tecnologia nativa chamada <i>Local Storage</i>.</p>
-                            <p style="margin-bottom: 0.5rem;"><strong>ÔÜí Sem Login ou Internet:</strong> Como n├úo enviamos informa├º├Áes para a nuvem, voc├¬ n├úo precisa de conta, n├úo corre risco de vazamentos nos nossos servidores e o carregamento ├® instant├óneo.</p>
-                            <p style="margin-bottom: 0;"><strong>ÔÜá´©Å Aten├º├úo:</strong> Justamente por ficarem no seu dispositivo, os dados <b>n├úo sincronizam</b> entre o seu PC e o celular. Al├®m disso, se voc├¬ fizer uma limpeza profunda de hist├│rico e cache do seu navegador, suas contas do or├ºamento ser├úo apagadas.</p>
+                            <p style="margin-bottom: 0.5rem;"><strong>🔒 100% Privado:</strong> Seus dados financeiros são processados e armazenados <b>exclusivamente no seu dispositivo</b> (celular ou computador) usando uma tecnologia nativa chamada <i>Local Storage</i>.</p>
+                            <p style="margin-bottom: 0.5rem;"><strong>⚡ Sem Login ou Internet:</strong> Como não enviamos informações para a nuvem, você não precisa de conta, não corre risco de vazamentos nos nossos servidores e o carregamento é instantâneo.</p>
+                            <p style="margin-bottom: 0;"><strong>⚠️ Atenção:</strong> Justamente por ficarem no seu dispositivo, os dados <b>não sincronizam</b> entre o seu PC e o celular. Além disso, se você fizer uma limpeza profunda de histórico e cache do seu navegador, suas contas do orçamento serão apagadas.</p>
                         </div>
                     </details>
                 </div>
@@ -1795,13 +1795,13 @@
                     <div class="kpi-dashboard-card highlight">
                         <div class="kpi-header">
                             <i class="ph-fill ph-wallet"></i>
-                            <span>Saldo Dispon├¡vel</span>
+                            <span>Saldo Disponível</span>
                         </div>
                         <h3 id="budget-balance">R$ 0,00</h3>
                     </div>
                 </div>
 
-                <!-- Gr├íficos -->
+                <!-- Gráficos -->
                 <div class="charts-row">
                     <div class="chart-wrapper glass-panel">
                         <h4>Top Despesas por Categoria</h4>
@@ -1810,7 +1810,7 @@
                         </div>
                     </div>
                     <div class="chart-wrapper glass-panel">
-                        <h4>Utiliza├º├úo do Or├ºamento</h4>
+                        <h4>Utilização do Orçamento</h4>
                         <div class="chart-container" style="position: relative; height:250px; display: flex; justify-content: center; align-items: center;">
                             <canvas id="budgetDonutChart" style="position: absolute; z-index: 2;"></canvas>
                             <div class="donut-center-label" id="budget-percent-label" style="position: absolute; z-index: 1;">0%</div>
@@ -1818,19 +1818,19 @@
                     </div>
                 </div>
 
-                <!-- Lan├ºamentos -->
+                <!-- Lançamentos -->
                 <div class="transactions-row">
                     <div class="glass-panel">
                         <div class="transactions-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                            <h4 style="margin: 0; font-family: 'Outfit', sans-serif;">Lan├ºamentos Recentes</h4>
+                            <h4 style="margin: 0; font-family: 'Outfit', sans-serif;">Lançamentos Recentes</h4>
                             <button id="btn-add-transaction" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="ph-bold ph-plus"></i> Adicionar</button>
                         </div>
                         
-                        <!-- Formul├írio Oculto Inicialmente -->
+                        <!-- Formulário Oculto Inicialmente -->
                         <div id="transaction-form" style="display: none; background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 1.5rem;">
                             <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                                 <div style="grid-column: 1 / -1;">
-                                    <label style="font-size: 0.8rem; color: var(--text-muted);">Descri├º├úo</label>
+                                    <label style="font-size: 0.8rem; color: var(--text-muted);">Descrição</label>
                                     <input type="text" id="trans-desc" placeholder="Ex: Aluguel" class="budget-input">
                                 </div>
                                 <div>
@@ -1852,18 +1852,18 @@
                                     <label style="font-size: 0.8rem; color: var(--text-muted);">Categoria</label>
                                     <select id="trans-category" class="budget-select">
                                         <option value="Moradia">Moradia</option>
-                                        <option value="Alimenta├º├úo">Alimenta├º├úo</option>
+                                        <option value="Alimentação">Alimentação</option>
                                         <option value="Transporte">Transporte</option>
                                         <option value="Lazer">Lazer</option>
-                                        <option value="Educa├º├úo">Educa├º├úo</option>
-                                        <option value="Sa├║de">Sa├║de</option>
-                                        <option value="Sal├írio">Sal├írio</option>
+                                        <option value="Educação">Educação</option>
+                                        <option value="Saúde">Saúde</option>
+                                        <option value="Salário">Salário</option>
                                         <option value="Outros">Outros</option>
                                     </select>
                                 </div>
                                 <div class="budget-checkbox-wrapper">
                                     <input type="checkbox" id="trans-repeat">
-                                    <label for="trans-repeat">Repetir lan├ºamento nos pr├│ximos meses?</label>
+                                    <label for="trans-repeat">Repetir lançamento nos próximos meses?</label>
                                     <div id="repeat-months-container" style="display: none; align-items: center; gap: 0.5rem;">
                                         <span style="font-size: 0.8rem; color: var(--text-muted);">Vezes:</span>
                                         <input type="number" id="trans-repeat-count" value="1" min="1" max="60" class="budget-input" style="width: 60px; padding: 0.3rem;">
@@ -1878,7 +1878,7 @@
 
                         <!-- Lista -->
                         <div class="transactions-list" id="transactions-list" style="display: flex; flex-direction: column; gap: 0.8rem;">
-                            <!-- Os itens ser├úo injetados via JS -->
+                            <!-- Os itens serão injetados via JS -->
                         </div>
                     </div>
                 </div>
@@ -1892,7 +1892,7 @@
                 <div class="buying-power-header">
                     <div class="buying-power-title">
                         <h3><i class="ph-fill ph-chart-line-down"></i> O Real em 1994 vs Hoje</h3>
-                        <p>Acompanhe a queda hist├│rica do poder de compra de R$ 100,00 baseada na infla├º├úo oficial (IPCA) desde a cria├º├úo do Plano Real at├® o ├║ltimo dado do Banco Central.</p>
+                        <p>Acompanhe a queda histórica do poder de compra de R$ 100,00 baseada na inflação oficial (IPCA) desde a criação do Plano Real até o último dado do Banco Central.</p>
                     </div>
                     <div class="buying-power-stats">
                         <div class="bp-stat">
@@ -1909,7 +1909,7 @@
                     <canvas id="buyingPowerChart"></canvas>
                 </div>
                 <div class="buying-power-footer" style="margin-top: 1rem; text-align: right; font-size: 0.7rem; color: var(--text-muted); position: relative; z-index: 2;">
-                    <i class="ph-fill ph-database"></i> <strong>Fonte:</strong> <a href="https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; opacity: 0.8;">Banco Central do Brasil (SGS S├®rie 433)</a>
+                    <i class="ph-fill ph-database"></i> <strong>Fonte:</strong> <a href="https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; opacity: 0.8;">Banco Central do Brasil (SGS Série 433)</a>
                 </div>
             </div>
         </section>
@@ -1920,9 +1920,9 @@
                 <header style="text-align: center; margin-bottom: 2rem;">
                     <h2
                         style="font-size: 1.7rem; color: var(--text-main); margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
-                        <i class="ph-fill ph-student" style="color: var(--neon-green);"></i> Guia Pr├ítico do Investidor
+                        <i class="ph-fill ph-student" style="color: var(--neon-green);"></i> Guia Prático do Investidor
                     </h2>
-                <!-- Depoimentos Din├ómicos: Insights e Intelig├¬ncia -->
+                <!-- Depoimentos Dinâmicos: Insights e Inteligência -->
                 <div id="testimonial-container" class="testimonial-grid" style="min-height: 180px; transition: opacity 0.5s ease-in-out;">
                     <!-- Par 1 (Default) -->
                     <div class="testimonial-card">
@@ -1934,10 +1934,10 @@
                                 <small>Investidor Renda Fixa</small>
                             </div>
                         </div>
-                        <p class="testimonial-text">"Sempre usei poupan├ºa por medo, mas o simulador me mostrou que o CDB com liquidez di├íria rende bem mais com a mesma seguran├ºa. Pra longo prazo, as LCIs e LCAs com isen├º├úo de IR fazem toda a diferen├ºa no meu planejamento."</p>
+                        <p class="testimonial-text">"Sempre usei poupança por medo, mas o simulador me mostrou que o CDB com liquidez diária rende bem mais com a mesma segurança. Pra longo prazo, as LCIs e LCAs com isenção de IR fazem toda a diferença no meu planejamento."</p>
                     </div>
                     <div class="testimonial-card">
-                        <span class="testimonial-tag">Educa├º├úo</span>
+                        <span class="testimonial-tag">Educação</span>
                         <div class="testimonial-user">
                             <i class="ph-fill ph-user-circle neon-text" style="font-size: 2.5rem;"></i>
                             <div class="testimonial-user-info">
@@ -1945,41 +1945,41 @@
                                 <small>Estudante</small>
                             </div>
                         </div>
-                        <p class="testimonial-text">"As P├¡lulas de Conhecimento explicam termos que pareciam grego em segundos. Acompanho as cota├º├Áes aqui todo dia."</p>
+                        <p class="testimonial-text">"As Pílulas de Conhecimento explicam termos que pareciam grego em segundos. Acompanho as cotações aqui todo dia."</p>
                     </div>
                 </div>
                 <p class="compliance-note">Nota: Depoimentos autorizados via e-mail para a equipe de assessoria. Identidades preservadas por compliance.</p>
 
                 <div class="faq-accordion">
-                    <!-- Item 1: Metodologia de C├ílculo -->
+                    <!-- Item 1: Metodologia de Cálculo -->
                     <div class="faq-item">
                         <button class="faq-question">
-                            <span>1. Como a Trilha dos Juros realiza o c├ílculo exato do rendimento de Renda Fixa?</span>
+                            <span>1. Como a Trilha dos Juros realiza o cálculo exato do rendimento de Renda Fixa?</span>
                             <i class="ph ph-caret-down"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Diferente de simuladores gen├®ricos que utilizam juros simples ou regimes de 360 dias, a <strong>Trilha dos Juros</strong> utiliza a conven├º├úo de <strong>252 dias ├║teis</strong>, que ├® o padr├úo estrito do mercado financeiro brasileiro (B3 e ANBIMA).
+                            <p>Diferente de simuladores genéricos que utilizam juros simples ou regimes de 360 dias, a <strong>Trilha dos Juros</strong> utiliza a convenção de <strong>252 dias úteis</strong>, que é o padrão estrito do mercado financeiro brasileiro (B3 e ANBIMA).
                             <br><br>
-                            Para c├ílculos de rentabilidade p├│s-fixada atrelada ao CDI, aplicamos a capitaliza├º├úo di├íria exponencial. Isso garante que o investidor veja a proje├º├úo real, considerando que o dinheiro s├│ rende em dias de mercado aberto. Nossa engine financeira mapeia a Taxa SELIC Meta e o CDI atual via Banco Central para garantir que a base do c├ílculo seja sempre fidedigna ao cen├írio macroecon├┤mico vigente.</p>
+                            Para cálculos de rentabilidade pós-fixada atrelada ao CDI, aplicamos a capitalização diária exponencial. Isso garante que o investidor veja a projeção real, considerando que o dinheiro só rende em dias de mercado aberto. Nossa engine financeira mapeia a Taxa SELIC Meta e o CDI atual via Banco Central para garantir que a base do cálculo seja sempre fidedigna ao cenário macroeconômico vigente.</p>
                         </div>
                     </div>
 
                     <!-- Item 2: CDB, LCI e LCA -->
                     <div class="faq-item">
                         <button class="faq-question">
-                            <span>2. Qual a diferen├ºa pr├ítica entre investir em CDB, LCI e LCA?</span>
+                            <span>2. Qual a diferença prática entre investir em CDB, LCI e LCA?</span>
                             <i class="ph ph-caret-down"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>O <strong>CDB (Certificado de Dep├│sito Banc├írio)</strong> ├® um empr├®stimo que voc├¬ faz ao banco para financiar suas atividades gerais. Ele incide Imposto de Renda sobre o lucro, seguindo a tabela regressiva.
+                            <p>O <strong>CDB (Certificado de Depósito Bancário)</strong> é um empréstimo que você faz ao banco para financiar suas atividades gerais. Ele incide Imposto de Renda sobre o lucro, seguindo a tabela regressiva.
                             <br><br>
-                            J├í a <strong>LCI (Cr├®dito Imobili├írio)</strong> e a <strong>LCA (Cr├®dito do Agroneg├│cio)</strong> s├úo t├¡tulos destinados a setores espec├¡ficos da economia. A grande vantagem para a Pessoa F├¡sica ├® a <strong>isen├º├úo total de Imposto de Renda</strong>.
+                            Já a <strong>LCI (Crédito Imobiliário)</strong> e a <strong>LCA (Crédito do Agronegócio)</strong> são títulos destinados a setores específicos da economia. A grande vantagem para a Pessoa Física é a <strong>isenção total de Imposto de Renda</strong>.
                             <br><br>
-                            <strong>Dica S├¬nior:</strong> Muitas vezes, um CDB de 115% do CDI pode render menos que uma LCI de 95% do CDI, justamente por causa do peso do imposto. Use nosso simulador para comparar o "Valor L├¡quido" e ver qual realmente p├Áe mais dinheiro no seu bolso.</p>
+                            <strong>Dica Sênior:</strong> Muitas vezes, um CDB de 115% do CDI pode render menos que uma LCI de 95% do CDI, justamente por causa do peso do imposto. Use nosso simulador para comparar o "Valor Líquido" e ver qual realmente põe mais dinheiro no seu bolso.</p>
                         </div>
                     </div>
 
-                    <!-- Item 3: Tributa├º├úo Regressiva e IOF -->
+                    <!-- Item 3: Tributação Regressiva e IOF -->
                     <div class="faq-item">
                         <button class="faq-question">
                             <span>3. Como funciona a "Pegadinha" do IOF e a Tabela Regressiva de IR?</span>
@@ -1988,65 +1988,65 @@
                         <div class="faq-answer">
                             <p>Existem dois impostos que incidem sobre o lucro da Renda Fixa (exceto isentos):
                             <br><br>
-                            1. <strong>IOF (Imposto sobre Opera├º├Áes Financeiras):</strong> Incide apenas se voc├¬ resgatar o dinheiro nos primeiros 30 dias. Ele come├ºa em 96% no primeiro dia e zera no 30┬║ dia. <strong>Resgatar antes de um m├¬s ├® o maior erro do investidor iniciante.</strong>
+                            1. <strong>IOF (Imposto sobre Operações Financeiras):</strong> Incide apenas se você resgatar o dinheiro nos primeiros 30 dias. Ele começa em 96% no primeiro dia e zera no 30º dia. <strong>Resgatar antes de um mês é o maior erro do investidor iniciante.</strong>
                             <br><br>
-                            2. <strong>IR (Imposto de Renda):</strong> Segue a tabela regressiva baseada no tempo de perman├¬ncia:
-                            - At├® 180 dias: 22,5%
+                            2. <strong>IR (Imposto de Renda):</strong> Segue a tabela regressiva baseada no tempo de permanência:
+                            - Até 180 dias: 22,5%
                             - 181 a 360 dias: 20%
                             - 361 a 720 dias: 17,5%
-                            - Acima de 720 dias: 15% (A al├¡quota m├¡nima).</p>
+                            - Acima de 720 dias: 15% (A alíquota mínima).</p>
                         </div>
                     </div>
 
-                    <!-- Item 4: Marca├º├úo a Mercado -->
+                    <!-- Item 4: Marcação a Mercado -->
                     <div class="faq-item">
                         <button class="faq-question">
-                            <span>4. O que ├® Marca├º├úo a Mercado e por que meu saldo pode "cair" na Renda Fixa?</span>
+                            <span>4. O que é Marcação a Mercado e por que meu saldo pode "cair" na Renda Fixa?</span>
                             <i class="ph ph-caret-down"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>A <strong>Marca├º├úo a Mercado</strong> ├® a atualiza├º├úo di├íria do pre├ºo de um t├¡tulo conforme as taxas atuais do mercado. Isso afeta principalmente t├¡tulos <strong>Pr├®-fixados</strong> ou atrelados ao <strong>IPCA</strong>.
+                            <p>A <strong>Marcação a Mercado</strong> é a atualização diária do preço de um título conforme as taxas atuais do mercado. Isso afeta principalmente títulos <strong>Pré-fixados</strong> ou atrelados ao <strong>IPCA</strong>.
                             <br><br>
-                            Se as taxas de juros sobem, o valor do seu t├¡tulo antigo (que paga menos) cai, caso voc├¬ decida vend├¬-lo hoje. No entanto, se voc├¬ carregar o investimento at├® a data de vencimento, receber├í exatamente a taxa que contratou, sem perdas. A Renda Fixa s├│ ├® fixa se voc├¬ respeitar o prazo de vencimento.</p>
+                            Se as taxas de juros sobem, o valor do seu título antigo (que paga menos) cai, caso você decida vendê-lo hoje. No entanto, se você carregar o investimento até a data de vencimento, receberá exatamente a taxa que contratou, sem perdas. A Renda Fixa só é fixa se você respeitar o prazo de vencimento.</p>
                         </div>
                     </div>
 
-                    <!-- Item 5: Liquidez Di├íria vs. Vencimento -->
+                    <!-- Item 5: Liquidez Diária vs. Vencimento -->
                     <div class="faq-item">
                         <button class="faq-question">
-                            <span>5. Vale a pena investir em t├¡tulos com Liquidez Di├íria?</span>
+                            <span>5. Vale a pena investir em títulos com Liquidez Diária?</span>
                             <i class="ph ph-caret-down"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Depende do seu objetivo. T├¡tulos com <strong>liquidez di├íria</strong> permitem que voc├¬ resgate o dinheiro a qualquer momento (ideal para Reserva de Emerg├¬ncia). Em troca dessa liberdade, a taxa costuma ser menor (geralmente 100% do CDI).
+                            <p>Depende do seu objetivo. Títulos com <strong>liquidez diária</strong> permitem que você resgate o dinheiro a qualquer momento (ideal para Reserva de Emergência). Em troca dessa liberdade, a taxa costuma ser menor (geralmente 100% do CDI).
                             <br><br>
-                            Se voc├¬ n├úo vai precisar do dinheiro por 2 ou 3 anos, escolher t├¡tulos com <strong>liquidez no vencimento</strong> oferece taxas bem mais agressivas (110%, 120% do CDI ou mais), acelerando o poder dos juros compostos.</p>
+                            Se você não vai precisar do dinheiro por 2 ou 3 anos, escolher títulos com <strong>liquidez no vencimento</strong> oferece taxas bem mais agressivas (110%, 120% do CDI ou mais), acelerando o poder dos juros compostos.</p>
                         </div>
                     </div>
 
-                    <!-- Item 6: Infla├º├úo e Juro Real -->
+                    <!-- Item 6: Inflação e Juro Real -->
                     <div class="faq-item">
                         <button class="faq-question">
-                            <span>6. Por que eu devo focar no "Juro Real" e n├úo apenas na rentabilidade bruta?</span>
+                            <span>6. Por que eu devo focar no "Juro Real" e não apenas na rentabilidade bruta?</span>
                             <i class="ph ph-caret-down"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Rentabilidade Bruta ├® o quanto seu dinheiro cresceu nominalmente. <strong>Juro Real</strong> ├® o quanto ele cresceu acima da infla├º├úo (IPCA). Se o seu investimento rende 10% mas a infla├º├úo foi de 10%, seu poder de compra ficou estagnado.
+                            <p>Rentabilidade Bruta é o quanto seu dinheiro cresceu nominalmente. <strong>Juro Real</strong> é o quanto ele cresceu acima da inflação (IPCA). Se o seu investimento rende 10% mas a inflação foi de 10%, seu poder de compra ficou estagnado.
                             <br><br>
-                            A Trilha dos Juros ajuda voc├¬ a identificar cen├írios onde seu ganho supera a infla├º├úo, garantindo que o seu patrim├┤nio esteja realmente aumentando de valor ao longo do tempo.</p>
+                            A Trilha dos Juros ajuda você a identificar cenários onde seu ganho supera a inflação, garantindo que o seu patrimônio esteja realmente aumentando de valor ao longo do tempo.</p>
                         </div>
                     </div>
 
                     <!-- Item 7: Selic vs CDI -->
                     <div class="faq-item">
                         <button class="faq-question">
-                            <span>7. Qual a diferen├ºa entre Taxa SELIC e Taxa CDI?</span>
+                            <span>7. Qual a diferença entre Taxa SELIC e Taxa CDI?</span>
                             <i class="ph ph-caret-down"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>A <strong>Selic</strong> ├® a taxa b├ísica de juros da economia, definida pelo Banco Central (COPOM). Ela ├® usada em empr├®stimos entre bancos que d├úo t├¡tulos p├║blicos como garantia.
+                            <p>A <strong>Selic</strong> é a taxa básica de juros da economia, definida pelo Banco Central (COPOM). Ela é usada em empréstimos entre bancos que dão títulos públicos como garantia.
                             <br><br>
-                            O <strong>CDI (Certificado de Dep├│sito Interbanc├írio)</strong> ├® a taxa usada em empr├®stimos entre bancos que d├úo t├¡tulos privados como garantia. Na pr├ítica, o CDI anda sempre <strong>0,10 ponto percentual abaixo da Selic</strong>. Se a Selic ├® 10,75%, o CDI ser├í 10,65%. ├ë o benchmark principal do mercado de Renda Fixa.</p>
+                            O <strong>CDI (Certificado de Depósito Interbancário)</strong> é a taxa usada em empréstimos entre bancos que dão títulos privados como garantia. Na prática, o CDI anda sempre <strong>0,10 ponto percentual abaixo da Selic</strong>. Se a Selic é 10,75%, o CDI será 10,65%. É o benchmark principal do mercado de Renda Fixa.</p>
                         </div>
                     </div>
 
@@ -2057,35 +2057,35 @@
                             <i class="ph ph-caret-down"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Albert Einstein chamava os juros compostos de "a oitava maravilha do mundo". Diferente dos juros simples, aqui os juros do m├¬s seguinte incidem sobre o capital inicial + os juros do m├¬s anterior.
+                            <p>Albert Einstein chamava os juros compostos de "a oitava maravilha do mundo". Diferente dos juros simples, aqui os juros do mês seguinte incidem sobre o capital inicial + os juros do mês anterior.
                             <br><br>
-                            Em prazos curtos (1 ano), a diferen├ºa ├® pequena. Em prazos longos (10 anos), a curva se torna exponencial. Por isso, a <strong>regularidade dos aportes</strong> e a <strong>paci├¬ncia</strong> s├úo as ferramentas mais poderosas de um investidor de elite.</p>
+                            Em prazos curtos (1 ano), a diferença é pequena. Em prazos longos (10 anos), a curva se torna exponencial. Por isso, a <strong>regularidade dos aportes</strong> e a <strong>paciência</strong> são as ferramentas mais poderosas de um investidor de elite.</p>
                         </div>
                     </div>
 
-                    <!-- Item 9: Poupan├ºa: A Grande Perdedora? -->
+                    <!-- Item 9: Poupança: A Grande Perdedora? -->
                     <div class="faq-item">
                         <button class="faq-question">
-                            <span>9. Por que a Poupan├ºa quase sempre perde para o CDI?</span>
+                            <span>9. Por que a Poupança quase sempre perde para o CDI?</span>
                             <i class="ph ph-caret-down"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>A Poupan├ºa tem um "teto" de rendimento. Quando a Selic est├í acima de 8,5% (como agora), ela rende apenas <strong>0,5% ao m├¬s + TR</strong>. Isso d├í cerca de 6,17% ao ano.
+                            <p>A Poupança tem um "teto" de rendimento. Quando a Selic está acima de 8,5% (como agora), ela rende apenas <strong>0,5% ao mês + TR</strong>. Isso dá cerca de 6,17% ao ano.
                             <br><br>
-                            Enquanto isso, um CDB simples de 100% do CDI rende acima de 10,5% ao ano. Mesmo pagando Imposto de Renda, o CDB l├¡quido costuma ganhar da poupan├ºa com folga. Al├®m disso, a poupan├ºa s├│ rende no dia do "anivers├írio", enquanto o CDI rende todos os dias ├║teis.</p>
+                            Enquanto isso, um CDB simples de 100% do CDI rende acima de 10,5% ao ano. Mesmo pagando Imposto de Renda, o CDB líquido costuma ganhar da poupança com folga. Além disso, a poupança só rende no dia do "aniversário", enquanto o CDI rende todos os dias úteis.</p>
                         </div>
                     </div>
 
-                    <!-- Item 10: Seguran├ºa do FGC -->
+                    <!-- Item 10: Segurança do FGC -->
                     <div class="faq-item">
                         <button class="faq-question">
-                            <span>10. Como o FGC protege meu patrim├┤nio em caso de fal├¬ncia banc├íria?</span>
+                            <span>10. Como o FGC protege meu patrimônio em caso de falência bancária?</span>
                             <i class="ph ph-caret-down"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>O <strong>Fundo Garantidor de Cr├®ditos (FGC)</strong> ├® uma entidade privada que assegura o pagamento de at├® <strong>R$ 250 mil por CPF</strong> e por institui├º├úo financeira caso o banco emissor do t├¡tulo quebre.
+                            <p>O <strong>Fundo Garantidor de Créditos (FGC)</strong> é uma entidade privada que assegura o pagamento de até <strong>R$ 250 mil por CPF</strong> e por instituição financeira caso o banco emissor do título quebre.
                             <br><br>
-                            Existe um limite global de R$ 1 milh├úo, que se renova a cada 4 anos. Isso torna investimentos em bancos menores (que pagam mais taxas) muito seguros, desde que voc├¬ respeite os limites de cobertura do fundo.</p>
+                            Existe um limite global de R$ 1 milhão, que se renova a cada 4 anos. Isso torna investimentos em bancos menores (que pagam mais taxas) muito seguros, desde que você respeite os limites de cobertura do fundo.</p>
                         </div>
                     </div>
                 </div>
@@ -2099,8 +2099,8 @@
         style="text-align: center; padding: 2rem 1rem; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 3rem; font-size: 0.85rem; color: var(--text-muted);">
         <div class="container"
             style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;">
-            <p><strong>Sobre o Sistema:</strong> A Trilha dos Juros ├® um simulador educacional de renda fixa
-                rigorosamente baseado nas regras matem├íticas brasileiras de juros compostos, dias ├║teis e tabelas
+            <p><strong>Sobre o Sistema:</strong> A Trilha dos Juros é um simulador educacional de renda fixa
+                rigorosamente baseado nas regras matemáticas brasileiras de juros compostos, dias úteis e tabelas
                 regressivas de IR.</p>
 
             <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 0.5rem;">
@@ -2118,7 +2118,7 @@
                         class="ph ph-certificate"></i> Ancord</a>
                 <a href="privacidade.html"
                     style="color: var(--neon-green); text-decoration: none; display: flex; align-items: center; gap: 0.3rem; font-weight: 500;"><i
-                        class="ph ph-shield-check"></i> Pol├¡tica de Privacidade</a>
+                        class="ph ph-shield-check"></i> Política de Privacidade</a>
             </div>
 
             <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem;">
@@ -2130,7 +2130,7 @@
                         <strong
                             style="display: block; color: var(--text-main); font-size: 0.95rem; line-height: 1;">Site
                             Seguro</strong>
-                        <span style="font-size: 0.75rem; color: var(--text-muted);">Navega├º├úo Protegida</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Navegação Protegida</span>
                     </div>
                 </div>
 
@@ -2142,26 +2142,26 @@
                         <strong
                             style="display: block; color: var(--text-main); font-size: 0.95rem; line-height: 1;">Google
                             Safe Browsing</strong>
-                        <span style="font-size: 0.75rem; color: var(--text-muted);">Verificado & Livre de Amea├ºas</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Verificado & Livre de Ameaças</span>
                     </div>
                 </div>
 
-                <!-- NOVO: Security Badge 3 (Padr├úo de Transpar├¬ncia CVM 178) -->
+                <!-- NOVO: Security Badge 3 (Padrão de Transparência CVM 178) -->
                 <div
                     style="display: flex; align-items: center; gap: 0.75rem; background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.75rem 1.2rem; border-radius: 8px;">
                     <i class="ph-fill ph-shield-checkered" style="font-size: 1.8rem; color: var(--neon-green);"></i>
                     <div style="text-align: left;">
                         <strong
-                            style="display: block; color: var(--text-main); font-size: 0.95rem; line-height: 1;">Padr├úo de Transpar├¬ncia</strong>
-                        <span style="font-size: 0.75rem; color: var(--neon-green);">Resolu├º├úo CVM 178 Ativa</span>
+                            style="display: block; color: var(--text-main); font-size: 0.95rem; line-height: 1;">Padrão de Transparência</strong>
+                        <span style="font-size: 0.75rem; color: var(--neon-green);">Resolução CVM 178 Ativa</span>
                     </div>
                 </div>
             </div>
 
-            <p style="font-size: 0.8rem; color: var(--text-muted); opacity: 0.9; margin-top: 1rem;">Os c├ílculos exibidos
-                s├úo estimativas te├│ricas
-                para fins de educa├º├úo financeira e n├úo constituem recomenda├º├úo oficial de investimento. A Poupan├ºa
-                assume a Regra da Taxa Referencial (TR) zerada e varia├º├úo atrelada a Meta Selic atual.</p>
+            <p style="font-size: 0.8rem; color: var(--text-muted); opacity: 0.9; margin-top: 1rem;">Os cálculos exibidos
+                são estimativas teóricas
+                para fins de educação financeira e não constituem recomendação oficial de investimento. A Poupança
+                assume a Regra da Taxa Referencial (TR) zerada e variação atrelada a Meta Selic atual.</p>
         </div>
     </footer>
 
@@ -2173,7 +2173,7 @@
                 <i class="ph-fill ph-paper-plane-right neon-text" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
                 <h2 style="font-size: 1.4rem; padding: 0 1rem;">Fale com o Assessor de Investimentos credenciado pela
                     Ancord.</h2>
-                <p>Abra sua conta ou tire d├║vidas diretamente com nosso especialista.</p>
+                <p>Abra sua conta ou tire dúvidas diretamente com nosso especialista.</p>
             </div>
 
             <div class="contact-email-box">
@@ -2191,18 +2191,18 @@
                     <i class="ph-fill ph-google-logo"></i> Abrir no Gmail (Web)
                 </a>
 
-                <!-- Abre no App Padr├úo (Outlook/Mail) -->
+                <!-- Abre no App Padrão (Outlook/Mail) -->
                 <a href="mailto:eric.macedo@sgainvest.com.br?subject=Abertura%20de%20Conta%20-%20SGA%20Invest"
                     class="btn btn-outline"
                     style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; margin-top: 1rem; border-radius: 6px; padding: 0.8rem 1.5rem; font-weight: 500; font-family: Inter, sans-serif; cursor: pointer; transition: all 0.2s; background: transparent; color: var(--text-main); border: 1px solid rgba(255, 255, 255, 0.2); text-decoration: none;">
-                    <i class="ph-fill ph-envelope-open"></i> App de E-mail Padr├úo
+                    <i class="ph-fill ph-envelope-open"></i> App de E-mail Padrão
                 </a>
             </div>
             <div id="copy-feedback" class="copy-feedback" style="display: none;">E-mail copiado!</div>
         </div>
     </div>
 
-    <!-- Se├º├úo de FAQ / SEO (Escudo Anti-Thin Content AdSense) -->
+    <!-- Seção de FAQ / SEO (Escudo Anti-Thin Content AdSense) -->
     <section id="seo-faq-section" class="container" style="margin-top: 4rem; margin-bottom: 2rem;">
         <div class="glass-panel" style="padding: 2.5rem;">
             <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
@@ -2211,22 +2211,22 @@
             </h2>
             <div style="display: grid; gap: 1.5rem;">
                 <article>
-                    <h3 style="font-size: 1.1rem; color: var(--brand-blue); margin-bottom: 0.5rem;">O que ├® CDI e por que ele importa?</h3>
-                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin: 0;">O Certificado de Dep├│sito Interbanc├írio (CDI) ├® a taxa que os bancos usam para emprestar dinheiro entre si. No mundo dos investimentos, ela serve como principal refer├¬ncia (benchmark) para aplica├º├Áes de renda fixa, como CDBs, LCIs e LCAs. Quando um investimento rende "100% do CDI", significa que ele acompanha o mercado de juros brasileiro, protegendo seu dinheiro de forma conservadora e rent├ível.</p>
+                    <h3 style="font-size: 1.1rem; color: var(--brand-blue); margin-bottom: 0.5rem;">O que é CDI e por que ele importa?</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin: 0;">O Certificado de Depósito Interbancário (CDI) é a taxa que os bancos usam para emprestar dinheiro entre si. No mundo dos investimentos, ela serve como principal referência (benchmark) para aplicações de renda fixa, como CDBs, LCIs e LCAs. Quando um investimento rende "100% do CDI", significa que ele acompanha o mercado de juros brasileiro, protegendo seu dinheiro de forma conservadora e rentável.</p>
                 </article>
                 <article>
-                    <h3 style="font-size: 1.1rem; color: var(--brand-blue); margin-bottom: 0.5rem;">Tesouro Direto vs. Poupan├ºa</h3>
-                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin: 0;">A poupan├ºa possui regras engessadas e muitas vezes perde para a infla├º├úo, corroendo seu poder de compra. J├í o Tesouro Selic, um t├¡tulo p├║blico federal dispon├¡vel no Tesouro Direto, rende diariamente (rendimento composto) atrelado ├á taxa b├ísica de juros (Selic). Al├®m de ser o investimento mais seguro do Brasil (garantido pelo Governo Federal), ele oferece liquidez di├íria e historicamente supera a poupan├ºa com folga, mesmo ap├│s o desconto do Imposto de Renda.</p>
+                    <h3 style="font-size: 1.1rem; color: var(--brand-blue); margin-bottom: 0.5rem;">Tesouro Direto vs. Poupança</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin: 0;">A poupança possui regras engessadas e muitas vezes perde para a inflação, corroendo seu poder de compra. Já o Tesouro Selic, um título público federal disponível no Tesouro Direto, rende diariamente (rendimento composto) atrelado à taxa básica de juros (Selic). Além de ser o investimento mais seguro do Brasil (garantido pelo Governo Federal), ele oferece liquidez diária e historicamente supera a poupança com folga, mesmo após o desconto do Imposto de Renda.</p>
                 </article>
                 <article>
                     <h3 style="font-size: 1.1rem; color: var(--brand-blue); margin-bottom: 0.5rem;">Juros Compostos: A Oitava Maravilha</h3>
-                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin: 0;">Como disse Albert Einstein, os juros compostos s├úo a for├ºa mais poderosa do universo. No simulador da Trilha dos Juros, aplicamos a matem├ítica financeira exata para mostrar o efeito "bola de neve" no seu patrim├┤nio. Ao reinvestir os ganhos, os juros rendem sobre os juros anteriores, gerando uma curva exponencial de crescimento, especialmente em prazos longos.</p>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin: 0;">Como disse Albert Einstein, os juros compostos são a força mais poderosa do universo. No simulador da Trilha dos Juros, aplicamos a matemática financeira exata para mostrar o efeito "bola de neve" no seu patrimônio. Ao reinvestir os ganhos, os juros rendem sobre os juros anteriores, gerando uma curva exponencial de crescimento, especialmente em prazos longos.</p>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- Footer Profissional (Menu de Transpar├¬ncia AdSense) -->
+    <!-- Footer Profissional (Menu de Transparência AdSense) -->
     <footer style="margin-top: 4rem; padding: 3rem 0; border-top: 1px solid rgba(255,255,255,0.05); background: rgba(0,0,0,0.2);">
         <div class="container" style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
             <div style="display: flex; align-items: center; gap: 0.5rem; opacity: 0.8;">
@@ -2236,16 +2236,16 @@
             
             <nav style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;">
                 <a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s;">Simulador</a>
-                <a href="sobre.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s;">Sobre N├│s</a>
+                <a href="sobre.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s;">Sobre Nós</a>
                 <a href="termos.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s;">Termos de Uso</a>
                 <a href="privacidade.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s;">Privacidade</a>
             </nav>
 
             <div style="text-align: center;">
                 <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; max-width: 600px; margin: 0 auto 1rem;">
-                    ┬® 2026 Trilha dos Juros - Intelig├¬ncia Financeira. 
+                    © 2026 Trilha dos Juros - Inteligência Financeira. 
                     <br>
-                    Os simuladores fornecidos s├úo para fins educativos. Rentabilidade passada n├úo garante resultados futuros.
+                    Os simuladores fornecidos são para fins educativos. Rentabilidade passada não garante resultados futuros.
                 </p>
                 <div style="display: flex; justify-content: center; gap: 1rem; opacity: 0.5;">
                     <i class="ph ph-shield-check" style="font-size: 1.2rem;" title="Site Seguro"></i>
@@ -2258,11 +2258,11 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Inicializa Motor de Dicion├írio
+            // Inicializa Motor de Dicionário
             const dictionary = new DictionaryService();
             dictionary.applyTooltips();
 
-            // Inicializa P├¡lula de Conhecimento (Dicion├írio Din├ómico)
+            // Inicializa Pílula de Conhecimento (Dicionário Dinâmico)
             const tipEl = document.getElementById('educational-tip');
             if (tipEl) {
                 const randomEntry = dictionary.getRandomTerm();
@@ -2273,7 +2273,7 @@
 
             // Inicializa Compliance (Aviso na console apenas para teste)
             const compliance = new ComplianceService();
-            console.log("%c[Padr├úo de Transpar├¬ncia CVM 178] Sistema Ativo", "color: #10b981; font-weight: bold;");
+            console.log("%c[Padrão de Transparência CVM 178] Sistema Ativo", "color: #10b981; font-weight: bold;");
         });
 
 
@@ -2310,18 +2310,18 @@
     <script src="js/budget-controller.js?v=606"></script>
 
     <script>
-        // --- SISTEMA DE ROTA├ç├âO DOS DEPOIMENTOS ---
+        // --- SISTEMA DE ROTAÇÃO DOS DEPOIMENTOS ---
         const testimonials = [
             {
                 pair: [
-                    { name: 'Carlos M.', role: 'Investidor Renda Fixa', tag: 'Insight', text: '"Sempre usei poupan├ºa por medo, mas o simulador me mostrou que o CDB com liquidez di├íria rende bem mais com a mesma seguran├ºa. Pra longo prazo, as LCIs e LCAs com isen├º├úo de IR fazem toda a diferen├ºa no meu planejamento."' },
-                    { name: 'Mariana R.', role: 'Estudante', tag: 'Educa├º├úo', text: '"As P├¡lulas de Conhecimento explicam termos que pareciam grego em segundos. Acompanho as cota├º├Áes aqui todo dia."' }
+                    { name: 'Carlos M.', role: 'Investidor Renda Fixa', tag: 'Insight', text: '"Sempre usei poupança por medo, mas o simulador me mostrou que o CDB com liquidez diária rende bem mais com a mesma segurança. Pra longo prazo, as LCIs e LCAs com isenção de IR fazem toda a diferença no meu planejamento."' },
+                    { name: 'Mariana R.', role: 'Estudante', tag: 'Educação', text: '"As Pílulas de Conhecimento explicam termos que pareciam grego em segundos. Acompanho as cotações aqui todo dia."' }
                 ]
             },
             {
                 pair: [
-                    { name: 'Ricardo F.', role: 'Aut├┤nomo', tag: 'Praticidade', text: '"Esse Desafio dos Dep├│sitos ├® viciante! Finalmente criei o h├íbito de poupar de verdade. O melhor ├® que n├úo tem cadastro chato, ├® abrir o site e pronto."' },
-                    { name: 'Felipe S.', role: 'SimRacer / Top One AV', tag: 'Lifestyle', text: '"As corridas virtuais na Top One AV exigem foco, e a Trilha dos Juros faz o mesmo pelo meu planejamento. Entendi de vez como fazer o dinheiro render muito mais que na poupan├ºa. Agora acompanho os relat├│rios da SGA e sigo evoluindo na pista e no bolso!"' }
+                    { name: 'Ricardo F.', role: 'Autônomo', tag: 'Praticidade', text: '"Esse Desafio dos Depósitos é viciante! Finalmente criei o hábito de poupar de verdade. O melhor é que não tem cadastro chato, é abrir o site e pronto."' },
+                    { name: 'Felipe S.', role: 'SimRacer / Top One AV', tag: 'Lifestyle', text: '"As corridas virtuais na Top One AV exigem foco, e a Trilha dos Juros faz o mesmo pelo meu planejamento. Entendi de vez como fazer o dinheiro render muito mais que na poupança. Agora acompanho os relatórios da SGA e sigo evoluindo na pista e no bolso!"' }
                 ]
             }
         ];
@@ -2384,7 +2384,7 @@
             iframe.setAttribute('width', '100%');
             iframe.setAttribute('height', '276');
             iframe.setAttribute('src', 'https://www.youtube.com/embed/Y5v08OyIYkU?autoplay=1');
-            iframe.setAttribute('title', 'Como investir no Tesouro Direto | Passo a passo - ├ügora Investimentos');
+            iframe.setAttribute('title', 'Como investir no Tesouro Direto | Passo a passo - Ágora Investimentos');
             iframe.setAttribute('frameborder', '0');
             iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
             iframe.setAttribute('allowfullscreen', 'true');
