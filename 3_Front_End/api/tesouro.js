@@ -1,51 +1,24 @@
 const https = require('https');
 
 // URL do arquivo CSV oficial do Tesouro Nacional (atualizado diariamente).
-// A planilha tem ~14MB com TODO o histórico, mas a data mais recente fica no TOPO.
-// Estratégia sênior: "Abort Inteligente de Stream" — lemos apenas os primeiros KB
-// (linhas do dia D-1), detectamos quando a data muda e DESTRUÍMOS a conexão.
-// Isso reduz o consumo de banda de 14MB para ~3-5KB por requisição.
+// ⚠️  ATENÇÃO: o CSV NÃO está ordenado por data — as linhas chegam embaralhadas
+//     por tipo de título. Estratégia correta: ler as primeiras ~1000 linhas
+//     (que cobrem todas as datas recentes), achar a data mais alta, filtrar.
+//     1000 linhas ≈ apenas 60-80KB do arquivo de 14MB (99.5% de economia de banda).
 const CSV_URL = 'https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv';
 
-// Timeout de segurança: se o governo demorar mais que 10s, retorna erro controlado.
-const REQUEST_TIMEOUT_MS = 10000;
+const REQUEST_TIMEOUT_MS = 15000;
+const LINES_TO_SCAN = 1200; // ~80KB de download — garante cobertura de 3+ dias úteis
 
-/**
- * Processa uma linha do CSV e a transforma num objeto de título.
- * Formato do CSV: Tipo Titulo;Data Vencimento;Data Base;Taxa Compra Manha;
- *                 Taxa Venda Manha;PU Compra Manha;PU Venda Manha;PU Base Manha
- */
-function parseBond(line) {
-    const cols = line.split(';');
-    if (cols.length < 8) return null;
-
-    const name = cols[0].trim();
-    const maturity = cols[1].trim();
-    const baseDate = cols[2].trim();
-    const buyRate = parseFloat(cols[3].replace(',', '.'));
-    const buyPrice = parseFloat(cols[5].replace(',', '.'));
-
-    if (!name || !buyPrice || isNaN(buyPrice) || buyPrice <= 0) return null;
-
-    const type = name.toLowerCase().includes('selic') ? 'selic'
-               : name.toLowerCase().includes('ipca') ? 'ipca'
-               : 'pre';
-
-    return {
-        nm: name,
-        ltapnmDate: maturity,
-        annlRenmRate: isNaN(buyRate) ? 0 : buyRate,
-        invstmtVal: buyPrice,
-        minInvestAmt: Math.max(parseFloat((buyPrice * 0.01).toFixed(2)), 30.00),
-        type,
-        TrsuryBondTyp: { nm: name },
-        _baseDate: baseDate
-    };
+/** Converte data DD/MM/YYYY para inteiro YYYYMMDD para comparação simples */
+function dateToInt(dateStr) {
+    const parts = dateStr.split('/');
+    if (parts.length !== 3) return 0;
+    return parseInt(parts[2]) * 10000 + parseInt(parts[1]) * 100 + parseInt(parts[0]);
 }
 
 module.exports = async (req, res) => {
     // Cache Edge agressivo: Vercel serve do cache por 1h, revalida em background.
-    // Isso garante que os usuários recebam uma resposta em <10ms na maioria das vezes.
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Content-Type', 'application/json');
     res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
@@ -53,12 +26,11 @@ module.exports = async (req, res) => {
     return new Promise((resolve) => {
         let buffer = '';
         let headerSkipped = false;
-        let latestDate = null;
-        let bonds = [];
+        let linesRead = 0;
+        let allEntries = []; // [{date, name, maturity, rate, price}]
         let resolved = false;
         let req_handle = null;
 
-        // Função de encerramento: envia a resposta e destrói o stream imediatamente.
         const finish = (statusCode, payload) => {
             if (resolved) return;
             resolved = true;
@@ -69,8 +41,80 @@ module.exports = async (req, res) => {
             resolve();
         };
 
+        // Processa o buffer acumulado e extrai as entradas válidas
+        const processLines = () => {
+            const lines = buffer.split('\n');
+            buffer = lines.pop(); // mantém fragmento incompleto
+
+            for (const raw of lines) {
+                const line = raw.trim().replace(/\r$/, '');
+                if (!line) continue;
+
+                if (!headerSkipped) {
+                    headerSkipped = true;
+                    continue;
+                }
+
+                const cols = line.split(';');
+                if (cols.length < 8) continue;
+
+                const name     = cols[0].trim();
+                const maturity = cols[1].trim();
+                const baseDate = cols[2].trim();
+                const buyRate  = parseFloat(cols[3].replace(',', '.'));
+                const buyPrice = parseFloat(cols[5].replace(',', '.'));
+
+                if (!name || !baseDate || isNaN(buyPrice) || buyPrice <= 0) continue;
+
+                allEntries.push({ date: baseDate, name, maturity, rate: isNaN(buyRate) ? 0 : buyRate, price: buyPrice });
+                linesRead++;
+            }
+        };
+
+        // Constrói o JSON de resposta com os títulos da data mais recente
+        const buildResponse = () => {
+            if (allEntries.length === 0) {
+                return finish(503, { error: 'Nenhum dado válido encontrado (possível dia não útil)' });
+            }
+
+            // Acha a data mais recente entre todos os registros lidos
+            let latestDate = '';
+            let latestInt  = 0;
+            for (const e of allEntries) {
+                const v = dateToInt(e.date);
+                if (v > latestInt) { latestInt = v; latestDate = e.date; }
+            }
+
+            const bonds = allEntries
+                .filter(e => e.date === latestDate)
+                .map(e => {
+                    const type = e.name.toLowerCase().includes('selic') ? 'selic'
+                               : e.name.toLowerCase().includes('ipca')  ? 'ipca'
+                               : 'pre';
+                    return {
+                        nm:           e.name,
+                        ltapnmDate:   e.maturity,
+                        annlRenmRate: e.rate,
+                        invstmtVal:   e.price,
+                        minInvestAmt: Math.max(parseFloat((e.price * 0.01).toFixed(2)), 30.00),
+                        type,
+                        TrsuryBondTyp: { nm: e.name }
+                    };
+                });
+
+            finish(200, {
+                response: {
+                    TrsuryBondSery: {
+                        TrsuryBond: bonds,
+                        TrsuryBondMktSts: { nm: `Dados Oficiais (${latestDate})` }
+                    }
+                }
+            });
+        };
+
         const timeout = setTimeout(() => {
-            finish(504, { error: 'Timeout ao conectar com o Tesouro Nacional' });
+            // Timeout: mesmo assim tenta montar a resposta com o que coletou
+            buildResponse();
         }, REQUEST_TIMEOUT_MS);
 
         req_handle = https.get(CSV_URL, (apiRes) => {
@@ -83,69 +127,31 @@ module.exports = async (req, res) => {
             apiRes.on('data', (chunk) => {
                 if (resolved) return;
                 buffer += chunk.toString('latin1');
-                const lines = buffer.split('\n');
-                // Mantém o fragmento incompleto no buffer para a próxima iteração.
-                buffer = lines.pop();
+                processLines();
 
-                for (const rawLine of lines) {
-                    const line = rawLine.trim().replace(/\r$/, '');
-                    if (!line) continue;
-
-                    // Pula o cabeçalho (primeira linha do CSV).
-                    if (!headerSkipped) {
-                        headerSkipped = true;
-                        continue;
-                    }
-
-                    const bond = parseBond(line);
-                    if (!bond) continue;
-
-                    const { _baseDate, ...cleanBond } = bond;
-
-                    if (latestDate === null) {
-                        // Define a data mais recente com a primeira linha de dados válida.
-                        latestDate = _baseDate;
-                    }
-
-                    if (_baseDate === latestDate) {
-                        bonds.push(cleanBond);
-                    } else {
-                        // A data mudou → chegamos ao fim dos dados de hoje.
-                        // ABORT: destruímos o stream. Missão cumprida em ~3KB de download.
-                        clearTimeout(timeout);
-                        finish(200, {
-                            response: {
-                                TrsuryBondSery: {
-                                    TrsuryBond: bonds,
-                                    TrsuryBondMktSts: { nm: `Dados Oficiais (${latestDate})` }
-                                }
-                            }
-                        });
-                        return;
-                    }
+                // Após LINES_TO_SCAN linhas, temos dados suficientes → abortamos o download
+                if (linesRead >= LINES_TO_SCAN) {
+                    clearTimeout(timeout);
+                    buildResponse();
                 }
             });
 
             apiRes.on('end', () => {
-                // Chegamos ao fim do arquivo sem mudança de data (improvável, mas cobre o caso).
-                clearTimeout(timeout);
-                if (bonds.length > 0) {
-                    finish(200, {
-                        response: {
-                            TrsuryBondSery: {
-                                TrsuryBond: bonds,
-                                TrsuryBondMktSts: { nm: `Dados Oficiais (${latestDate})` }
-                            }
-                        }
-                    });
-                } else {
-                    finish(503, { error: 'Nenhum título disponível no momento (possível dia não útil)' });
+                if (!resolved) {
+                    processLines(); // processa qualquer fragmento final
+                    clearTimeout(timeout);
+                    buildResponse();
                 }
             });
 
             apiRes.on('error', (err) => {
                 clearTimeout(timeout);
-                finish(500, { error: 'Erro de leitura do stream do Tesouro', details: err.message });
+                // Tenta responder com o que coletou até agora
+                if (allEntries.length > 0) {
+                    buildResponse();
+                } else {
+                    finish(500, { error: 'Erro de leitura do stream do Tesouro', details: err.message });
+                }
             });
         });
 
@@ -157,7 +163,8 @@ module.exports = async (req, res) => {
         req_handle.setTimeout(REQUEST_TIMEOUT_MS, () => {
             clearTimeout(timeout);
             req_handle.destroy();
-            finish(504, { error: 'Timeout de conexão com o Tesouro Nacional' });
+            if (allEntries.length > 0) buildResponse();
+            else finish(504, { error: 'Timeout de conexão com o Tesouro Nacional' });
         });
     });
 };
