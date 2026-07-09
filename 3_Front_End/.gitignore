@@ -1,0 +1,25 @@
+# Dependências Node (Vercel CLI local)
+node_modules/
+
+# Arquivos de ambiente locais
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos de teste/desenvolvimento local
+gii_test/
+cabeca.html
+cabeca-proxy.php
+news-proxy.php
+js/radar-service-test.js
+
+# Logs
+*.log
+npm-debug.log*

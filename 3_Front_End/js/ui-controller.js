@@ -234,6 +234,30 @@ document.addEventListener('DOMContentLoaded', () => {
     // Armazenar últimos valores para animar a partir deles
     let lastResults = { total: 0, invested: 0, interest: 0, tax: 0 };
 
+    // --- Motor de Parecer Financeiro (Estratégia AdSense SEO) ---
+    function updateFinancialOpinion(result, poupancaRef, type) {
+        const textEl = document.getElementById('financial-opinion-text');
+        if (!textEl) return;
+        
+        const formatBRL = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        
+        const lucroLiquido = result.dadosGerais.valorLiquido - result.dadosGerais.totalInvestido;
+        const lucroPoupanca = poupancaRef.dadosGerais.valorLiquido - poupancaRef.dadosGerais.totalInvestido;
+        const diferenca = lucroLiquido - lucroPoupanca;
+        const initial = result.dadosGerais.valorInicial;
+        const duration = result.dadosGerais.duracaoMeses;
+        
+        let parecer = "";
+        
+        if (type === 'poupanca') {
+            parecer = `Ao iniciar com ${formatBRL(initial)} na Poupança, seu lucro livre de impostos após ${duration} meses será de <strong>${formatBRL(lucroLiquido)}</strong> devido à matemática de juros simples da regra atual. Historicamente, a poupança possui rentabilidade inferior à inflação de longo prazo, o que significa que seu dinheiro perde poder de compra. Especialistas recomendam comparar com o Tesouro Selic para maior eficiência.`;
+        } else {
+            parecer = `Aplicando a mecânica de juros compostos neste investimento de Renda Fixa, o montante investido gera rentabilidade sobre a própria rentabilidade. Em um cenário de ${duration} meses, seu lucro líquido projetado (já deduzido o Imposto de Renda) é de <strong>${formatBRL(lucroLiquido)}</strong>. Comparado à tradicional Poupança, você obtém um superávit real de <strong>${formatBRL(diferenca)}</strong>. Essa é a força da taxa do CDI trabalhando a seu favor.`;
+        }
+        
+        textEl.innerHTML = parecer;
+    }
+
     // Função Principal de Atualização Visual
     function updateCalculator() {
 
@@ -374,6 +398,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             growthChartInstance.update();
         }
+
+        // --- Chamada para o Parecer Financeiro (Geração de Conteúdo Dinâmico SEO) ---
+        const initialVal = parseFloat(sliderInitial.value);
+        const monthlyVal = parseFloat(sliderMonthly.value);
+        const durationVal = parseInt(sliderDuration.value);
+        const pRef = FinMath.simulate('poupanca', initialVal, monthlyVal, durationVal, 100, 'pos');
+        updateFinancialOpinion(result, pRef, type);
 
         // Chamar o carregamento de notícias (Apenas se estiver na view da calculadora)
         if (type !== 'poupanca' || true) { // Queremos notícias sempre agora
