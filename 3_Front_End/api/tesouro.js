@@ -8,7 +8,6 @@ const https = require('https');
 const CSV_URL = 'https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv';
 
 const REQUEST_TIMEOUT_MS = 15000;
-const LINES_TO_SCAN = 1200; // ~80KB de download — garante cobertura de 3+ dias úteis
 
 /** Converte DD/MM/YYYY → YYYY-MM-DD (ISO 8601) que o JS new Date() entende corretamente */
 function ddmmToISO(dateStr) {
@@ -136,12 +135,8 @@ module.exports = async (req, res) => {
                 if (resolved) return;
                 buffer += chunk.toString('latin1');
                 processLines();
-
-                // Após LINES_TO_SCAN linhas, temos dados suficientes → abortamos o download
-                if (linesRead >= LINES_TO_SCAN) {
-                    clearTimeout(timeout);
-                    buildResponse();
-                }
+                // Abort de stream removido. O Tesouro alterou a ordenação do CSV,
+                // enviando os dados de 2005 nas primeiras linhas. É necessário ler o arquivo inteiro.
             });
 
             apiRes.on('end', () => {
