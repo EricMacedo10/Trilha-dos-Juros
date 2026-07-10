@@ -1,5 +1,9 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [10/07/2026] Fix Crítico: API do Tesouro & Service Worker
+- **Fix Ordenação CSV Tesouro (`api/tesouro.js`):** Removido o algoritmo de *Smart Stream Abort* (limite de 1200 linhas). O Tesouro Nacional inverteu a ordenação interna do CSV (inserindo as datas de 2005 nas primeiras linhas). A API agora processa o arquivo de 14MB de ponta a ponta em memória para extrair garantidamente a data mais recente, tornando a arquitetura *Self-Healing* a qualquer reordenação futura.
+- **Cache Invalidation (`sw.js`):** Bump na versão do Service Worker (`CACHE_NAME = 'trilha-juros-v578'`) para invalidar ativamente a estratégia agressiva de *Stale-While-Revalidate* nos navegadores dos usuários e forçar a injeção instantânea das taxas corrigidas.
+
 ## [09/07/2026] Infraestrutura Sênior & Correções de Deploy
 - **Deploy Automático Sênior (`deploy.ps1`):** Criado script em PowerShell para realizar fetch, merge seguro (sem risco de sobrescrita local via rebase) e verificação de staging, garantindo deploys para a Vercel 100% seguros e sem corrupção de encoding UTF-8.
 - **Vercel Config (`vercel.json`):** Adicionado arquivo de configuração nativo da Vercel para roteamento correto da pasta `/api` e assets estáticos.
