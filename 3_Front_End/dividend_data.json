@@ -1,5 +1,5 @@
 {
-    "last_update": "17/07/2026 09:05",
+    "last_update": "18/07/2026 08:45",
     "items": [
         {
             "ticker": "BBDC3",
@@ -106,6 +106,22 @@
             "valor": "R$  0,22"
         },
         {
+            "ticker": "MMAQ3",
+            "empresa": "Minasmaquinas",
+            "data_com": "08/07/26",
+            "pagamento": "10/07/26",
+            "tipo": "Dividendos",
+            "valor": "R$  363,86"
+        },
+        {
+            "ticker": "MMAQ4",
+            "empresa": "Minasmaquinas",
+            "data_com": "08/07/26",
+            "pagamento": "10/07/26",
+            "tipo": "Dividendos",
+            "valor": "R$  363,86"
+        },
+        {
             "ticker": "PINE3",
             "empresa": "Banco Pine",
             "data_com": "14/07/26",
@@ -200,6 +216,14 @@
             "pagamento": "31/07/26",
             "tipo": "Dividendos",
             "valor": "R$  0,03"
+        },
+        {
+            "ticker": "VIVT3",
+            "empresa": "Vivo - Telefônica Br...Vivo - Telefônica Brasil",
+            "data_com": "27/07/26",
+            "pagamento": "30/04/27",
+            "tipo": "JCP",
+            "valor": "R$  0,16"
         },
         {
             "ticker": "JHSF3",
