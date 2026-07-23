@@ -7,7 +7,7 @@
       "descricao_curta": "Com a Selic no maior patamar dos últimos anos, entenda quais produtos de renda fixa entregam mais rendimento líquido.",
       "categoria": "renda_fixa",
       "categoria_label": "Renda Fixa",
-      "destaque": true
+      "destaque": false
     },
     {
       "id": "placeholder_2",
@@ -18,12 +18,12 @@
       "destaque": false
     },
     {
-      "id": "placeholder_3",
-      "titulo": "Como Funciona o Tesouro Direto — Guia Completo para Iniciantes",
-      "descricao_curta": "Tudo que você precisa saber para começar a investir no Tesouro Direto: tipos de títulos, rendimentos e como comprar.",
+      "id": "Y5v08OyIYkU",
+      "titulo": "Como investir no Tesouro Direto | Passo a passo - Ágora Investimentos",
+      "descricao_curta": "Aprenda o passo a passo completo para investir com segurança no Tesouro Direto através da plataforma da Ágora.",
       "categoria": "educacional",
       "categoria_label": "Educacional",
-      "destaque": false
+      "destaque": true
     },
     {
       "id": "placeholder_4",
