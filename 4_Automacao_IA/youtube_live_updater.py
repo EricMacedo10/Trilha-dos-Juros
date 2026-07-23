@@ -71,20 +71,7 @@ def search_live(keywords: list[str]) -> str | None:
         print("ERRO: YOUTUBE_API_KEY não configurada. Usando fallback.")
         return None
 
-    for kw in keywords:
-        params = urllib.parse.urlencode({
-            "part": "snippet",
-            "channelId": AGORA_CHANNEL_ID,
-            "type": "video",
-            "eventType": "live",       # lives em andamento agora
-            "order": "date",
-            "q": kw,
-            "maxResults": "1",
-            "key": YOUTUBE_API_KEY
-        })
-        url = f"https://www.googleapis.com/youtube/v3/search?{params}"
 
-        try:
     # PRIMEIRA TENTATIVA (Custo: 1 unidade | Sem delay de indexação):
     # Busca direta nos últimos 15 vídeos lançados (Playlist de Uploads)
     uploads_playlist_id = AGORA_CHANNEL_ID.replace("UC", "UU", 1)
