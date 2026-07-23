@@ -19,7 +19,7 @@ BRT = timezone(timedelta(hours=-3))
 
 # Canal Ágora Investimentos (YouTube Channel ID)
 # Obtido via: https://www.youtube.com/@AgoraInvestimentos
-AGORA_CHANNEL_ID = "UCuQ8_5_42S4a4F7G0S2G32A"
+AGORA_CHANNEL_ID = "UCo1mhJw9K3SYJbOHQjYJFMQ"
 
 # Chave da YouTube Data API v3 (injetada via GitHub Secret)
 YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY")
