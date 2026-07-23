@@ -182,15 +182,52 @@ const YouTubeService = (() => {
         const playerContainer = document.getElementById('yt-player-container');
         if (!playerContainer) return;
 
+        const coverSrc = video.id === 'Y5v08OyIYkU' ? 'assets/youtube_cover.png' : buildThumbnailUrl(video.id);
+        const titleMain = video.titulo.split('|')[0] ? video.titulo.split('|')[0].trim() : video.titulo;
+        const titleSub = video.titulo.split('|')[1] ? video.titulo.split('|')[1].replace('-', '·').trim() : (video.categoria_label || 'Vídeo Educacional');
+
         playerContainer.innerHTML = `
-            <iframe
-                src="${buildEmbedUrl(video.id)}"
-                title="${video.titulo}"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                loading="lazy"
-                style="width:100%;height:100%;border:0;border-radius:12px;">
-            </iframe>`;
+            <div class="youtube-preview-card" style="width:100%; height:100%; cursor:pointer; position:relative; overflow:hidden; border-radius:12px;">
+                <!-- Custom Cover Image -->
+                <img src="${coverSrc}" alt="${video.titulo}" style="width:100%; height:100%; object-fit:cover;">
+                
+                <!-- Glassmorphic Title Overlay -->
+                <div class="header-overlay">
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #004d40; border: 1px solid var(--neon-green); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 10px rgba(16,185,129,0.3);">
+                        <i class="ph-bold ph-chart-line" style="color: var(--neon-green); font-size: 1.1rem;"></i>
+                    </div>
+                    <div style="display: flex; flex-direction: column;">
+                        <span style="color: #fff; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.95rem; text-shadow: 0 2px 4px rgba(0,0,0,0.5); line-height: 1.2;">${titleMain}</span>
+                        <span style="color: rgba(255,255,255,0.7); font-size: 0.75rem; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">${titleSub}</span>
+                    </div>
+                </div>
+
+                <!-- Glowing Premium Play Button -->
+                <div class="play-btn-wrapper">
+                    <i class="ph-fill ph-play"></i>
+                </div>
+
+                <!-- Bottom Badge -->
+                <div class="bottom-badge">
+                    <i class="ph ph-youtube-logo" style="color: #ff0000; font-size: 1.1rem;"></i>
+                    <span style="color: #fff; font-size: 0.7rem; font-weight: 500; font-family: 'Outfit', sans-serif;">Assista no YouTube</span>
+                </div>
+            </div>`;
+
+        const previewCard = playerContainer.querySelector('.youtube-preview-card');
+        if (previewCard) {
+            previewCard.addEventListener('click', () => {
+                playerContainer.innerHTML = `
+                    <iframe
+                        src="${buildEmbedUrl(video.id)}&autoplay=1"
+                        title="${video.titulo}"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                        loading="lazy"
+                        style="width:100%;height:100%;border:0;border-radius:12px;">
+                    </iframe>`;
+            });
+        }
 
         const elTitulo  = document.getElementById('yt-video-titulo');
         const elDesc    = document.getElementById('yt-video-desc');
@@ -202,10 +239,12 @@ const YouTubeService = (() => {
 
     function renderPlaylist() {
         const playlistEl = document.getElementById('yt-playlist');
-        if (!playlistEl || videosData.length === 0) {
-            if (playlistEl) playlistEl.innerHTML = '';
+        // Se houver 1 ou nenhum vídeo, esconde a playlist para evitar redundância (mostrar o mesmo vídeo na lista e no player principal)
+        if (!playlistEl || videosData.length <= 1) {
+            if (playlistEl) playlistEl.style.display = 'none';
             return;
         }
+        playlistEl.style.display = 'flex';
 
         playlistEl.innerHTML = videosData.map((v, idx) => `
             <div class="yt-playlist-item ${idx === videoAtivo ? 'active' : ''}" data-idx="${idx}" title="${v.titulo}">
