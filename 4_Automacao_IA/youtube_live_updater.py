@@ -120,6 +120,30 @@ def search_live(keywords: list[str]) -> str | None:
         except Exception as e:
             print(f"  ! Erro na busca (upcoming) '{kw}': {e}")
 
+    # Terceira tentativa: busca pelo vídeo mais recente (lives que já encerraram hoje)
+    for kw in keywords:
+        params = urllib.parse.urlencode({
+            "part": "snippet",
+            "channelId": AGORA_CHANNEL_ID,
+            "type": "video",
+            "order": "date",
+            "q": kw,
+            "maxResults": "1",
+            "key": YOUTUBE_API_KEY
+        })
+        url = f"https://www.googleapis.com/youtube/v3/search?{params}"
+
+        try:
+            with urllib.request.urlopen(url, timeout=10) as res:
+                data = json.loads(res.read())
+                items = data.get("items", [])
+                if items:
+                    video_id = items[0]["id"]["videoId"]
+                    print(f"  [ENCERRADA/VOD] '{kw}' -> {video_id}")
+                    return video_id
+        except Exception as e:
+            print(f"  ! Erro na busca (geral) '{kw}': {e}")
+
     return None  # Nenhum vídeo encontrado
 
 
