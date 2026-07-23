@@ -1,0 +1,55 @@
+name: YouTube Lives Updater
+
+on:
+  schedule:
+    # Roda 3x ao dia em BRT (UTC-3):
+    # 10:45 UTC = 07:45 BRT  (antes do Morning Call das 08h30)
+    # 11:45 UTC = 08:45 BRT  (após início do Morning Call — captura live ativa)
+    # 20:45 UTC = 17:45 BRT  (antes do Fechamento das 18h00)
+    - cron: '45 10 * * 1-5'
+    - cron: '45 11 * * 1-5'
+    - cron: '45 20 * * 1-5'
+  workflow_dispatch:  # Disparo manual para testes
+
+jobs:
+  update-youtube-lives:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Set up Python 3.11
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Run YouTube Live Updater
+      env:
+        YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      run: |
+        python 4_Automacao_IA/youtube_live_updater.py
+
+    - name: Commit and Push youtube_lives.json
+      run: |
+        git config --local user.email "ericmacedo10@gmail.com"
+        git config --local user.name "EricMacedo10"
+        git fetch origin main
+        git reset --hard origin/main
+        python 4_Automacao_IA/youtube_live_updater.py
+        git add 3_Front_End/youtube_lives.json
+        git commit -m "chore: [Auto] Atualiza IDs das lives da Ágora Investimentos ($(date -u '+%d/%m/%Y %H:%M BRT'))" || echo "No changes to commit"
+        # Retry loop anti-colisão (padrão sênior v79.0)
+        for i in 1 2 3; do
+          git push && break
+          echo "Push failed, retrying ($i/3)..."
+          git fetch origin main
+          git reset --hard origin/main
+          python 4_Automacao_IA/youtube_live_updater.py
+          git add 3_Front_End/youtube_lives.json
+          git commit -m "chore: [Auto] Atualiza IDs das lives da Ágora Investimentos (retry $i)" || true
+        done

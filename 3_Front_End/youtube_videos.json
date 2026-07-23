@@ -1,0 +1,37 @@
+{
+  "_comentario": "Banco de curadoria de vídeos do YouTube - Trilha dos Juros. Para adicionar um vídeo, copie o ID que aparece na URL do YouTube (ex: youtube.com/watch?v=XXXXXXXXXX) e cole no campo 'id'. Preencha titulo, descricao_curta e categoria.",
+  "videos": [
+    {
+      "id": "placeholder_1",
+      "titulo": "Onde Investir em Renda Fixa em 2026 — Selic a 14,25%",
+      "descricao_curta": "Com a Selic no maior patamar dos últimos anos, entenda quais produtos de renda fixa entregam mais rendimento líquido.",
+      "categoria": "renda_fixa",
+      "categoria_label": "Renda Fixa",
+      "destaque": true
+    },
+    {
+      "id": "placeholder_2",
+      "titulo": "CDB vs LCI vs Tesouro Selic — Qual Rende Mais?",
+      "descricao_curta": "Comparativo completo dos três principais produtos de renda fixa para o investidor brasileiro, com simulações de IR e taxas.",
+      "categoria": "comparativo",
+      "categoria_label": "Comparativo",
+      "destaque": false
+    },
+    {
+      "id": "placeholder_3",
+      "titulo": "Como Funciona o Tesouro Direto — Guia Completo para Iniciantes",
+      "descricao_curta": "Tudo que você precisa saber para começar a investir no Tesouro Direto: tipos de títulos, rendimentos e como comprar.",
+      "categoria": "educacional",
+      "categoria_label": "Educacional",
+      "destaque": false
+    },
+    {
+      "id": "placeholder_4",
+      "titulo": "Imposto de Renda nos Investimentos — Tabela Regressiva Explicada",
+      "descricao_curta": "Como funciona a tabela regressiva de IR e por que o prazo do investimento pode economizar centenas de reais em impostos.",
+      "categoria": "educacional",
+      "categoria_label": "Educacional",
+      "destaque": false
+    }
+  ]
+}

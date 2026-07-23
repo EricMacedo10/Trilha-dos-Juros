@@ -1,0 +1,34 @@
+{
+  "_comentario": "Arquivo gerado automaticamente pelo robô youtube_live_updater.py via GitHub Actions. Edite apenas os fallback_ids caso precise atualizar manualmente os links de hoje.",
+  "_updated_at": "2026-07-23T10:25:00-03:00",
+  "_date": "23/07/2026",
+  "lives": [
+    {
+      "id": "morning_call",
+      "video_id": "ex_aulRjo3o",
+      "is_fallback": true,
+      "titulo_display": "Morning Call",
+      "descricao": "Análise pré-abertura do mercado com especialistas da Ágora Investimentos.",
+      "categoria_label": "Ao Vivo · 08h30",
+      "horario": "08h30"
+    },
+    {
+      "id": "sala_do_trade",
+      "video_id": "GKPhBApnJS8",
+      "is_fallback": true,
+      "titulo_display": "Sala do Trade",
+      "descricao": "Operações ao vivo e análise técnica do mercado em tempo real.",
+      "categoria_label": "Ao Vivo · 09h00",
+      "horario": "09h00"
+    },
+    {
+      "id": "fechamento",
+      "video_id": "vnbkdP8QDjI",
+      "is_fallback": true,
+      "titulo_display": "Fechamento de Mercado",
+      "descricao": "Resumo do pregão e perspectivas para o próximo dia de mercado.",
+      "categoria_label": "Ao Vivo · 18h00",
+      "horario": "18h00"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Visão Geral do Sistema: Trilha dos Juros (v84.0)
+# Visão Geral do Sistema: Trilha dos Juros (v86.0)
 
 ## 1. O Propósito e a Identidade ("A Missão")
 O projeto **"Trilha dos Juros"** é uma plataforma financeira estratégica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
@@ -138,5 +138,7 @@ Para resolver a rejeição de "Conteúdo de baixo valor" do AdSense, implementam
 152. **Ecossistema SSG e Arquivo de Notícias v83.0 (ADR-075 - AdSense Compliance):** Implementação de injeção de conteúdo estático nos marcadores do `index.html` (resolvendo a dependência de renderização JS na indexação do AdSense). Criação do pipeline de arquivo de notícias dinâmico em `/noticias/` com dados estruturados Schema.org `NewsArticle` e atualização automática no `sitemap.xml`. Os loops de retry dos workflows editoriais foram robustecidos para suportar a re-escrita segura destes novos arquivos. **[CONCLUÍDO - 28/06/2026]**
 
 153. **Resiliência de Pré-Abertura v84.0 (API Fallback D-3):** Identificado e corrigido comportamento de 404 e travamento de interface ("Sincronizando...") antes dos motores IA dispararem (08:05h). Implementado algoritmo de busca temporal (Fallback D-1 a D-3) diretamente na Lambda (`api_handler`) para todos os endpoints, injetando metadados `is_fallback`. Reescrita total do `editorial-service.js` (Promise.allSettled) garantindo independência de módulos (Radar vs Editorial) e renderização inteligente dos estados "Preparando o Morning Call..." e "Último Pregão". **[CONCLUÍDO - 02/07/2026]**
+154. **Engenharia de Dados (Tesouro Direto) v85.0 (Smart Stream Abort):** Implementação de técnica agressiva de parseamento na Edge Function (Vercel). Ao invés de carregar o CSV de 14MB na memória, a API aborta o socket TCP assim que alcança a data `D-1`, reduzindo o payload para ~80KB (economia de 99.5% de banda). Implementada sanitização de Datas (ISO 8601) prevenindo erro de "Invalid Date" no Chart.js. **[CONCLUÍDO - 10/07/2026]**
+155. **Pipeline de Deploy Sênior Automatizado v86.0 (CI/CD):** Criação do script `deploy.ps1` garantindo deploy limpo para a Vercel via CLI sem interagir com arquivos cacheados locais. Garante 100% de segurança de encoding UTF-8 nas publicações e automatiza a injeção de build estática. **[CONCLUÍDO - 15/07/2026]**
 
-*Documentação atualizada em 02/07/2026 — Milestone: Resiliência de Pré-Abertura v84.0.*
+*Documentação atualizada em 17/07/2026 — Milestone: CI/CD Deploy Sênior v86.0.*

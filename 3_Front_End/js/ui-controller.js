@@ -234,29 +234,96 @@ document.addEventListener('DOMContentLoaded', () => {
     // Armazenar últimos valores para animar a partir deles
     let lastResults = { total: 0, invested: 0, interest: 0, tax: 0 };
 
-    // --- Motor de Parecer Financeiro (Estratégia AdSense SEO) ---
+    // --- Motor de Parecer Financeiro Inteligente (v2.0 — Zero-Undefined) ---
+    // Tabela Regressiva IR: referência para dicas de otimização fiscal
+    const IR_TABELA = [
+        { limite: 180, aliquota: 0.225, label: '22,5%' },
+        { limite: 360, aliquota: 0.200, label: '20,0%' },
+        { limite: 720, aliquota: 0.175, label: '17,5%' },
+        { limite: Infinity, aliquota: 0.150, label: '15,0%' }
+    ];
+
+    function getNextIRBracket(diasAtuais) {
+        for (let i = 0; i < IR_TABELA.length - 1; i++) {
+            if (diasAtuais <= IR_TABELA[i].limite) {
+                return { proximo: IR_TABELA[i + 1], atual: IR_TABELA[i] };
+            }
+        }
+        return null; // Já está na alíquota mínima (15%)
+    }
+
     function updateFinancialOpinion(result, poupancaRef, type) {
         const textEl = document.getElementById('financial-opinion-text');
         if (!textEl) return;
-        
-        const formatBRL = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-        
-        const lucroLiquido = result.dadosGerais.valorLiquido - result.dadosGerais.totalInvestido;
+
+        const fmt = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const fmtPct = (val) => val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+
+        // Leitura segura dos dados do motor matemático (Zero-undefined)
+        const d = result.dadosGerais;
+        const initial    = d.valorInicial   ?? 0;
+        const duration   = d.duracaoMeses   ?? 0;
+        const aliquota   = d.aliquotaIR     ?? 0;
+        const isento     = d.isentoIR       ?? false;
+
+        const lucroLiquido  = d.valorLiquido - d.totalInvestido;
         const lucroPoupanca = poupancaRef.dadosGerais.valorLiquido - poupancaRef.dadosGerais.totalInvestido;
-        const diferenca = lucroLiquido - lucroPoupanca;
-        const initial = result.dadosGerais.valorInicial;
-        const duration = result.dadosGerais.duracaoMeses;
-        
-        let parecer = "";
-        
+        const diferenca     = lucroLiquido - lucroPoupanca;
+
+        // Taxa IPCA para cálculo de ganho real (via FinMath.getRates())
+        const ipcaAnual = typeof FinMath !== 'undefined' ? (FinMath.getRates().ipca ?? 4.10) : 4.10;
+        const ipcaFatorTotal = Math.pow(1 + (ipcaAnual / 100), duration / 12);
+        const valorRealLiquido = d.totalInvestido * (ipcaFatorTotal - 1); // Custo da inflação no período
+        const ganhoRealAcimaCusto = lucroLiquido - valorRealLiquido;
+
+        let blocos = '';
+
         if (type === 'poupanca') {
-            parecer = `Ao iniciar com ${formatBRL(initial)} na Poupança, seu lucro livre de impostos após ${duration} meses será de <strong>${formatBRL(lucroLiquido)}</strong> devido à matemática de juros simples da regra atual. Historicamente, a poupança possui rentabilidade inferior à inflação de longo prazo, o que significa que seu dinheiro perde poder de compra. Especialistas recomendam comparar com o Tesouro Selic para maior eficiência.`;
+            // --- Parecer: Poupança ---
+            const perdaReal = valorRealLiquido - lucroLiquido;
+            blocos = `
+                <span>Ao aplicar <strong>${fmt(initial)}</strong> na Poupança por <strong>${duration} meses</strong>, seu lucro isento de IR será de <strong>${fmt(lucroLiquido)}</strong>.</span>
+                ${perdaReal > 0 ? `<span class="opinion-warning">⚠️ <strong>Atenção:</strong> A inflação estimada (IPCA ${fmtPct(ipcaAnual)} a.a.) consumirá aproximadamente <strong>${fmt(perdaReal)}</strong> do seu poder de compra neste período. Na prática, seu patrimônio <em>real</em> pode estar encolhendo.</span>` : ''}
+                <span>💡 Especialistas recomendam comparar com CDB ou LCI/LCA para preservar o poder de compra e superar a inflação.</span>
+            `;
         } else {
-            parecer = `Aplicando a mecânica de juros compostos neste investimento de Renda Fixa, o montante investido gera rentabilidade sobre a própria rentabilidade. Em um cenário de ${duration} meses, seu lucro líquido projetado (já deduzido o Imposto de Renda) é de <strong>${formatBRL(lucroLiquido)}</strong>. Comparado à tradicional Poupança, você obtém um superávit real de <strong>${formatBRL(diferenca)}</strong>. Essa é a força da taxa do CDI trabalhando a seu favor.`;
+            // --- Bloco 1: Análise Base do Resultado ---
+            blocos = `<span>Aplicando juros compostos por <strong>${duration} meses</strong> sobre <strong>${fmt(initial)}</strong>, seu lucro líquido (já deduzido o IR de ${fmtPct(aliquota * 100)}) será de <strong>${fmt(lucroLiquido)}</strong>. Comparado à Poupança, você acumula <strong>${fmt(diferenca)}</strong> a mais.</span>`;
+
+            // --- Bloco 2: Dica de Otimização Fiscal (IR Regressivo) ---
+            if (!isento) {
+                const diasAtuais = duration * 30;
+                const transicao = getNextIRBracket(diasAtuais);
+                if (transicao) {
+                    const diasProximoIR = transicao.proximo.limite;
+                    // Calcula o mês exato em que a alíquota vai diminuir
+                    const mesProximoIR = Math.ceil(diasProximoIR / 30);
+                    const mesesFaltando = mesProximoIR - duration;
+
+                    if (mesesFaltando > 0 && mesesFaltando <= 24) {
+                        // Simula o resultado com a alíquota menor para mostrar a economia real
+                        const economiaIR = d.lucroBruto * (transicao.atual.aliquota - transicao.proximo.aliquota);
+                        blocos += `<span class="opinion-tip">💡 <strong>Dica de IR:</strong> Estendendo para <strong>${mesProximoIR} meses</strong> (apenas +${mesesFaltando} mes${mesesFaltando > 1 ? 'es' : ''}), sua alíquota cai de ${transicao.atual.label} para <strong>${transicao.proximo.label}</strong>, economizando <strong>${fmt(economiaIR)}</strong> em impostos.</span>`;
+                    }
+                } else {
+                    // Já está na alíquota mínima
+                    blocos += `<span class="opinion-tip">✅ <strong>Alíquota Mínima Atingida:</strong> Com ${duration} meses, você já se beneficia da menor alíquota de IR disponível: <strong>15%</strong>. Excelente horizonte de investimento.</span>`;
+                }
+            } else {
+                blocos += `<span class="opinion-tip">✅ <strong>Investimento Isento de IR:</strong> LCI/LCA não sofrem incidência de Imposto de Renda para pessoa física, ampliando ainda mais o rendimento líquido.</span>`;
+            }
+
+            // --- Bloco 3: Ganho Real vs Inflação ---
+            if (ganhoRealAcimaCusto > 0) {
+                blocos += `<span class="opinion-info">📈 <strong>Ganho Real:</strong> Descontando a inflação estimada (IPCA ${fmtPct(ipcaAnual)} a.a.), seu patrimônio crescerá <strong>${fmt(ganhoRealAcimaCusto)}</strong> acima da inflação neste período.</span>`;
+            } else {
+                blocos += `<span class="opinion-warning">⚠️ <strong>Atenção:</strong> Neste cenário e prazo, o rendimento pode não superar a inflação estimada (IPCA ${fmtPct(ipcaAnual)} a.a.). Considere aumentar o prazo ou a rentabilidade do produto.</span>`;
+            }
         }
-        
-        textEl.innerHTML = parecer;
+
+        textEl.innerHTML = blocos;
     }
+
 
     // Função Principal de Atualização Visual
     function updateCalculator() {

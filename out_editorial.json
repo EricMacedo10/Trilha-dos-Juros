@@ -1,1 +1,1 @@
-{"errorMessage": "Unable to import module 'lambda_function': No module named 'pydantic_core._pydantic_core'", "errorType": "Runtime.ImportModuleError", "requestId": "", "stackTrace": []}
+{"statusCode": 200, "body": "{\"message\": \"Morning Call gerado com sucesso.\", \"edition\": \"morning\", \"title\": \"\\u2600\\ufe0f Morning Call \\u2014 01/07/2026\", \"characters\": 2718}"}

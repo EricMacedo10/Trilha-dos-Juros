@@ -186,14 +186,22 @@ const FinMath = (function () {
         }
 
         const valorLiquido = saldoAcumulado - descontoIR;
+        // Alíquota de IR aplicada (para dicas de otimização fiscal no Parecer Inteligente)
+        const aliquotaIR = isentoIR ? 0 : getTaxRate(diasTotais);
 
         return {
             dadosGerais: {
+                // Parâmetros de Entrada (expostos para o Parecer Inteligente)
+                valorInicial: valorInicial,
+                duracaoMeses: meses,
+                taxaAnualUsada: taxaAnual,
+                aliquotaIR: aliquotaIR,
+                isentoIR: isentoIR,
+                // Resultados Calculados
                 totalInvestido: totalInvestido,
                 lucroBruto: lucroBrutoTotal,
                 impostoRetido: descontoIR,
-                valorLiquido: valorLiquido,
-                isentoIR: isentoIR
+                valorLiquido: valorLiquido
             },
             historicoMensal: historico
         };
