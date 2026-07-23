@@ -13,6 +13,7 @@ O "coração" visível da plataforma. Focado em performance e UX.
 *   `monetizze_products.json`: Legado de produtos Monetizze.
 *   `hotmart_products.json`: **[NOVO]** Curadoria validada de produtos Hotmart.
 *   `arsenal_products.json`: **[NOVO]** Banco de dados UNIFICADO Shopee (Auto-atualizável v3h).
+*   `youtube_lives.json`: **[NOVO]** Base de dados atualizada em tempo real com links de transmissões (YouTube).
 *   **Relatórios Estratégicos (Root / GitHub Pages)**:
     *   `investimento-rayssa.html`: Relatório oficial e público da cliente Rayssa.
     *   `investimento-paula-baroni.html`: **[NOVO]** Relatório estratégico com proteção por senha (Paula Baroni).
@@ -23,6 +24,7 @@ O "coração" visível da plataforma. Focado em performance e UX.
     *   `news-service.js`: Integrador de notícias RSS.
     *   `1_Skill_WorkFlow_Senior/SKILL_SENIOR_REPORT_WORKFLOW.md`: Metodologia documentada de consultoria.
     *   `dividend-service.js`: **[NOVO]** Gerenciador de agenda de proventos e Yield.
+    *   `youtube-service.js`: **[NOVO]** Renderizador dos cards de vídeo e modal do player YouTube.
     *   `sw.js`: Service Worker (PWA) para cache offline e performance.
 *   **`/api`**: Endpoints Serverless (Vercel Functions).
     *   `tesouro.js`: Ponte oficial para o Tesouro Transparente (D-1 Detection).
@@ -46,6 +48,7 @@ O "cérebro" invisível que alimenta o portal.
 *   `dividend_engine.py`: **[NOVO]** Motor de raspagem de proventos B3 (Investidor10).
 *   `auto_versioning.py`: **[NOVO]** Script sênior de sincronização de cache-busting (v=XX).
 *   `shopee_engine.py`: **[NOVO]** Motor Shopee Elite com Blindagem Nuclear (v62.0).
+*   `youtube_live_updater.py`: **[NOVO]** Extrator IA das transmissões (bypass playlist 1 unidade) (v87.0).
 *   `requirements.txt`: Dependências Python (requests, python-dotenv, flask/http).
 
 ## 3. Infraestrutura CI/CD (`/.github/workflows`)
@@ -60,6 +63,7 @@ Orquestração de nuvem e robôs de manutenção.
 *   `dividend-automation.yml`: Robô de atualização diária da agenda de dividendos.
 *   `update_prices.yml`: Scraper de commodities (Ouro/Petróleo).
 *   `shopee-automation.yml`: Robô de curadoria e auditoria do Arsenal Shopee (3h).
+*   `youtube-lives-automation.yml`: **[NOVO]** Ação agendada para buscar vídeos novos do YouTube Ágora.
 
 ## 4. Documentação (`/2_Documentacao_do_Sistema`)
 *   `VISAO_GERAL_DO_SISTEMA.md`: Manual de arquitetura e propósitos.
