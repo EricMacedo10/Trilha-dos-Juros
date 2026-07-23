@@ -18,8 +18,8 @@ from datetime import datetime, timezone, timedelta
 BRT = timezone(timedelta(hours=-3))
 
 # Canal Ágora Investimentos (YouTube Channel ID)
-# Obtido via: https://www.youtube.com/@AgoraInvestimentos
-AGORA_CHANNEL_ID = "UCo1mhJw9K3SYJbOHQjYJFMQ"
+# Obtido via tag canonical da página /@AgoraInvestimentos
+AGORA_CHANNEL_ID = "UCWbptFn7mT9OMHX4ErtenJg"
 
 # Chave da YouTube Data API v3 (injetada via GitHub Secret)
 YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY")
@@ -85,42 +85,8 @@ def search_live(keywords: list[str]) -> str | None:
         url = f"https://www.googleapis.com/youtube/v3/search?{params}"
 
         try:
-            with urllib.request.urlopen(url, timeout=10) as res:
-                data = json.loads(res.read())
-                items = data.get("items", [])
-                if items:
-                    video_id = items[0]["id"]["videoId"]
-                    print(f"  [LIVE ATIVA] '{kw}' -> {video_id}")
-                    return video_id
-        except Exception as e:
-            print(f"  ! Erro na busca '{kw}': {e}")
-
-    # Segunda tentativa: busca por lives agendadas (eventType=upcoming)
-    for kw in keywords:
-        params = urllib.parse.urlencode({
-            "part": "snippet",
-            "channelId": AGORA_CHANNEL_ID,
-            "type": "video",
-            "eventType": "upcoming",   # lives agendadas para hoje
-            "order": "date",
-            "q": kw,
-            "maxResults": "1",
-            "key": YOUTUBE_API_KEY
-        })
-        url = f"https://www.googleapis.com/youtube/v3/search?{params}"
-
-        try:
-            with urllib.request.urlopen(url, timeout=10) as res:
-                data = json.loads(res.read())
-                items = data.get("items", [])
-                if items:
-                    video_id = items[0]["id"]["videoId"]
-                    print(f"  [AGENDADA] '{kw}' -> {video_id}")
-                    return video_id
-        except Exception as e:
-            print(f"  ! Erro na busca (upcoming) '{kw}': {e}")
-
-    # Terceira tentativa: busca direta nos últimos vídeos do canal (bypass no delay de indexação do YouTube)
+    # PRIMEIRA TENTATIVA (Custo: 1 unidade | Sem delay de indexação):
+    # Busca direta nos últimos 15 vídeos lançados (Playlist de Uploads)
     uploads_playlist_id = AGORA_CHANNEL_ID.replace("UC", "UU", 1)
     for kw in keywords:
         params = urllib.parse.urlencode({
@@ -136,16 +102,68 @@ def search_live(keywords: list[str]) -> str | None:
                 data = json.loads(res.read())
                 items = data.get("items", [])
                 
-                # Procura a keyword no título dos últimos 15 vídeos lançados
                 kw_lower = kw.lower()
                 for item in items:
                     titulo = item["snippet"]["title"].lower()
                     if kw_lower in titulo:
                         video_id = item["snippet"]["resourceId"]["videoId"]
-                        print(f"  [PLAYLIST UPLOADS] Encontrado '{kw}' -> {video_id}")
+                        print(f"  [PLAYLIST UPLOADS] '{kw}' -> {video_id}")
                         return video_id
         except Exception as e:
             print(f"  ! Erro na busca (playlist) '{kw}': {e}")
+
+    # SEGUNDA TENTATIVA (Custo: 100 unidades | Fallback para lives ativas):
+    for kw in keywords:
+        params = urllib.parse.urlencode({
+            "part": "snippet",
+            "channelId": AGORA_CHANNEL_ID,
+            "type": "video",
+            "eventType": "live",
+            "q": kw,
+            "maxResults": "1",
+            "key": YOUTUBE_API_KEY
+        })
+        url = f"https://www.googleapis.com/youtube/v3/search?{params}"
+
+        try:
+            with urllib.request.urlopen(url, timeout=10) as res:
+                data = json.loads(res.read())
+                items = data.get("items", [])
+                if items:
+                    video_id = items[0]["id"]["videoId"]
+                    print(f"  [AO VIVO] '{kw}' -> {video_id}")
+                    return video_id
+        except urllib.error.HTTPError as e:
+            # Não imprime stack completo, apenas o código para limpeza de log
+            print(f"  ! Erro na busca '{kw}': HTTP Error {e.code}")
+        except Exception as e:
+            print(f"  ! Erro na busca '{kw}': {e}")
+
+    # TERCEIRA TENTATIVA (Custo: 100 unidades | Fallback para lives agendadas):
+    for kw in keywords:
+        params = urllib.parse.urlencode({
+            "part": "snippet",
+            "channelId": AGORA_CHANNEL_ID,
+            "type": "video",
+            "eventType": "upcoming",
+            "q": kw,
+            "maxResults": "1",
+            "key": YOUTUBE_API_KEY
+        })
+        url = f"https://www.googleapis.com/youtube/v3/search?{params}"
+
+        try:
+            with urllib.request.urlopen(url, timeout=10) as res:
+                data = json.loads(res.read())
+                items = data.get("items", [])
+                if items:
+                    video_id = items[0]["id"]["videoId"]
+                    print(f"  [AGENDADA] '{kw}' -> {video_id}")
+                    return video_id
+        except urllib.error.HTTPError as e:
+            print(f"  ! Erro na busca (upcoming) '{kw}': HTTP Error {e.code}")
+        except Exception as e:
+            print(f"  ! Erro na busca (upcoming) '{kw}': {e}")
 
     return None  # Nenhum vídeo encontrado
 
