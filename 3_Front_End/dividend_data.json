@@ -1,5 +1,5 @@
 {
-    "last_update": "23/07/2026 09:22",
+    "last_update": "24/07/2026 09:17",
     "items": [
         {
             "ticker": "BBDC3",
@@ -234,6 +234,14 @@
             "valor": "R$  0,29"
         },
         {
+            "ticker": "JALL3",
+            "empresa": "Jalles Machado",
+            "data_com": "23/07/26",
+            "pagamento": "06/08/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,01"
+        },
+        {
             "ticker": "MDIA3",
             "empresa": "M. Dias Branco",
             "data_com": "23/07/26",
@@ -274,15 +282,39 @@
             "valor": "R$  0,07"
         },
         {
-            "ticker": "ITUB3",
-            "empresa": "Banco Itaú",
+            "ticker": "CLSC3",
+            "empresa": "Celesc",
             "data_com": "31/07/26",
-            "pagamento": "01/09/26",
+            "pagamento": "30/06/27",
             "tipo": "JCP",
-            "valor": "R$  0,02"
+            "valor": "R$  0,49"
         },
         {
-            "ticker": "ITUB4",
+            "ticker": "CLSC3",
+            "empresa": "Celesc",
+            "data_com": "31/07/26",
+            "pagamento": "30/12/27",
+            "tipo": "JCP",
+            "valor": "R$  0,49"
+        },
+        {
+            "ticker": "CLSC4",
+            "empresa": "Celesc",
+            "data_com": "31/07/26",
+            "pagamento": "30/06/27",
+            "tipo": "JCP",
+            "valor": "R$  0,54"
+        },
+        {
+            "ticker": "CLSC4",
+            "empresa": "Celesc",
+            "data_com": "31/07/26",
+            "pagamento": "30/12/27",
+            "tipo": "JCP",
+            "valor": "R$  0,54"
+        },
+        {
+            "ticker": "ITUB3",
             "empresa": "Banco Itaú",
             "data_com": "31/07/26",
             "pagamento": "01/09/26",
