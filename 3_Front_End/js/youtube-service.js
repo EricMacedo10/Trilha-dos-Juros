@@ -72,7 +72,7 @@ const YouTubeService = (() => {
 
         const dateLabel = date ? ` — ${date}` : '';
 
-        // Card CTA fixo — Parceria Oficial SGA & Ágora Investimentos (Imagem 1K Otimizada)
+        // Card CTA fixo — Parceria Oficial SGA & Ágora Investimentos (Imagem Dark Mode Ágora)
         const ctaCard = `
             <a class="yt-live-card yt-cta-card" 
                href="https://cadastro.agorainvest.com.br/agente/701"
@@ -82,19 +82,22 @@ const YouTubeService = (() => {
                onclick="typeof gtag!=='undefined'&&gtag('event','click',{event_category:'CTA',event_label:'SGA_Agora_Card'})">
                 <div class="yt-live-thumb-wrapper">
                     <img
-                        src="assets/Corporate_financial_partnership_%E2%80%A6_202607281115.jpeg"
-                        alt="Abra sua Conta SGA & Ágora Investimentos"
+                        src="assets/%C3%81gora_Investimentos_logo_dark_mode_202607281200.jpeg"
+                        alt="Abra sua Conta Ágora Investimentos & SGA"
                         loading="lazy"
-                        style="object-fit:cover; object-position:center; image-rendering:-webkit-optimize-contrast; image-rendering:crisp-edges;"
+                        style="object-fit:cover; object-position:center;"
                         onerror="this.src='assets/logo_trilha.png';this.style.objectFit='contain';this.style.padding='1rem';">
-                    <div class="yt-live-overlay" style="background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 40%);">
+                    <div class="yt-live-overlay" style="background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 60%);">
+                        <div class="yt-live-badge" style="background:linear-gradient(135deg,#10b981,#059669); border-color:#10b981;">
+                            <span class="yt-live-dot" style="background:#fff;"></span>ABRA SUA CONTA
+                        </div>
                     </div>
                 </div>
 
                 <div class="yt-live-info" style="gap:0.4rem;">
                     <span class="yt-live-tag" style="color:#10b981; border-color:rgba(16, 185, 129, 0.3);">SGA Investimentos (Cód: 701)</span>
-                    <p class="yt-live-title">Assessoria Exclusiva Ágora</p>
-                    <p class="yt-live-desc">Abra sua conta de investimentos e conte com suporte especializado da equipe SGA.</p>
+                    <p class="yt-live-title">Abra sua Conta na Ágora</p>
+                    <p class="yt-live-desc">Abra sua conta de investimentos vinculada à SGA e tenha assessoria dedicada para seu patrimônio.</p>
                     <span style="
                         display:inline-flex; align-items:center; justify-content:center; gap:0.4rem;
                         margin-top:0.2rem; padding:0.45rem 0.9rem;
