@@ -89,6 +89,6 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 02 de Julho de 2026.
-*Status: Sistema Blindado (v84.0), Fallback Temporal API D-3 + Editorial Resiliente (v84.0), Ecossistema SSG (v83.0), Banner de Mercado Fechado + Badge Último Pregão (ADR-072).*
+**Última Auditoria:** 28 de Julho de 2026.
+*Status: Sistema Blindado (v88.0), Integração Ágora Lives (v87.1), Telemetria GA4 + Card SGA Nativo (v88.0), Fallback Temporal API D-3 + Editorial Resiliente (v84.0).*
 

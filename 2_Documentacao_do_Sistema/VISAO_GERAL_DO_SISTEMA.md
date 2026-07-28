@@ -1,4 +1,4 @@
-# Visão Geral do Sistema: Trilha dos Juros (v86.0)
+# Visão Geral do Sistema: Trilha dos Juros (v88.0)
 
 ## 1. O Propósito e a Identidade ("A Missão")
 O projeto **"Trilha dos Juros"** é uma plataforma financeira estratégica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
@@ -142,5 +142,7 @@ Para resolver a rejeição de "Conteúdo de baixo valor" do AdSense, implementam
 155. **Pipeline de Deploy Sênior Automatizado v86.0 (CI/CD):** Criação do script `deploy.ps1` garantindo deploy limpo para a Vercel via CLI sem interagir com arquivos cacheados locais. Garante 100% de segurança de encoding UTF-8 nas publicações e automatiza a injeção de build estática. **[CONCLUÍDO - 15/07/2026]**
 156. **Integração Ágora Lives v87.0 (Cost-Zero API Bypass):** Implementação da vitrine de vídeos da Ágora no front-end (`youtube_lives.json`). Criação do `youtube_live_updater.py` equipado com a tática sênior *Playlist Bypass* (Playlist de Uploads) para contornar o atraso da busca da API v3 do YouTube e proteger a cota do usuário (reduzindo custo de 100 unidades para 1 unidade por busca). Automação via `youtube-lives-automation.yml` assegura publicações em tempo real. **[CONCLUÍDO - 23/07/2026]**
 157. **Refatoração UI/UX Premium (Vídeos) v87.1:** Correção da malha CSS (Grid) que espremia a Central de Vídeos no painel Tesouro Direto. Restauração Sênior do componente `youtube-preview-card` (Capa Customizada com Glassmorphism) no script dinâmico `youtube-service.js`, garantindo carregamento assíncrono do Iframe e mantendo a estética high-end intacta. Adicionada lógica de redundância que oculta a playlist vazia automaticamente. **[CONCLUÍDO - 23/07/2026]**
+158. **Parceria Institucional SGA & Ágora v88.0 (Compliance & Tracking):** Implementação de um 4º card CTA (Call to Action) estático e perpétuo no grid de transmissões do YouTube. Para garantir 100% de compliance com as marcas oficiais, a capa do vídeo foi substituída por uma construção HTML/CSS Glassmorphism nativa 16:9, garantindo nitidez vetorial. 
+159. **Telemetria Sênior GA4 v88.1:** Instalação oficial da tag de rastreamento do Google Analytics 4 (`G-PVNT5LSYC8`) e programação declarativa do evento `clique_card_agora_sga` para captação direta de leads no funil de abertura de contas. **[CONCLUÍDO - 28/07/2026]**
 
-*Documentação atualizada em 23/07/2026 — Milestone: Ágora Lives Integration & UX Refactor (v87.1).*
+*Documentação atualizada em 28/07/2026 — Milestone: Parceria Institucional SGA & Ágora e Rastreamento GA4 (v88.0).*
