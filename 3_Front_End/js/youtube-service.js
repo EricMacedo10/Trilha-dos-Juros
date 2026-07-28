@@ -79,7 +79,7 @@ const YouTubeService = (() => {
                target="_blank"
                rel="noopener noreferrer"
                title="Abra sua conta na Ágora via SGA Investimentos"
-               onclick="typeof gtag!=='undefined'&&gtag('event','click',{event_category:'CTA',event_label:'SGA_Agora_Card'})">
+               onclick="if(typeof gtag!=='undefined'){gtag('event','clique_card_agora_sga',{'event_category':'CTA','event_label':'SGA_Agora_701','value':1});}">
                 <div class="yt-live-thumb-wrapper">
                     <img
                         src="assets/%C3%81gora_Investimentos_logo_dark_mode_202607281200.jpeg"
