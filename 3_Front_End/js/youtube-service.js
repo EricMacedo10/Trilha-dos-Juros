@@ -80,9 +80,9 @@ const YouTubeService = (() => {
                rel="noopener noreferrer"
                title="Abra sua conta na Ágora via SGA Investimentos"
                onclick="typeof gtag!=='undefined'&&gtag('event','click',{event_category:'CTA',event_label:'SGA_Agora_Card'})">
-                <div class="yt-live-thumb-wrapper" style="aspect-ratio:1/1;">
+                <div class="yt-live-thumb-wrapper">
                     <img
-                        src="assets/Financial_partnership_banner_SGA%E2%80%A6_2K_202607281036.jpeg"
+                        src="assets/sga_agora_banner_169.png"
                         alt="Abra sua Conta SGA & Ágora Investimentos"
                         loading="lazy"
                         style="object-fit:cover;object-position:center;"
@@ -93,17 +93,17 @@ const YouTubeService = (() => {
                         </div>
                     </div>
                 </div>
-                <div class="yt-live-info" style="gap:0.5rem;">
+                <div class="yt-live-info" style="gap:0.4rem;">
                     <span class="yt-live-tag" style="color:#10b981;border-color:#10b981;">SGA Investimentos × Ágora</span>
                     <p class="yt-live-title">Invista com Assessoria Dedicada</p>
-                    <p class="yt-live-desc">Abra sua conta na Ágora vinculada à SGA e tenha acompanhamento especializado do seu patrimônio.</p>
+                    <p class="yt-live-desc">Abra sua conta na Ágora vinculada à SGA (Cód: 701) e tenha acompanhamento especializado.</p>
                     <span style="
                         display:inline-flex;align-items:center;gap:0.4rem;
-                        margin-top:0.25rem;padding:0.45rem 0.9rem;
+                        margin-top:0.25rem;padding:0.4rem 0.85rem;
                         background:linear-gradient(135deg,#10b981,#059669);
                         color:#fff;font-size:0.75rem;font-weight:700;
                         border-radius:6px;letter-spacing:0.04em;
-                        box-shadow:0 0 12px rgba(16,185,129,0.4);
+                        box-shadow:0 0 10px rgba(16,185,129,0.3);
                         width:fit-content;transition:opacity 0.2s;">
                         ABRIR CONTA GRATUITA →
                     </span>
