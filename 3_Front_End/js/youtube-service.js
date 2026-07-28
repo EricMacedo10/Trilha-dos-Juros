@@ -72,7 +72,7 @@ const YouTubeService = (() => {
 
         const dateLabel = date ? ` — ${date}` : '';
 
-        // Card CTA fixo — Parceria Oficial SGA & Ágora Investimentos (Imagem 2K 16:9 Oficial)
+        // Card CTA fixo — Parceria Oficial SGA & Ágora Investimentos (Imagem 1K Otimizada)
         const ctaCard = `
             <a class="yt-live-card yt-cta-card" 
                href="https://cadastro.agorainvest.com.br/agente/701"
@@ -82,15 +82,12 @@ const YouTubeService = (() => {
                onclick="typeof gtag!=='undefined'&&gtag('event','click',{event_category:'CTA',event_label:'SGA_Agora_Card'})">
                 <div class="yt-live-thumb-wrapper">
                     <img
-                        src="assets/Corporate_financial_partnership_%E2%80%A6_2K_202607281103.jpeg"
+                        src="assets/Corporate_financial_partnership_%E2%80%A6_202607281115.jpeg"
                         alt="Abra sua Conta SGA & Ágora Investimentos"
                         loading="lazy"
-                        style="object-fit:cover;object-position:center;"
+                        style="object-fit:cover; object-position:center; image-rendering:-webkit-optimize-contrast; image-rendering:crisp-edges;"
                         onerror="this.src='assets/logo_trilha.png';this.style.objectFit='contain';this.style.padding='1rem';">
-                    <div class="yt-live-overlay" style="background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 60%);">
-                        <div class="yt-live-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#f59e0b;">
-                            <span class="yt-live-dot" style="background:#fff;"></span>PARCERIA EXCLUSIVA
-                        </div>
+                    <div class="yt-live-overlay" style="background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 40%);">
                     </div>
                 </div>
 
