@@ -72,7 +72,7 @@ const YouTubeService = (() => {
 
         const dateLabel = date ? ` — ${date}` : '';
 
-        // Card CTA fixo — Parceria SGA & Ágora Investimentos
+        // Card CTA fixo — Parceria Oficial SGA & Ágora Investimentos (HTML/CSS Nativo para Compliance)
         const ctaCard = `
             <a class="yt-live-card yt-cta-card" 
                href="https://cadastro.agorainvest.com.br/agente/701"
@@ -80,31 +80,47 @@ const YouTubeService = (() => {
                rel="noopener noreferrer"
                title="Abra sua conta na Ágora via SGA Investimentos"
                onclick="typeof gtag!=='undefined'&&gtag('event','click',{event_category:'CTA',event_label:'SGA_Agora_Card'})">
-                <div class="yt-live-thumb-wrapper">
-                    <img
-                        src="assets/sga_agora_banner_169.png"
-                        alt="Abra sua Conta SGA & Ágora Investimentos"
-                        loading="lazy"
-                        style="object-fit:cover;object-position:center;"
-                        onerror="this.src='assets/logo_trilha.png';this.style.objectFit='contain';this.style.padding='1rem';">
-                    <div class="yt-live-overlay" style="background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 60%);">
-                        <div class="yt-live-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#f59e0b;">
-                            <span class="yt-live-dot" style="background:#fff;"></span>PARCERIA EXCLUSIVA
+                <div class="yt-live-thumb-wrapper" style="
+                    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(2, 6, 23, 0.98) 100%);
+                    display: flex; flex-direction: column; align-items: center; justify-content: center;
+                    padding: 1rem; position: relative; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                ">
+                    <!-- Glow decorativo de fundo -->
+                    <div style="position:absolute; width:120px; height:120px; background:rgba(245, 158, 11, 0.12); filter:blur(40px); border-radius:50%; top:10%; left:15%; pointer-events:none;"></div>
+                    <div style="position:absolute; width:120px; height:120px; background:rgba(16, 185, 129, 0.12); filter:blur(40px); border-radius:50%; bottom:10%; right:15%; pointer-events:none;"></div>
+                    
+                    <div class="yt-live-badge" style="position:absolute; top:8px; left:8px; background:rgba(15, 23, 42, 0.85); border:1px solid rgba(245, 158, 11, 0.4); backdrop-filter:blur(8px);">
+                        <span class="yt-live-dot" style="background:#f59e0b;"></span>ABRA SUA CONTA
+                    </div>
+
+                    <!-- Marcas Oficiais SGA x ÁGORA -->
+                    <div style="display:flex; align-items:center; justify-content:center; gap:1.2rem; width:100%; z-index:2; margin-top:0.6rem;">
+                        <!-- Logo SGA -->
+                        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(245, 158, 11, 0.3); border-radius:8px; padding:0.5rem 0.8rem; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(10px); box-shadow:0 4px 15px rgba(0,0,0,0.3);">
+                            <span style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.1rem; color:#f59e0b; letter-spacing:-0.02em;">SGA <span style="font-weight:300; font-size:0.75rem; color:#d1d5db; display:block; margin-top:-3px; letter-spacing:0.05em;">INVEST</span></span>
+                        </div>
+
+                        <span style="color:rgba(255,255,255,0.3); font-size:1.2rem; font-weight:300;">+</span>
+
+                        <!-- Logo Ágora -->
+                        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(16, 185, 129, 0.3); border-radius:8px; padding:0.5rem 0.8rem; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(10px); box-shadow:0 4px 15px rgba(0,0,0,0.3);">
+                            <span style="font-family:'Outfit',sans-serif; font-weight:700; font-size:1.05rem; color:#34d399; letter-spacing:0.08em;">ÁGORA <span style="font-weight:300; font-size:0.65rem; color:#9ca3af; display:block; margin-top:-3px; letter-spacing:0.1em;">INVESTIMENTOS</span></span>
                         </div>
                     </div>
                 </div>
+
                 <div class="yt-live-info" style="gap:0.4rem;">
-                    <span class="yt-live-tag" style="color:#10b981;border-color:#10b981;">SGA Investimentos × Ágora</span>
-                    <p class="yt-live-title">Invista com Assessoria Dedicada</p>
-                    <p class="yt-live-desc">Abra sua conta na Ágora vinculada à SGA (Cód: 701) e tenha acompanhamento especializado.</p>
+                    <span class="yt-live-tag" style="color:#10b981; border-color:rgba(16, 185, 129, 0.3);">SGA Investimentos (Cód: 701)</span>
+                    <p class="yt-live-title">Assessoria Exclusiva Ágora</p>
+                    <p class="yt-live-desc">Abra sua conta de investimentos e conte com suporte especializado da equipe SGA.</p>
                     <span style="
-                        display:inline-flex;align-items:center;gap:0.4rem;
-                        margin-top:0.25rem;padding:0.4rem 0.85rem;
-                        background:linear-gradient(135deg,#10b981,#059669);
-                        color:#fff;font-size:0.75rem;font-weight:700;
-                        border-radius:6px;letter-spacing:0.04em;
-                        box-shadow:0 0 10px rgba(16,185,129,0.3);
-                        width:fit-content;transition:opacity 0.2s;">
+                        display:inline-flex; align-items:center; justify-content:center; gap:0.4rem;
+                        margin-top:0.2rem; padding:0.45rem 0.9rem;
+                        background:linear-gradient(135deg, #10b981, #059669);
+                        color:#fff; font-size:0.75rem; font-weight:700;
+                        border-radius:6px; letter-spacing:0.04em;
+                        box-shadow:0 0 12px rgba(16, 185, 129, 0.35);
+                        width:100%; text-align:center; transition:all 0.2s;">
                         ABRIR CONTA GRATUITA →
                     </span>
                 </div>
