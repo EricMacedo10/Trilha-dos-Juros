@@ -54,8 +54,8 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2" defer></script>
 
     <!-- Global Styles -->
-    <link rel="stylesheet" href="css/style.css?v=635">
-    <link rel="stylesheet" href="css/components.css?v=635">
+    <link rel="stylesheet" href="css/style.css?v=641">
+    <link rel="stylesheet" href="css/components.css?v=641">
 
     <!-- Google tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVNT5LSYC8"></script>
@@ -78,6 +78,87 @@
         }
         .financial-ticker {
             z-index: 1101 !important;
+        }
+
+        /* Barra de Navegação Horizontal Mobile / Tablet Fintech */
+        .nav-pill-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .nav-scroll-indicator {
+            display: none;
+            width: 120px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 9999px;
+            margin-top: 8px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-scroll-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 35%;
+            background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);
+            border-radius: 9999px;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
+            will-change: transform;
+        }
+
+        @media (max-width: 1200px) {
+            .nav-scroll-indicator {
+                display: block !important;
+            }
+            .main-header .container {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 0.75rem !important;
+                padding-left: 0.5rem !important;
+                padding-right: 0.5rem !important;
+            }
+            .pill-nav {
+                width: 100% !important;
+                max-width: 100% !important;
+                display: flex !important;
+                justify-content: flex-start !important;
+                align-items: center !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                -webkit-overflow-scrolling: touch !important;
+                scroll-behavior: smooth !important;
+                scroll-snap-type: x proximity !important;
+                padding: 0.4rem 0.6rem 0.45rem 0.6rem !important;
+                gap: 0.4rem !important;
+                background: rgba(18, 20, 28, 0.75) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                border-radius: 14px !important;
+                scrollbar-width: none !important; /* Esconde a barra feia do OS e usa a nossa permanente */
+                cursor: grab;
+                user-select: none;
+            }
+            .pill-nav::-webkit-scrollbar {
+                display: none !important;
+            }
+            .pill-nav:active {
+                cursor: grabbing;
+            }
+            .nav-btn {
+                flex-shrink: 0 !important;
+                white-space: nowrap !important;
+                padding: 0.5rem 0.9rem !important;
+                font-size: 0.78rem !important;
+                scroll-snap-align: start !important;
+            }
         }
         
         /* Ajuste do Radar para permitir botões flutuantes */
@@ -422,17 +503,46 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
             padding: 2px 8px;
-            border-radius: 4px;
-            background: rgba(251, 191, 36, 0.12);
-            border: 1px solid rgba(251, 191, 36, 0.3);
-            color: #fbbf24;
-            margin-right: 0.5rem;
             vertical-align: middle;
+        }
+
+        /* Living Fintech Background Canvas (Parallax Frame Sequence) */
+        #cinematic-bg-wrapper {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 0 !important;
+            pointer-events: none !important;
+            overflow: hidden !important;
+            background: #080a0f !important;
+        }
+        #cinematic-bg-canvas {
+            width: 100% !important;
+            height: 100% !important;
+            display: block !important;
+            opacity: 0.38 !important;
+            filter: contrast(1.15) brightness(1.05);
+        }
+        body {
+            background-color: transparent !important;
+        }
+        .main-header, .financial-ticker, main, footer, #educational-content, #toast-container, .modal-backdrop, #yt-live-modal {
+            position: relative;
+            z-index: 2;
         }
     </style>
 </head>
 
 <body>
+
+    <!-- Cinematic Parallax Canvas Background (Candlestick 3D Frame Sequence) -->
+    <div id="cinematic-bg-wrapper" style="position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; z-index: 0 !important; pointer-events: none !important; overflow: hidden !important; background: #080a0f !important;">
+        <canvas id="cinematic-bg-canvas" style="width: 100% !important; height: 100% !important; display: block !important; opacity: 0.38 !important; filter: contrast(1.15) brightness(1.05);"></canvas>
+        <!-- Soft Vignette & Ambient Radial Mask for High Contrast & Text Legibility -->
+        <div style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, rgba(8, 10, 15, 0.25) 0%, rgba(8, 10, 15, 0.7) 65%, rgba(8, 10, 15, 0.95) 100%); pointer-events: none;"></div>
+        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 10, 15, 0.35) 0%, transparent 20%, transparent 80%, rgba(8, 10, 15, 0.92) 100%); pointer-events: none;"></div>
+    </div>
 
     <!-- Ticker de Mercado -->
     <div class="financial-ticker" id="market-ticker">
@@ -448,27 +558,33 @@
                 <i class="ph-fill ph-trend-up"></i>
                 Trilha dos Juros
             </h1>
-            <nav class="pill-nav">
-                <button class="nav-btn active" data-target="calculator-view" data-track-cat="Navigation" data-track-label="Simulador">Simulador</button>
-                <button class="nav-btn" data-target="gamification-view" data-track-cat="Navigation" data-track-label="Depositos">Depósitos</button>
-                <button class="nav-btn" data-target="treasury-view" data-track-cat="Navigation" data-track-label="Tesouro">Tesouro</button>
-                <button class="nav-btn" data-target="dividend-view" data-track-cat="Navigation" data-track-label="Dividendos">Dividendos</button>
-                <button class="nav-btn" data-target="market-view" data-track-cat="Navigation" data-track-label="Cotacoes">Cotações</button>
-                <button class="nav-btn" data-target="budget-view" data-track-cat="Navigation" data-track-label="Orcamento">Orçamento</button>
-                <button class="nav-btn" data-target="bussola-view" data-track-cat="Navigation" data-track-label="Bussola" style="color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3);">
-                    <i class="ph-fill ph-compass"></i> <span class="hide-mobile">Bússola Trilha</span><span class="show-mobile">Bússola</span>
-                </button>
-                <a href="artigos.html" class="nav-btn" data-track-cat="Navigation" data-track-label="Aprenda" style="color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.3); text-decoration: none; display: flex; align-items: center; gap: 5px;">
-                    <i class="ph-fill ph-book-open"></i> <span class="hide-mobile">Aprenda (Blog)</span><span class="show-mobile">Blog</span>
-                </a>
-                <a href="loja.html" class="nav-btn" data-track-cat="Outbound" data-track-label="Arsenal_Conhecimento" style="color: #ffcc00; border: 1px solid rgba(255, 204, 0, 0.3); text-decoration: none; display: flex; align-items: center; gap: 5px;">
-                    <i class="ph-fill ph-sketch-logo"></i> <span class="hide-mobile">Arsenal do Conhecimento</span><span class="show-mobile">Loja</span>
-                </a>
-                <button class="nav-btn" id="btn-open-contact" data-track-cat="Conversion" data-track-label="Fale_Com_Assessor"
-                    style="color: var(--neon-green); border: 1px solid rgba(16, 185, 129, 0.3);">
-                    <i class="ph-fill ph-envelope-simple"></i> <span class="hide-mobile">Fale com Assessor</span><span class="show-mobile">Contato</span>
-                </button>
-            </nav>
+            <div class="nav-pill-wrapper">
+                <nav class="pill-nav" id="main-pill-nav">
+                    <button class="nav-btn active" data-target="calculator-view" data-track-cat="Navigation" data-track-label="Simulador">Simulador</button>
+                    <button class="nav-btn" data-target="gamification-view" data-track-cat="Navigation" data-track-label="Depositos">Depósitos</button>
+                    <button class="nav-btn" data-target="treasury-view" data-track-cat="Navigation" data-track-label="Tesouro">Tesouro</button>
+                    <button class="nav-btn" data-target="dividend-view" data-track-cat="Navigation" data-track-label="Dividendos">Dividendos</button>
+                    <button class="nav-btn" data-target="market-view" data-track-cat="Navigation" data-track-label="Cotacoes">Cotações</button>
+                    <button class="nav-btn" data-target="budget-view" data-track-cat="Navigation" data-track-label="Orcamento">Orçamento</button>
+                    <button class="nav-btn" data-target="bussola-view" data-track-cat="Navigation" data-track-label="Bussola" style="color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3);">
+                        <i class="ph-fill ph-compass"></i> <span class="hide-mobile">Bússola Trilha</span><span class="show-mobile">Bússola</span>
+                    </button>
+                    <a href="artigos.html" class="nav-btn" data-track-cat="Navigation" data-track-label="Aprenda" style="color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.3); text-decoration: none; display: flex; align-items: center; gap: 5px;">
+                        <i class="ph-fill ph-book-open"></i> <span class="hide-mobile">Aprenda (Blog)</span><span class="show-mobile">Blog</span>
+                    </a>
+                    <a href="loja.html" class="nav-btn" data-track-cat="Outbound" data-track-label="Arsenal_Conhecimento" style="color: #ffcc00; border: 1px solid rgba(255, 204, 0, 0.3); text-decoration: none; display: flex; align-items: center; gap: 5px;">
+                        <i class="ph-fill ph-sketch-logo"></i> <span class="hide-mobile">Arsenal do Conhecimento</span><span class="show-mobile">Loja</span>
+                    </a>
+                    <button class="nav-btn" id="btn-open-contact" data-track-cat="Conversion" data-track-label="Fale_Com_Assessor"
+                        style="color: var(--neon-green); border: 1px solid rgba(16, 185, 129, 0.3);">
+                        <i class="ph-fill ph-envelope-simple"></i> <span class="hide-mobile">Fale com Assessor</span><span class="show-mobile">Contato</span>
+                    </button>
+                </nav>
+                <!-- Trilha de Progresso Permanente Fixa (100% visível no mobile) -->
+                <div class="nav-scroll-indicator" id="nav-scroll-indicator">
+                    <div class="nav-scroll-bar" id="nav-scroll-bar"></div>
+                </div>
+            </div>
 
         </div>
     </header>
@@ -2394,22 +2510,22 @@
     </script>
 
     <!-- Scripts do Sistema -->
-    <script src="js/compliance-service.js?v=635"></script>
-    <script src="js/dictionary-service.js?v=635"></script>
-    <script src="js/editorial-service.js?v=635"></script>
-    <script src="js/market-global-service.js?v=635"></script>
-    <script src="js/news-service.js?v=635"></script>
-    <script src="js/radar-service.js?v=635"></script>
-    <script src="js/ticker.js?v=635"></script>
-    <script src="js/calculator.js?v=635"></script>
-    <script src="js/gamification.js?v=635"></script>
-    <script src="js/dividend-service.js?v=635"></script>
-    <script src="js/youtube-service.js?v=635"></script>
-    <script src="js/treasury-service.js?v=635"></script>
-    <script src="js/buying-power.js?v=635"></script>
-    <script src="js/ui-controller.js?v=635"></script>
-    <script src="js/bussola.js?v=635"></script>
-    <script src="js/budget-controller.js?v=635"></script>
+    <script src="js/compliance-service.js?v=641"></script>
+    <script src="js/dictionary-service.js?v=641"></script>
+    <script src="js/editorial-service.js?v=641"></script>
+    <script src="js/market-global-service.js?v=641"></script>
+    <script src="js/news-service.js?v=641"></script>
+    <script src="js/radar-service.js?v=641"></script>
+    <script src="js/ticker.js?v=641"></script>
+    <script src="js/calculator.js?v=641"></script>
+    <script src="js/gamification.js?v=641"></script>
+    <script src="js/dividend-service.js?v=641"></script>
+    <script src="js/youtube-service.js?v=641"></script>
+    <script src="js/treasury-service.js?v=641"></script>
+    <script src="js/buying-power.js?v=641"></script>
+    <script src="js/ui-controller.js?v=641"></script>
+    <script src="js/bussola.js?v=641"></script>
+    <script src="js/budget-controller.js?v=641"></script>
 
     <script>
         // --- SISTEMA DE ROTAÇÃO DOS DEPOIMENTOS ---
@@ -2499,6 +2615,167 @@
             container.onclick = null;
         }
     </script>
+    
+    <!-- Cinematic Background Script — Production Grade (v639)
+         Melhorias sênior:
+         1. Carregamento em 2 fases: 12 frames imediatos (≈1 MB) → restantes via requestIdleCallback
+         2. Renderiza apenas quando o índice de frame realmente muda (zero draw desnecessário)
+         3. rAF pausado automaticamente quando página não está visível (Page Visibility API)
+         4. Respeita prefers-reduced-motion: desativa animação sem quebrar o layout
+         5. Loop de lerp com threshold de parada para economizar GPU quando idle
+    -->
+    <script>
+        (function () {
+            'use strict';
+
+            const TOTAL_FRAMES = 100;
+            const EAGER_FRAMES = 12;   // Fase 1: baixados imediatamente (~1 MB)
+            const LERP_SPEED   = 0.10; // Velocidade de interpolação (0.08–0.15)
+            const LERP_STOP_THRESHOLD = 0.15; // Para o loop se diff < threshold
+            const FRAME_PATH   = 'frames/frame_{N}.webp';
+
+            const canvas = document.getElementById('cinematic-bg-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d', { alpha: false });
+
+            // ── Respeitar prefers-reduced-motion (acessibilidade & bateria) ──
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReducedMotion) {
+                // Carrega apenas o primeiro frame como imagem estática e sai
+                const stillImg = new Image();
+                stillImg.src = FRAME_PATH.replace('{N}', '000');
+                stillImg.onload = () => {
+                    canvas.width  = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                    drawCover(stillImg);
+                };
+                return;
+            }
+
+            // ── Estado interno ──
+            const frames = new Array(TOTAL_FRAMES).fill(null);
+            let targetFrame  = 0;
+            let currentFrame = 0;
+            let lastRendered = -1;   // Evita drawImage idêntico
+            let rafId        = null;
+            let isVisible    = true;
+
+            // ── Utilitário: desenha cobrindo o canvas (cover) ──
+            function drawCover(img) {
+                if (!img || !img.complete || img.naturalWidth === 0) return;
+                const iR = img.naturalWidth  / img.naturalHeight;
+                const cR = canvas.width      / canvas.height;
+                let w, h, x, y;
+                if (cR > iR) { w = canvas.width;  h = w / iR; x = 0; y = (canvas.height - h) / 2; }
+                else          { h = canvas.height; w = h * iR; y = 0; x = (canvas.width  - w) / 2; }
+                ctx.drawImage(img, x, y, w, h);
+            }
+
+            // ── Carrega um frame por índice ──
+            function loadFrame(i, onLoaded) {
+                if (frames[i]) { onLoaded && onLoaded(frames[i]); return; }
+                const img = new Image();
+                img.decoding = 'async';
+                const num = String(i).padStart(3, '0');
+                img.src = FRAME_PATH.replace('{N}', num);
+                img.onload = () => { frames[i] = img; onLoaded && onLoaded(img); };
+            }
+
+            // ── FASE 1: Eager — carrega primeiros EAGER_FRAMES imediatamente ──
+            let eagerLoaded = 0;
+            function onEagerLoad(img) {
+                eagerLoaded++;
+                if (eagerLoaded === 1) {
+                    // Renderiza o primeiro frame assim que chega
+                    resizeCanvas();
+                    drawCover(img);
+                    startLoop();
+                }
+            }
+            for (let i = 0; i < EAGER_FRAMES; i++) {
+                loadFrame(i, onEagerLoad);
+            }
+
+            // ── FASE 2: Lazy — restantes durante idle (não bloqueia LCP/INP) ──
+            function scheduleIdleLoad(startIndex) {
+                if (startIndex >= TOTAL_FRAMES) return;
+                const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
+                idle(() => {
+                    for (let i = startIndex; i < Math.min(startIndex + 5, TOTAL_FRAMES); i++) {
+                        loadFrame(i);
+                    }
+                    scheduleIdleLoad(startIndex + 5);
+                });
+            }
+            scheduleIdleLoad(EAGER_FRAMES);
+
+            // ── Redimensiona o canvas ──
+            function resizeCanvas() {
+                canvas.width  = window.innerWidth;
+                canvas.height = window.innerHeight;
+                lastRendered  = -1; // Força re-draw após resize
+            }
+
+            // ── Mapeia scroll → frame alvo ──
+            function onScroll() {
+                const scrollTop  = window.scrollY || document.documentElement.scrollTop;
+                const maxScroll  = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                const fraction   = Math.max(0, Math.min(1, scrollTop / maxScroll));
+                targetFrame      = fraction * (TOTAL_FRAMES - 1);
+            }
+
+            // ── Loop de animação — pausa quando invisível ──
+            function loop() {
+                if (!isVisible) { rafId = null; return; }
+
+                const diff = targetFrame - currentFrame;
+
+                // Para o loop se praticamente parado (economia de GPU)
+                if (Math.abs(diff) > LERP_STOP_THRESHOLD) {
+                    currentFrame += diff * LERP_SPEED;
+                }
+
+                const idx = Math.round(currentFrame);
+
+                // Só desenha se o frame mudou E a imagem está disponível
+                if (idx !== lastRendered) {
+                    const img = frames[idx];
+                    if (img) {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        drawCover(img);
+                        lastRendered = idx;
+                    }
+                }
+
+                rafId = requestAnimationFrame(loop);
+            }
+
+            function startLoop() {
+                if (!rafId) rafId = requestAnimationFrame(loop);
+            }
+
+            // ── Page Visibility API — pausa rAF quando aba está em background ──
+            document.addEventListener('visibilitychange', () => {
+                isVisible = document.visibilityState === 'visible';
+                if (isVisible) startLoop();
+            });
+
+            // ── Eventos globais ──
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(resizeCanvas, 150); // Debounce 150ms
+            }, { passive: true });
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+
+            // Estado inicial
+            resizeCanvas();
+            onScroll();
+
+        })();
+    </script>
+
 </body>
 
 </html>

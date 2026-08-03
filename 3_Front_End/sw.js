@@ -1,5 +1,23 @@
-const CACHE_NAME = 'trilha-juros-v596';
+/**
+ * Service Worker — Trilha dos Juros
+ * Estratégia Sênior de Cache em 3 camadas:
+ *   1. Cache de Instalação (ASSETS_TO_CACHE): arquivos críticos do shell da app — ~50 KB
+ *   2. Cache HTTP Nativo da CDN Vercel (Cache-Control: immutable): frames WebP — 8 MB
+ *      → OS frames NÃO ficam aqui para proteger o armazenamento local do usuário.
+ *   3. Stale-While-Revalidate: demais recursos em background.
+ *
+ * IMPORTANTE:
+ *   - A pasta frames/ é servida com Cache-Control: immutable via vercel.json.
+ *     O navegador cacheia localmente sem precisar do SW.
+ *   - Respostas 206 (parciais) são ignoradas (compatibilidade com vídeos).
+ *   - Requisições externas (CORS) não são interceptadas.
+ */
 
+'use strict';
+
+const CACHE_NAME = 'trilha-juros-v641';
+
+// Shell mínimo da aplicação (~50 KB). Frames WebP ficam no cache HTTP da CDN.
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -15,74 +33,86 @@ const ASSETS_TO_CACHE = [
   './js/radar-service.js',
   './js/compliance-service.js',
   './js/dictionary-service.js',
-  './assets/favicon.png',
+  './js/bussola.js',
+  './js/budget-controller.js',
+  './js/dividend-service.js',
+  './js/treasury-service.js',
+  './assets/logo_trilha.png',
   './manifest.json'
 ];
 
-// O evento 'install' é acionado quando o Service Worker é instalado.
-// Ele faz o pré-cache dos arquivos essenciais.
+// Padrões que NUNCA devem entrar no Cache Storage do SW
+// (frames são pesados e já têm cache HTTP imutável pela CDN)
+const BYPASS_PATTERNS = [
+  /\/frames\//,          // WebP frames (8 MB total)
+  /\/assets\/.*\.(mp4|mov|avi|webm)$/  // Vídeos brutos
+];
+
+function shouldBypass(url) {
+  return BYPASS_PATTERNS.some(pattern => pattern.test(url));
+}
+
+// ── Install: pré-cache do shell ──────────────────────────────────────────────
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('[Service Worker] Fazendo cache dos arquivos essenciais');
+      console.log('[SW] Pré-cache do shell da aplicação');
       return cache.addAll(ASSETS_TO_CACHE);
     })
   );
-  self.skipWaiting();
+  self.skipWaiting(); // Ativa imediatamente sem esperar abas antigas fecharem
 });
 
-// O evento 'activate' é acionado quando o SW toma controle.
-// Útil para limpar caches antigos.
+// ── Activate: limpa caches antigos ──────────────────────────────────────────
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            console.log('[Service Worker] Removendo cache antigo:', cacheName);
-            return caches.delete(cacheName);
-          }
-        })
+        cacheNames
+          .filter(name => name !== CACHE_NAME)
+          .map(name => {
+            console.log('[SW] Removendo cache obsoleto:', name);
+            return caches.delete(name);
+          })
       );
     })
   );
   self.clients.claim();
 });
 
-// O evento 'fetch' intercepta as requisições de rede.
+// ── Fetch: Stale-While-Revalidate ────────────────────────────────────────────
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  // IMPORTANTE: Não interceptar requisições externas (CORS) para evitar erros no Cache API
-  if (!event.request.url.startsWith(self.location.origin)) {
-    return; // Deixa o navegador resolver a requisição externa normalmente
-  }
-  
+  const url = event.request.url;
+
+  // 1. Não intercepta requisições externas (CDNs, APIs, GA, AdSense)
+  if (!url.startsWith(self.location.origin)) return;
+
+  // 2. Frames WebP e vídeos: deixa o cache HTTP da CDN/navegador resolver
+  if (shouldBypass(url)) return;
+
+  // 3. Respostas 206 (parcial/range): incompatível com Cache API
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request)
+      const networkFetch = fetch(event.request)
         .then((networkResponse) => {
-          // Atualiza o cache se a requisição for bem sucedida
-          if (networkResponse.ok && event.request.url.startsWith('http')) {
-             // Ignora respostas parciais (vídeos/áudio) pois o Cache API não as suporta
-             if (networkResponse.status === 206) return networkResponse;
-
-             const responseClone = networkResponse.clone();
-             caches.open(CACHE_NAME).then((cache) => {
-               cache.put(event.request, responseClone);
-             });
+          if (
+            networkResponse.ok &&
+            networkResponse.status !== 206 &&
+            url.startsWith('http')
+          ) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
           }
           return networkResponse;
         })
         .catch(() => {
-          // Se falhar (ex: offline), e não houver cache, podemos tratar aqui.
-          // O CachedResponse já será retornado abaixo se existir.
-          console.warn('[Service Worker] Falha ao buscar:', event.request.url);
+          console.warn('[SW] Offline — usando cache para:', url);
         });
 
-      // Retorna a resposta em cache imediatamente se existir, 
-      // ou aguarda a rede se não houver cache.
-      return cachedResponse || fetchPromise;
+      // Retorna cache imediatamente (se existir) + revalida em background
+      return cachedResponse || networkFetch;
     })
   );
 });

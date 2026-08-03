@@ -146,40 +146,63 @@ h1, h2, h3, h4, h5, h6 {
 /* Navigation Pills */
 .pill-nav {
   display: flex;
-  background: rgba(255, 255, 255, 0.05);
-  padding: 0.2rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 0.25rem 0.4rem;
   border-radius: var(--radius-full);
   max-width: 100%;
-  gap: 0.1rem;
-  /* Ensure it doesn't wrap */
+  gap: 0.2rem;
   flex-wrap: nowrap;
   justify-content: center;
+  align-items: center;
 }
 
-/* Hide Scrollbar Universally */
-.pill-nav::-webkit-scrollbar {
-  display: none;
-}
-.pill-nav {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none;  /* IE/Edge */
+@media (max-width: 1300px) {
+  .pill-nav {
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    padding: 0.35rem 0.6rem 0.55rem 0.6rem;
+    gap: 0.35rem;
+    border-radius: var(--radius-lg);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(16, 185, 129, 0.7) rgba(255, 255, 255, 0.05);
+  }
+
+  /* Micro-Scrollbar Fintech Neon */
+  .pill-nav::-webkit-scrollbar {
+    display: block !important;
+    height: 3px;
+  }
+  .pill-nav::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 9999px;
+    margin: 0 0.75rem;
+  }
+  .pill-nav::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #10b981, #3b82f6);
+    border-radius: 9999px;
+    box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
+  }
+  .pill-nav::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #34d399, #60a5fa);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+  }
 }
 
 @media (max-width: 768px) {
   .pill-nav {
-    padding: 0.4rem;
-    justify-content: flex-start;
-    overflow-x: auto;
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none;  /* IE/Edge */
-  }
-  .pill-nav::-webkit-scrollbar {
-    display: none; /* Safari and Chrome */
+    padding: 0.4rem 0.5rem 0.55rem 0.5rem;
+    gap: 0.3rem;
   }
   .nav-btn {
-    padding: 0.5rem 1rem;
+    padding: 0.45rem 0.85rem;
     font-size: 0.75rem;
     flex-shrink: 0;
+    scroll-snap-align: start;
   }
 }
 

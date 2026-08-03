@@ -25,6 +25,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             targetView.style.display = 'block';
             
+            // Centraliza o botão ativo no scroll horizontal (Padrão Sênior Mobile)
+            try {
+                btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            } catch (e) {}
+
             // Rola a página para o topo suavemente ao trocar de aba (Perfeição Sênior)
             window.scrollTo({ top: 0, behavior: 'smooth' });
             
@@ -43,6 +48,52 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 50); // slight delay for CSS animation
         });
     });
+
+    // 1.1. Suporte a Drag-to-Scroll Horizontal com Mouse & Barra Permanente de Progresso (Padrão Sênior)
+    const pillNav = document.querySelector('.pill-nav');
+    const scrollBar = document.getElementById('nav-scroll-bar');
+    const scrollIndicator = document.getElementById('nav-scroll-indicator');
+
+    function updateNavProgress() {
+        if (!pillNav || !scrollBar || !scrollIndicator) return;
+        const maxScroll = pillNav.scrollWidth - pillNav.clientWidth;
+        if (maxScroll <= 2) {
+            scrollIndicator.style.display = 'none';
+            return;
+        }
+        scrollIndicator.style.display = 'block';
+        const progress = Math.max(0, Math.min(1, pillNav.scrollLeft / maxScroll));
+        const indicatorWidth = scrollIndicator.clientWidth;
+        const barWidth = scrollBar.clientWidth || 42;
+        const travel = indicatorWidth - barWidth;
+        scrollBar.style.transform = `translateX(${progress * travel}px)`;
+    }
+
+    if (pillNav) {
+        pillNav.addEventListener('scroll', updateNavProgress, { passive: true });
+        window.addEventListener('resize', updateNavProgress);
+        setTimeout(updateNavProgress, 100);
+        setTimeout(updateNavProgress, 500);
+
+        let isDown = false;
+        let startX, scrollLeft;
+
+        pillNav.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - pillNav.offsetLeft;
+            scrollLeft = pillNav.scrollLeft;
+        });
+        pillNav.addEventListener('mouseleave', () => { isDown = false; });
+        pillNav.addEventListener('mouseup', () => { isDown = false; });
+        pillNav.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - pillNav.offsetLeft;
+            const walk = (x - startX) * 1.5;
+            pillNav.scrollLeft = scrollLeft - walk;
+            updateNavProgress();
+        });
+    }
 
     // 2. Elementos da Calculadora
     const inputTypeRadios = document.querySelectorAll('input[name="invest-type"]');
