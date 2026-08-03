@@ -39,3 +39,4 @@ gii_test/
 3_Front_End/assets/*.avi
 
 5 _ A W S _ C l o u d / . b u i l d /  
+.env*.local

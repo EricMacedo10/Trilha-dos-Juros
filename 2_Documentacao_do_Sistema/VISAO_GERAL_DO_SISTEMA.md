@@ -1,4 +1,4 @@
-# Visão Geral do Sistema: Trilha dos Juros (v88.0)
+# Visão Geral do Sistema: Trilha dos Juros (v89.0)
 
 ## 1. O Propósito e a Identidade ("A Missão")
 O projeto **"Trilha dos Juros"** é uma plataforma financeira estratégica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
@@ -72,11 +72,11 @@ O sistema opera em uma estrutura ágil, blindada de gargalos, e otimizada unicam
 *   **Widget Dinâmico de Retenção:** Ao rodar a Bússola, a *sidebar* esquerda exibe um "Termômetro de Criticidade" animado (Verde/Âmbar/Vermelho) atrelado ao score, com um Trust Badge de "Análise IA Criptografada" seguindo normas CVM, ativando gatilhos de segurança e personalização.
 *   **Parcerias Estratégicas B2B:** Expansão do grid de Parceiros Oficiais para acomodar 3+ cards via CSS Grid (`minmax(220px)`). Integração da "IBA Advogados" com tratamento premium e logo animada. Inclusão de slot ativo "Espaço Disponível" para prospecção passiva de novos patrocínios (Modelo de Negócio).
 
-### 2.13. Ecossistema SSG e Otimização AdSense (v83.0 - ADR-075)
-Para resolver a rejeição de "Conteúdo de baixo valor" do AdSense, implementamos um ecossistema de geração estática de site (SSG):
-*   **Injeção Estática Mandatória:** O script Python sanitiza e insere o Morning Call e Resumo do Dia diretamente dentro do `index.html` em blocos de contingência estáticos. Os crawlers agora leem o texto puro imediatamente, sem dependência de processamento assíncrono de JS.
-*   **Arquivo de Notícias e Histórico:** Geração dinâmica de artigos em `/noticias/` a cada turno editorial, usando dados estruturados Schema.org `NewsArticle`, meta descriptions limpas por regex e slots de anúncios integrados.
-*   **Indexação Resiliente (Sitemap.xml):** Atualizador automático de sitemap que anexa novas páginas criadas à estrutura de busca com prioridade 0.7 e data de modificação real.
+### 2.14. Living Background Canvas Engine & UX Mobile Hardening (v89.0)
+*   **Motor de Fundo Dinâmico em 2 Fases:** Implementação de fundo vivo interativo em HTML5 Canvas (`#cinematic-bg-canvas`) consumindo sequência de 100 frames WebP otimizados (8.5 MB total). O carregamento ocorre em 2 fases: 12 frames essenciais baixados imediatamente (~1 MB) para FCP/LCP instantâneo, e 88 frames secundários carregados em background via `requestIdleCallback`.
+*   **Otimização de GPU & Bateria:** Renderização baseada em mudança real de estado (`lastRendered`), interpolação suave (LERP com `threshold = 0.15` para desligar rAF quando estático), integração com Page Visibility API para suspender o loop de animação quando a aba não está visível e suporte a `prefers-reduced-motion` para acessibilidade.
+*   **Indicador Neon Permanente Mobile:** Substituição das barras de rolagem nativas de sistemas operacionais móveis por uma micro-barra de progresso neon fixa (`#nav-scroll-indicator`) no menu de pílulas (`.pill-nav`), sincronizada via escuta contínua de evento `scroll`, com suporte a drag-to-scroll em desktop e auto-centralização (`scrollIntoView`) da pílula ativa.
+*   **Hardening de CDN & Service Worker (v641):** Configuração de `Cache-Control: public, max-age=31536000, immutable` na CDN Vercel Edge para a pasta `/frames/` e instrução de bypass no Service Worker (`sw.js` v641), evitando sobrecarregar a Cache API do navegador e mantendo o shell PWA ultraleve (~50 KB).
 
 ## 3. Fluxo de Vida Prática de Uso
 1.  **A Atração:** Usuário navega pelo celular atrás de "Quanto rende R$ 1000 na poupança?".
@@ -144,5 +144,6 @@ Para resolver a rejeição de "Conteúdo de baixo valor" do AdSense, implementam
 157. **Refatoração UI/UX Premium (Vídeos) v87.1:** Correção da malha CSS (Grid) que espremia a Central de Vídeos no painel Tesouro Direto. Restauração Sênior do componente `youtube-preview-card` (Capa Customizada com Glassmorphism) no script dinâmico `youtube-service.js`, garantindo carregamento assíncrono do Iframe e mantendo a estética high-end intacta. Adicionada lógica de redundância que oculta a playlist vazia automaticamente. **[CONCLUÍDO - 23/07/2026]**
 158. **Parceria Institucional SGA & Ágora v88.0 (Compliance & Tracking):** Implementação de um 4º card CTA (Call to Action) estático e perpétuo no grid de transmissões do YouTube. Para garantir 100% de compliance com as marcas oficiais, a capa do vídeo foi substituída por uma construção HTML/CSS Glassmorphism nativa 16:9, garantindo nitidez vetorial. 
 159. **Telemetria Sênior GA4 v88.1:** Instalação oficial da tag de rastreamento do Google Analytics 4 (`G-PVNT5LSYC8`) e programação declarativa do evento `clique_card_agora_sga` para captação direta de leads no funil de abertura de contas. **[CONCLUÍDO - 28/07/2026]**
+160. **Living Background Canvas & Mobile Navigation Hardening v89.0:** Implementação do motor de canvas dinâmico interativo em 2 fases (12 frames eager + 88 idle), otimização de GPU (LERP threshold + Page Visibility API + prefers-reduced-motion), indicador neon permanente para navegação mobile (`#nav-scroll-indicator`), suporte a drag-to-scroll, e hardening de cache imutável na CDN Vercel com bypass no Service Worker (v641). **[CONCLUÍDO - 03/08/2026]**
 
-*Documentação atualizada em 28/07/2026 — Milestone: Parceria Institucional SGA & Ágora e Rastreamento GA4 (v88.0).*
+*Documentação atualizada em 03/08/2026 — Milestone: Fundo Cinemático Vivo (2-Phase Canvas Engine), Navegação Mobile Otimizada e Hardening Vercel CDN (v89.0).*

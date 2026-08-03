@@ -6,7 +6,7 @@
 [![Backend](https://img.shields.io/badge/Engine-Python%203.11-gold?style=for-the-badge)]()
 [![Security](https://img.shields.io/badge/Cyber--Defense-Gitleaks%20|%20Dependabot-red?style=for-the-badge)]()
 
-**Trilha dos Juros** (v86.0) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode & Glassmorphism). O projeto agora conta com **Pipeline de Deploy Sênior Automatizado (`deploy.ps1`)** garantindo CI/CD zero-conflitos na Vercel e 100% de segurança de encoding.
+**Trilha dos Juros** (v89.0) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode, Living Background Canvas & Glassmorphism). O projeto conta com **Living Background Engine em 2 Fases**, **Navegação Mobile Otimizada com Barra Neon Fixa** e **Vercel Edge CDN Hardening**.
 
 ---
 
@@ -42,6 +42,12 @@ Arquitetura robusta para maximização de *Yield* de conversão:
 ### 6. Gestão Patrimonial e B2B (Bússola Trilha)
 - **Diagnóstico Gamificado:** Avaliação interativa da saúde financeira do usuário gerando um *score* termométrico de criticidade e planos de ação.
 - **Wealth Management:** Geração de relatórios executivos sob medida para clientes alta-renda (Private Banking), exportados com segurança.
+
+### 7. Living Canvas Engine & UX Mobile Hardening (v89.0)
+- **Fundo Cinemático em 2 Fases:** Motor HTML5 Canvas (`#cinematic-bg-canvas`) consumindo 100 frames WebP (8.5 MB total). Fase 1 carrega 12 frames essenciais imediatos (~1 MB) para FCP/LCP zero-impact; Fase 2 carrega 88 frames secundários via `requestIdleCallback`.
+- **Otimização de GPU & Bateria:** Renderização exclusiva por variação de frame (`lastRendered`), LERP com threshold de repouso (`0.15`), congelamento via Page Visibility API quando em aba oculta e suporte completo a `prefers-reduced-motion`.
+- **Barra Neon Permanente Mobile:** Micro-indicador de progresso (`#nav-scroll-indicator`) em cima do menu de pílulas (`.pill-nav`), sincronizado via scroll em tempo real, com suporte a drag-to-scroll em desktop e auto-centralização (`scrollIntoView`).
+- **CDN Immutable Cache:** `Cache-Control: public, max-age=31536000, immutable` para a pasta `/frames/` na Vercel Edge CDN com bypass no Service Worker (v641).
 
 ---
 

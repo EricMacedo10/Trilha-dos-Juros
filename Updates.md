@@ -1,5 +1,12 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [03/08/2026] v89.0: Living Background Canvas, Mobile Navigation UX & Vercel CDN Hardening
+- **Living Background Canvas Engine (v641):** Implementação de fundo dinâmico interativo em HTML5 Canvas (`#cinematic-bg-canvas`) consumindo sequência de 100 frames WebP otimizados (8.5 MB total).
+- **Carregamento em 2 Fases (Performance & FCP):** Fase 1 carrega 12 frames essenciais de imediato (~1 MB) para FCP/LCP instantâneo. Fase 2 carrega os 88 frames secundários via `requestIdleCallback` para consumo zero de recursos durante a renderização inicial.
+- **Otimização de GPU & Bateria:** Renderização seletiva (`lastRendered` frame check), interpolação LERP com threshold de repsouso (`0.15`), congelamento rAF via Page Visibility API quando em aba oculta e suporte completo a `prefers-reduced-motion`.
+- **Navegação Mobile Otimizada:** Criação do indicador de progresso neon permanente (`#nav-scroll-indicator`) no menu de pílulas (`.pill-nav`), sincronizado via escuta de evento `scroll` em tempo real. Adicionada capacidade de drag-to-scroll para mouse em desktop e auto-centralização (`scrollIntoView`) da aba ativa no toque mobile.
+- **Hardening Vercel CDN & Service Worker (v641):** Ajuste estrito nos padrões de `source` do `vercel.json` (`:path*`) para injeção de `Cache-Control: public, max-age=31536000, immutable` na CDN Vercel Edge para a pasta `/frames/`. Configuração de regra de bypass de frames e vídeos no Service Worker (`sw.js` v641) mantendo o PWA shell ultraleve (~50 KB).
+
 ## [10/07/2026] Fix Crítico: API do Tesouro & Service Worker
 - **Fix Ordenação CSV Tesouro (`api/tesouro.js`):** Removido o algoritmo de *Smart Stream Abort* (limite de 1200 linhas). O Tesouro Nacional inverteu a ordenação interna do CSV (inserindo as datas de 2005 nas primeiras linhas). A API agora processa o arquivo de 14MB de ponta a ponta em memória para extrair garantidamente a data mais recente, tornando a arquitetura *Self-Healing* a qualquer reordenação futura.
 - **Cache Invalidation (`sw.js`):** Bump na versão do Service Worker (`CACHE_NAME = 'trilha-juros-v578'`) para invalidar ativamente a estratégia agressiva de *Stale-While-Revalidate* nos navegadores dos usuários e forçar a injeção instantânea das taxas corrigidas.

@@ -1,12 +1,14 @@
-# Mapa de Arquivos: Trilha dos Juros (Julho/2026)
+# Mapa de Arquivos: Trilha dos Juros (Agosto/2026)
 
 Este mapa descreve a hierarquia e a função de cada componente vital do sistema para garantir manutenção rápida e escalabilidade.
 
 ## 1. Núcleo Front-End (`/3_Front_End`)
 O "coração" visível da plataforma. Focado em performance e UX.
 
-*   `index.html`: Página principal, integrando simuladores e Hub Editorial.
+*   `index.html`: Página principal, integrando simuladores, motor de canvas cinemático viva (`#cinematic-bg-canvas`) e Hub Editorial.
 *   `cabeca.html`: **[NOVO]** Dashboard Holográfico Jarvis (Admin Only / Localhost).
+*   `vercel.json`: **[ATUALIZADO]** Roteamento da Vercel e cabeçalhos de Cache-Control imutáveis na CDN para frames.
+*   `frames/`: **[NOVO]** 100 frames WebP otimizados (`frame_000.webp` a `frame_099.webp`, ~8.5 MB) para o motor do canvas dinâmico.
 *   `hg.json`: Backup local de dados de mercado (Sync automático via GitHub Actions).
 *   `editorial_feed.json`: Conteúdo dinâmico gerado por IA (Calls de Mercado).
 *   `radar_data.json`: Calendário econômico extraído por IA.
@@ -20,12 +22,13 @@ O "coração" visível da plataforma. Focado em performance e UX.
     *   `TEMPLATE_RELATORIO_SENIOR.html`: Base mestre para futuros relatórios de alta performance.
 *   **`/js`**: Camada de lógica.
     *   `ticker.js`: Motor da barra flutuante (60fps).
+    *   `ui-controller.js`: **[ATUALIZADO]** Gestor de visões SPA, drag-to-scroll e sincronização de barra neon mobile (`#nav-scroll-indicator`).
     *   `market-global-service.js`: Consumo e renderização de dados HG Brasil.
     *   `news-service.js`: Integrador de notícias RSS.
     *   `1_Skill_WorkFlow_Senior/SKILL_SENIOR_REPORT_WORKFLOW.md`: Metodologia documentada de consultoria.
     *   `dividend-service.js`: **[NOVO]** Gerenciador de agenda de proventos e Yield.
     *   `youtube-service.js`: **[NOVO]** Renderizador dos cards de vídeo e modal do player YouTube.
-    *   `sw.js`: Service Worker (PWA) para cache offline e performance.
+    *   `sw.js`: **[ATUALIZADO v641]** Service Worker (PWA) com bypass de frames/vídeos para cache offline do shell (~50 KB).
 *   **`/api`**: Endpoints Serverless (Vercel Functions).
     *   `tesouro.js`: Ponte oficial para o Tesouro Transparente (D-1 Detection).
     *   `news.js`: Proxy local para feeds de notícias (Bypass CORS).
@@ -89,6 +92,6 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 28 de Julho de 2026.
-*Status: Sistema Blindado (v88.0), Integração Ágora Lives (v87.1), Telemetria GA4 + Card SGA Nativo (v88.0), Fallback Temporal API D-3 + Editorial Resiliente (v84.0).*
+**Última Auditoria:** 03 de Agosto de 2026.
+*Status: Sistema Blindado (v89.0) — Living Background Canvas + Mobile Navigation Hardening + CDN Cache Control (v641).*
 
