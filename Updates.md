@@ -1,5 +1,11 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [03/08/2026] v89.1: Branded Logo Integration, Contact CTA Standardization & Mobile Modal Responsiveness
+- **Branded Logo Header:** Substituição do ícone genérico Phosphor no cabeçalho `<h1 class="logo">` pela imagem oficial da marca `assets/logo_trilha.png`.
+- **Sincronização PWA & Favicon:** Atualização do manifesto PWA (`manifest.json`) e sobreposição de `assets/favicon.png` com a marca oficial `logo_trilha.png`, assegurando consistência em instaladores WebAPK (Android), Safari (iOS) e favicons de navegadores.
+- **Padronização CTA Contato:** Simplificação do rótulo do botão de conversão no menu superior de `"Fale com Assessor"` para **`Contato`** em desktop e mobile.
+- **Fix de Overflow Responsivo no Modal de E-mail (v642):** Ajuste fino no CSS do `.contact-email-box` e `.contact-email-box span` com tipografia responsiva `clamp(0.75rem, 3.4vw, 1.05rem)`, `word-break: break-all`, `overflow-wrap: anywhere` e `min-width: 0`, eliminando o transbordamento do e-mail em telas de smartphona (~400px).
+
 ## [03/08/2026] v89.0: Living Background Canvas, Mobile Navigation UX & Vercel CDN Hardening
 - **Living Background Canvas Engine (v641):** Implementação de fundo dinâmico interativo em HTML5 Canvas (`#cinematic-bg-canvas`) consumindo sequência de 100 frames WebP otimizados (8.5 MB total).
 - **Carregamento em 2 Fases (Performance & FCP):** Fase 1 carrega 12 frames essenciais de imediato (~1 MB) para FCP/LCP instantâneo. Fase 2 carrega os 88 frames secundários via `requestIdleCallback` para consumo zero de recursos durante a renderização inicial.
