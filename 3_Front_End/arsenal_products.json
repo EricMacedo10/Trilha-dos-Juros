@@ -1,139 +1,111 @@
 {
     "version": "v62.0-NUCLEAR",
-    "last_update": "28/07/2026 16:18 BRT",
+    "last_update": "03/08/2026 14:06 BRT",
     "more_options_url": "https://shopee.com.br/search?keyword=livros%20investimentos%20finanças&utm_source=an_18318830863",
     "products": [
         {
-            "name": "Renda Fixa Marcio Loper",
-            "image": "assets/loja_bundle_mockup.png",
-            "price": "Consultar",
-            "link": "https://shopee.com.br/search?keyword=Livro%20Renda%20Fixa%20Marcio%20Loper&utm_source=an_18318830863",
-            "rating": 5.0
-        },
-        {
-            "name": "LIVRO ANALISE DO SEMEN - Manual Roca Técnicas de Laboratório - Paulo Neves",
-            "image": "https://cf.shopee.com.br/file/434a1398e68e700c19f60b468a2ebbbe",
-            "price": "59,90",
-            "link": "https://s.shopee.com.br/3g2NmCqqMi?utm_source=an_18318830863",
-            "rating": 4.9
-        },
-        {
-            "name": "A Lógica do Cisne Negro | Edição Revista e Ampliada | Nassim Nicholas Taleb",
-            "image": "https://cf.shopee.com.br/file/sg-11134201-825a9-mqnk6c8co16q65",
-            "price": "109,90",
-            "link": "https://s.shopee.com.br/AKZHiSIfGC?utm_source=an_18318830863",
-            "rating": 4.9
-        },
-        {
-            "name": "Kit 2 Livro Avaliando Empresas, Investindo em Ações +",
-            "image": "https://cf.shopee.com.br/file/br-11134207-820m6-mpprgo50y5fn67",
-            "price": "49,90",
-            "link": "https://s.shopee.com.br/1BL2yFBTm7?utm_source=an_18318830863",
-            "rating": 4.9
-        },
-        {
-            "name": "O jeito Warren Buffett de investirLivros MK",
-            "image": "https://cf.shopee.com.br/file/sg-11134201-7ra35-m54ralzcplrfc7",
-            "price": "104,92",
-            "link": "https://s.shopee.com.br/8AUpSTFB1s?utm_source=an_18318830863",
-            "rating": 4.8
-        },
-        {
-            "name": "Livro De Finanças O Homem Mais Rico Da Babilônia | George S. Clason",
-            "image": "https://cf.shopee.com.br/file/sg-11134201-81zve-mn3ct4tbwb9d3a",
-            "price": "31,80",
-            "link": "https://s.shopee.com.br/70IpkKDkuB?utm_source=an_18318830863",
-            "rating": 4.9
-        },
-        {
-            "name": "Kit O Investidor Inteligente/A Psicologia Financeira/Do Mil ao milhãoLivros MK",
-            "image": "https://cf.shopee.com.br/file/sg-11134201-7rd4i-m7l8jqmiv8st3a",
-            "price": "199,67",
-            "link": "https://s.shopee.com.br/7AcIsyTtuU?utm_source=an_18318830863",
-            "rating": 4.9
-        },
-        {
-            "name": "Casais inteligentes enriquecem juntos - Gustavo Cerbasi - Ebook - Livros digitais em PDF - Promoção",
-            "image": "https://cf.shopee.com.br/file/br-11134207-81z1k-mgr4nm2itwjr6f",
-            "price": "20,00",
-            "link": "https://s.shopee.com.br/5q6tz0nUjA?utm_source=an_18318830863",
-            "rating": 4.8
-        },
-        {
-            "name": "Livro - A Ascensâo do Dinheiro: A História FInanceira do Mundo autor Niall Ferguson",
-            "image": "https://cf.shopee.com.br/file/br-11134207-81ztc-miu6kfglhq8140",
-            "price": "116,91",
-            "link": "https://s.shopee.com.br/8pkTvhJyWV?utm_source=an_18318830863",
-            "rating": 4.9
-        },
-        {
-            "name": "Livro Princípios para a ordem mundial em transformação: Por que as nações prosperam e fracassam Ray Dalio - Intrínseca",
-            "image": "https://cf.shopee.com.br/file/br-11134207-7r98o-lurthdrtpvts08",
-            "price": "139,90",
-            "link": "https://s.shopee.com.br/9pd2kN7KMN?utm_source=an_18318830863",
-            "rating": 4.9
-        },
-        {
-            "name": "Livro ME POUPE !_NATHALIA ARCURI_2289",
-            "image": "https://cf.shopee.com.br/file/br-11134207-7r98o-m7z4juacsq9d7d",
-            "price": "39,00",
-            "link": "https://s.shopee.com.br/4qELKzVTrV?utm_source=an_18318830863",
-            "rating": 4.9
-        },
-        {
-            "name": "Os Segredos Da Mente Milionária - T. Harv Eker - Livro Físico",
-            "image": "https://cf.shopee.com.br/file/488302637c6bd9856d6c2a209a91e35f",
-            "price": "60,72",
-            "link": "https://s.shopee.com.br/1LeWXOy7q9?utm_source=an_18318830863",
-            "rating": 4.8
-        },
-        {
-            "name": "Livro Trabalhe 4 horas por semana - Tim Ferris",
-            "image": "https://cf.shopee.com.br/file/br-11134207-820m7-mq26tlwq3nk2c6",
-            "price": "26,27",
-            "link": "https://s.shopee.com.br/111cbIdtek?utm_source=an_18318830863",
-            "rating": 4.9
-        },
-        {
-            "name": "Livro Guia Suno Dividendos - Estrategia Para Investir",
-            "image": "https://cf.shopee.com.br/file/c1a05d112db214760f2ad89bd6eafeaf",
-            "price": "44,63",
-            "link": "https://s.shopee.com.br/7AcIGd16xT?utm_source=an_18318830863",
-            "rating": 4.8
-        },
-        {
-            "name": "Livro Warren Buffett e a Análise de Balanços - Mary Buffett, David Clark",
-            "image": "https://cf.shopee.com.br/file/sg-11134201-7rbnd-lobjx2yvy7v559",
-            "price": "64,77",
-            "link": "https://s.shopee.com.br/50XlXIi2sw?utm_source=an_18318830863",
+            "name": "Livro digital em PDF - A Psicologia Financeira - Morgan Housel - Lições Atemporais Sobre Fortuna, Ganância E Felicidade",
+            "image": "https://cf.shopee.com.br/file/br-11134207-820lp-mqkx5x3fljb70e",
+            "price": "22,00",
+            "link": "https://s.shopee.com.br/70J0uHRlFw?utm_source=an_18318830863",
             "rating": 4.9
         },
         {
             "name": "Pai Rico, Pai Pobre - Nova Edição - Robert T. Kiyosaki - Ebooks - Livros Digitais em PDF",
             "image": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjxkgj2pqfwi5b",
             "price": "25,00",
-            "link": "https://s.shopee.com.br/gOoDl2W7O?utm_source=an_18318830863",
+            "link": "https://s.shopee.com.br/9pdCayhm03?utm_source=an_18318830863",
             "rating": 4.9
         },
         {
-            "name": "O Pequeno que Vence o Mercado",
+            "name": "Livro Guia Suno Dividendos - Estrategia Para Investir",
+            "image": "https://cf.shopee.com.br/file/c1a05d112db214760f2ad89bd6eafeaf",
+            "price": "44,63",
+            "link": "https://s.shopee.com.br/7KvtKFt5J1?utm_source=an_18318830863",
+            "rating": 4.8
+        },
+        {
+            "name": "Fora da Curva Florian Bartunek",
             "image": "assets/loja_bundle_mockup.png",
             "price": "Consultar",
-            "link": "https://shopee.com.br/search?keyword=Livro%20O%20Pequeno%20Livro%20que%20Vence%20o%20Mercado&utm_source=an_18318830863",
+            "link": "https://shopee.com.br/search?keyword=Livro%20Fora%20da%20Curva%20Florian%20Bartunek&utm_source=an_18318830863",
             "rating": 5.0
+        },
+        {
+            "name": "Essencialismo Greg McKeown",
+            "image": "assets/loja_bundle_mockup.png",
+            "price": "Consultar",
+            "link": "https://shopee.com.br/search?keyword=Livro%20Essencialismo%20Greg%20McKeown&utm_source=an_18318830863",
+            "rating": 5.0
+        },
+        {
+            "name": "A Lógica do Cisne Negro | Edição Revista e Ampliada | Nassim Nicholas Taleb",
+            "image": "https://cf.shopee.com.br/file/sg-11134201-825a9-mqnk6c8co16q65",
+            "price": "109,90",
+            "link": "https://s.shopee.com.br/7fYi10PMBy?utm_source=an_18318830863",
+            "rating": 5.0
+        },
+        {
+            "name": "Livro: Mercado financeiro  - Alexandre ASSAF NETO - 13ª Edição",
+            "image": "https://cf.shopee.com.br/file/br-11134207-7r98o-m4xocf6n13dc5d",
+            "price": "130,00",
+            "link": "https://s.shopee.com.br/1BLE7WpO5e?utm_source=an_18318830863",
+            "rating": 4.8
+        },
+        {
+            "name": "LIVRO O Homem Mais Rico Da Babilônia | George S. Clason Thiago Nigro | Baseado Nos Famosos Princípios Babilônicos",
+            "image": "https://cf.shopee.com.br/file/sg-11134201-825ak-mqrwnil5lury22",
+            "price": "53,30",
+            "link": "https://s.shopee.com.br/6VMmKjMaO2?utm_source=an_18318830863",
+            "rating": 5.0
+        },
+        {
+            "name": "LIVRO- FAÇA FORTUNA COM AÇÕES ANTES QUE SEJA TARDE- DÉCIO BAZIN",
+            "image": "https://cf.shopee.com.br/file/br-11134207-820ly-mqngdie48nb684",
+            "price": "52,00",
+            "link": "https://s.shopee.com.br/5ArN2Or0yr?utm_source=an_18318830863",
+            "rating": 5.0
+        },
+        {
+            "name": "Livro Guia Suno Fundos De Investimentos",
+            "image": "https://cf.shopee.com.br/file/br-11134201-7r98o-lyf8oha96v51eb",
+            "price": "44,63",
+            "link": "https://s.shopee.com.br/6L3Ljg9Jgz?utm_source=an_18318830863",
+            "rating": 4.8
+        },
+        {
+            "name": "LIVRO Do Mil Ao Milhão | Thiago Nigro | Três Pilares Para Atingir A Independência Financeira",
+            "image": "https://cf.shopee.com.br/file/sg-11134201-825ae-mqs2mdt9epzia5",
+            "price": "44,50",
+            "link": "https://s.shopee.com.br/5q73pdWTPm?utm_source=an_18318830863",
+            "rating": 4.8
+        },
+        {
+            "name": "Casais inteligentes enriquecem juntos - Gustavo Cerbasi - Ebook - Livros digitais em PDF - Promoção",
+            "image": "https://cf.shopee.com.br/file/br-11134207-81z1k-mgr4nm2itwjr6f",
+            "price": "20,00",
+            "link": "https://s.shopee.com.br/6fgBsj1sl2?utm_source=an_18318830863",
+            "rating": 4.9
+        },
+        {
+            "name": "Livro Warren Buffett e a Análise de Balanços - Mary Buffett, David Clark",
+            "image": "https://cf.shopee.com.br/file/sg-11134201-7rbnd-lobjx2yvy7v559",
+            "price": "64,77",
+            "link": "https://s.shopee.com.br/9V0Lssa7LG?utm_source=an_18318830863",
+            "rating": 4.8
+        },
+        {
+            "name": "Livro Princípios, por Ray Dalio - Intrínseca",
+            "image": "https://cf.shopee.com.br/file/br-11134207-7r98o-luxo8wf2qwrkd4",
+            "price": "111,92",
+            "link": "https://s.shopee.com.br/2qTRwdLQXi?utm_source=an_18318830863",
+            "rating": 4.8
         },
         {
             "name": "Livro O Investidor De Bom Senso - John C. Bogle",
             "image": "https://cf.shopee.com.br/file/sg-11134201-7rbmc-lozue296b0nc64",
             "price": "75,83",
-            "link": "https://s.shopee.com.br/W5MfeuT7w?utm_source=an_18318830863",
-            "rating": 4.8
-        },
-        {
-            "name": "Antifrágil Nassim Taleb",
-            "image": "assets/loja_bundle_mockup.png",
-            "price": "Consultar",
-            "link": "https://shopee.com.br/search?keyword=Livro%20Antifrágil%20Nassim%20Taleb&utm_source=an_18318830863",
+            "link": "https://s.shopee.com.br/1Lee9sVT5G?utm_source=an_18318830863",
             "rating": 5.0
         },
         {
@@ -144,6 +116,27 @@
             "rating": 5.0
         },
         {
+            "name": "O jeito Warren Buffett de investirLivros MK",
+            "image": "https://cf.shopee.com.br/file/sg-11134201-7ra35-m54ralzcplrfc7",
+            "price": "104,92",
+            "link": "https://s.shopee.com.br/4qEWKJR0oF?utm_source=an_18318830863",
+            "rating": 4.9
+        },
+        {
+            "name": "O Pequeno que Vence o Mercado",
+            "image": "assets/loja_bundle_mockup.png",
+            "price": "Consultar",
+            "link": "https://shopee.com.br/search?keyword=Livro%20O%20Pequeno%20Livro%20que%20Vence%20o%20Mercado&utm_source=an_18318830863",
+            "rating": 5.0
+        },
+        {
+            "name": "Ações Comuns Lucros Extraordinários Philip Fisher",
+            "image": "assets/loja_bundle_mockup.png",
+            "price": "Consultar",
+            "link": "https://shopee.com.br/search?keyword=Livro%20Ações%20Comuns%20Lucros%20Extraordinários%20Philip%20Fisher&utm_source=an_18318830863",
+            "rating": 5.0
+        },
+        {
             "name": "Candlestick Steve Nison",
             "image": "assets/loja_bundle_mockup.png",
             "price": "Consultar",
@@ -151,25 +144,32 @@
             "rating": 5.0
         },
         {
-            "name": "Fora da Curva Florian Bartunek",
-            "image": "assets/loja_bundle_mockup.png",
-            "price": "Consultar",
-            "link": "https://shopee.com.br/search?keyword=Livro%20Fora%20da%20Curva%20Florian%20Bartunek&utm_source=an_18318830863",
-            "rating": 5.0
-        },
-        {
-            "name": "Livro Guia Suno Fundos De Investimentos",
-            "image": "https://cf.shopee.com.br/file/br-11134201-7r98o-lyf8oha96v51eb",
-            "price": "44,63",
-            "link": "https://s.shopee.com.br/LlvyiIuiw?utm_source=an_18318830863",
+            "name": "Livro - A Ascensâo do Dinheiro: A História FInanceira do Mundo autor Niall Ferguson",
+            "image": "https://cf.shopee.com.br/file/br-11134207-81ztc-miu6kfglhq8140",
+            "price": "116,91",
+            "link": "https://s.shopee.com.br/2BDl9Ot69v?utm_source=an_18318830863",
             "rating": 4.9
         },
         {
-            "name": "Essencialismo Greg McKeown",
-            "image": "assets/loja_bundle_mockup.png",
-            "price": "Consultar",
-            "link": "https://shopee.com.br/search?keyword=Livro%20Essencialismo%20Greg%20McKeown&utm_source=an_18318830863",
+            "name": "Kit O Investidor Inteligente/A Psicologia Financeira/Do Mil ao milhãoLivros MK",
+            "image": "https://cf.shopee.com.br/file/sg-11134201-7rd4i-m7l8jqmiv8st3a",
+            "price": "199,67",
+            "link": "https://s.shopee.com.br/1gHUYULXMm?utm_source=an_18318830863",
+            "rating": 4.9
+        },
+        {
+            "name": "LIVRO ANALISE DO SEMEN - Manual Roca Técnicas de Laboratório - Paulo Neves",
+            "image": "https://cf.shopee.com.br/file/434a1398e68e700c19f60b468a2ebbbe",
+            "price": "59,90",
+            "link": "https://s.shopee.com.br/3g2YwA9FTc?utm_source=an_18318830863",
             "rating": 5.0
+        },
+        {
+            "name": "Kit 2 Livro Avaliando Empresas, Investindo em Ações +",
+            "image": "https://cf.shopee.com.br/file/br-11134207-820m6-mpprgo50y5fn67",
+            "price": "49,90",
+            "link": "https://s.shopee.com.br/3B6ILFOct7?utm_source=an_18318830863",
+            "rating": 4.9
         }
     ]
 }
