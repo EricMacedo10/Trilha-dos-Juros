@@ -1,323 +1,195 @@
 {
-    "last_update": "28/07/2026 09:33",
+    "last_update": "04/08/2026 09:36",
     "items": [
         {
             "ticker": "BBDC3",
             "empresa": "Banco Bradesco",
-            "data_com": "01/07/26",
-            "pagamento": "03/08/26",
+            "data_com": "03/08/26",
+            "pagamento": "01/09/26",
             "tipo": "JCP",
             "valor": "R$  0,02"
         },
         {
             "ticker": "BBDC4",
             "empresa": "Banco Bradesco",
-            "data_com": "01/07/26",
-            "pagamento": "03/08/26",
+            "data_com": "03/08/26",
+            "pagamento": "01/09/26",
             "tipo": "JCP",
             "valor": "R$  0,02"
         },
         {
             "ticker": "BEES3",
             "empresa": "Banco Banestes",
-            "data_com": "01/07/26",
-            "pagamento": "03/08/26",
+            "data_com": "03/08/26",
+            "pagamento": "01/09/26",
             "tipo": "JCP",
             "valor": "R$  0,03"
         },
         {
             "ticker": "BEES4",
             "empresa": "Banco Banestes",
-            "data_com": "01/07/26",
-            "pagamento": "03/08/26",
+            "data_com": "03/08/26",
+            "pagamento": "01/09/26",
             "tipo": "JCP",
             "valor": "R$  0,03"
         },
         {
-            "ticker": "JHSF3",
-            "empresa": "Jhsf",
-            "data_com": "01/07/26",
-            "pagamento": "10/07/26",
+            "ticker": "BPAR3",
+            "empresa": "Banco Banpara",
+            "data_com": "03/08/26",
+            "pagamento": "19/08/26",
+            "tipo": "JCP",
+            "valor": "R$  3,90"
+        },
+        {
+            "ticker": "CXSE3",
+            "empresa": "Caixa Seguridade...Caixa Seguridade",
+            "data_com": "03/08/26",
+            "pagamento": "17/08/26",
             "tipo": "Dividendos",
-            "valor": "R$  0,07"
-        },
-        {
-            "ticker": "BEES3",
-            "empresa": "Banco Banestes",
-            "data_com": "02/07/26",
-            "pagamento": "20/07/26",
-            "tipo": "JCP",
-            "valor": "R$  0,07"
-        },
-        {
-            "ticker": "BEES4",
-            "empresa": "Banco Banestes",
-            "data_com": "02/07/26",
-            "pagamento": "20/07/26",
-            "tipo": "JCP",
-            "valor": "R$  0,07"
-        },
-        {
-            "ticker": "CSUD3",
-            "empresa": "Csu Digital",
-            "data_com": "02/07/26",
-            "pagamento": "14/07/26",
-            "tipo": "JCP",
-            "valor": "R$  0,17"
-        },
-        {
-            "ticker": "BBDC3",
-            "empresa": "Banco Bradesco",
-            "data_com": "03/07/26",
-            "pagamento": "29/01/27",
-            "tipo": "JCP",
-            "valor": "R$  0,32"
-        },
-        {
-            "ticker": "BBDC4",
-            "empresa": "Banco Bradesco",
-            "data_com": "03/07/26",
-            "pagamento": "29/01/27",
-            "tipo": "JCP",
             "valor": "R$  0,35"
         },
         {
-            "ticker": "RADL3",
-            "empresa": "Raia Drogasil",
-            "data_com": "03/07/26",
-            "pagamento": "01/12/26",
-            "tipo": "JCP",
-            "valor": "R$  0,09"
-        },
-        {
-            "ticker": "RADL3",
-            "empresa": "Raia Drogasil",
-            "data_com": "03/07/26",
-            "pagamento": "01/12/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,03"
-        },
-        {
-            "ticker": "SMTO3",
-            "empresa": "São Martinho",
-            "data_com": "03/07/26",
-            "pagamento": "21/07/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,22"
-        },
-        {
-            "ticker": "MMAQ3",
-            "empresa": "Minasmaquinas",
-            "data_com": "08/07/26",
-            "pagamento": "10/07/26",
-            "tipo": "Dividendos",
-            "valor": "R$  363,86"
-        },
-        {
-            "ticker": "MMAQ4",
-            "empresa": "Minasmaquinas",
-            "data_com": "08/07/26",
-            "pagamento": "10/07/26",
-            "tipo": "Dividendos",
-            "valor": "R$  363,86"
-        },
-        {
-            "ticker": "PINE3",
-            "empresa": "Banco Pine",
-            "data_com": "14/07/26",
-            "pagamento": "22/07/26",
-            "tipo": "JCP",
-            "valor": "R$  0,27"
-        },
-        {
-            "ticker": "PINE4",
-            "empresa": "Banco Pine",
-            "data_com": "14/07/26",
-            "pagamento": "22/07/26",
-            "tipo": "JCP",
-            "valor": "R$  0,27"
-        },
-        {
-            "ticker": "IGTI11",
-            "empresa": "Jereissati",
-            "data_com": "15/07/26",
-            "pagamento": "29/07/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,17"
-        },
-        {
-            "ticker": "IGTI3",
-            "empresa": "Jereissati",
-            "data_com": "15/07/26",
-            "pagamento": "29/07/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,02"
-        },
-        {
-            "ticker": "IGTI4",
-            "empresa": "Jereissati",
-            "data_com": "15/07/26",
-            "pagamento": "29/07/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,07"
-        },
-        {
-            "ticker": "MTRE3",
-            "empresa": "Mitre Realty",
-            "data_com": "15/07/26",
-            "pagamento": "24/07/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,03"
-        },
-        {
-            "ticker": "FRAS3",
-            "empresa": "Fras-le",
-            "data_com": "16/07/26",
-            "pagamento": "24/08/26",
-            "tipo": "JCP",
-            "valor": "R$  0,25"
-        },
-        {
-            "ticker": "CEBR3",
-            "empresa": "Ceb",
-            "data_com": "20/07/26",
-            "pagamento": "30/07/26",
-            "tipo": "Dividendos",
-            "valor": "R$  1,00"
-        },
-        {
-            "ticker": "CEBR5",
-            "empresa": "Ceb",
-            "data_com": "20/07/26",
-            "pagamento": "30/07/26",
-            "tipo": "Dividendos",
-            "valor": "R$  1,00"
-        },
-        {
-            "ticker": "CEBR6",
-            "empresa": "Ceb",
-            "data_com": "20/07/26",
-            "pagamento": "30/07/26",
-            "tipo": "Dividendos",
-            "valor": "R$  1,10"
-        },
-        {
-            "ticker": "SANB11",
-            "empresa": "Banco Santander...Banco Santander",
-            "data_com": "21/07/26",
-            "pagamento": "06/08/26",
-            "tipo": "JCP",
-            "valor": "R$  0,53"
-        },
-        {
-            "ticker": "SANB3",
-            "empresa": "Banco Santander...Banco Santander",
-            "data_com": "21/07/26",
-            "pagamento": "06/08/26",
-            "tipo": "JCP",
-            "valor": "R$  0,25"
-        },
-        {
-            "ticker": "SANB4",
-            "empresa": "Banco Santander...Banco Santander",
-            "data_com": "21/07/26",
-            "pagamento": "06/08/26",
-            "tipo": "JCP",
-            "valor": "R$  0,28"
-        },
-        {
-            "ticker": "ALOS3",
-            "empresa": "Allos",
-            "data_com": "23/07/26",
-            "pagamento": "04/08/26",
+            "ticker": "INTB3",
+            "empresa": "Intelbras",
+            "data_com": "03/08/26",
+            "pagamento": "14/08/26",
             "tipo": "Dividendos",
             "valor": "R$  0,29"
         },
         {
-            "ticker": "JALL3",
-            "empresa": "Jalles Machado",
-            "data_com": "23/07/26",
-            "pagamento": "06/08/26",
+            "ticker": "BBSE3",
+            "empresa": "Bb Seguridade",
+            "data_com": "06/08/26",
+            "pagamento": "03/09/26",
             "tipo": "Dividendos",
-            "valor": "R$  0,01"
+            "valor": "R$  1,98"
         },
         {
-            "ticker": "MDIA3",
-            "empresa": "M. Dias Branco",
-            "data_com": "23/07/26",
-            "pagamento": "31/07/26",
+            "ticker": "TGMA3",
+            "empresa": "Tegma Gestão Logísti...Tegma Gestão Logística",
+            "data_com": "06/08/26",
+            "pagamento": "18/08/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,85"
+        },
+        {
+            "ticker": "TGMA3",
+            "empresa": "Tegma Gestão Logísti...Tegma Gestão Logística",
+            "data_com": "06/08/26",
+            "pagamento": "18/08/26",
+            "tipo": "JCP",
+            "valor": "R$  0,29"
+        },
+        {
+            "ticker": "VALE3",
+            "empresa": "Vale",
+            "data_com": "11/08/26",
+            "pagamento": "02/09/26",
+            "tipo": "JCP",
+            "valor": "R$  1,57"
+        },
+        {
+            "ticker": "VALE3",
+            "empresa": "Vale",
+            "data_com": "11/08/26",
+            "pagamento": "02/09/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,46"
+        },
+        {
+            "ticker": "MTRE3",
+            "empresa": "Mitre Realty",
+            "data_com": "12/08/26",
+            "pagamento": "21/08/26",
             "tipo": "Dividendos",
             "valor": "R$  0,03"
         },
         {
-            "ticker": "AFLT3",
-            "empresa": "Afluente",
-            "data_com": "24/07/26",
-            "pagamento": "31/12/26",
+            "ticker": "ALOS3",
+            "empresa": "Allos",
+            "data_com": "21/08/26",
+            "pagamento": "02/09/26",
             "tipo": "Dividendos",
-            "valor": "R$  0,16"
+            "valor": "R$  0,29"
         },
         {
-            "ticker": "FIQE3",
-            "empresa": "Unifique",
-            "data_com": "24/07/26",
-            "pagamento": "05/08/26",
+            "ticker": "BMGB4",
+            "empresa": "Banco Bmg",
+            "data_com": "21/08/26",
+            "pagamento": "04/09/26",
             "tipo": "JCP",
-            "valor": "R$  0,08"
+            "valor": "R$  0,10"
         },
         {
-            "ticker": "VIVT3",
-            "empresa": "Vivo - Telefônica Br...Vivo - Telefônica Brasil",
-            "data_com": "27/07/26",
-            "pagamento": "30/04/27",
+            "ticker": "MDIA3",
+            "empresa": "M. Dias Branco",
+            "data_com": "21/08/26",
+            "pagamento": "30/08/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,03"
+        },
+        {
+            "ticker": "WLMM3",
+            "empresa": "Wlm Indústria E Comé...Wlm Indústria E Comércio",
+            "data_com": "24/08/26",
+            "pagamento": "31/08/26",
             "tipo": "JCP",
-            "valor": "R$  0,16"
+            "valor": "R$  0,26"
+        },
+        {
+            "ticker": "WLMM4",
+            "empresa": "Wlm Indústria E Comé...Wlm Indústria E Comércio",
+            "data_com": "24/08/26",
+            "pagamento": "31/08/26",
+            "tipo": "JCP",
+            "valor": "R$  0,29"
         },
         {
             "ticker": "JHSF3",
             "empresa": "Jhsf",
-            "data_com": "30/07/26",
-            "pagamento": "10/08/26",
+            "data_com": "28/08/26",
+            "pagamento": "09/09/26",
             "tipo": "Dividendos",
             "valor": "R$  0,07"
         },
         {
-            "ticker": "CLSC3",
-            "empresa": "Celesc",
-            "data_com": "31/07/26",
-            "pagamento": "30/06/27",
-            "tipo": "JCP",
-            "valor": "R$  0,49"
+            "ticker": "CAML3",
+            "empresa": "Camil",
+            "data_com": "31/08/26",
+            "pagamento": "09/09/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,07"
         },
         {
-            "ticker": "CLSC3",
-            "empresa": "Celesc",
-            "data_com": "31/07/26",
-            "pagamento": "30/12/27",
+            "ticker": "ITSA3",
+            "empresa": "Itaúsa",
+            "data_com": "31/08/26",
+            "pagamento": "01/10/26",
             "tipo": "JCP",
-            "valor": "R$  0,49"
+            "valor": "R$  0,02"
         },
         {
-            "ticker": "CLSC4",
-            "empresa": "Celesc",
-            "data_com": "31/07/26",
-            "pagamento": "30/06/27",
+            "ticker": "ITSA4",
+            "empresa": "Itaúsa",
+            "data_com": "31/08/26",
+            "pagamento": "01/10/26",
             "tipo": "JCP",
-            "valor": "R$  0,54"
-        },
-        {
-            "ticker": "CLSC4",
-            "empresa": "Celesc",
-            "data_com": "31/07/26",
-            "pagamento": "30/12/27",
-            "tipo": "JCP",
-            "valor": "R$  0,54"
+            "valor": "R$  0,02"
         },
         {
             "ticker": "ITUB3",
             "empresa": "Banco Itaú",
-            "data_com": "31/07/26",
-            "pagamento": "01/09/26",
+            "data_com": "31/08/26",
+            "pagamento": "01/10/26",
+            "tipo": "JCP",
+            "valor": "R$  0,02"
+        },
+        {
+            "ticker": "ITUB4",
+            "empresa": "Banco Itaú",
+            "data_com": "31/08/26",
+            "pagamento": "01/10/26",
             "tipo": "JCP",
             "valor": "R$  0,02"
         }
