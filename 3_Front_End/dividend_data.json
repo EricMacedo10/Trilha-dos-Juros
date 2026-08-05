@@ -1,5 +1,5 @@
 {
-    "last_update": "04/08/2026 09:36",
+    "last_update": "05/08/2026 09:33",
     "items": [
         {
             "ticker": "BBDC3",
@@ -39,7 +39,15 @@
             "data_com": "03/08/26",
             "pagamento": "19/08/26",
             "tipo": "JCP",
-            "valor": "R$  3,90"
+            "valor": "R$  1,77"
+        },
+        {
+            "ticker": "BPAR3",
+            "empresa": "Banco Banpara",
+            "data_com": "03/08/26",
+            "pagamento": "19/08/26",
+            "tipo": "JCP",
+            "valor": "R$  2,14"
         },
         {
             "ticker": "CXSE3",
@@ -82,6 +90,30 @@
             "valor": "R$  0,29"
         },
         {
+            "ticker": "BMEB3",
+            "empresa": "Banco Mercantil Do B...Banco Mercantil Do Brasil",
+            "data_com": "07/08/26",
+            "pagamento": "19/08/26",
+            "tipo": "JCP",
+            "valor": "R$  1,49"
+        },
+        {
+            "ticker": "BMEB4",
+            "empresa": "Banco Mercantil Do B...Banco Mercantil Do Brasil",
+            "data_com": "07/08/26",
+            "pagamento": "19/08/26",
+            "tipo": "JCP",
+            "valor": "R$  1,64"
+        },
+        {
+            "ticker": "RANI3",
+            "empresa": "Irani",
+            "data_com": "07/08/26",
+            "pagamento": "20/08/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,03"
+        },
+        {
             "ticker": "VALE3",
             "empresa": "Vale",
             "data_com": "11/08/26",
@@ -104,6 +136,38 @@
             "pagamento": "21/08/26",
             "tipo": "Dividendos",
             "valor": "R$  0,03"
+        },
+        {
+            "ticker": "GGBR3",
+            "empresa": "Gerdau",
+            "data_com": "19/08/26",
+            "pagamento": "11/09/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,23"
+        },
+        {
+            "ticker": "GGBR4",
+            "empresa": "Gerdau",
+            "data_com": "19/08/26",
+            "pagamento": "11/09/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,23"
+        },
+        {
+            "ticker": "GOAU3",
+            "empresa": "Metalúrgica Gerdau...Metalúrgica Gerdau",
+            "data_com": "19/08/26",
+            "pagamento": "14/09/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,11"
+        },
+        {
+            "ticker": "GOAU4",
+            "empresa": "Metalúrgica Gerdau...Metalúrgica Gerdau",
+            "data_com": "19/08/26",
+            "pagamento": "14/09/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,11"
         },
         {
             "ticker": "ALOS3",
