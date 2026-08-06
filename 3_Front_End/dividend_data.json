@@ -1,5 +1,5 @@
 {
-    "last_update": "05/08/2026 09:33",
+    "last_update": "06/08/2026 09:36",
     "items": [
         {
             "ticker": "BBDC3",
@@ -114,6 +114,30 @@
             "valor": "R$  0,03"
         },
         {
+            "ticker": "BPAC11",
+            "empresa": "Banco Btg Pactual...Banco Btg Pactual",
+            "data_com": "10/08/26",
+            "pagamento": "14/08/26",
+            "tipo": "JCP",
+            "valor": "R$  0,78"
+        },
+        {
+            "ticker": "BPAC3",
+            "empresa": "Banco Btg Pactual...Banco Btg Pactual",
+            "data_com": "10/08/26",
+            "pagamento": "14/08/26",
+            "tipo": "JCP",
+            "valor": "R$  0,26"
+        },
+        {
+            "ticker": "BPAC5",
+            "empresa": "Banco Btg Pactual...Banco Btg Pactual",
+            "data_com": "10/08/26",
+            "pagamento": "14/08/26",
+            "tipo": "JCP",
+            "valor": "R$  0,26"
+        },
+        {
             "ticker": "VALE3",
             "empresa": "Vale",
             "data_com": "11/08/26",
@@ -136,6 +160,14 @@
             "pagamento": "21/08/26",
             "tipo": "Dividendos",
             "valor": "R$  0,03"
+        },
+        {
+            "ticker": "VLID3",
+            "empresa": "Valid",
+            "data_com": "12/08/26",
+            "pagamento": "31/08/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,18"
         },
         {
             "ticker": "GGBR3",
@@ -168,6 +200,14 @@
             "pagamento": "14/09/26",
             "tipo": "Dividendos",
             "valor": "R$  0,11"
+        },
+        {
+            "ticker": "EGIE3",
+            "empresa": "Engie Brasil",
+            "data_com": "20/08/26",
+            "pagamento": "Provisionado",
+            "tipo": "Dividendos",
+            "valor": "R$  0,54"
         },
         {
             "ticker": "ALOS3",
