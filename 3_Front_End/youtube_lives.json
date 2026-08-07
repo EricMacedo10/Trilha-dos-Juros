@@ -1,10 +1,10 @@
 {
-  "_updated_at": "2026-08-07T09:27:33-03:00",
+  "_updated_at": "2026-08-07T18:22:18-03:00",
   "_date": "07/08/2026",
   "lives": [
     {
       "id": "morning_call",
-      "video_id": "P--42bn_cqM",
+      "video_id": "MMYEyDr0Y0M",
       "is_fallback": false,
       "titulo_display": "Morning Call",
       "descricao": "Análise pré-abertura do mercado com especialistas da Ágora Investimentos.",
@@ -22,7 +22,7 @@
     },
     {
       "id": "fechamento",
-      "video_id": "FzjSEcf5wVg",
+      "video_id": "sqTmmxPi3nI",
       "is_fallback": false,
       "titulo_display": "Fechamento de Mercado",
       "descricao": "Resumo do pregão e perspectivas para o próximo dia de mercado.",
