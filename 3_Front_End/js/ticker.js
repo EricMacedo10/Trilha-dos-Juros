@@ -9,8 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Dados Iniciais (Servindo como Fallback visual caso demore milissegundos a mais do backend)
     let marketData = [
-        { symbol: "SELIC", value: "14.25%", status: "neutral" },
-        { symbol: "CDI", value: "14.15%", status: "neutral" },
+        { symbol: "SELIC", value: "14,00%", status: "neutral" },
+        { symbol: "CDI", value: "13,90%", status: "neutral" },
         { symbol: "IBOVESPA", value: "Aguardando...", status: "neutral" },
         { symbol: "DÓLAR", value: "Aguardando...", status: "neutral" },
         { symbol: "EURO", value: "Aguardando...", status: "neutral" },

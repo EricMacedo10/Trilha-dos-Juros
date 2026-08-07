@@ -5,10 +5,11 @@
 
 const FinMath = (function () {
 
-    // Taxas Base Iniciais (Sincronizadas com macro_context.json - Maio/2026)
-    const SELIC_PISO_HISTORICO = 14.25; // Trava de segurança contra delay de APIs
-    let SELIC_ANUAL_DEFAULT = 14.25; 
-    let CDI_ANUAL_DEFAULT = 14.15; 
+    // Taxas Base Iniciais (Sincronizadas com macro_context.json - Agosto/2026)
+    // COPOM 07/08/2026: Selic reduzida para 14,00% a.a.
+    const SELIC_PISO_HISTORICO = 14.00; // Trava de segurança contra delay de APIs
+    let SELIC_ANUAL_DEFAULT = 14.00; 
+    let CDI_ANUAL_DEFAULT = 13.90; // CDI = Selic Meta - 0,10 (Convenção de mercado)
     let IPCA_PROJETADO_DEFAULT = 4.10; 
     let POUPANCA_ANUAL = SELIC_ANUAL_DEFAULT > 8.5 ? 6.17 : (SELIC_ANUAL_DEFAULT * 0.7);
 
