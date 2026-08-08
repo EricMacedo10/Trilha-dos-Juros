@@ -1,5 +1,5 @@
 {
-    "last_update": "07/08/2026 08:09",
+    "last_update": "08/08/2026 07:44",
     "items": [
         {
             "ticker": "BBDC3",
@@ -218,6 +218,14 @@
             "valor": "R$  0,09"
         },
         {
+            "ticker": "TEND3",
+            "empresa": "Construtora Tenda...Construtora Tenda",
+            "data_com": "13/08/26",
+            "pagamento": "30/12/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,64"
+        },
+        {
             "ticker": "BRBI3",
             "empresa": "Br Partners",
             "data_com": "14/08/26",
@@ -311,14 +319,6 @@
             "data_com": "21/08/26",
             "pagamento": "09/09/26",
             "tipo": "JCP",
-            "valor": "R$  0,03"
-        },
-        {
-            "ticker": "GRND3",
-            "empresa": "Grendene",
-            "data_com": "21/08/26",
-            "pagamento": "09/09/26",
-            "tipo": "Dividendos",
             "valor": "R$  0,03"
         }
     ]
