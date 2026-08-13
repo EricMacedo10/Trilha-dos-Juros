@@ -1,5 +1,5 @@
 {
-    "last_update": "11/08/2026 08:06",
+    "last_update": "13/08/2026 08:16",
     "items": [
         {
             "ticker": "BBDC3",
@@ -194,6 +194,22 @@
             "valor": "R$  0,46"
         },
         {
+            "ticker": "CAMB3",
+            "empresa": "Cambuci",
+            "data_com": "12/08/26",
+            "pagamento": "31/08/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,15"
+        },
+        {
+            "ticker": "CAMB4",
+            "empresa": "Cambuci",
+            "data_com": "12/08/26",
+            "pagamento": "31/08/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,15"
+        },
+        {
             "ticker": "MTRE3",
             "empresa": "Mitre Realty",
             "data_com": "12/08/26",
@@ -208,6 +224,30 @@
             "pagamento": "31/08/26",
             "tipo": "Dividendos",
             "valor": "R$  0,18"
+        },
+        {
+            "ticker": "ALUP11",
+            "empresa": "Alupar",
+            "data_com": "13/08/26",
+            "pagamento": "05/10/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,21"
+        },
+        {
+            "ticker": "ALUP3",
+            "empresa": "Alupar",
+            "data_com": "13/08/26",
+            "pagamento": "05/10/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,07"
+        },
+        {
+            "ticker": "ALUP4",
+            "empresa": "Alupar",
+            "data_com": "13/08/26",
+            "pagamento": "05/10/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,07"
         },
         {
             "ticker": "EZTC3",
@@ -226,6 +266,22 @@
             "valor": "R$  0,64"
         },
         {
+            "ticker": "BMOB3",
+            "empresa": "Bemobi Mobile Tech...Bemobi Mobile Tech",
+            "data_com": "14/08/26",
+            "pagamento": "28/08/26",
+            "tipo": "JCP",
+            "valor": "R$  0,19"
+        },
+        {
+            "ticker": "BRBI11",
+            "empresa": "Br Partners",
+            "data_com": "14/08/26",
+            "pagamento": "28/08/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,18"
+        },
+        {
             "ticker": "BRBI3",
             "empresa": "Br Partners",
             "data_com": "14/08/26",
@@ -242,84 +298,28 @@
             "valor": "R$  0,06"
         },
         {
-            "ticker": "RECV3",
-            "empresa": "Petrorecôncavo...Petrorecôncavo",
-            "data_com": "17/08/26",
-            "pagamento": "27/08/26",
+            "ticker": "CURY3",
+            "empresa": "Cury",
+            "data_com": "14/08/26",
+            "pagamento": "08/09/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,62"
+        },
+        {
+            "ticker": "TAEE11",
+            "empresa": "Taesa",
+            "data_com": "14/08/26",
+            "pagamento": "26/11/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,24"
+        },
+        {
+            "ticker": "TAEE11",
+            "empresa": "Taesa",
+            "data_com": "14/08/26",
+            "pagamento": "26/11/26",
             "tipo": "JCP",
-            "valor": "R$  0,34"
-        },
-        {
-            "ticker": "LOGG3",
-            "empresa": "Log",
-            "data_com": "18/08/26",
-            "pagamento": "01/10/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,16"
-        },
-        {
-            "ticker": "GGBR3",
-            "empresa": "Gerdau",
-            "data_com": "19/08/26",
-            "pagamento": "11/09/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,23"
-        },
-        {
-            "ticker": "GGBR4",
-            "empresa": "Gerdau",
-            "data_com": "19/08/26",
-            "pagamento": "11/09/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,23"
-        },
-        {
-            "ticker": "GOAU3",
-            "empresa": "Metalúrgica Gerdau...Metalúrgica Gerdau",
-            "data_com": "19/08/26",
-            "pagamento": "14/09/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,11"
-        },
-        {
-            "ticker": "GOAU4",
-            "empresa": "Metalúrgica Gerdau...Metalúrgica Gerdau",
-            "data_com": "19/08/26",
-            "pagamento": "14/09/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,11"
-        },
-        {
-            "ticker": "EGIE3",
-            "empresa": "Engie Brasil",
-            "data_com": "20/08/26",
-            "pagamento": "Provisionado",
-            "tipo": "Dividendos",
-            "valor": "R$  0,54"
-        },
-        {
-            "ticker": "ALOS3",
-            "empresa": "Allos",
-            "data_com": "21/08/26",
-            "pagamento": "02/09/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,29"
-        },
-        {
-            "ticker": "BMGB4",
-            "empresa": "Banco Bmg",
-            "data_com": "21/08/26",
-            "pagamento": "04/09/26",
-            "tipo": "JCP",
-            "valor": "R$  0,10"
-        },
-        {
-            "ticker": "GRND3",
-            "empresa": "Grendene",
-            "data_com": "21/08/26",
-            "pagamento": "09/09/26",
-            "tipo": "JCP",
-            "valor": "R$  0,03"
+            "valor": "R$  0,36"
         }
     ]
 }
