@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-08-17T08:58:41-03:00",
+  "_updated_at": "2026-08-17T18:03:17-03:00",
   "_date": "17/08/2026",
   "lives": [
     {
@@ -13,7 +13,7 @@
     },
     {
       "id": "sala_do_trade",
-      "video_id": "Jegn_wtr1OI",
+      "video_id": "3FEteW0ZsQE",
       "is_fallback": false,
       "titulo_display": "Sala do Trade",
       "descricao": "Operações ao vivo e análise técnica do mercado em tempo real.",
@@ -22,7 +22,7 @@
     },
     {
       "id": "fechamento",
-      "video_id": "lE5ZucBKbpE",
+      "video_id": "4l25EpFblj8",
       "is_fallback": false,
       "titulo_display": "Fechamento de Mercado",
       "descricao": "Resumo do pregão e perspectivas para o próximo dia de mercado.",
