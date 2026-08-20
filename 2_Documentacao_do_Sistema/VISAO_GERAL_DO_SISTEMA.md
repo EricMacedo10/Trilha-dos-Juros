@@ -1,4 +1,4 @@
-# Visão Geral do Sistema: Trilha dos Juros (v89.0)
+# Visão Geral do Sistema: Trilha dos Juros (v91.0)
 
 ## 1. O Propósito e a Identidade ("A Missão")
 O projeto **"Trilha dos Juros"** é uma plataforma financeira estratégica (*web app* e *PWA*) desenvolvida na sua premissa para entregar muito mais que meras calculadoras. Ela foi concebida sob os seguintes pilares fundamentais:
@@ -145,5 +145,6 @@ O sistema opera em uma estrutura ágil, blindada de gargalos, e otimizada unicam
 158. **Parceria Institucional SGA & Ágora v88.0 (Compliance & Tracking):** Implementação de um 4º card CTA (Call to Action) estático e perpétuo no grid de transmissões do YouTube. Para garantir 100% de compliance com as marcas oficiais, a capa do vídeo foi substituída por uma construção HTML/CSS Glassmorphism nativa 16:9, garantindo nitidez vetorial. 
 160. **Living Background Canvas & Mobile Navigation Hardening v89.0:** Implementação do motor de canvas dinâmico interativo em 2 fases (12 frames eager + 88 idle), otimização de GPU (LERP threshold + Page Visibility API + prefers-reduced-motion), indicador neon permanente para navegação mobile (`#nav-scroll-indicator`), suporte a drag-to-scroll, e hardening de cache imutável na CDN Vercel com bypass no Service Worker (v641). **[CONCLUÍDO - 03/08/2026]**
 161. **Identidade Branded Logo & Resiliência Responsiva de Modal v89.1:** Substituição da marca genérica do cabeçalho pela imagem oficial `logo_trilha.png`, sincronização dos ícones do manifesto PWA (`manifest.json`) e sobressalência de `favicon.png`. Padronização da CTA de conversão para "Contato" e correção de transbordamento de texto no modal de e-mail em dispositivos móveis via tipografia responsiva `clamp()`, `break-all` e flexbox containment (`v=642`). **[CONCLUÍDO - 03/08/2026]**
+162. **Arquitetura de Mercado Multi-Fonte Custo Zero ($0/mês) v91.0:** Eliminação completa da assinatura mensal de R$ 25,00/mês da HG Brasil. Implementação do adaptador multi-fonte no `update_market_data.py` (AwesomeAPI para Moedas/BTC + Yahoo Finance em paralelo para Ibovespa, FIIs e Índices + Banco Central SGS para Selic/CDI), adaptação do proxy serverless `api/hg.js` para busca dinâmica universal e sincronização da Lambda AWS `market_updater`. Preservação de 100% dos dados, schemas e integridade do storage `@trilha_juros_jornada_v2`. **[CONCLUÍDO - 20/08/2026]**
 
-*Documentação atualizada em 03/08/2026 — Milestone: Branded Logo Integration, Padronização CTA Contato e Otimização Responsiva de Modal (v89.1).*
+*Documentação atualizada em 20/08/2026 — Milestone: Arquitetura de Mercado Multi-Fonte Custo Zero ($0/mês) & Proteção Total da Jornada dos Depósitos (v91.0 - v647).*

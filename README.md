@@ -6,7 +6,7 @@
 [![Backend](https://img.shields.io/badge/Engine-Python%203.11-gold?style=for-the-badge)]()
 [![Security](https://img.shields.io/badge/Cyber--Defense-Gitleaks%20|%20Dependabot-red?style=for-the-badge)]()
 
-**Trilha dos Juros** (v89.0) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode, Living Background Canvas & Glassmorphism). O projeto conta com **Living Background Engine em 2 Fases**, **Navegação Mobile Otimizada com Barra Neon Fixa** e **Vercel Edge CDN Hardening**.
+**Trilha dos Juros** (v91.0) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode, Living Background Canvas & Glassmorphism). O projeto conta com **Living Background Engine em 2 Fases**, **Navegação Mobile Otimizada com Barra Neon Fixa**, **Vercel Edge CDN Hardening** e **Arquitetura de Dados de Mercado Multi-Fonte Custo Zero ($0/mês)**.
 
 ---
 

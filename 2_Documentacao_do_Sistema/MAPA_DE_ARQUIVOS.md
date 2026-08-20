@@ -92,6 +92,6 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 03 de Agosto de 2026.
-*Status: Sistema Blindado (v89.1) — Living Background Canvas + Branded Logo + Contact CTA + Mobile Modal Responsiveness (v642).*
+**Última Auditoria:** 20 de Agosto de 2026.
+*Status: Sistema Blindado (v91.0) — Arquitetura de Mercado Multi-Fonte Custo Zero ($0/mês) + PWA Shell v647.*
 

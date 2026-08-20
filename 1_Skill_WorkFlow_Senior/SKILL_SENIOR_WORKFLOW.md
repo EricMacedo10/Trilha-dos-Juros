@@ -438,7 +438,19 @@ eset --hard antes de cada push. Impossível conflitar.
     2. **Correção de Escopo de Variáveis (Bugfix):** A declaração `let score` dentro de blocos de event listener foi convertida para atribuição limpa ou isolada de escopo. A regra de ouro foi reforçada: *nunca redeclarar variáveis globais ou de closure no mesmo pipeline sem escopo fechado*.
     3. **Termômetro de Criticidade e Trust Badge:** A *sidebar* (coluna esquerda) foi ativada (`display: block/flex`) via JavaScript *após* a análise da IA. Nela, incluímos um Termômetro Dinâmico de Cores (Verde = Seguro, Âmbar = Atenção, Vermelho = Crítico) ancorado no score da Bússola, junto a um selo de "Análise IA Criptografada" para conferir aderência à CVM e transmitir autoridade absoluta ao usuário leigo.
 
+### ADR-076: Arquitetura de Mercado Multi-Fonte Custo Zero ($0/mês) v91.0
+*   **Data:** 20 de Agosto de 2026
+*   **Problema:** A dependência da API paga da HG Brasil impunha um custo fixo de R$ 25,00/mês (R$ 300,00/ano), travas artificiais de 1 requisição por ativo na chave gratuita, além de riscos de interrupção por esgotamento de limites diários ou cancelamento de assinatura.
+*   **Decisão Exclusiva:**
+    1. **Eliminação do Custo Fixo:** Substituição total da HG Brasil por um adaptador multi-fonte soberano e 100% gratuito.
+    2. **Orquestração de Fontes Gratuitas:** 
+       - **AwesomeAPI:** Cotações de câmbio em tempo real (USD, EUR, GBP, ARS, CAD, AUD, JPY, CNY) e Bitcoin sem autenticação.
+       - **Yahoo Finance REST API (em paralelo com ThreadPoolExecutor):** Coleta de índices globais (^BVSP, ^GSPC, ^IXIC, ^DJI, ^N225, ^FCHI) e ativos da B3 (PETR4, VALE3, ITUB4, MXRF11, HGLG11, XPML11, BTLG11, KNCR11).
+       - **Banco Central SGS & macro_context.json:** Selic e CDI oficiais injetados no schema.
+    3. **Preservação Sagrada de Contratos & Storage:** O schema de `hg.json` e a resposta do API Gateway foram mantidos 100% idênticos, garantindo zero refatoração no frontend e blindagem absoluta do `localStorage` dos usuários (`@trilha_juros_jornada_v2`).
+    4. **Serverless Edge Universal (`api/hg.js`):** O endpoint da Vercel foi transformado em um proxy universal de custo zero que atende a buscas dinâmicas de qualquer ticker da B3 via Yahoo Finance/Brapi.
+
 ---
 ## 🖋️ Assinatura de Compromisso
 Este é o meu fluxo de trabalho. A partir de agora, o projeto **Trilha dos Juros** será construído estritamente sobre bases sólidas, Cloud Edge de primeiro mundo, seguras e premium. Nada passa sem o selo de qualidade sênior.
-*Documentação Auditada em 15/06/2026 — Milestone: Bússola Trilha Dinâmica v82.2 (ADR-075).*
+*Documentação Auditada em 20/08/2026 — Milestone: Arquitetura de Mercado Multi-Fonte Custo Zero ($0/mês) & Proteção Total da Jornada dos Depósitos (v91.0 - v647).*

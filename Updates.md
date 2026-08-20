@@ -1,6 +1,29 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [20/08/2026] v91.0: Arquitetura de Mercado Multi-Fonte Custo Zero ($0/mês — Substituição Definitiva da HG Brasil)
+
+**Contexto:** Eliminação completa da assinatura mensal de R$ 25,00/mês (economia anual de R$ 300,00) da HG Brasil, migrando o ecossistema de cotações para uma arquitetura multi-fonte gratuita e resiliente (AwesomeAPI + Yahoo Finance REST + Banco Central SGS), preservando 100% dos dados, schemas e o progresso dos usuários na Jornada dos Depósitos.
+
+**Implementações:**
+- **`4_Automacao_IA/update_market_data.py` (Motor de Dados Custo Zero):** Reescrita total integrando AwesomeAPI (Moedas e Bitcoin em tempo real), Yahoo Finance (`^BVSP`, `^GSPC`, `^IXIC`, `^DJI`, `^N225`, `PETR4`, `VALE3`, `ITUB4`, `MXRF11`, `HGLG11`, `XPML11`, `BTLG11`, `KNCR11` em paralelo) e taxas oficiais do Banco Central com overrides do `macro_context.json`.
+- **`3_Front_End/api/hg.js` (Serverless Edge Proxy Universal):** Adaptado para rotear buscas dinâmicas de qualquer ticker da B3 via Yahoo Finance/Brapi sem requisição de API keys pagas.
+- **`5_AWS_Cloud/lambdas/market_updater` (Lambda Nuvem):** Sincronizada para persistência direta no DynamoDB `trilha-market-data` sob a mesma lógica gratuita.
+- **Cache-Busting & PWA:** Bump global para `v=647` e `sw.js` (`trilha-juros-v647`) com preservação total de `@trilha_juros_jornada_v2` no `localStorage`.
+
+## [07/08/2026] v90.0: Atualização de Taxas COPOM — Selic 14,00% a.a.
+
+**Contexto:** O Comitê de Política Monetária (COPOM) do Banco Central do Brasil reduziu a taxa Selic de 14,25% para **14,00% a.a.** A atualização foi propagada em todas as camadas do sistema para garantir que nenhum usuário — incluindo aqueles com ciclos de Depósitos já iniciados — fosse impactado com dados incorretos.
+
+**Arquivos Alterados:**
+- **`js/calculator.js` (Motor Matemático):** Atualização das constantes `SELIC_PISO_HISTORICO` (14,25% → **14,00%**), `SELIC_ANUAL_DEFAULT` (14,25% → **14,00%**) e `CDI_ANUAL_DEFAULT` (14,15% → **13,90%**, seguindo convenção de mercado CDI = Selic - 0,10%). O `Math.max(SELIC_PISO_HISTORICO, selicBCB)` na linha 58 agora permite que a API do BCB reflita a taxa real corretamente.
+- **`js/ticker.js` (Letreiro de Mercado):** Atualização dos valores de fallback visual de `"14.25%" / "14.15%"` para `"14,00%" / "13,90%"`, garantindo exibição correta mesmo nos milissegundos antes da API carregar.
+- **`4_Automacao_IA/macro_context.json` (Protocolo ADR-028):** Overrides `selic_override` e `cdi_override` atualizados de 14,25 para **14,00**, sincronizando o pipeline de geração do `hg.json`.
+- **`3_Front_End/hg.json` (Verdade Monetária):** Regenerado via `update_market_data.py` com Selic/CDI de 14,00%, 8 FIIs sincronizados e Dólar em R$ 5,09.
+
+**Nota de Segurança — Aba de Depósitos:** A auditoria confirmou que a gamificação (`gamification.js`) consome as taxas via `FinMath.getRates()` em tempo real, sem valores hardcoded próprios. O estado das jornadas ativas dos usuários (salvo em `localStorage`) **não foi afetado**.
+
 ## [03/08/2026] v89.1: Branded Logo Integration, Contact CTA Standardization & Mobile Modal Responsiveness
+
 - **Branded Logo Header:** Substituição do ícone genérico Phosphor no cabeçalho `<h1 class="logo">` pela imagem oficial da marca `assets/logo_trilha.png`.
 - **Sincronização PWA & Favicon:** Atualização do manifesto PWA (`manifest.json`) e sobreposição de `assets/favicon.png` com a marca oficial `logo_trilha.png`, assegurando consistência em instaladores WebAPK (Android), Safari (iOS) e favicons de navegadores.
 - **Padronização CTA Contato:** Simplificação do rótulo do botão de conversão no menu superior de `"Fale com Assessor"` para **`Contato`** em desktop e mobile.
