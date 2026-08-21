@@ -1,5 +1,5 @@
 {
-    "last_update": "19/08/2026 07:33",
+    "last_update": "21/08/2026 07:37",
     "items": [
         {
             "ticker": "BBDC3",
@@ -194,14 +194,6 @@
             "valor": "R$  0,46"
         },
         {
-            "ticker": "CAMB3",
-            "empresa": "Cambuci",
-            "data_com": "12/08/26",
-            "pagamento": "31/08/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,15"
-        },
-        {
             "ticker": "CAMB4",
             "empresa": "Cambuci",
             "data_com": "12/08/26",
@@ -320,6 +312,14 @@
             "pagamento": "26/11/26",
             "tipo": "JCP",
             "valor": "R$  0,36"
+        },
+        {
+            "ticker": "TAEE3",
+            "empresa": "Taesa",
+            "data_com": "14/08/26",
+            "pagamento": "26/11/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,08"
         }
     ]
 }
