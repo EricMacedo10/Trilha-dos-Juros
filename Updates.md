@@ -1,5 +1,17 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [21/08/2026] v91.1: Blindagem de Formatação Cambial/Monetária IA, Sincronização AWS SSM e Erradicação de Hardcodes da Selic (14,00% a.a.)
+
+**Contexto:** Correção de anomalia de exibição editorial na produção em que a IA DeepSeek truncava casas decimais do câmbio (gerando `"R$ 5,1"`) e citava taxas defasadas (`14,25% a.a.`). Diagnóstico sênior 360° identificou a causa raiz nos parâmetros defasados do AWS SSM Parameter Store (`/trilha-dos-juros/selic_override` e `/trilha-dos-juros/cdi_override` em `14.25` desde 29/06/2026), que alimentavam o DynamoDB via Lambda `market_updater`, além de resquícios de hardcodes no front-end.
+
+**Implementações:**
+- **Blindagem de Injeção no Prompt (`editorial_engine.py` e AWS Lambda `editorial_runner`):** Implementada máscara monetária inflexível (`f"{val:.2f}".replace('.', ',')`) para pre-formatação em padrão PT-BR antes da injeção no prompt, eliminando alucinações e truncamentos como `"R$ 5,1"`. Inclusão de regra mandatória anti-alucinação de taxa monetária (Truth Enforcement).
+- **Governança AWS SSM Parameter Store:** Atualização dos parâmetros `/trilha-dos-juros/selic_override` e `/trilha-dos-juros/cdi_override` na conta AWS para `14.00`.
+- **Deploy e Invocação das Lambdas Nuvem:** Atualização dos pacotes via `build_and_deploy.ps1` (`editorial_runner`, `market_updater`, `api_handler`) e regeneração dos feeds do dia no DynamoDB `trilha-editorial-feed` e `trilha-market-data`.
+- **Limpeza de Hardcodes Front-End:** Correção de valores estáticos em `3_Front_End/js/bussola.js` e `3_Front_End/youtube_videos.json`.
+- **Fix de Encoding de Terminal Windows:** Remoção de caracteres unicode (`✓`) em prints de log no `editorial_engine.py`, eliminando falhas de `charmap codec`.
+- **Cache-Busting Global (PWA):** Execução do `auto_versioning.py` com bump para `v=663` e `sw.js` (`trilha-juros-v663`).
+
 ## [20/08/2026] v91.0: Arquitetura de Mercado Multi-Fonte Custo Zero ($0/mês — Substituição Definitiva da HG Brasil)
 
 **Contexto:** Eliminação completa da assinatura mensal de R$ 25,00/mês (economia anual de R$ 300,00) da HG Brasil, migrando o ecossistema de cotações para uma arquitetura multi-fonte gratuita e resiliente (AwesomeAPI + Yahoo Finance REST + Banco Central SGS), preservando 100% dos dados, schemas e o progresso dos usuários na Jornada dos Depósitos.

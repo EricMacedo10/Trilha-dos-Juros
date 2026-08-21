@@ -71,6 +71,7 @@ Orquestração de nuvem e robôs de manutenção.
 ## 4. Documentação (`/2_Documentacao_do_Sistema`)
 *   `VISAO_GERAL_DO_SISTEMA.md`: Manual de arquitetura e propósitos.
 *   `GUIA_CABECA_IA_JARVIS.md`: **[NOVO]** Manual de uso da interface de voz e monitoramento.
+*   `ADR_030_GOVERNANCA_MONETARIA_E_FORMATACAO_PROMPT_IA.md`: **[NOVO v91.1]** Diretriz de governança monetária, máscara pré-prompt e sincronização do AWS SSM Parameter Store.
 *   `MAPA_DE_ARQUIVOS.md`: Este guia de referência.
 *   **`/Arquivo_Historico_e_Propostas`**: **[NOVO]** Repositório de ideias legadas, pendências antigas e propostas de módulos.
 
@@ -92,6 +93,6 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 20 de Agosto de 2026.
-*Status: Sistema Blindado (v91.0) — Arquitetura de Mercado Multi-Fonte Custo Zero ($0/mês) + PWA Shell v647.*
+**Última Auditoria:** 21 de Agosto de 2026.
+*Status: Sistema Blindado (v91.1) — Governança Monetária AWS SSM + Formatação Rígida de Prompts IA + PWA Shell v663.*
 
