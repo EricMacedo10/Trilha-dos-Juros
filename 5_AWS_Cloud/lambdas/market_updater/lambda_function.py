@@ -282,8 +282,8 @@ def lambda_handler(event, context):
         now_date_str = datetime.now(BRT).strftime("%Y-%m-%d")
         now_time_str = datetime.now(BRT).strftime("%H:%M")
         
-        selic_val = float(get_ssm_parameter("/trilha-dos-juros/selic_override", 14.50))
-        cdi_val = float(get_ssm_parameter("/trilha-dos-juros/cdi_override", 14.00))
+        selic_val = float(get_ssm_parameter("/trilha-dos-juros/selic_override", 14.00))
+        cdi_val = float(get_ssm_parameter("/trilha-dos-juros/cdi_override", 13.90))
 
         taxes = [
             {

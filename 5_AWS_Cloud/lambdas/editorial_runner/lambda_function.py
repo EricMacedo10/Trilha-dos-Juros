@@ -180,13 +180,28 @@ def build_editorial_prompt(edition: str, market_ctx: dict, commodity_ctx: dict, 
     ibov = results.get("stocks", {}).get("IBOVESPA", {})
     taxes = results.get("taxes", [{}])[0] if results.get("taxes") else {}
 
+    usd_buy = usd.get('buy', 'N/D')
+    usd_fmt = f"{usd_buy:.2f}".replace('.', ',') if isinstance(usd_buy, (int, float)) else str(usd_buy)
+    
+    selic_val = taxes.get('selic', 'N/D')
+    try:
+        selic_fmt = f"{float(selic_val):.2f}".replace('.', ',')
+    except (ValueError, TypeError):
+        selic_fmt = str(selic_val)
+
+    cdi_val = taxes.get('cdi', 'N/D')
+    try:
+        cdi_fmt = f"{float(cdi_val):.2f}".replace('.', ',')
+    except (ValueError, TypeError):
+        cdi_fmt = str(cdi_val)
+
     market_summary = f"""
-DADOS DE MERCADO REAIS (FONTE: HG BRASIL — VIA AWS DYNAMODB):
+DADOS DE MERCADO REAIS (FONTE: BASE OFICIAL — VIA AWS DYNAMODB):
 - Data: {date_str}
-- Dólar (USD/BRL): R$ {usd.get('buy', 'N/D')} (variação: {usd.get('variation', 'N/D')}%)
+- Dólar (USD/BRL): R$ {usd_fmt} (variação: {usd.get('variation', 'N/D')}%)
 - Ibovespa: {ibov.get('points', 'N/D')} pts (variação: {ibov.get('variation', 'N/D')}%)
-- Selic: {taxes.get('selic', 'N/D')}% a.a.
-- CDI: {taxes.get('cdi', 'N/D')}% a.a.
+- Selic: {selic_fmt}% a.a.
+- CDI: {cdi_fmt}% a.a.
 
 COMMODITIES (FONTE: YAHOO FINANCE — VIA AWS DYNAMODB):
 - Ouro: USD {commodity_ctx.get('gold', {}).get('price', 'N/D')} ({commodity_ctx.get('gold', {}).get('variation', 'N/D')}%)
@@ -199,8 +214,10 @@ COMMODITIES (FONTE: YAHOO FINANCE — VIA AWS DYNAMODB):
     return f"""
 Você é o editor-chefe da newsletter financeira "Trilha dos Juros". Escreva um {config['label']} {config['emoji']} com tom {config['tone']}.
 
-REGRAS ANTI-ALUCINAÇÃO:
+REGRAS ANTI-ALUCINAÇÃO (RIGOROSAS):
 - Use APENAS os dados numéricos fornecidos abaixo. Nunca invente preços ou índices.
+- VERDADE MONETÁRIA: A Taxa Selic oficial é RIGOROSAMENTE {selic_fmt}% a.a. Se qualquer notícia mencionar 14,25% ou outra taxa, IGNORE a notícia e utilize estritamente {selic_fmt}% a.a.
+- DÓLAR E CÂMBIO: O valor do Dólar deve ser grafado com exatamente duas casas decimais no padrão brasileiro (ex: R$ {usd_fmt}), sendo terminantemente PROIBIDO truncar como 'R$ 5,1'.
 - A data de hoje é rigorosamente {date_str}. Inicie o texto com essa data exata e não invente dias futuros ou passados.
 - O texto deve ter no máximo 400 palavras.
 - Estruture em: Abertura impactante → Análise dos indicadores → Resumo das Manchetes.
