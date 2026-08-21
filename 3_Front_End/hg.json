@@ -2,7 +2,7 @@
     "by": "trilha_zero_cost_engine",
     "valid_key": true,
     "results": {
-        "time": "10:16",
+        "time": "12:41",
         "currencies": {
             "source": "BRL",
             "USD": {
@@ -61,41 +61,41 @@
             }
         },
         "stocks": {
-            "IFIX": {
-                "name": "Índice de Fundos Imobiliários B3",
+            "IBOVESPA": {
+                "name": "BM&F BOVESPA",
                 "location": "Sao Paulo, Brazil",
-                "points": 3681.6,
-                "variation": -0.01
-            },
-            "CAC": {
-                "name": "CAC 40",
-                "location": "Paris, French",
-                "points": 8465.01,
-                "variation": -0.43
+                "points": 171310.9,
+                "variation": 2.02
             },
             "NASDAQ": {
                 "name": "NASDAQ Stock Market",
                 "location": "New York City, United States",
-                "points": 26331.09,
-                "variation": 0.16
+                "points": 26247.8,
+                "variation": 0.69
             },
             "DOWJONES": {
                 "name": "Dow Jones Industrial Average",
                 "location": "New York City, United States",
-                "points": 53463.05,
-                "variation": 0.22
+                "points": 53207.94,
+                "variation": 0.85
+            },
+            "CAC": {
+                "name": "CAC 40",
+                "location": "Paris, French",
+                "points": 8479.36,
+                "variation": 0.31
+            },
+            "IFIX": {
+                "name": "Índice de Fundos Imobiliários B3",
+                "location": "Sao Paulo, Brazil",
+                "points": 3666.85,
+                "variation": 0.53
             },
             "NIKKEI": {
                 "name": "Nikkei 225",
                 "location": "Tokyo, Japan",
-                "points": 66216.79,
-                "variation": 1.36
-            },
-            "IBOVESPA": {
-                "name": "BM&F BOVESPA",
-                "location": "Sao Paulo, Brazil",
-                "points": 167830.27,
-                "variation": 0.0
+                "points": 66016.36,
+                "variation": -0.3
             }
         },
         "available_sources": [
@@ -127,7 +127,7 @@
         },
         "taxes": [
             {
-                "date": "2026-08-20",
+                "date": "2026-08-21",
                 "cdi": 14.0,
                 "selic": 14.0,
                 "daily_factor": 0.0,
@@ -141,12 +141,12 @@
                 "symbol": "MXRF11",
                 "name": "FII Maxi Ren",
                 "company_name": "Maxi Renda Fundo Investimento Imobiliario FII",
-                "price": 9.29,
-                "change_percent": 0.0,
-                "change_price": 0.0,
-                "volume": 0,
+                "price": 9.25,
+                "change_percent": 0.33,
+                "change_price": 0.03,
+                "volume": 881506,
                 "currency": "BRL",
-                "updated_at": "2026-08-20 10:16:19"
+                "updated_at": "2026-08-21 12:41:15"
             },
             "ITUB4": {
                 "kind": "stock",
@@ -154,59 +154,11 @@
                 "name": "Itaú Unibanco",
                 "company_name": "Itaú Unibanco Holding S.A.",
                 "price": 38.37,
-                "change_percent": 0.0,
-                "change_price": 0.0,
-                "volume": 0,
+                "change_percent": 2.29,
+                "change_price": 0.86,
+                "volume": 8867500,
                 "currency": "BRL",
-                "updated_at": "2026-08-20 10:16:19"
-            },
-            "VALE3": {
-                "kind": "stock",
-                "symbol": "VALE3",
-                "name": "Vale",
-                "company_name": "Vale S.A.",
-                "price": 72.13,
-                "change_percent": 0.0,
-                "change_price": 0.0,
-                "volume": 0,
-                "currency": "BRL",
-                "updated_at": "2026-08-20 10:16:19"
-            },
-            "PETR4": {
-                "kind": "stock",
-                "symbol": "PETR4",
-                "name": "Petrobras",
-                "company_name": "Petróleo Brasileiro S.A. Petrobras",
-                "price": 43.11,
-                "change_percent": 0.0,
-                "change_price": 0.0,
-                "volume": 0,
-                "currency": "BRL",
-                "updated_at": "2026-08-20 10:16:19"
-            },
-            "XPML11": {
-                "kind": "fii",
-                "symbol": "XPML11",
-                "name": "FII XP Malls",
-                "company_name": "XP Malls Fundo Investimento Imobiliario",
-                "price": 98.24,
-                "change_percent": 0.0,
-                "change_price": 0.0,
-                "volume": 0,
-                "currency": "BRL",
-                "updated_at": "2026-08-20 10:16:19"
-            },
-            "BTLG11": {
-                "kind": "fii",
-                "symbol": "BTLG11",
-                "name": "FII BTG Log",
-                "company_name": "BTG Pactual Logística FII",
-                "price": 98.36,
-                "change_percent": 0.0,
-                "change_price": 0.0,
-                "volume": 0,
-                "currency": "BRL",
-                "updated_at": "2026-08-20 10:16:19"
+                "updated_at": "2026-08-21 12:41:15"
             },
             "HGLG11": {
                 "kind": "fii",
@@ -214,23 +166,71 @@
                 "name": "FII HGLG Pax",
                 "company_name": "Pátria Log Fundo Investimento Imobiliário",
                 "price": 145.9,
-                "change_percent": 0.0,
-                "change_price": 0.0,
-                "volume": 0,
+                "change_percent": 0.48,
+                "change_price": 0.7,
+                "volume": 34689,
                 "currency": "BRL",
-                "updated_at": "2026-08-20 10:16:19"
+                "updated_at": "2026-08-21 12:41:15"
+            },
+            "XPML11": {
+                "kind": "fii",
+                "symbol": "XPML11",
+                "name": "FII XP Malls",
+                "company_name": "XP Malls Fundo Investimento Imobiliario",
+                "price": 98.71,
+                "change_percent": 0.84,
+                "change_price": 0.82,
+                "volume": 96939,
+                "currency": "BRL",
+                "updated_at": "2026-08-21 12:41:15"
+            },
+            "PETR4": {
+                "kind": "stock",
+                "symbol": "PETR4",
+                "name": "Petrobras",
+                "company_name": "Petróleo Brasileiro S.A. Petrobras",
+                "price": 44.5,
+                "change_percent": 0.41,
+                "change_price": 0.18,
+                "volume": 13652200,
+                "currency": "BRL",
+                "updated_at": "2026-08-21 12:41:15"
+            },
+            "VALE3": {
+                "kind": "stock",
+                "symbol": "VALE3",
+                "name": "Vale",
+                "company_name": "Vale S.A.",
+                "price": 75.4,
+                "change_percent": 1.86,
+                "change_price": 1.38,
+                "volume": 14040400,
+                "currency": "BRL",
+                "updated_at": "2026-08-21 12:41:15"
             },
             "KNCR11": {
                 "kind": "fii",
                 "symbol": "KNCR11",
                 "name": "FII Kinea Rend",
                 "company_name": "Kinea Rendimentos Imobiliários FII",
-                "price": 106.57,
-                "change_percent": 0.0,
-                "change_price": 0.0,
-                "volume": 0,
+                "price": 106.98,
+                "change_percent": 0.92,
+                "change_price": 0.98,
+                "volume": 81732,
                 "currency": "BRL",
-                "updated_at": "2026-08-20 10:16:19"
+                "updated_at": "2026-08-21 12:41:15"
+            },
+            "BTLG11": {
+                "kind": "fii",
+                "symbol": "BTLG11",
+                "name": "FII BTG Log",
+                "company_name": "BTG Pactual Logística FII",
+                "price": 98.25,
+                "change_percent": 0.87,
+                "change_price": 0.85,
+                "volume": 75802,
+                "currency": "BRL",
+                "updated_at": "2026-08-21 12:41:15"
             }
         }
     }

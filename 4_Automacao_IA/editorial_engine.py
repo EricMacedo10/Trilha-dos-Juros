@@ -259,7 +259,7 @@ def inject_static_content(feed_data: dict, html_path: str) -> int:
     if turns_injected > 0:
         with open(html_path, 'w', encoding='utf-8') as f:
             f.write(html)
-        print(f"   [SSG] ✓ {turns_injected} turno(s) gravados no HTML estático.")
+        print(f"   [SSG] OK {turns_injected} turno(s) gravados no HTML estático.")
 
     return turns_injected
 
@@ -291,7 +291,7 @@ def _update_sitemap(sitemap_path: str, new_url: str, date_str: str) -> None:
     with open(sitemap_path, 'w', encoding='utf-8') as f:
         f.write(updated)
 
-    print(f"   [Sitemap] ✓ URL adicionada: {new_url}")
+    print(f"   [Sitemap] OK URL adicionada: {new_url}")
 
 
 def generate_news_archive(article: dict, turn: str, noticias_dir: str, sitemap_path: str):
@@ -508,7 +508,7 @@ def generate_news_archive(article: dict, turn: str, noticias_dir: str, sitemap_p
     with open(filepath, 'w', encoding='utf-8') as f:
         f.write(page_html)
 
-    print(f"   [Arquivo] ✓ Página estática gerada: {filename}")
+    print(f"   [Arquivo] OK Página estática gerada: {filename}")
 
     # Atualiza o sitemap.xml automaticamente
     _update_sitemap(sitemap_path, full_url, date_slug)
@@ -606,14 +606,19 @@ def load_market_snapshot():
                 nasdaq_var = f"{nasdaq.get('variation', '0')}%"
 
             # Aplica Overrides
-            selic = overrides.get("selic_override", selic)
-            cdi = overrides.get("cdi_override", cdi)
+            selic = float(overrides.get("selic_override", selic))
+            cdi = float(overrides.get("cdi_override", cdi))
             
+            usd_buy = usd.get('buy', 0)
+            usd_buy_fmt = f"{usd_buy:.2f}".replace('.', ',') if isinstance(usd_buy, (int, float)) else str(usd_buy)
+            selic_fmt = f"{selic:.2f}".replace('.', ',')
+            cdi_fmt = f"{cdi:.2f}".replace('.', ',')
+
             snapshot += f"- Ibovespa: {ibov.get('points', 'N/A')} pts (Variação: {ibov_var})\n"
-            snapshot += f"- Dólar: R$ {usd.get('buy', 'N/A')} (Variação: {usd_var})\n"
+            snapshot += f"- Dólar: R$ {usd_buy_fmt} (Variação: {usd_var})\n"
             snapshot += f"- Nasdaq: {nasdaq.get('points', 'N/A')} pts (Variação: {nasdaq_var})\n"
-            snapshot += f"- Taxa SELIC: {selic}%\n"
-            snapshot += f"- Taxa CDI: {cdi}%\n"
+            snapshot += f"- Taxa SELIC: {selic_fmt}%\n"
+            snapshot += f"- Taxa CDI: {cdi_fmt}%\n"
             
             if "copom_status" in overrides:
                 snapshot += f"- STATUS COPOM: {overrides['copom_status']}\n"
