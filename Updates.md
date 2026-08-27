@@ -1,5 +1,14 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [27/08/2026] v92.0: Observabilidade Sênior (CloudWatch + SNS) & Alertas Autônomos ($0/mês)
+
+**Contexto:** Evolução da maturidade de arquitetura em nuvem para garantir confiabilidade (*Reliability*) no ecossistema AWS Serverless. Implementado sistema de observabilidade e monitoramento contínuo sobre todos os motores lógicos (Lambdas) com notificação push imediata em caso de falha.
+
+**Implementações:**
+- **Infraestrutura como Código (IaC):** Criação do script corporativo `setup_alerts.sh` para gerir e provisionar recursos de observabilidade via AWS CLI de forma idempotente e autônoma.
+- **Topologia de Alertas (CloudWatch):** Criação de 5 alarmes independentes (`trilha-{lambda}-errors`) monitorando a métrica nativa `Errors` com avaliação estrita (1 erro / 5 min) para os serviços de `commodity_scraper`, `radar_runner`, `market_updater`, `editorial_runner` e `api_handler`.
+- **Camada de Mensageria (SNS):** Deploy do Tópico SNS `TrilhaDosJurosAlerts` com subscrição direta validada via e-mail pessoal, garantindo notificação push sem dependência de SMS e mantendo o faturamento congelado em $0.00 (Tier Gratuito AWS).
+
 ## [21/08/2026] v91.1: Blindagem de Formatação Cambial/Monetária IA, Sincronização AWS SSM e Erradicação de Hardcodes da Selic (14,00% a.a.)
 
 **Contexto:** Correção de anomalia de exibição editorial na produção em que a IA DeepSeek truncava casas decimais do câmbio (gerando `"R$ 5,1"`) e citava taxas defasadas (`14,25% a.a.`). Diagnóstico sênior 360° identificou a causa raiz nos parâmetros defasados do AWS SSM Parameter Store (`/trilha-dos-juros/selic_override` e `/trilha-dos-juros/cdi_override` em `14.25` desde 29/06/2026), que alimentavam o DynamoDB via Lambda `market_updater`, além de resquícios de hardcodes no front-end.

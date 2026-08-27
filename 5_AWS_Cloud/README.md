@@ -36,6 +36,23 @@ O que o script faz:
 2. Força o `pip` a usar a flag `--platform manylinux2014_x86_64`, que baixa as dependências pré-compiladas especificamente para Amazon Linux 2 (o sistema operacional da AWS Lambda).
 3. Compacta o código em `.zip` e faz o *Hot-Swap* (update) na AWS instantaneamente via AWS CLI.
 
+## 📡 Observabilidade e Monitoramento (Zero Cost)
+
+O ecossistema é blindado por uma malha de **CloudWatch Alarms** integrados ao **Amazon SNS**, garantindo que qualquer falha nos motores lógicos seja notificada instantaneamente.
+
+### Como funciona
+- Uma métrica nativa da AWS (`Errors`) vigia as 5 Lambdas do projeto.
+- Se qualquer uma delas disparar um erro de execução (timeout, falha de API, syntax error), o alarme entra em estado `ALARM`.
+- Um e-mail push é disparado para `ericmacedo10@gmail.com` apontando exatamente qual robô falhou.
+
+### Setup Automatizado
+Caso as Lambdas sejam recriadas ou apagadas, você pode reativar a malha de segurança com 1 comando:
+```bash
+bash infrastructure/setup_alerts.sh
+```
+*(Certifique-se de usar o Git Bash e aprovar a subscrição no seu Gmail).*
+
+
 ## 🚀 Account Info
 
 *   **Account ID:** 376129883634
