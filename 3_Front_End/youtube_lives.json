@@ -1,10 +1,10 @@
 {
-  "_updated_at": "2026-09-03T19:49:29-03:00",
-  "_date": "03/09/2026",
+  "_updated_at": "2026-09-04T11:33:16-03:00",
+  "_date": "04/09/2026",
   "lives": [
     {
       "id": "morning_call",
-      "video_id": "9pDPfYMuwYE",
+      "video_id": "zM03k8UyLFw",
       "is_fallback": false,
       "titulo_display": "Morning Call",
       "descricao": "Análise pré-abertura do mercado com especialistas da Ágora Investimentos.",
@@ -13,7 +13,7 @@
     },
     {
       "id": "sala_do_trade",
-      "video_id": "ll_z2MDXktw",
+      "video_id": "NFNUeM1RVR8",
       "is_fallback": false,
       "titulo_display": "Sala do Trade",
       "descricao": "Operações ao vivo e análise técnica do mercado em tempo real.",
