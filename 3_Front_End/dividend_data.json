@@ -1,5 +1,5 @@
 {
-    "last_update": "08/09/2026 11:56",
+    "last_update": "09/09/2026 12:06",
     "items": [
         {
             "ticker": "BBAS3",
@@ -93,7 +93,7 @@
             "ticker": "ODER3",
             "empresa": "Conservas Oderich...Conservas Oderich",
             "data_com": "04/09/26",
-            "pagamento": "31/07/27",
+            "pagamento": "30/07/27",
             "tipo": "JCP",
             "valor": "R$  0,09"
         },
@@ -160,6 +160,30 @@
             "pagamento": "18/09/26",
             "tipo": "Dividendos",
             "valor": "R$  0,03"
+        },
+        {
+            "ticker": "BRSR3",
+            "empresa": "Banco Banrisul",
+            "data_com": "11/09/26",
+            "pagamento": "28/09/26",
+            "tipo": "JCP",
+            "valor": "R$  0,22"
+        },
+        {
+            "ticker": "BRSR5",
+            "empresa": "Banco Banrisul",
+            "data_com": "11/09/26",
+            "pagamento": "28/09/26",
+            "tipo": "JCP",
+            "valor": "R$  0,22"
+        },
+        {
+            "ticker": "BRSR6",
+            "empresa": "Banco Banrisul",
+            "data_com": "11/09/26",
+            "pagamento": "28/09/26",
+            "tipo": "JCP",
+            "valor": "R$  0,22"
         },
         {
             "ticker": "ABEV3",
