@@ -1,5 +1,5 @@
 {
-    "last_update": "10/09/2026 12:00",
+    "last_update": "11/09/2026 11:59",
     "items": [
         {
             "ticker": "BBAS3",
@@ -194,12 +194,36 @@
             "valor": "R$  0,07"
         },
         {
+            "ticker": "CSMG3",
+            "empresa": "Copasa",
+            "data_com": "21/09/26",
+            "pagamento": "09/11/26",
+            "tipo": "JCP",
+            "valor": "R$  0,26"
+        },
+        {
             "ticker": "EMBJ3",
             "empresa": "Embraer",
             "data_com": "21/09/26",
             "pagamento": "24/05/27",
             "tipo": "JCP",
             "valor": "R$  0,22"
+        },
+        {
+            "ticker": "MTSA3",
+            "empresa": "Metisa",
+            "data_com": "21/09/26",
+            "pagamento": "30/09/26",
+            "tipo": "JCP",
+            "valor": "R$  0,50"
+        },
+        {
+            "ticker": "MTSA4",
+            "empresa": "Metisa",
+            "data_com": "21/09/26",
+            "pagamento": "30/09/26",
+            "tipo": "JCP",
+            "valor": "R$  0,55"
         },
         {
             "ticker": "VBBR3",
