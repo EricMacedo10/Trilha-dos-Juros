@@ -1,5 +1,17 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [16/09/2026] v93.0: Atualização Pós-Copom — Selic 13,75% a.a., CDI 13,65% e Autonomia Monetária 360°
+
+**Contexto:** O Comitê de Política Monetária (Copom) do Banco Central do Brasil reduziu a taxa básica de juros (Selic Meta) para **13,75% a.a.** Diagnóstico de engenharia sênior identificou e removeu uma trava residual de piso (`SELIC_PISO_HISTORICO = 14.00`) no motor frontend (`calculator.js`), além de implementar autonomia contínua na AWS Cloud para sincronização automática com a API SGS série 432 do Banco Central.
+
+**Implementações:**
+- **Motor Matemático (`3_Front_End/js/calculator.js`):** Remoção definitiva da trava fixa de piso. Adoção de validação de plausibilidade numérica (`0 < selic < 50`) e sincronização dinâmica com o BCB SGS série 432. Atualização dos defaults pós-Copom para Selic Meta 13,75% e CDI 13,65% (`Math.round((selic - 0.10) * 100) / 100` evitando desvios de ponto flutuante IEEE-754).
+- **Letreiro Dinâmico (`3_Front_End/js/ticker.js`):** Atualização dos valores de fallback imediato para Selic 13,75% e CDI 13,65% com tag de tendência `down` (indicando corte de juros). Listener `ratesLoaded` aprimorado para refletir o ciclo de alívio monetário.
+- **Bússola Financeira (`3_Front_End/js/bussola.js`):** Substituição de string estática por interpolação dinâmica baseada em `FinMath.getRates().cdi`, garantindo perenidade para futuros ciclos monetários.
+- **Ecossistema de Automação & IA (`4_Automacao_IA/macro_context.json` & `update_market_data.py`):** Configurados overrides de 13,75% / 13,65%, status do Copom atualizado e requisição direta ao BCB SGS série 432 implementada no pipeline de cotações locais (`hg.json`).
+- **Nuvem AWS Serverless (`5_AWS_Cloud/lambdas/market_updater` & SSM):** Parâmetros SSM Parameter Store `/trilha-dos-juros/selic_override` e `/trilha-dos-juros/cdi_override` atualizados para 13.75 e 13.65. Lambda `market_updater` enriquecida com requisição resiliente ao BCB SGS, empacotada com dependências completas e re-invocada, sincronizando o DynamoDB `trilha-market-data` e o endpoint `/v1/market`.
+- **Cache-Busting & PWA:** Execução do `auto_versioning.py` com bump global para `v=690` e Service Worker `trilha-juros-v690`.
+
 ## [27/08/2026] v92.0: Observabilidade Sênior (CloudWatch + SNS) & Alertas Autônomos ($0/mês)
 
 **Contexto:** Evolução da maturidade de arquitetura em nuvem para garantir confiabilidade (*Reliability*) no ecossistema AWS Serverless. Implementado sistema de observabilidade e monitoramento contínuo sobre todos os motores lógicos (Lambdas) com notificação push imediata em caso de falha.

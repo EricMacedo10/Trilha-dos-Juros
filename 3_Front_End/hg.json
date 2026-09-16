@@ -2,100 +2,100 @@
     "by": "trilha_zero_cost_engine",
     "valid_key": true,
     "results": {
-        "time": "12:41",
+        "time": "20:26",
         "currencies": {
             "source": "BRL",
             "USD": {
                 "name": "Dollar",
-                "buy": 5.1857,
-                "sell": 5.187,
-                "variation": 0.133
+                "buy": 5.152,
+                "sell": 5.1533,
+                "variation": -0.017
             },
             "EUR": {
                 "name": "Euro",
-                "buy": 6.0618,
-                "sell": 6.0638,
-                "variation": 0.298
+                "buy": 5.909,
+                "sell": 5.9103,
+                "variation": -0.493
             },
             "GBP": {
                 "name": "Pound Sterling",
-                "buy": 7.074,
+                "buy": 6.8931,
                 "sell": null,
-                "variation": 0.522
+                "variation": -0.516
             },
             "ARS": {
                 "name": "Argentine Peso",
-                "buy": 0.0035,
+                "buy": 0.0034,
                 "sell": null,
-                "variation": 0.084
+                "variation": -0.229
             },
             "CAD": {
                 "name": "Canadian Dollar",
-                "buy": 3.7608,
+                "buy": 3.6806,
                 "sell": null,
-                "variation": 0.332
+                "variation": -0.313
             },
             "AUD": {
                 "name": "Australian Dollar",
-                "buy": 3.6866,
+                "buy": 3.6493,
                 "sell": null,
-                "variation": -0.037
+                "variation": -0.377
             },
             "JPY": {
                 "name": "Japanese Yen",
-                "buy": 0.0327,
+                "buy": 0.033,
                 "sell": null,
-                "variation": -0.101
+                "variation": -0.422
             },
             "CNY": {
                 "name": "Renminbi",
-                "buy": 0.7696,
+                "buy": 0.7683,
                 "sell": null,
-                "variation": -0.457
+                "variation": 0.06
             },
             "BTC": {
                 "name": "Bitcoin",
-                "buy": 374212.0,
-                "sell": 374213.0,
-                "variation": 11.15
+                "buy": 393278.0,
+                "sell": 393279.0,
+                "variation": 0.33
             }
         },
         "stocks": {
-            "IBOVESPA": {
-                "name": "BM&F BOVESPA",
-                "location": "Sao Paulo, Brazil",
-                "points": 171310.9,
-                "variation": 2.02
-            },
-            "NASDAQ": {
-                "name": "NASDAQ Stock Market",
-                "location": "New York City, United States",
-                "points": 26247.8,
-                "variation": 0.69
-            },
             "DOWJONES": {
                 "name": "Dow Jones Industrial Average",
                 "location": "New York City, United States",
-                "points": 53207.94,
-                "variation": 0.85
+                "points": 51461.9,
+                "variation": -1.21
+            },
+            "IBOVESPA": {
+                "name": "BM&F BOVESPA",
+                "location": "Sao Paulo, Brazil",
+                "points": 185547.66,
+                "variation": -0.51
             },
             "CAC": {
                 "name": "CAC 40",
                 "location": "Paris, French",
-                "points": 8479.36,
-                "variation": 0.31
+                "points": 8140.59,
+                "variation": 0.62
+            },
+            "NASDAQ": {
+                "name": "NASDAQ Stock Market",
+                "location": "New York City, United States",
+                "points": 25978.42,
+                "variation": -0.01
             },
             "IFIX": {
                 "name": "Índice de Fundos Imobiliários B3",
                 "location": "Sao Paulo, Brazil",
-                "points": 3666.85,
-                "variation": 0.53
+                "points": 3742.57,
+                "variation": -0.06
             },
             "NIKKEI": {
                 "name": "Nikkei 225",
                 "location": "Tokyo, Japan",
-                "points": 66016.36,
-                "variation": -0.3
+                "points": 63923.0,
+                "variation": 0.69
             }
         },
         "available_sources": [
@@ -108,10 +108,10 @@
                     "USD",
                     "en_US"
                 ],
-                "last": 72162.29,
-                "buy": 72162.29,
-                "sell": 72162.29,
-                "variation": 11.15
+                "last": 76335.02,
+                "buy": 76335.02,
+                "sell": 76335.02,
+                "variation": 0.33
             },
             "mercadobitcoin": {
                 "name": "Mercado Bitcoin",
@@ -119,118 +119,118 @@
                     "BRL",
                     "pt_BR"
                 ],
-                "last": 374212.0,
-                "buy": 374212.0,
-                "sell": 374213.0,
-                "variation": 11.15
+                "last": 393278.0,
+                "buy": 393278.0,
+                "sell": 393279.0,
+                "variation": 0.33
             }
         },
         "taxes": [
             {
-                "date": "2026-08-21",
-                "cdi": 14.0,
-                "selic": 14.0,
+                "date": "2026-09-16",
+                "cdi": 13.65,
+                "selic": 13.75,
                 "daily_factor": 0.0,
-                "selic_daily": 14.15,
-                "cdi_daily": 14.15
+                "selic_daily": 13.9,
+                "cdi_daily": 13.8
             }
         ],
         "fii_quotes": {
-            "MXRF11": {
-                "kind": "fii",
-                "symbol": "MXRF11",
-                "name": "FII Maxi Ren",
-                "company_name": "Maxi Renda Fundo Investimento Imobiliario FII",
-                "price": 9.25,
-                "change_percent": 0.33,
-                "change_price": 0.03,
-                "volume": 881506,
-                "currency": "BRL",
-                "updated_at": "2026-08-21 12:41:15"
-            },
-            "ITUB4": {
-                "kind": "stock",
-                "symbol": "ITUB4",
-                "name": "Itaú Unibanco",
-                "company_name": "Itaú Unibanco Holding S.A.",
-                "price": 38.37,
-                "change_percent": 2.29,
-                "change_price": 0.86,
-                "volume": 8867500,
-                "currency": "BRL",
-                "updated_at": "2026-08-21 12:41:15"
-            },
             "HGLG11": {
                 "kind": "fii",
                 "symbol": "HGLG11",
                 "name": "FII HGLG Pax",
                 "company_name": "Pátria Log Fundo Investimento Imobiliário",
-                "price": 145.9,
-                "change_percent": 0.48,
-                "change_price": 0.7,
-                "volume": 34689,
+                "price": 147.59,
+                "change_percent": -0.34,
+                "change_price": -0.51,
+                "volume": 115949,
                 "currency": "BRL",
-                "updated_at": "2026-08-21 12:41:15"
+                "updated_at": "2026-09-16 20:26:44"
             },
             "XPML11": {
                 "kind": "fii",
                 "symbol": "XPML11",
                 "name": "FII XP Malls",
                 "company_name": "XP Malls Fundo Investimento Imobiliario",
-                "price": 98.71,
-                "change_percent": 0.84,
-                "change_price": 0.82,
-                "volume": 96939,
+                "price": 101.48,
+                "change_percent": 0.28,
+                "change_price": 0.28,
+                "volume": 117691,
                 "currency": "BRL",
-                "updated_at": "2026-08-21 12:41:15"
-            },
-            "PETR4": {
-                "kind": "stock",
-                "symbol": "PETR4",
-                "name": "Petrobras",
-                "company_name": "Petróleo Brasileiro S.A. Petrobras",
-                "price": 44.5,
-                "change_percent": 0.41,
-                "change_price": 0.18,
-                "volume": 13652200,
-                "currency": "BRL",
-                "updated_at": "2026-08-21 12:41:15"
+                "updated_at": "2026-09-16 20:26:44"
             },
             "VALE3": {
                 "kind": "stock",
                 "symbol": "VALE3",
                 "name": "Vale",
                 "company_name": "Vale S.A.",
-                "price": 75.4,
-                "change_percent": 1.86,
-                "change_price": 1.38,
-                "volume": 14040400,
+                "price": 73.0,
+                "change_percent": -2.14,
+                "change_price": -1.6,
+                "volume": 51906100,
                 "currency": "BRL",
-                "updated_at": "2026-08-21 12:41:15"
+                "updated_at": "2026-09-16 20:26:44"
             },
             "KNCR11": {
                 "kind": "fii",
                 "symbol": "KNCR11",
                 "name": "FII Kinea Rend",
                 "company_name": "Kinea Rendimentos Imobiliários FII",
-                "price": 106.98,
-                "change_percent": 0.92,
-                "change_price": 0.98,
-                "volume": 81732,
+                "price": 106.0,
+                "change_percent": -0.03,
+                "change_price": -0.03,
+                "volume": 211005,
                 "currency": "BRL",
-                "updated_at": "2026-08-21 12:41:15"
+                "updated_at": "2026-09-16 20:26:44"
             },
             "BTLG11": {
                 "kind": "fii",
                 "symbol": "BTLG11",
                 "name": "FII BTG Log",
                 "company_name": "BTG Pactual Logística FII",
-                "price": 98.25,
-                "change_percent": 0.87,
-                "change_price": 0.85,
-                "volume": 75802,
+                "price": 99.76,
+                "change_percent": 0.27,
+                "change_price": 0.27,
+                "volume": 129863,
                 "currency": "BRL",
-                "updated_at": "2026-08-21 12:41:15"
+                "updated_at": "2026-09-16 20:26:44"
+            },
+            "MXRF11": {
+                "kind": "fii",
+                "symbol": "MXRF11",
+                "name": "FII Maxi Ren",
+                "company_name": "Maxi Renda Fundo Investimento Imobiliario FII",
+                "price": 9.1,
+                "change_percent": -0.33,
+                "change_price": -0.03,
+                "volume": 2238465,
+                "currency": "BRL",
+                "updated_at": "2026-09-16 20:26:44"
+            },
+            "PETR4": {
+                "kind": "stock",
+                "symbol": "PETR4",
+                "name": "Petrobras",
+                "company_name": "Petróleo Brasileiro S.A. Petrobras",
+                "price": 48.65,
+                "change_percent": -3.53,
+                "change_price": -1.78,
+                "volume": 52393500,
+                "currency": "BRL",
+                "updated_at": "2026-09-16 20:26:44"
+            },
+            "ITUB4": {
+                "kind": "stock",
+                "symbol": "ITUB4",
+                "name": "Itaú Unibanco",
+                "company_name": "Itaú Unibanco Holding S.A.",
+                "price": 42.62,
+                "change_percent": -0.12,
+                "change_price": -0.05,
+                "volume": 24584600,
+                "currency": "BRL",
+                "updated_at": "2026-09-16 20:26:44"
             }
         }
     }

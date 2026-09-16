@@ -108,7 +108,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const insightText = document.getElementById('insight-text');
         
         if (divida === 0 || tipoDivida === 'nenhuma') {
-            insightText.innerHTML = "O dinheiro é um excelente escravo, mas um péssimo mestre. Sem dívidas, sua meta matemática deve ser acelerar os aportes. <br><br><strong>Próximo passo:</strong> Use o 'Simulador' para projetar seu caminho para a liberdade financeira usando o CDI atual de 14,00%.";
+            const cdiRef = (window.FinMath && typeof window.FinMath.getRates === 'function') 
+                ? `${window.FinMath.getRates().cdi.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%`
+                : "13,65%";
+            insightText.innerHTML = `O dinheiro é um excelente escravo, mas um péssimo mestre. Sem dívidas, sua meta matemática deve ser acelerar os aportes. <br><br><strong>Próximo passo:</strong> Use o 'Simulador' para projetar seu caminho para a liberdade financeira usando o CDI atual de ${cdiRef}.`;
         } else {
             let conselho = "";
             

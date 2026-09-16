@@ -5,11 +5,9 @@
 
 const FinMath = (function () {
 
-    // Taxas Base Iniciais (Sincronizadas com macro_context.json - Agosto/2026)
-    // COPOM 07/08/2026: Selic reduzida para 14,00% a.a.
-    const SELIC_PISO_HISTORICO = 14.00; // Trava de segurança contra delay de APIs
-    let SELIC_ANUAL_DEFAULT = 14.00; 
-    let CDI_ANUAL_DEFAULT = 13.90; // CDI = Selic Meta - 0,10 (Convenção de mercado)
+    // Taxas Base Iniciais (Sincronizadas pós-Copom: Selic Meta 13,75% a.a.)
+    let SELIC_ANUAL_DEFAULT = 13.75; 
+    let CDI_ANUAL_DEFAULT = 13.65; // CDI = Selic Meta - 0,10 (Convenção de mercado B3/Cetip)
     let IPCA_PROJETADO_DEFAULT = 4.10; 
     let POUPANCA_ANUAL = SELIC_ANUAL_DEFAULT > 8.5 ? 6.17 : (SELIC_ANUAL_DEFAULT * 0.7);
 
@@ -31,12 +29,12 @@ const FinMath = (function () {
             const staticRes = await fetch('https://vn08xobog4.execute-api.us-east-1.amazonaws.com/v1/market').then(r => r.ok ? r.json() : null);
             if (staticRes && staticRes.results && staticRes.results.taxes) {
                 const taxes = staticRes.results.taxes[0];
-                if (taxes.selic) SELIC_ANUAL_DEFAULT = parseFloat(taxes.selic);
-                if (taxes.cdi) CDI_ANUAL_DEFAULT = parseFloat(taxes.cdi);
+                if (taxes.selic && !isNaN(parseFloat(taxes.selic))) SELIC_ANUAL_DEFAULT = parseFloat(taxes.selic);
+                if (taxes.cdi && !isNaN(parseFloat(taxes.cdi))) CDI_ANUAL_DEFAULT = parseFloat(taxes.cdi);
                 console.log(`[Trilha] Verdade Monetária carregada via hg.json: Selic ${SELIC_ANUAL_DEFAULT}%`);
             }
 
-            // 2. Busca indicadores complementares da API do Banco Central (BCB)
+            // 2. Busca indicadores complementares da API do Banco Central (BCB) - Máxima Autoridade Monetária
             const [selicRes, cdiRes, ipcaMensalRes, ipca12mRes, ipcaFocusRes] = await Promise.allSettled([
                 fetch(endpoints.selic).then(r => r.ok ? r.json() : null),
                 fetch(endpoints.cdi).then(r => r.ok ? r.json() : null),
@@ -55,14 +53,16 @@ const FinMath = (function () {
 
             if (selicRes.status === 'fulfilled' && selicRes.value && selicRes.value.length > 0) {
                 const selicBCB = parseFloat(selicRes.value[0].valor);
-                // Proteção Sênior: Se o BCB retornar uma taxa menor que a atual (delay de série), mantém o piso
-                realData.selic = Math.max(SELIC_PISO_HISTORICO, selicBCB);
-                SELIC_ANUAL_DEFAULT = realData.selic;
+                // Sanidade de dados: taxa numérica válida entre 0% e 50%
+                if (!isNaN(selicBCB) && selicBCB > 0 && selicBCB < 50) {
+                    realData.selic = selicBCB;
+                    SELIC_ANUAL_DEFAULT = realData.selic;
+                }
             }
 
             // O CDI oficial pelo BCB sofre atraso da série 4389. 
             // Seguindo a convenção de mercado e contornando o delay: CDI = Selic Meta - 0,10 a.a.
-            realData.cdi = Math.max(0, realData.selic - 0.10);
+            realData.cdi = Math.round(Math.max(0, realData.selic - 0.10) * 100) / 100;
             CDI_ANUAL_DEFAULT = realData.cdi;
 
             if (ipcaMensalRes.status === 'fulfilled' && ipcaMonthlyVal(ipcaMensalRes.value)) {

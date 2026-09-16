@@ -9,8 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Dados Iniciais (Servindo como Fallback visual caso demore milissegundos a mais do backend)
     let marketData = [
-        { symbol: "SELIC", value: "14,00%", status: "neutral" },
-        { symbol: "CDI", value: "13,90%", status: "neutral" },
+        { symbol: "SELIC", value: "13,75%", status: "down" },
+        { symbol: "CDI", value: "13,65%", status: "down" },
         { symbol: "IBOVESPA", value: "Aguardando...", status: "neutral" },
         { symbol: "DÓLAR", value: "Aguardando...", status: "neutral" },
         { symbol: "EURO", value: "Aguardando...", status: "neutral" },
@@ -205,10 +205,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const taxasReais = e.detail;
 
         if (taxasReais.selic) {
-            updateTickerNode("SELIC", `${taxasReais.selic.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%`, "neutral");
+            const selicStatus = taxasReais.selic <= 13.75 ? "down" : "neutral";
+            updateTickerNode("SELIC", `${taxasReais.selic.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%`, selicStatus);
         }
         if (taxasReais.cdi) {
-            updateTickerNode("CDI", `${taxasReais.cdi.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%`, "neutral");
+            const cdiStatus = taxasReais.cdi <= 13.65 ? "down" : "neutral";
+            updateTickerNode("CDI", `${taxasReais.cdi.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%`, cdiStatus);
         }
         if (taxasReais.ipcaProjetado) {
             updateTickerNode("IPCA (Focus)", `${taxasReais.ipcaProjetado.toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}%`, "neutral");

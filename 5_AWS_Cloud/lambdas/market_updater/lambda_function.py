@@ -282,8 +282,37 @@ def lambda_handler(event, context):
         now_date_str = datetime.now(BRT).strftime("%Y-%m-%d")
         now_time_str = datetime.now(BRT).strftime("%H:%M")
         
-        selic_val = float(get_ssm_parameter("/trilha-dos-juros/selic_override", 14.00))
-        cdi_val = float(get_ssm_parameter("/trilha-dos-juros/cdi_override", 13.90))
+        selic_val = 13.75
+        cdi_val = 13.65
+
+        # Tenta obter taxa real oficial do Banco Central (SGS série 432)
+        try:
+            bcb_res = requests.get("https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json", timeout=8)
+            if bcb_res.ok:
+                bcb_data = bcb_res.json()
+                if bcb_data and len(bcb_data) > 0:
+                    s_val = float(bcb_data[0]["valor"])
+                    if 0 < s_val < 50:
+                        selic_val = s_val
+                        cdi_val = round(selic_val - 0.10, 2)
+                        logger.info(f"Taxa Selic obtida do BCB SGS: {selic_val}% (CDI: {cdi_val}%)")
+        except Exception as e:
+            logger.warning(f"Erro ao consultar BCB SGS: {e}")
+
+        # SSM Overrides (se configurado com número específico diferente de 'auto')
+        ssm_selic = get_ssm_parameter("/trilha-dos-juros/selic_override")
+        if ssm_selic and str(ssm_selic).strip().lower() not in ("auto", "none", ""):
+            try:
+                selic_val = float(ssm_selic)
+            except ValueError:
+                pass
+
+        ssm_cdi = get_ssm_parameter("/trilha-dos-juros/cdi_override")
+        if ssm_cdi and str(ssm_cdi).strip().lower() not in ("auto", "none", ""):
+            try:
+                cdi_val = float(ssm_cdi)
+            except ValueError:
+                pass
 
         taxes = [
             {

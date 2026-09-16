@@ -260,8 +260,22 @@ def update_hg_data():
     now_date_str = datetime.now(BRT).strftime("%Y-%m-%d")
     now_time_str = datetime.now(BRT).strftime("%H:%M")
     
-    selic_val = 14.50
-    cdi_val = 14.00
+    selic_val = 13.75
+    cdi_val = 13.65
+
+    # Tenta obter taxa real diretamente da API oficial do Banco Central (SGS série 432)
+    try:
+        bcb_res = requests.get("https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json", timeout=10)
+        if bcb_res.ok:
+            bcb_data = bcb_res.json()
+            if bcb_data and len(bcb_data) > 0:
+                s_val = float(bcb_data[0]["valor"])
+                if 0 < s_val < 50:
+                    selic_val = s_val
+                    cdi_val = round(selic_val - 0.10, 2)
+                    print(f"-> [BCB SGS] Taxa Selic oficial obtida: {selic_val}% (CDI: {cdi_val}%)")
+    except Exception as be:
+        print(f"   ! Aviso ao consultar BCB SGS: {be}")
 
     macro_path = os.path.join(script_dir, "macro_context.json")
     if os.path.exists(macro_path):
