@@ -36,6 +36,17 @@ const YouTubeService = (() => {
         return `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
     }
 
+    /** Escapa strings para injeção segura no DOM */
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
     /** Carrega um JSON remoto com cache-bust */
     async function loadJson(url) {
         const res = await fetch(`${url}?cb=${Date.now()}`);
@@ -94,13 +105,14 @@ const YouTubeService = (() => {
                     </div>
                 </div>
 
-                <div class="yt-live-info" style="gap:0.4rem;">
+                <div class="yt-live-info">
                     <span class="yt-live-tag" style="color:#10b981; border-color:rgba(16, 185, 129, 0.3);">SGA Investimentos (Cód: 701)</span>
                     <p class="yt-live-title">Abra sua Conta na Ágora</p>
+                    <p class="yt-live-topic" style="color:#10b981;">Assessoria Exclusiva & Isenção</p>
                     <p class="yt-live-desc">Abra sua conta de investimentos vinculada à SGA e tenha assessoria dedicada para seu patrimônio.</p>
                     <span style="
                         display:inline-flex; align-items:center; justify-content:center; gap:0.4rem;
-                        margin-top:0.2rem; padding:0.45rem 0.9rem;
+                        margin-top:auto; padding:0.45rem 0.9rem;
                         background:linear-gradient(135deg, #10b981, #059669);
                         color:#fff; font-size:0.75rem; font-weight:700;
                         border-radius:6px; letter-spacing:0.04em;
@@ -116,12 +128,19 @@ const YouTubeService = (() => {
                 <span class="yt-lives-date">${dateLabel}</span>
             </div>
             <div class="yt-lives-grid">
-                ${livesData.map(live => `
-                    <div class="yt-live-card" data-video-id="${live.video_id}" title="Abrir ${live.titulo_display}">
+                ${livesData.map(live => {
+                    const hasDynamicTopic = live.tema_do_dia && live.tema_do_dia.trim().toLowerCase() !== live.titulo_display.trim().toLowerCase();
+                    const topicText = hasDynamicTopic ? `“${escapeHtml(live.tema_do_dia)}”` : '';
+                    const fullModalTitle = hasDynamicTopic
+                        ? `${live.titulo_display} — ${live.tema_do_dia}`
+                        : (live.titulo_completo || live.titulo_display);
+
+                    return `
+                    <div class="yt-live-card" data-video-id="${live.video_id}" data-modal-title="${escapeHtml(fullModalTitle)}" title="Abrir ${escapeHtml(fullModalTitle)}">
                         <div class="yt-live-thumb-wrapper">
                             <img
                                 src="${buildThumbnailUrl(live.video_id)}"
-                                alt="${live.titulo_display}"
+                                alt="${escapeHtml(live.titulo_display)}"
                                 loading="lazy"
                                 onerror="this.src='assets/logo_trilha.png';this.style.objectFit='contain';this.style.padding='1rem';">
                             <div class="yt-live-overlay">
@@ -135,20 +154,22 @@ const YouTubeService = (() => {
                         </div>
                         <div class="yt-live-info">
                             <span class="yt-live-tag">${live.categoria_label}</span>
-                            <p class="yt-live-title">${live.titulo_display}</p>
-                            <p class="yt-live-desc">${live.descricao}</p>
+                            <p class="yt-live-title">${escapeHtml(live.titulo_display)}</p>
+                            <p class="yt-live-topic" title="${escapeHtml(live.tema_do_dia || '')}">${topicText || '&nbsp;'}</p>
+                            <p class="yt-live-desc">${escapeHtml(live.descricao)}</p>
                         </div>
                     </div>
-                `).join('')}
+                `;}).join('')}
                 ${ctaCard}
             </div>
         `;
 
         // Bind: clique em cada card abre o modal do player
-        container.querySelectorAll('.yt-live-card').forEach(card => {
+        container.querySelectorAll('.yt-live-card:not(.yt-cta-card)').forEach(card => {
             card.addEventListener('click', () => {
                 const videoId = card.dataset.videoId;
-                if (videoId) openLiveModal(videoId, card.querySelector('.yt-live-title')?.textContent || '');
+                const modalTitle = card.dataset.modalTitle || card.querySelector('.yt-live-title')?.textContent || '';
+                if (videoId) openLiveModal(videoId, modalTitle);
             });
         });
     }

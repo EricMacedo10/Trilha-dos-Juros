@@ -321,9 +321,9 @@
         .yt-lives-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
         .yt-lives-date { font-size: 0.7rem; color: var(--text-muted); }
         .yt-lives-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
-        .yt-live-card { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.3); cursor: pointer; transition: all 0.25s ease; }
+        .yt-live-card { display: flex; flex-direction: column; height: 100%; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.3); cursor: pointer; transition: all 0.25s ease; }
         .yt-live-card:hover { border-color: rgba(255,68,68,0.5); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(255,68,68,0.15); }
-        .yt-live-thumb-wrapper { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #000; }
+        .yt-live-thumb-wrapper { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #000; flex-shrink: 0; }
         .yt-live-thumb-wrapper img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
         .yt-live-card:hover .yt-live-thumb-wrapper img { transform: scale(1.04); }
         .yt-live-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%); display: flex; flex-direction: column; justify-content: space-between; padding: 0.5rem; }
@@ -332,13 +332,14 @@
         @keyframes yt-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
         .yt-live-play-btn { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 2.5rem; opacity: 0; transition: opacity 0.2s ease; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.8)); }
         .yt-live-card:hover .yt-live-play-btn { opacity: 1; }
-        .yt-live-info { padding: 0.75rem; }
+        .yt-live-info { padding: 0.75rem; display: flex; flex-direction: column; flex: 1; }
         .yt-live-tag { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #ff6b6b; }
-        .yt-live-title { font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--text-main); margin: 0.2rem 0 0.3rem; }
-        .yt-live-desc { font-size: 0.73rem; color: var(--text-muted); line-height: 1.4; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .yt-live-title { font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--text-main); margin: 0.2rem 0 0.15rem; }
+        .yt-live-topic { font-size: 0.75rem; font-weight: 500; color: #f59e0b; line-height: 1.35; margin: 0 0 0.4rem 0; min-height: 2rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .yt-live-desc { font-size: 0.72rem; color: var(--text-muted); line-height: 1.4; margin: 0; margin-top: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         /* Modal de Player */
-        #yt-live-modal { display: none; position: fixed; inset: 0; z-index: 9000; align-items: center; justify-content: center; padding: 1rem; }
-        #yt-live-modal.active { display: flex; }
+        #yt-live-modal { display: none; position: fixed !important; inset: 0 !important; z-index: 999999 !important; align-items: center; justify-content: center; padding: 1rem; }
+        #yt-live-modal.active { display: flex !important; }
         .yt-modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(4px); cursor: pointer; }
         .yt-modal-box { position: relative; z-index: 1; width: 100%; max-width: 860px; border-radius: 12px; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 24px 60px rgba(0,0,0,0.8); overflow: hidden; animation: yt-modal-in 0.25s ease; }
         @keyframes yt-modal-in { from { opacity:0; transform:scale(0.96); } to { opacity:1; transform:scale(1); } }
@@ -527,7 +528,7 @@
         body {
             background-color: transparent !important;
         }
-        .main-header, .financial-ticker, main, footer, #educational-content, #toast-container, .modal-backdrop, #yt-live-modal {
+        .main-header, .financial-ticker, main, footer, #educational-content, #toast-container, .modal-backdrop {
             position: relative;
             z-index: 2;
         }

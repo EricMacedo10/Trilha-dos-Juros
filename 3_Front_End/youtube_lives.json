@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-09-16T12:32:13-03:00",
+  "_updated_at": "2026-09-16T19:56:18-03:00",
   "_date": "16/09/2026",
   "lives": [
     {
@@ -7,6 +7,8 @@
       "video_id": "g1tK5TERk0Q",
       "is_fallback": false,
       "titulo_display": "Morning Call",
+      "tema_do_dia": "Sobe lá e cai cá",
+      "titulo_completo": "Morning Call - Sobe lá e cai cá - 16/09",
       "descricao": "Análise pré-abertura do mercado com especialistas da Ágora Investimentos.",
       "categoria_label": "Ao Vivo · 08h30",
       "horario": "08h30"
@@ -16,15 +18,19 @@
       "video_id": "XXrNsMkRrMs",
       "is_fallback": false,
       "titulo_display": "Sala do Trade",
+      "tema_do_dia": "Day Trade ao Vivo – Índices, Ações e Dólar",
+      "titulo_completo": "Sala do Trade – Day Trade ao Vivo – Índices, Ações e Dólar – 16/09",
       "descricao": "Operações ao vivo e análise técnica do mercado em tempo real.",
       "categoria_label": "Ao Vivo · 09h00",
       "horario": "09h00"
     },
     {
       "id": "fechamento",
-      "video_id": "FhOPREmY-ys",
+      "video_id": "3SW27HedisI",
       "is_fallback": false,
       "titulo_display": "Fechamento de Mercado",
+      "tema_do_dia": "Fed endurece discurso e pressiona ativos",
+      "titulo_completo": "Fechamento de Mercado - Fed endurece discurso e pressiona ativos - 16/09",
       "descricao": "Resumo do pregão e perspectivas para o próximo dia de mercado.",
       "categoria_label": "Ao Vivo · 18h00",
       "horario": "18h00"

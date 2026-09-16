@@ -1,24 +1,25 @@
 """
-youtube_live_updater.py — Trilha dos Juros (v1.0)
+youtube_live_updater.py — Trilha dos Juros (v2.0)
 
 Robô de atualização diária das lives da Ágora Investimentos.
-Busca automaticamente os IDs das lives do dia via YouTube Data API v3
-e salva em 3_Front_End/youtube_lives.json para consumo do frontend.
+Busca automaticamente os IDs e os temas/títulos dinâmicos do dia via YouTube Data API v3
+(com fallback ultra-resiliente via RSS público oficial) e salva em 3_Front_End/youtube_lives.json.
 
 Cron: Roda 3x ao dia via GitHub Actions (07:45, 08:45, 17:45 BRT).
 """
 
 import os
+import re
 import json
 import urllib.request
 import urllib.parse
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 
 # Fuso Horário BRT (Brasília)
 BRT = timezone(timedelta(hours=-3))
 
 # Canal Ágora Investimentos (YouTube Channel ID)
-# Obtido via tag canonical da página /@AgoraInvestimentos
 AGORA_CHANNEL_ID = "UCWbptFn7mT9OMHX4ErtenJg"
 
 # Chave da YouTube Data API v3 (injetada via GitHub Secret)
@@ -52,146 +53,264 @@ LIVES_CONFIG = [
     }
 ]
 
-# IDs de fallback (último link funcional — atualizados manualmente quando necessário)
-FALLBACK_IDS = {
-    "morning_call":  "ex_aulRjo3o",
-    "sala_do_trade": "GKPhBApnJS8",
-    "fechamento":    "vnbkdP8QDjI"
+# Dados de fallback quando nenhuma fonte dinâmica responder
+FALLBACK_DATA = {
+    "morning_call": {
+        "video_id": "ex_aulRjo3o",
+        "titulo_completo": "Morning Call - Análise Pré-Abertura",
+        "tema_do_dia": "Análise de Pré-Abertura"
+    },
+    "sala_do_trade": {
+        "video_id": "GKPhBApnJS8",
+        "titulo_completo": "Sala do Trade – Day Trade ao Vivo",
+        "tema_do_dia": "Operações e Análise Técnica"
+    },
+    "fechamento": {
+        "video_id": "vnbkdP8QDjI",
+        "titulo_completo": "Fechamento de Mercado - Resumo do Pregão",
+        "tema_do_dia": "Resumo do Pregão & Perspectivas"
+    }
 }
 
 OUTPUT_PATH = "3_Front_End/youtube_lives.json"
 
 
-def search_live(keywords: list[str]) -> str | None:
+def extract_live_topic(raw_title: str, program_name: str) -> str:
     """
-    Busca na YouTube Data API v3 por uma live ativa ou agendada do canal Ágora.
-    Tenta cada keyword em sequência e retorna o primeiro videoId encontrado.
+    Extrai a manchete/tema dinâmico do dia a partir do título do YouTube.
+    Exemplos:
+      'Morning Call - Sobe lá e cai cá - 16/09' -> 'Sobe lá e cai cá'
+      'Fechamento de Mercado - Petrobras compensa aversão ao risco... - 15/09' -> 'Petrobras compensa...'
+      'Sala do Trade – Day Trade ao Vivo – Índices, Ações e Dólar – 16/09' -> 'Day Trade ao Vivo – Índices, Ações e Dólar'
     """
-    if not YOUTUBE_API_KEY:
-        print("ERRO: YOUTUBE_API_KEY não configurada. Usando fallback.")
-        return None
+    if not raw_title:
+        return program_name
+
+    # 1. Remove sufixo de data no final (ex: ' - 16/09', ' – 16/09/2026', ' | 16/09')
+    cleaned = re.sub(r'[\s\-|–—:]+\d{1,2}/\d{1,2}(?:/\d{2,4})?\s*$', '', raw_title, flags=re.IGNORECASE).strip()
+
+    # 2. Remove prefixo do programa se presente no início (ex: 'Morning Call - ', 'Fechamento de Mercado – ')
+    prefix_pat = r'^(?:' + re.escape(program_name) + r'|Morning\s*Call|Fechamento(?:\s+de\s+Mercado)?|Sala\s+do\s+Trade)[\s\-|–—:]+'
+    cleaned = re.sub(prefix_pat, '', cleaned, flags=re.IGNORECASE).strip()
+
+    # 3. Limpeza final de traços ou pontuação inicial/final
+    cleaned = re.sub(r'^[\s\-|–—:]+|[\s\-|–—:]+$', '', cleaned).strip()
+
+    return cleaned if cleaned else program_name
 
 
-    # PRIMEIRA TENTATIVA (Custo: 1 unidade | Sem delay de indexação):
-    # Busca direta nos últimos 15 vídeos lançados (Playlist de Uploads)
-    uploads_playlist_id = AGORA_CHANNEL_ID.replace("UC", "UU", 1)
+def fetch_channel_rss_videos() -> list[dict]:
+    """
+    Busca os últimos 15 vídeos publicados no canal via RSS público oficial (Custo 0 de API).
+    Camada de segurança e alta disponibilidade.
+    """
+    url = f"https://www.youtube.com/feeds/videos.xml?channel_id={AGORA_CHANNEL_ID}"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            tree = ET.fromstring(resp.read())
+            ns = {'atom': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
+            items = []
+            for entry in tree.findall('atom:entry', ns):
+                title_elem = entry.find('atom:title', ns)
+                vid_elem = entry.find('yt:videoId', ns)
+                if title_elem is not None and vid_elem is not None:
+                    items.append({
+                        "video_id": (vid_elem.text or "").strip(),
+                        "title": (title_elem.text or "").strip()
+                    })
+            return items
+    except Exception as e:
+        print(f"  ! Aviso: Falha ao consultar feed RSS público: {e}")
+        return []
+
+
+def search_live(keywords: list[str], program_name: str, cached_rss_videos: list[dict]) -> dict | None:
+    """
+    Busca uma live ativa ou agendada com seu título e tema dinâmico.
+    Pipeline em cascata:
+      1. YouTube Data API v3 (Playlist de Uploads - Custo: 1 unidade)
+      2. YouTube Data API v3 (Live ativa - Custo: 100 unidades)
+      3. YouTube Data API v3 (Live agendada - Custo: 100 unidades)
+      4. YouTube RSS Feed Público (Custo: 0 unidades - Resiliência total)
+    """
+    # --- ETAPA 1, 2 e 3: Se YOUTUBE_API_KEY estiver configurada ---
+    if YOUTUBE_API_KEY:
+        uploads_playlist_id = AGORA_CHANNEL_ID.replace("UC", "UU", 1)
+
+        # 1. Busca nos últimos uploads da playlist
+        for kw in keywords:
+            params = urllib.parse.urlencode({
+                "part": "snippet",
+                "playlistId": uploads_playlist_id,
+                "maxResults": "15",
+                "key": YOUTUBE_API_KEY
+            })
+            url = f"https://www.googleapis.com/youtube/v3/playlistItems?{params}"
+
+            try:
+                with urllib.request.urlopen(url, timeout=10) as res:
+                    data = json.loads(res.read())
+                    items = data.get("items", [])
+                    kw_lower = kw.lower()
+                    for item in items:
+                        raw_title = item["snippet"]["title"]
+                        if kw_lower in raw_title.lower():
+                            video_id = item["snippet"]["resourceId"]["videoId"]
+                            topic = extract_live_topic(raw_title, program_name)
+                            print(f"  [API PLAYLIST] '{kw}' -> {video_id} | Tema: '{topic}'")
+                            return {
+                                "video_id": video_id,
+                                "titulo_completo": raw_title,
+                                "tema_do_dia": topic
+                            }
+            except Exception as e:
+                print(f"  ! Erro na busca (API playlist) '{kw}': {e}")
+
+        # 2. Busca live ativa
+        for kw in keywords:
+            params = urllib.parse.urlencode({
+                "part": "snippet",
+                "channelId": AGORA_CHANNEL_ID,
+                "type": "video",
+                "eventType": "live",
+                "q": kw,
+                "maxResults": "1",
+                "key": YOUTUBE_API_KEY
+            })
+            url = f"https://www.googleapis.com/youtube/v3/search?{params}"
+
+            try:
+                with urllib.request.urlopen(url, timeout=10) as res:
+                    data = json.loads(res.read())
+                    items = data.get("items", [])
+                    if items:
+                        video_id = items[0]["id"]["videoId"]
+                        raw_title = items[0]["snippet"]["title"]
+                        topic = extract_live_topic(raw_title, program_name)
+                        print(f"  [API AO VIVO] '{kw}' -> {video_id} | Tema: '{topic}'")
+                        return {
+                            "video_id": video_id,
+                            "titulo_completo": raw_title,
+                            "tema_do_dia": topic
+                        }
+            except urllib.error.HTTPError as e:
+                print(f"  ! Erro na busca (API live) '{kw}': HTTP Error {e.code}")
+            except Exception as e:
+                print(f"  ! Erro na busca (API live) '{kw}': {e}")
+
+        # 3. Busca live agendada (upcoming)
+        for kw in keywords:
+            params = urllib.parse.urlencode({
+                "part": "snippet",
+                "channelId": AGORA_CHANNEL_ID,
+                "type": "video",
+                "eventType": "upcoming",
+                "q": kw,
+                "maxResults": "1",
+                "key": YOUTUBE_API_KEY
+            })
+            url = f"https://www.googleapis.com/youtube/v3/search?{params}"
+
+            try:
+                with urllib.request.urlopen(url, timeout=10) as res:
+                    data = json.loads(res.read())
+                    items = data.get("items", [])
+                    if items:
+                        video_id = items[0]["id"]["videoId"]
+                        raw_title = items[0]["snippet"]["title"]
+                        topic = extract_live_topic(raw_title, program_name)
+                        print(f"  [API AGENDADA] '{kw}' -> {video_id} | Tema: '{topic}'")
+                        return {
+                            "video_id": video_id,
+                            "titulo_completo": raw_title,
+                            "tema_do_dia": topic
+                        }
+            except urllib.error.HTTPError as e:
+                print(f"  ! Erro na busca (API upcoming) '{kw}': HTTP Error {e.code}")
+            except Exception as e:
+                print(f"  ! Erro na busca (API upcoming) '{kw}': {e}")
+
+    # --- ETAPA 4: Fallback de alta disponibilidade via RSS Público (Custo Zero) ---
     for kw in keywords:
-        params = urllib.parse.urlencode({
-            "part": "snippet",
-            "playlistId": uploads_playlist_id,
-            "maxResults": "15",
-            "key": YOUTUBE_API_KEY
-        })
-        url = f"https://www.googleapis.com/youtube/v3/playlistItems?{params}"
+        kw_lower = kw.lower()
+        for item in cached_rss_videos:
+            raw_title = item.get("title", "")
+            if kw_lower in raw_title.lower():
+                video_id = item["video_id"]
+                topic = extract_live_topic(raw_title, program_name)
+                print(f"  [RSS FEED PÚBLICO] '{kw}' -> {video_id} | Tema: '{topic}'")
+                return {
+                    "video_id": video_id,
+                    "titulo_completo": raw_title,
+                    "tema_do_dia": topic
+                }
 
-        try:
-            with urllib.request.urlopen(url, timeout=10) as res:
-                data = json.loads(res.read())
-                items = data.get("items", [])
-                
-                kw_lower = kw.lower()
-                for item in items:
-                    titulo = item["snippet"]["title"].lower()
-                    if kw_lower in titulo:
-                        video_id = item["snippet"]["resourceId"]["videoId"]
-                        print(f"  [PLAYLIST UPLOADS] '{kw}' -> {video_id}")
-                        return video_id
-        except Exception as e:
-            print(f"  ! Erro na busca (playlist) '{kw}': {e}")
-
-    # SEGUNDA TENTATIVA (Custo: 100 unidades | Fallback para lives ativas):
-    for kw in keywords:
-        params = urllib.parse.urlencode({
-            "part": "snippet",
-            "channelId": AGORA_CHANNEL_ID,
-            "type": "video",
-            "eventType": "live",
-            "q": kw,
-            "maxResults": "1",
-            "key": YOUTUBE_API_KEY
-        })
-        url = f"https://www.googleapis.com/youtube/v3/search?{params}"
-
-        try:
-            with urllib.request.urlopen(url, timeout=10) as res:
-                data = json.loads(res.read())
-                items = data.get("items", [])
-                if items:
-                    video_id = items[0]["id"]["videoId"]
-                    print(f"  [AO VIVO] '{kw}' -> {video_id}")
-                    return video_id
-        except urllib.error.HTTPError as e:
-            # Não imprime stack completo, apenas o código para limpeza de log
-            print(f"  ! Erro na busca '{kw}': HTTP Error {e.code}")
-        except Exception as e:
-            print(f"  ! Erro na busca '{kw}': {e}")
-
-    # TERCEIRA TENTATIVA (Custo: 100 unidades | Fallback para lives agendadas):
-    for kw in keywords:
-        params = urllib.parse.urlencode({
-            "part": "snippet",
-            "channelId": AGORA_CHANNEL_ID,
-            "type": "video",
-            "eventType": "upcoming",
-            "q": kw,
-            "maxResults": "1",
-            "key": YOUTUBE_API_KEY
-        })
-        url = f"https://www.googleapis.com/youtube/v3/search?{params}"
-
-        try:
-            with urllib.request.urlopen(url, timeout=10) as res:
-                data = json.loads(res.read())
-                items = data.get("items", [])
-                if items:
-                    video_id = items[0]["id"]["videoId"]
-                    print(f"  [AGENDADA] '{kw}' -> {video_id}")
-                    return video_id
-        except urllib.error.HTTPError as e:
-            print(f"  ! Erro na busca (upcoming) '{kw}': HTTP Error {e.code}")
-        except Exception as e:
-            print(f"  ! Erro na busca (upcoming) '{kw}': {e}")
-
-    return None  # Nenhum vídeo encontrado
+    return None
 
 
 def build_output(results: dict) -> dict:
-    """Monta o JSON final para o frontend."""
+    """Monta o JSON final enriquecido para o frontend."""
     now_brt = datetime.now(BRT)
+    lives = []
+    for cfg in LIVES_CONFIG:
+        cfg_id = cfg["id"]
+        found = results.get(cfg_id)
+        is_fallback = found is None
+
+        if not is_fallback:
+            video_id = found["video_id"]
+            titulo_completo = found.get("titulo_completo") or cfg["titulo_display"]
+            tema_do_dia = found.get("tema_do_dia") or cfg["titulo_display"]
+        else:
+            fb = FALLBACK_DATA.get(cfg_id, {})
+            video_id = fb.get("video_id", "")
+            titulo_completo = fb.get("titulo_completo", cfg["titulo_display"])
+            tema_do_dia = fb.get("tema_do_dia", cfg["titulo_display"])
+
+        lives.append({
+            "id": cfg_id,
+            "video_id": video_id,
+            "is_fallback": is_fallback,
+            "titulo_display": cfg["titulo_display"],
+            "tema_do_dia": tema_do_dia,
+            "titulo_completo": titulo_completo,
+            "descricao": cfg["descricao"],
+            "categoria_label": cfg["categoria_label"],
+            "horario": cfg["horario"]
+        })
+
     return {
         "_updated_at": now_brt.strftime("%Y-%m-%dT%H:%M:%S-03:00"),
         "_date": now_brt.strftime("%d/%m/%Y"),
-        "lives": [
-            {
-                "id": cfg["id"],
-                "video_id": results.get(cfg["id"]) or FALLBACK_IDS[cfg["id"]],
-                "is_fallback": results.get(cfg["id"]) is None,
-                "titulo_display": cfg["titulo_display"],
-                "descricao": cfg["descricao"],
-                "categoria_label": cfg["categoria_label"],
-                "horario": cfg["horario"]
-            }
-            for cfg in LIVES_CONFIG
-        ]
+        "lives": lives
     }
 
 
 def main():
     now_brt = datetime.now(BRT)
-    print(f"\n{'='*55}")
-    print(f" YouTube Live Updater — Trilha dos Juros")
+    print(f"\n{'='*60}")
+    print(f" YouTube Live Updater (v2.0 - Dinâmico) — Trilha dos Juros")
     print(f" Data/Hora BRT: {now_brt.strftime('%d/%m/%Y %H:%M:%S')}")
-    print(f"{'='*55}\n")
+    print(f"{'='*60}\n")
+
+    # Pré-carrega o RSS público do canal (usado para fallback imediato de cota zero)
+    cached_rss_videos = fetch_channel_rss_videos()
+    print(f"-> Feed RSS do canal carregado com {len(cached_rss_videos)} vídeos recentes.")
 
     results = {}
     for cfg in LIVES_CONFIG:
-        print(f"-> Buscando: {cfg['titulo_display']} ({cfg['horario']})")
-        video_id = search_live(cfg["keywords"])
-        results[cfg["id"]] = video_id
-        if video_id:
-            print(f"   OK: https://youtube.com/live/{video_id}")
+        print(f"\n-> Buscando: {cfg['titulo_display']} ({cfg['horario']})")
+        live_data = search_live(cfg["keywords"], cfg["titulo_display"], cached_rss_videos)
+        results[cfg["id"]] = live_data
+        if live_data:
+            print(f"   OK: https://youtube.com/live/{live_data['video_id']}")
         else:
-            print(f"   FALLBACK: {FALLBACK_IDS[cfg['id']]}")
+            fb = FALLBACK_DATA.get(cfg["id"], {})
+            print(f"   FALLBACK: {fb.get('video_id')}")
 
     output = build_output(results)
 
@@ -200,10 +319,10 @@ def main():
         json.dump(output, f, ensure_ascii=False, indent=2)
 
     fallbacks = sum(1 for live in output["lives"] if live["is_fallback"])
-    print(f"\n{'='*55}")
+    print(f"\n{'='*60}")
     print(f" Resultado: {len(output['lives'])} lives | {fallbacks} fallbacks")
     print(f" Arquivo salvo: {OUTPUT_PATH}")
-    print(f"{'='*55}\n")
+    print(f"{'='*60}\n")
 
 
 if __name__ == "__main__":
