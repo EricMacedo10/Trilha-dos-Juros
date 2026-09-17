@@ -6,7 +6,7 @@
 [![Backend](https://img.shields.io/badge/Engine-Python%203.11-gold?style=for-the-badge)]()
 [![Security](https://img.shields.io/badge/Cyber--Defense-Gitleaks%20|%20Dependabot-red?style=for-the-badge)]()
 
-**Trilha dos Juros** (v91.1) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode, Living Background Canvas & Glassmorphism). O projeto conta com **Living Background Engine em 2 Fases**, **Navegação Mobile Otimizada com Barra Neon Fixa**, **Vercel Edge CDN Hardening** e **Arquitetura de Dados de Mercado Multi-Fonte Custo Zero ($0/mês)**.
+**Trilha dos Juros** (v94.0) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode, Living Background Canvas & Glassmorphism). O projeto conta com **Living Background Engine em 2 Fases**, **Navegação Mobile Otimizada com Barra Neon Fixa**, **Vercel Edge CDN Hardening**, **Arquitetura de Dados Multi-Fonte Custo Zero ($0/mês)**, **Autonomia Monetária 360° (Copom Selic 13,75% / CDI 13,65%)**, **Observabilidade Sênior (CloudWatch + SNS)** e **Migração de Lives da Ágora para AWS Serverless com Dual-Engine Front-End**.
 
 ---
 
@@ -49,17 +49,24 @@ Arquitetura robusta para maximização de *Yield* de conversão:
 - **Barra Neon Permanente Mobile:** Micro-indicador de progresso (`#nav-scroll-indicator`) em cima do menu de pílulas (`.pill-nav`), sincronizado via scroll em tempo real, com suporte a drag-to-scroll em desktop e auto-centralização (`scrollIntoView`).
 - **CDN Immutable Cache:** `Cache-Control: public, max-age=31536000, immutable` para a pasta `/frames/` na Vercel Edge CDN com bypass no Service Worker (v641).
 
+### 8. Hub de Transmissões da Ágora & Dual-Engine Serverless (v94.0)
+- **Scraping Resiliente Zero-Cota:** Extração contínua e autônoma da aba `/streams` do YouTube (`ytInitialData`) pela AWS Lambda `market_updater`, indexando Morning Call, Sala do Trade e Fechamento sem consumir cota da API do Google.
+- **Persistência DynamoDB com TTL:** Armazenamento centralizado em `trilha-market-data` sob a chave `LIVES_DATA` com expiração de 7 dias e fallback temporal D-3 no API Gateway (`GET /v1/lives`).
+- **Arquitetura Dual-Engine:** O front-end (`youtube-service.js`) consome prioritariamente o endpoint serverless da AWS com timeout seguro de 4 segundos e fallback automático transparente para o arquivo estático `youtube_lives.json`.
+- **EventBridge no Segundo Exato:** Disparo programado às 08:40 BRT (11:40 UTC) via regra `trilha-market-updater-post-morning`, erradicando a poluição de commits periódicos no repositório Git.
+
 ---
 
-## 🏗️ Arquitetura de Fluxo de Dados (v85.0)
+## 🏗️ Arquitetura de Fluxo de Dados (v94.0)
 
 ```mermaid
 graph TD
-    A[Fontes Oficiais: Tesouro, B3, Ágora] -->|PyMuPDF / Scraper| B(AWS Lambdas - Python)
+    A[Fontes Oficiais: Tesouro, B3, Ágora, BCB SGS] -->|Scraper / urllib / PyMuPDF| B(AWS Lambdas - Python 3.11)
     B -->|Persistência Serverless| C[(DynamoDB - trilha-market-data)]
-    C -->|API Gateway REST| E[Frontend Glassmorphism SPA]
-    I[HG Brasil / AwesomeAPI] -->|Market & FII Fallback| M(Market Global Service)
-    M -->|Redundância Multi-Fonte| E
+    C -->|API Gateway REST /v1| E[Frontend Glassmorphism SPA]
+    E -->|Dual-Engine Fallback| L[youtube_lives.json / hg.json]
+    I[AwesomeAPI / Yahoo Finance] -->|Multi-Fonte Redundante| M(Market Global Service)
+    M -->|Cotações em Tempo Real| E
     S[Shopee / Hotmart] -->|Auditoria / Tag Guard| G(Shopee / Hotmart Engines)
     G -->|Validado & Rastreado| H[arsenal_products.json]
     H -->|Ticker Dourado| E
@@ -70,9 +77,10 @@ graph TD
 
 ## 🛠️ Stack Tecnológica & Cyber-Defense
 
-- **Frontend:** Vanilla JS (ES6+), CSS3 Nativo, PWA Resiliente.
-- **Backend (API):** AWS API Gateway roteando para Lambda Functions (`api_handler`).
-- **Automação (Data Pipelines):** AWS Lambdas (`radar_runner`, `editorial_runner`, `market_updater`, `commodity_scraper`) programadas via EventBridge (Cron).
+- **Frontend:** Vanilla JS (ES6+), CSS3 Nativo, PWA Resiliente (Service Worker v692).
+- **Backend (API):** AWS API Gateway (`vn08xobog4`) roteando para Lambda Functions (`api_handler`) com CORS e fallback temporal D-3.
+- **Automação (Data Pipelines):** AWS Lambdas (`radar_runner`, `editorial_runner`, `market_updater`, `commodity_scraper`) orquestradas no segundo exato via Amazon EventBridge (Cron).
+- **Observabilidade & Alertas:** Amazon CloudWatch monitorando 5 alarmes estritos integrados ao Amazon SNS (`TrilhaDosJurosAlerts`) com push imediato por e-mail ($0/mês).
 - **Engenharia de Deploy Nuvem (Serverless Fix):** Sistema de empacotamento em PowerShell forçando compilação `manylinux2014_x86_64` (via PIP). Essa estratégia sênior elimina 100% o risco de *ImportModuleError* ao empacotar dependências pesadas em C/Rust (ex: `pydantic-core`) a partir do Windows, garantindo estabilidade nativa no Amazon Linux da AWS. Além disso, as integrações LLM foram otimizadas de SDKs pesados (`openai`) para requisições nativas ultra-rápidas (`urllib.request`).
 - **Cyber-Defense:**
     1. **Local:** `Gitleaks v8.30` configurado no pre-commit bloqueando qualquer padrão de credenciais.

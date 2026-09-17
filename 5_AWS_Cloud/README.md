@@ -52,9 +52,20 @@ bash infrastructure/setup_alerts.sh
 ```
 *(Certifique-se de usar o Git Bash e aprovar a subscrição no seu Gmail).*
 
+## 🌐 Endpoints REST Públicos (API Gateway — `vn08xobog4`)
+
+Todas as rotas são servidas pela Lambda `api_handler` com suporte a CORS (`*`), cache HTTP e fallback temporal D-3 (alta disponibilidade contra fins de semana e feriados):
+
+*   `GET /v1/market`: Consolidação multi-fonte (AwesomeAPI + Yahoo Finance + BCB SGS) com taxas Selic, CDI, Moedas, Ibovespa e FIIs.
+*   `GET /v1/commodities`: Cotações de Ouro, Prata, Petróleo Brent e Café (Yahoo Finance).
+*   `GET /v1/radar`: Eventos econômicos de alto impacto do dia.
+*   `GET /v1/editorial/{edition}`: Feed editorial gerado por IA (`morning`, `coffee`, `evening`).
+*   `GET /v1/lives`: **[v94.0]** Grade em tempo real das Lives da Ágora Investimentos (Morning Call, Sala do Trade, Fechamento de Mercado) extraída via scraping resiliente da aba `/streams` com custo zero de API. Consumido via arquitetura **Dual-Engine** no front-end (`youtube-service.js`).
 
 ## 🚀 Account Info
 
 *   **Account ID:** 376129883634
 *   **Region:** us-east-1 (N. Virginia)
 *   **Deploy User:** ericmacedo10aws (IAM Admin)
+*   **API Gateway Base URL:** `https://vn08xobog4.execute-api.us-east-1.amazonaws.com/v1`
+
