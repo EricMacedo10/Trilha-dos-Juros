@@ -45,3 +45,8 @@ gii_test/
 5_AWS_Cloud/.build/
 .env*.local
 arte_linkedin*.jpg
+
+# Obsidian & Local Canvas
+.obsidian/
+*.canvas
+Trilha dos Juros/

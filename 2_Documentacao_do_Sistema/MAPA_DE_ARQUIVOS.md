@@ -76,6 +76,8 @@ Orquestração de nuvem e robôs de manutenção.
 *   `ADR_032_MIGRACAO_LIVES_AGORA_AWS_SERVERLESS.md`: **[NOVO v94.0]** Migração do ciclo de lives da Ágora para AWS Serverless (API Gateway `/v1/lives` + DynamoDB + EventBridge) com resiliência Dual-Engine no Front-End e erradicação do Git pollution.
 *   `MAPA_DE_ARQUIVOS.md`: Este guia de referência.
 *   **`/Arquivo_Historico_e_Propostas`**: Repositório de ideias legadas, pendências antigas e propostas de módulos.
+*   **`/issues`**: Backlog estratégico e especificações de evolução do negócio.
+    *   `ISSUE_001_GROWTH_MONETIZACAO_E_FUNIL_DE_CONVERSAO.md`: **[NOVO]** Diagnóstico de dados reais do Google Analytics e plano de 4 alavancas de monetização de alto valor (In-Stream, Consultoria High-Ticket, Lead Magnet e Distribuição Orgânica).
 
 ## 5. Protocolos de Segurança Sênior (`Cyber-Defense`)
 *   **Identidade em Nuvem**: Commits assinados exclusivamente pelo `EricMacedo10` para garantir validação de deploy Vercel e integridade de autoria.
