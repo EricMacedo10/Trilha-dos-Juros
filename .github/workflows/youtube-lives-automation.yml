@@ -1,15 +1,14 @@
 name: YouTube Lives Updater
 
+# =============================================================================
+# OBSOLETO / ARQUIVADO EM FAVOR DA AWS CLOUD SERVERLESS (v94.0)
+# A atualização das lives agora é executada pontualmente via Amazon EventBridge +
+# Lambda market_updater + DynamoDB + API Gateway (/v1/lives).
+# Este workflow foi mantido exclusivamente com disparo manual para contingências.
+# =============================================================================
+
 on:
-  schedule:
-    # Roda 3x ao dia em BRT (UTC-3):
-    # 10:45 UTC = 07:45 BRT  (antes do Morning Call das 08h30)
-    # 11:45 UTC = 08:45 BRT  (após início do Morning Call — captura live ativa)
-    # 20:45 UTC = 17:45 BRT  (antes do Fechamento das 18h00)
-    - cron: '45 10 * * 1-5'
-    - cron: '45 11 * * 1-5'
-    - cron: '45 20 * * 1-5'
-  workflow_dispatch:  # Disparo manual para testes
+  workflow_dispatch:  # Disparo manual exclusivo para contingências
 
 jobs:
   update-youtube-lives:

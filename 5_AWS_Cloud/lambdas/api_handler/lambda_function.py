@@ -211,6 +211,15 @@ def handle_editorial(today: str) -> dict:
     return build_response(200, result)
 
 
+def handle_lives(today: str) -> dict:
+    """GET /lives — Lives da Ágora Investimentos com fallback D-3."""
+    item, found_date = find_item_with_fallback(market_table, 'record_type', 'LIVES_DATA')
+    if item:
+        is_fallback = (found_date != today)
+        return build_response(200, item.get('payload'), is_fallback=is_fallback, fallback_date=found_date)
+    return build_response(404, {'error': 'Lives data não encontrado nos últimos 3 dias.'})
+
+
 # =============================================================================
 # HANDLER PRINCIPAL
 # =============================================================================
@@ -235,6 +244,8 @@ def lambda_handler(event, context):
             return handle_radar(today)
         elif path == '/editorial':
             return handle_editorial(today)
+        elif path == '/lives':
+            return handle_lives(today)
         else:
             return build_response(404, {'error': f'Endpoint não encontrado: {path}'})
 

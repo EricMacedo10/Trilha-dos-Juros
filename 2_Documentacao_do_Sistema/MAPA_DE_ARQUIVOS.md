@@ -72,7 +72,8 @@ Orquestração de nuvem e robôs de manutenção.
 *   `VISAO_GERAL_DO_SISTEMA.md`: Manual de arquitetura e propósitos.
 *   `GUIA_CABECA_IA_JARVIS.md`: **[NOVO]** Manual de uso da interface de voz e monitoramento.
 *   `ADR_030_GOVERNANCA_MONETARIA_E_FORMATACAO_PROMPT_IA.md`: **[v91.1]** Diretriz de governança monetária, máscara pré-prompt e sincronização do AWS SSM Parameter Store.
-*   `ADR_031_AUTONOMIA_MONETARIA_BCB_SGS_E_DESBLOQUEIO_PISO_COPOM.md`: **[NOVO v93.0]** Autonomia monetária 360°, eliminação de trava de piso residual, precisão decimal do CDI e sincronização contínua com a série 432 do Banco Central.
+*   `ADR_031_AUTONOMIA_MONETARIA_BCB_SGS_E_DESBLOQUEIO_PISO_COPOM.md`: **[v93.0]** Autonomia monetária 360°, eliminação de trava de piso residual, precisão decimal do CDI e sincronização contínua com a série 432 do Banco Central.
+*   `ADR_032_MIGRACAO_LIVES_AGORA_AWS_SERVERLESS.md`: **[NOVO v94.0]** Migração do ciclo de lives da Ágora para AWS Serverless (API Gateway `/v1/lives` + DynamoDB + EventBridge) com resiliência Dual-Engine no Front-End e erradicação do Git pollution.
 *   `MAPA_DE_ARQUIVOS.md`: Este guia de referência.
 *   **`/Arquivo_Historico_e_Propostas`**: Repositório de ideias legadas, pendências antigas e propostas de módulos.
 
@@ -94,6 +95,6 @@ Orquestração de nuvem e robôs de manutenção.
 *   **GitHub Advanced Security:** Dependency Graph, Dependabot Alerts (1 regra customizada), Secret Protection, Push Protection e Copilot Autofix ativados no painel do repositório.
 
 ---
-**Última Auditoria:** 16 de Setembro de 2026.
-*Status: Sistema Blindado (v93.0) — Autonomia Monetária BCB SGS + Selic 13,75% / CDI 13,65% + PWA Shell v690.*
+**Última Auditoria:** 17 de Setembro de 2026.
+*Status: Sistema Blindado (v94.0) — AWS Serverless Lives (/v1/lives) + Dual-Engine Front-End + Autonomia Monetária BCB SGS + PWA Shell.*
 

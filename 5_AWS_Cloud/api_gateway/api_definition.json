@@ -121,6 +121,36 @@
           }
         }
       }
+    },
+    "/lives": {
+      "get": {
+        "summary": "Lives da Ágora Investimentos",
+        "description": "Retorna a grade diária de transmissões ao vivo da Ágora Investimentos (Morning Call, Sala do Trade, Fechamento de Mercado). Fonte: Scraping resiliente /streams via Lambda market_updater.",
+        "operationId": "getAgoraLives",
+        "responses": {
+          "200": {
+            "description": "Grade de transmissões do dia",
+            "content": {
+              "application/json": {
+                "example": {
+                  "_updated_at": "2026-09-17T09:49:09-03:00",
+                  "_date": "17/09/2026",
+                  "lives": [
+                    {
+                      "id": "morning_call",
+                      "video_id": "E32Y_FUaUs4",
+                      "is_fallback": false,
+                      "titulo_display": "Morning Call",
+                      "tema_do_dia": "Alívio no petróleo anima, mas Fed limita",
+                      "categoria_label": "Ao Vivo · 08h30"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

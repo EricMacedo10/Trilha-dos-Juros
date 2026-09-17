@@ -8,8 +8,9 @@
 
 const YouTubeService = (() => {
 
-    const LIVES_URL  = 'youtube_lives.json';
-    const VIDEOS_URL = 'youtube_videos.json';
+    const AWS_LIVES_URL     = 'https://vn08xobog4.execute-api.us-east-1.amazonaws.com/v1/lives';
+    const FALLBACK_LIVES_URL = 'youtube_lives.json';
+    const VIDEOS_URL         = 'youtube_videos.json';
 
     // Estado interno
     let livesData  = [];
@@ -55,16 +56,37 @@ const YouTubeService = (() => {
     }
 
     // ========================================================
-    // Seção 1 — Lives da Ágora Investimentos
+    // Seção 1 — Lives da Ágora Investimentos (Dual-Engine)
     // ========================================================
 
     async function loadLives() {
+        // 1. Tenta carregar da nuvem AWS Serverless (dados em tempo real atualizados via EventBridge)
         try {
-            const data = await loadJson(LIVES_URL);
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 4000);
+            const res = await fetch(`${AWS_LIVES_URL}?cb=${Date.now()}`, { signal: controller.signal });
+            clearTimeout(timeoutId);
+
+            if (res.ok) {
+                const data = await res.json();
+                if (data && Array.isArray(data.lives) && data.lives.length > 0) {
+                    livesData = data.lives;
+                    console.log('[YouTubeService] Lives carregadas com sucesso via AWS Serverless API');
+                    return { lives: livesData, date: data._date || '' };
+                }
+            }
+        } catch (awsErr) {
+            console.warn('[YouTubeService] AWS API indisponível ou lenta, acionando fallback estático:', awsErr.message || awsErr);
+        }
+
+        // 2. Fallback estático transparente (alta disponibilidade offline/rede lenta)
+        try {
+            const data = await loadJson(FALLBACK_LIVES_URL);
             livesData = data.lives || [];
+            console.log('[YouTubeService] Lives carregadas via fallback estático');
             return { lives: livesData, date: data._date || '' };
         } catch (e) {
-            console.warn('[YouTubeService] Falha ao carregar youtube_lives.json:', e);
+            console.warn('[YouTubeService] Falha ao carregar fallback de lives:', e);
             return { lives: [], date: '' };
         }
     }

@@ -28,6 +28,14 @@
       "payload": {}
     },
     {
+      "name": "trilha-market-updater-post-morning",
+      "description": "Atualização de cotações e captura de lives da Ágora (pós-Morning Call)",
+      "lambda_target": "market_updater",
+      "cron_utc": "cron(40 11 ? * MON-FRI *)",
+      "cron_brt_human": "08:40 BRT — Segunda a Sexta",
+      "payload": {}
+    },
+    {
       "name": "trilha-editorial-morning",
       "description": "Aciona Morning Call às 09:38 BRT (12:38 UTC) Seg-Sex",
       "lambda_target": "editorial_runner",

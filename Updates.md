@@ -1,5 +1,17 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [17/09/2026] v94.0: Arquitetura Serverless AWS — Migração de Lives da Ágora (API Gateway /v1/lives + Dual-Engine)
+
+**Contexto:** Erradicação do anti-pattern de poluição de commits diários no Git via GitHub Actions e superação de atrasos de cron compartilhado. Migração completa do ciclo de coleta, armazenamento e distribuição das Lives da Ágora Investimentos para a nuvem AWS Serverless (Free Tier permanente $0/mês).
+
+**Implementações:**
+- **Coleta Resiliente em Nuvem (`5_AWS_Cloud/lambdas/market_updater`):** Incorporada a inspeção pública da aba `/streams` da Ágora (`ytInitialData`) com custo zero de cota da API do Google, capturando com precisão cirúrgica eventos ao vivo, agendados e passados. Persistência centralizada no DynamoDB `trilha-market-data` com chave `LIVES_DATA` e TTL de 7 dias.
+- **Exposição REST (`5_AWS_Cloud/lambdas/api_handler` & API Gateway):** Criado o recurso e método `GET /lives` no API Gateway (`vn08xobog4`), integrado à Lambda `api_handler` com fallback temporal D-3 (resiliência contra fins de semana e feriados).
+- **Front-End Dual-Engine (`3_Front_End/js/youtube-service.js`):** Implementada estratégia de resiliência multi-camada: busca primária na API Serverless AWS (`/v1/lives`) com timeout seguro (4s) e fallback automático silencioso para o arquivo local estático (`youtube_lives.json`).
+- **Pontualidade EventBridge:** Criada a regra `trilha-market-updater-post-morning` disparando no segundo exato às 08:40 BRT (11:40 UTC), logo após o início do Morning Call da Ágora.
+- **Governança & Repositório Limpo:** Desativados os agendamentos automáticos de cron no workflow do GitHub Actions (`youtube-lives-automation.yml`), mantendo o repositório Git focado unicamente em código-fonte.
+- **Formalização:** Documentada a decisão arquitetural na `ADR_032_MIGRACAO_LIVES_AGORA_AWS_SERVERLESS.md`.
+
 ## [16/09/2026] v93.0: Atualização Pós-Copom — Selic 13,75% a.a., CDI 13,65% e Autonomia Monetária 360°
 
 **Contexto:** O Comitê de Política Monetária (Copom) do Banco Central do Brasil reduziu a taxa básica de juros (Selic Meta) para **13,75% a.a.** Diagnóstico de engenharia sênior identificou e removeu uma trava residual de piso (`SELIC_PISO_HISTORICO = 14.00`) no motor frontend (`calculator.js`), além de implementar autonomia contínua na AWS Cloud para sincronização automática com a API SGS série 432 do Banco Central.
