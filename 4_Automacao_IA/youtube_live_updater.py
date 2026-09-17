@@ -82,6 +82,7 @@ def extract_live_topic(raw_title: str, program_name: str) -> str:
       'Morning Call - Sobe lá e cai cá - 16/09' -> 'Sobe lá e cai cá'
       'Fechamento de Mercado - Petrobras compensa aversão ao risco... - 15/09' -> 'Petrobras compensa...'
       'Sala do Trade – Day Trade ao Vivo – Índices, Ações e Dólar – 16/09' -> 'Day Trade ao Vivo – Índices, Ações e Dólar'
+      'Fechamento de Mercado - 17/09' -> 'Fechamento de Mercado'
     """
     if not raw_title:
         return program_name
@@ -89,14 +90,58 @@ def extract_live_topic(raw_title: str, program_name: str) -> str:
     # 1. Remove sufixo de data no final (ex: ' - 16/09', ' – 16/09/2026', ' | 16/09')
     cleaned = re.sub(r'[\s\-|–—:]+\d{1,2}/\d{1,2}(?:/\d{2,4})?\s*$', '', raw_title, flags=re.IGNORECASE).strip()
 
-    # 2. Remove prefixo do programa se presente no início (ex: 'Morning Call - ', 'Fechamento de Mercado – ')
-    prefix_pat = r'^(?:' + re.escape(program_name) + r'|Morning\s*Call|Fechamento(?:\s+de\s+Mercado)?|Sala\s+do\s+Trade)[\s\-|–—:]+'
+    # Se após remover a data restou apenas o nome do programa, retorna o próprio nome do programa
+    if cleaned.lower() in [program_name.lower(), "fechamento", "fechamento de mercado", "morning call", "sala do trade"]:
+        return program_name
+
+    # 2. Remove prefixo do programa se acompanhado de separador (ex: 'Morning Call - ', 'Fechamento de Mercado – ')
+    prefix_pat = r'^(?:' + re.escape(program_name) + r'|Morning\s*Call|Fechamento\s+de\s+Mercado|Fechamento|Sala\s+do\s+Trade)\s*[\-|–—:]+\s*'
     cleaned = re.sub(prefix_pat, '', cleaned, flags=re.IGNORECASE).strip()
 
     # 3. Limpeza final de traços ou pontuação inicial/final
     cleaned = re.sub(r'^[\s\-|–—:]+|[\s\-|–—:]+$', '', cleaned).strip()
 
     return cleaned if cleaned else program_name
+
+
+def fetch_channel_streams_tab(channel_handle="@AgoraInvestimentos") -> list[dict]:
+    """
+    Busca todas as transmissões da aba /streams do canal (ao vivo, agendadas e recentes).
+    Custo de API: 0 unidades. Ultra-resiliente contra limitações de cota e captura eventos agendados.
+    """
+    url = f"https://www.youtube.com/{channel_handle}/streams"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            html = resp.read().decode('utf-8')
+        
+        init_data_match = re.search(r'var ytInitialData = ({.*?});</script>', html)
+        if not init_data_match:
+            return []
+        
+        data = json.loads(init_data_match.group(1))
+        tabs = data.get('contents', {}).get('twoColumnBrowseResultsRenderer', {}).get('tabs', [])
+        streams = []
+        for tab in tabs:
+            tab_title = tab.get('tabRenderer', {}).get('title', '')
+            if tab_title in ['Ao vivo', 'Streams', 'Live']:
+                contents = tab.get('tabRenderer', {}).get('content', {}).get('richGridRenderer', {}).get('contents', [])
+                for item in contents:
+                    content = item.get('richItemRenderer', {}).get('content', {})
+                    lockup = content.get('lockupViewModel', {})
+                    metadata = lockup.get('metadata', {}).get('lockupMetadataViewModel', {})
+                    title = metadata.get('title', {}).get('content', '')
+                    renderer_context = lockup.get('rendererContext', {})
+                    video_id = renderer_context.get('commandContext', {}).get('onTap', {}).get('innertubeCommand', {}).get('watchEndpoint', {}).get('videoId', '')
+                    if video_id and title:
+                        streams.append({"video_id": video_id, "title": title})
+        return streams
+    except Exception as e:
+        print(f"  ! Aviso: Falha ao consultar aba /streams pública: {e}")
+        return []
 
 
 def fetch_channel_rss_videos() -> list[dict]:
@@ -128,16 +173,32 @@ def fetch_channel_rss_videos() -> list[dict]:
         return []
 
 
-def search_live(keywords: list[str], program_name: str, cached_rss_videos: list[dict]) -> dict | None:
+def search_live(keywords: list[str], program_name: str, cached_streams: list[dict], cached_rss_videos: list[dict]) -> dict | None:
     """
     Busca uma live ativa ou agendada com seu título e tema dinâmico.
     Pipeline em cascata:
-      1. YouTube Data API v3 (Playlist de Uploads - Custo: 1 unidade)
-      2. YouTube Data API v3 (Live ativa - Custo: 100 unidades)
-      3. YouTube Data API v3 (Live agendada - Custo: 100 unidades)
-      4. YouTube RSS Feed Público (Custo: 0 unidades - Resiliência total)
+      1. YouTube Aba /streams Oficial (Custo: 0 unidades — captura agendadas, ativas e recentes)
+      2. YouTube Data API v3 (Playlist de Uploads - Custo: 1 unidade)
+      3. YouTube Data API v3 (Live ativa - Custo: 100 unidades)
+      4. YouTube Data API v3 (Live agendada - Custo: 100 unidades)
+      5. YouTube RSS Feed Público (Custo: 0 unidades - Resiliência total)
     """
-    # --- ETAPA 1, 2 e 3: Se YOUTUBE_API_KEY estiver configurada ---
+    # --- ETAPA 1: Aba /streams Pública Oficial (Custo Zero e Máxima Resiliência) ---
+    for kw in keywords:
+        kw_lower = kw.lower()
+        for item in cached_streams:
+            raw_title = item.get("title", "")
+            if kw_lower in raw_title.lower():
+                video_id = item["video_id"]
+                topic = extract_live_topic(raw_title, program_name)
+                print(f"  [ABA /STREAMS PÚBLICA] '{kw}' -> {video_id} | Tema: '{topic}'")
+                return {
+                    "video_id": video_id,
+                    "titulo_completo": raw_title,
+                    "tema_do_dia": topic
+                }
+
+    # --- ETAPA 2, 3 e 4: Se YOUTUBE_API_KEY estiver configurada ---
     if YOUTUBE_API_KEY:
         uploads_playlist_id = AGORA_CHANNEL_ID.replace("UC", "UU", 1)
 
@@ -297,14 +358,18 @@ def main():
     print(f" Data/Hora BRT: {now_brt.strftime('%d/%m/%Y %H:%M:%S')}")
     print(f"{'='*60}\n")
 
-    # Pré-carrega o RSS público do canal (usado para fallback imediato de cota zero)
+    # 1. Pré-carrega a aba pública /streams do canal (captura lives agendadas, ativas e recentes)
+    cached_streams = fetch_channel_streams_tab()
+    print(f"-> Aba /streams do canal carregada com {len(cached_streams)} transmissões.")
+
+    # 2. Pré-carrega o RSS público do canal (camada secundária de redundância)
     cached_rss_videos = fetch_channel_rss_videos()
     print(f"-> Feed RSS do canal carregado com {len(cached_rss_videos)} vídeos recentes.")
 
     results = {}
     for cfg in LIVES_CONFIG:
         print(f"\n-> Buscando: {cfg['titulo_display']} ({cfg['horario']})")
-        live_data = search_live(cfg["keywords"], cfg["titulo_display"], cached_rss_videos)
+        live_data = search_live(cfg["keywords"], cfg["titulo_display"], cached_streams, cached_rss_videos)
         results[cfg["id"]] = live_data
         if live_data:
             print(f"   OK: https://youtube.com/live/{live_data['video_id']}")
