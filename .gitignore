@@ -1,8 +1,12 @@
 # Local temporary files
 hg.json
 cota_hoje.json
+audit_result.json
+payload.json
+out_*.json
 output.txt
 output2.txt
+scratch/
 
 # Segurança: NUNCA subir credenciais (ADR Skill Senior)
 .env
