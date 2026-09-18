@@ -1,5 +1,5 @@
 {
-    "last_update": "17/09/2026 12:22",
+    "last_update": "18/09/2026 12:01",
     "items": [
         {
             "ticker": "BBAS3",
@@ -266,44 +266,60 @@
             "valor": "R$  0,29"
         },
         {
-            "ticker": "MDIA3",
-            "empresa": "M. Dias Branco",
+            "ticker": "B3SA3",
+            "empresa": "B3",
             "data_com": "22/09/26",
-            "pagamento": "30/09/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,03"
-        },
-        {
-            "ticker": "VIVT3",
-            "empresa": "Vivo - Telefônica Br...Vivo - Telefônica Brasil",
-            "data_com": "25/09/26",
-            "pagamento": "30/04/27",
+            "pagamento": "07/10/26",
             "tipo": "JCP",
-            "valor": "R$  0,16"
+            "valor": "R$  0,08"
         },
         {
-            "ticker": "ITUB3",
-            "empresa": "Banco Itaú",
-            "data_com": "30/09/26",
-            "pagamento": "03/11/26",
+            "ticker": "B3SA3",
+            "empresa": "B3",
+            "data_com": "22/09/26",
+            "pagamento": "07/10/26",
             "tipo": "JCP",
-            "valor": "R$  0,02"
+            "valor": "R$  0,15"
         },
         {
-            "ticker": "ITUB4",
-            "empresa": "Banco Itaú",
-            "data_com": "30/09/26",
-            "pagamento": "03/11/26",
+            "ticker": "CMIG3",
+            "empresa": "Cemig",
+            "data_com": "22/09/26",
+            "pagamento": "30/06/27",
             "tipo": "JCP",
-            "valor": "R$  0,02"
+            "valor": "R$  0,04"
         },
         {
-            "ticker": "JHSF3",
-            "empresa": "Jhsf",
-            "data_com": "30/09/26",
-            "pagamento": "09/10/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,07"
+            "ticker": "CMIG3",
+            "empresa": "Cemig",
+            "data_com": "22/09/26",
+            "pagamento": "30/12/27",
+            "tipo": "JCP",
+            "valor": "R$  0,04"
+        },
+        {
+            "ticker": "CMIG4",
+            "empresa": "Cemig",
+            "data_com": "22/09/26",
+            "pagamento": "30/12/27",
+            "tipo": "JCP",
+            "valor": "R$  0,04"
+        },
+        {
+            "ticker": "CMIG4",
+            "empresa": "Cemig",
+            "data_com": "22/09/26",
+            "pagamento": "30/06/27",
+            "tipo": "JCP",
+            "valor": "R$  0,04"
+        },
+        {
+            "ticker": "LREN3",
+            "empresa": "Lojas Renner",
+            "data_com": "22/09/26",
+            "pagamento": "14/10/26",
+            "tipo": "JCP",
+            "valor": "R$  0,24"
         }
     ]
 }
