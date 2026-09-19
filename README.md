@@ -6,7 +6,7 @@
 [![Backend](https://img.shields.io/badge/Engine-Python%203.11-gold?style=for-the-badge)]()
 [![Security](https://img.shields.io/badge/Cyber--Defense-Gitleaks%20|%20Dependabot-red?style=for-the-badge)]()
 
-**Trilha dos Juros** (v94.0) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode, Living Background Canvas & Glassmorphism). O projeto conta com **Living Background Engine em 2 Fases**, **Navegação Mobile Otimizada com Barra Neon Fixa**, **Vercel Edge CDN Hardening**, **Arquitetura de Dados Multi-Fonte Custo Zero ($0/mês)**, **Autonomia Monetária 360° (Copom Selic 13,75% / CDI 13,65%)**, **Observabilidade Sênior (CloudWatch + SNS)** e **Migração de Lives da Ágora para AWS Serverless com Dual-Engine Front-End**.
+**Trilha dos Juros** (v94.1) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode, Living Background Canvas & Glassmorphism). O projeto conta com **Living Background Engine em 2 Fases**, **Navegação Mobile Otimizada com Barra Neon Fixa**, **Vercel Edge CDN Hardening**, **Arquitetura de Dados Multi-Fonte Custo Zero ($0/mês)**, **Autonomia Monetária 360° (Copom Selic 13,75% / CDI 13,65%)**, **Observabilidade Sênior (CloudWatch + SNS)**, **Migração de Lives da Ágora para AWS Serverless com Dual-Engine Front-End** e **PWA Hardening & Transparência Mobile (Zero Permissões Invasivas)**.
 
 ---
 
@@ -18,13 +18,16 @@ O cérebro do portal é operado por motores Python orquestrados via GitHub Actio
 - **Motor Triplo de Contingência (Triple Engine):** Arquitetura de fallback em cascata no `radar_engine.py` e `editorial_engine.py` (Nativo -> Jina Reader -> Firecrawl) garantindo uptime de conteúdo.
 - **DeepSeek AI (Zero Alucinação):** A IA atua como Editor Chefe, gerando os turnos (Morning Call, Coffee Break às 12:47 BRT, Evening). O motor conta com "Blindagem Temporal" (fuso BRT forçado) e "Trava Macro" alimentada pelo `market_data` do DynamoDB para imposição da "Verdade Absoluta" (como a Selic oficial, independente das notícias).
 
-### 2. Motor Comercial: Arsenal Shopee Elite & Hotmart
+### 2. Motor Comercial: Arsenal Shopee Elite & Governança FinOps (v94.1)
 Arquitetura robusta para maximização de *Yield* de conversão:
-- **Curadoria Shopee Elite (v62.0):** Robô (`shopee_engine.py`) varre ofertas e produtos premium a cada 3h.
+- **Curadoria Shopee Diária Otimizada:** Robô (`shopee_engine.py`) com ciclo diário programado para as 03:00 BRT, reduzindo drasticamente a sobrecarga de *Deployment Storage* na Vercel (economia de 87,5% em builds/mês) sem perda de frescor de catálogo.
 - **Blindagem Nuclear de Comissões:** O sistema `global_tag_guard` garante a injeção obrigatória das UTMs e IDs de afiliado antes de compilar o banco de dados `arsenal_products.json`.
 - **Auditoria de Qualidade:** Motor Sentinela (`arsenal_guard.py`) detecta links *offline* (erro 404/500) e os remove instantaneamente da interface via *auto-hide*.
 
-### 3. PWA Resiliente & UX Fintech Premium
+### 3. PWA Resiliente, Segurança & Transparência Mobile (v94.1)
+- **Zero Permissões Invasivas:** Arquitetura sandbox oficial garantindo que o Web App não solicita nem acessa câmera, microfone, fotos, contatos, localização GPS ou contas bancárias.
+- **Desmistificação de Scanners OEM (Xiaomi/Samsung):** Selo no rodapé e Modal em Glassmorphism Dark Mode esclarecendo a verificação de vírus e o papel estritamente informativo de notificações opcionais.
+- **Manifesto W3C Enriquecido:** Adição de metadados padronizados (`id`, `lang`, `categories: ["finance", "productivity"]`) para montagem transparente de WebAPKs no ecossistema Android.
 - **Experiência Fluída:** Navegação em Single Page Application (SPA) ultra-rápida com *smooth scroll* instantâneo para retorno ao topo.
 - **Service Worker Stale-While-Revalidate:** Cache otimizado e versionamento de payload dinâmico (`auto_versioning.py`) que erradica problemas de *cache trap*.
 - **Fallback Temporal (API Gateway):** Em cenários de pré-abertura (ex: 07h da manhã antes dos motores IA dispararem), a Lambda busca automaticamente os dados de D-1 a D-3 e injeta a tag `is_fallback`, permitindo ao frontend renderizar a badge "Último Pregão" sem retornar falsos 404.
@@ -77,7 +80,7 @@ graph TD
 
 ## 🛠️ Stack Tecnológica & Cyber-Defense
 
-- **Frontend:** Vanilla JS (ES6+), CSS3 Nativo, PWA Resiliente (Service Worker v692).
+- **Frontend:** Vanilla JS (ES6+), CSS3 Nativo, PWA Resiliente (Service Worker v693).
 - **Backend (API):** AWS API Gateway (`vn08xobog4`) roteando para Lambda Functions (`api_handler`) com CORS e fallback temporal D-3.
 - **Automação (Data Pipelines):** AWS Lambdas (`radar_runner`, `editorial_runner`, `market_updater`, `commodity_scraper`) orquestradas no segundo exato via Amazon EventBridge (Cron).
 - **Observabilidade & Alertas:** Amazon CloudWatch monitorando 5 alarmes estritos integrados ao Amazon SNS (`TrilhaDosJurosAlerts`) com push imediato por e-mail ($0/mês).
