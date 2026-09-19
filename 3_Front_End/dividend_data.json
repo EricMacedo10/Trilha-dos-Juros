@@ -1,5 +1,5 @@
 {
-    "last_update": "18/09/2026 12:01",
+    "last_update": "19/09/2026 11:45",
     "items": [
         {
             "ticker": "BBAS3",
@@ -186,6 +186,14 @@
             "valor": "R$  0,22"
         },
         {
+            "ticker": "OPCT3",
+            "empresa": "Oceanpact",
+            "data_com": "16/09/26",
+            "pagamento": "25/09/26",
+            "tipo": "Red. Cap.",
+            "valor": "R$  0,01"
+        },
+        {
             "ticker": "CAMB3",
             "empresa": "Cambuci",
             "data_com": "17/09/26",
@@ -312,14 +320,6 @@
             "pagamento": "30/06/27",
             "tipo": "JCP",
             "valor": "R$  0,04"
-        },
-        {
-            "ticker": "LREN3",
-            "empresa": "Lojas Renner",
-            "data_com": "22/09/26",
-            "pagamento": "14/10/26",
-            "tipo": "JCP",
-            "valor": "R$  0,24"
         }
     ]
 }
