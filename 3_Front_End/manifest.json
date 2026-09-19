@@ -1,9 +1,14 @@
 {
+  "id": "/?source=pwa",
   "name": "Trilha dos Juros | Simulador Financeiro",
   "short_name": "Trilha Juros",
-  "description": "Simulador premium de renda fixa e desafio gamificado de depósitos.",
-  "start_url": "/index.html",
+  "description": "Simulador premium de renda fixa, inteligência de mercado e desafio gamificado.",
+  "start_url": "/index.html?source=pwa",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
+  "lang": "pt-BR",
+  "categories": ["finance", "productivity"],
   "background_color": "#020617",
   "theme_color": "#10b981",
   "icons": [

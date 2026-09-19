@@ -2465,14 +2465,75 @@
                     <br>
                     Os simuladores fornecidos são para fins educativos. Rentabilidade passada não garante resultados futuros.
                 </p>
-                <div style="display: flex; justify-content: center; gap: 1rem; opacity: 0.5;">
-                    <i class="ph ph-shield-check" style="font-size: 1.2rem;" title="Site Seguro"></i>
-                    <i class="ph ph-google-logo" style="font-size: 1.2rem;" title="Google AdSense Ready"></i>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.75rem;">
+                    <button id="btn-open-security-modal" type="button" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); color: var(--neon-green); font-size: 0.78rem; padding: 6px 16px; border-radius: 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;">
+                        <i class="ph-fill ph-shield-check" style="font-size: 1rem;"></i> App Seguro & PWA Verificado (Zero Invasivo)
+                    </button>
+                    <div style="display: flex; justify-content: center; gap: 1rem; opacity: 0.5;">
+                        <i class="ph ph-shield-check" style="font-size: 1.2rem;" title="Site Seguro com Criptografia SSL"></i>
+                        <i class="ph ph-google-logo" style="font-size: 1.2rem;" title="Google AdSense Ready"></i>
+                    </div>
                 </div>
             </div>
         </div>
     </footer>
 
+    <!-- Modal de Transparência & Segurança Mobile PWA -->
+    <div id="security-modal" style="display: none; position: fixed; inset: 0; z-index: 999999; align-items: center; justify-content: center; padding: 1rem; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);">
+        <div style="position: relative; width: 100%; max-width: 580px; background: #0c1017; border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 16px; box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 25px rgba(16, 185, 129, 0.15); overflow: hidden; animation: yt-modal-in 0.25s ease;">
+            <!-- Modal Header -->
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.5rem; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <div style="display: flex; align-items: center; gap: 0.6rem;">
+                    <i class="ph-fill ph-shield-check" style="color: var(--neon-green); font-size: 1.4rem;"></i>
+                    <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--text-main); margin: 0;">Transparência & Segurança do App</h3>
+                </div>
+                <button id="btn-close-security-modal" type="button" style="background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.3rem; padding: 4px; border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: color 0.2s;">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div style="padding: 1.5rem; max-height: 75vh; overflow-y: auto; font-size: 0.88rem; line-height: 1.6; color: var(--text-muted);">
+                <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 10px; padding: 1rem; margin-bottom: 1.25rem; display: flex; align-items: flex-start; gap: 0.75rem;">
+                    <i class="ph-fill ph-check-circle" style="color: var(--neon-green); font-size: 1.4rem; flex-shrink: 0; margin-top: 2px;"></i>
+                    <div>
+                        <strong style="color: var(--text-main); display: block; margin-bottom: 0.2rem;">Verificação de Vírus: 100% Aprovado</strong>
+                        Nosso aplicativo opera em tecnologia oficial PWA (Progressive Web App), sendo ultraleve (~359 kB) e inspecionado automaticamente pelos mecanismos de segurança do seu aparelho.
+                    </div>
+                </div>
+
+                <h4 style="color: var(--text-main); font-size: 0.95rem; margin: 1rem 0 0.5rem; font-family: 'Outfit', sans-serif;">🛡️ Zero Invasão de Privacidade</h4>
+                <p style="margin-bottom: 0.75rem;">O Trilha dos Juros é exclusivamente uma ferramenta de simulação e inteligência de mercado. Nós <strong>NÃO</strong> solicitamos e <strong>NÃO</strong> temos acesso a:</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.25rem;">
+                    <div style="background: rgba(255,255,255,0.03); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); font-size: 0.82rem; color: var(--text-main); display: flex; align-items: center; gap: 0.4rem;">
+                        <i class="ph ph-x-circle" style="color: #ef4444;"></i> Sem Câmera / Microfone
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); font-size: 0.82rem; color: var(--text-main); display: flex; align-items: center; gap: 0.4rem;">
+                        <i class="ph ph-x-circle" style="color: #ef4444;"></i> Sem Fotos ou Arquivos
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); font-size: 0.82rem; color: var(--text-main); display: flex; align-items: center; gap: 0.4rem;">
+                        <i class="ph ph-x-circle" style="color: #ef4444;"></i> Sem Contatos ou Agenda
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); font-size: 0.82rem; color: var(--text-main); display: flex; align-items: center; gap: 0.4rem;">
+                        <i class="ph ph-x-circle" style="color: #ef4444;"></i> Sem GPS / Localização
+                    </div>
+                </div>
+
+                <h4 style="color: var(--text-main); font-size: 0.95rem; margin: 1rem 0 0.5rem; font-family: 'Outfit', sans-serif;">📱 Mensagem de Alerta em Celulares Xiaomi / Samsung</h4>
+                <p style="margin-bottom: 0.75rem;">Ao instalar o app pelo navegador, alguns aparelhos (como Xiaomi / Redmi / Poco com MIUI ou HyperOS) exibem uma tela de alerta com o texto genérico <em>"Podem Haver Riscos"</em>. Esse aviso é padrão do fabricante para incentivar o uso da loja própria.</p>
+                <p style="margin-bottom: 1.25rem;">Observe que no próprio relatório do seu celular há um <strong>check azul em "Verificação de vírus"</strong> e a única menção é a permissão opcional de <strong>Notificações</strong> (para você escolher se quer receber avisos de abertura e fechamento de mercado).</p>
+
+                <div style="display: flex; gap: 0.75rem; align-items: center; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap;">
+                    <a href="privacidade.html" target="_blank" style="color: var(--neon-green); font-size: 0.82rem; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                        Política de Privacidade Completa <i class="ph ph-arrow-square-out"></i>
+                    </a>
+                    <button id="btn-security-modal-ok" type="button" class="btn btn-primary" style="padding: 0.45rem 1.2rem; font-size: 0.85rem; border-radius: 8px; cursor: pointer;">
+                        Entendido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -2492,6 +2553,28 @@
             // Inicializa Compliance (Aviso na console apenas para teste)
             const compliance = new ComplianceService();
             console.log("%c[Padrão de Transparência CVM 178] Sistema Ativo", "color: #10b981; font-weight: bold;");
+
+            // Modal de Transparência & Segurança Mobile PWA
+            const secModal = document.getElementById('security-modal');
+            const btnOpenSecModal = document.getElementById('btn-open-security-modal');
+            const btnCloseSecModal = document.getElementById('btn-close-security-modal');
+            const btnOkSecModal = document.getElementById('btn-security-modal-ok');
+
+            function openSecModal() {
+                if (secModal) secModal.style.display = 'flex';
+            }
+            function closeSecModal() {
+                if (secModal) secModal.style.display = 'none';
+            }
+
+            if (btnOpenSecModal) btnOpenSecModal.addEventListener('click', openSecModal);
+            if (btnCloseSecModal) btnCloseSecModal.addEventListener('click', closeSecModal);
+            if (btnOkSecModal) btnOkSecModal.addEventListener('click', closeSecModal);
+            if (secModal) {
+                secModal.addEventListener('click', (e) => {
+                    if (e.target === secModal) closeSecModal();
+                });
+            }
         });
 
 

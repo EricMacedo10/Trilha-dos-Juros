@@ -2,7 +2,7 @@ name: Shopee Arsenal Automation
 
 on:
   schedule:
-    - cron: '0 */3 * * *' # A cada 3 horas
+    - cron: '0 6 * * *' # Diário às 03:00 BRT (06:00 UTC) — 1x ao dia em vez de a cada 3h
   workflow_dispatch: # Permite rodar manualmente
 
 jobs:

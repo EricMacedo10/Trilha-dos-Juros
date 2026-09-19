@@ -1,6 +1,14 @@
 # Updates & Backlog: Trilha dos Juros
 
-## [17/09/2026] v94.0: Arquitetura Serverless AWS — Migração de Lives da Ágora (API Gateway /v1/lives + Dual-Engine)
+## [18/09/2026] v94.1: Transparência & Segurança Mobile — Hardening PWA, Desmistificação Xiaomi/Android e Compliance de Permissões
+
+**Contexto:** Diagnóstico e resolução de dúvida levantada por cliente ao instalar o aplicativo via navegador em smartphone Xiaomi (Redmi/Poco com MIUI/HyperOS). O aplicativo proprietário de segurança do fabricante exibiu um alerta de cautela com o cabeçalho genérico *"Podem Haver Riscos"*, gerando apreensão indevida. Uma análise técnica sênior constatou que o próprio antivírus do aparelho atestou `[✓] Verificação de vírus: Aprovado` e que a única "permissão sensível" assinalada era a de *Notificações* (padrão do Android 13+). A plataforma foi aprimorada para oferecer transparência ativa e conformidade exemplar.
+
+**Implementações:**
+- **Enriquecimento do Manifesto PWA (`3_Front_End/manifest.json`):** Inclusão de `id` canônico (`/?source=pwa`), `lang: "pt-BR"`, escopo explícito, orientação primária e categorias W3C oficiais (`["finance", "productivity"]`), assegurando que o motor gerador de WebAPK do Google Play Services registre metadados auditáveis.
+- **Seção Formal na Política de Privacidade (`3_Front_End/privacidade.html`):** Criação da cláusula *5. Aplicativo Móvel (PWA), Permissões e Segurança de Dispositivos*, atestando a arquitetura em sandbox e a política estrita de *Zero Permissões Invasivas* (sem acesso a câmera, microfone, fotos, arquivos, contatos, localização GPS, SMS ou senhas/contas bancárias), além de explicar tecnicamente os scanners de fabricantes (Xiaomi/Samsung).
+- **Selo e Modal Institucional de Segurança (`3_Front_End/index.html`):** Implementação de um botão/selo interativo no rodapé (*"App Seguro & PWA Verificado"*) e um modal em Dark Mode Glassmorphism detalhando o checklist de segurança, ausência de códigos maliciosos e a desmistificação do alerta de rotina dos aparelhos móveis.
+- **Service Worker Cache Bump (`3_Front_End/sw.js`):** Atualização do `CACHE_NAME` para `trilha-juros-v693` para propagar instantaneamente o novo manifesto e a interface atualizada para todos os dispositivos.
 
 **Contexto:** Erradicação do anti-pattern de poluição de commits diários no Git via GitHub Actions e superação de atrasos de cron compartilhado. Migração completa do ciclo de coleta, armazenamento e distribuição das Lives da Ágora Investimentos para a nuvem AWS Serverless (Free Tier permanente $0/mês).
 
