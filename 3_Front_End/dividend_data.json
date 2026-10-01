@@ -1,325 +1,181 @@
 {
-    "last_update": "30/09/2026 13:16",
+    "last_update": "01/10/2026 14:07",
     "items": [
-        {
-            "ticker": "BBAS3",
-            "empresa": "Banco Do Brasil...Banco Do Brasil",
-            "data_com": "01/09/26",
-            "pagamento": "11/09/26",
-            "tipo": "JCP",
-            "valor": "R$  0,10"
-        },
-        {
-            "ticker": "BBAS3",
-            "empresa": "Banco Do Brasil...Banco Do Brasil",
-            "data_com": "01/09/26",
-            "pagamento": "11/09/26",
-            "tipo": "Rend. Trib.R$  -",
-            "valor": "R$  -"
-        },
-        {
-            "ticker": "BBAS3",
-            "empresa": "Banco Do Brasil...Banco Do Brasil",
-            "data_com": "01/09/26",
-            "pagamento": "11/09/26",
-            "tipo": "JCP",
-            "valor": "R$  0,03"
-        },
         {
             "ticker": "BBDC3",
             "empresa": "Banco Bradesco",
-            "data_com": "01/09/26",
-            "pagamento": "01/10/26",
+            "data_com": "01/10/26",
+            "pagamento": "03/11/26",
             "tipo": "JCP",
             "valor": "R$  0,02"
         },
         {
             "ticker": "BBDC4",
             "empresa": "Banco Bradesco",
-            "data_com": "01/09/26",
-            "pagamento": "01/10/26",
+            "data_com": "01/10/26",
+            "pagamento": "03/11/26",
             "tipo": "JCP",
             "valor": "R$  0,02"
         },
         {
             "ticker": "BEES3",
             "empresa": "Banco Banestes",
-            "data_com": "01/09/26",
-            "pagamento": "01/10/26",
+            "data_com": "01/10/26",
+            "pagamento": "03/11/26",
+            "tipo": "JCP",
+            "valor": "R$  0,03"
+        },
+        {
+            "ticker": "BEES3",
+            "empresa": "Banco Banestes",
+            "data_com": "01/10/26",
+            "pagamento": "14/10/26",
+            "tipo": "JCP",
+            "valor": "R$  0,07"
+        },
+        {
+            "ticker": "BEES4",
+            "empresa": "Banco Banestes",
+            "data_com": "01/10/26",
+            "pagamento": "03/11/26",
             "tipo": "JCP",
             "valor": "R$  0,03"
         },
         {
             "ticker": "BEES4",
             "empresa": "Banco Banestes",
-            "data_com": "01/09/26",
-            "pagamento": "01/10/26",
-            "tipo": "JCP",
-            "valor": "R$  0,03"
-        },
-        {
-            "ticker": "SMFT3",
-            "empresa": "Smartfit",
-            "data_com": "03/09/26",
-            "pagamento": "30/10/26",
+            "data_com": "01/10/26",
+            "pagamento": "14/10/26",
             "tipo": "JCP",
             "valor": "R$  0,07"
         },
         {
-            "ticker": "MOTV3",
-            "empresa": "Motiva Sa",
-            "data_com": "04/09/26",
-            "pagamento": "17/09/26",
+            "ticker": "CSUD3",
+            "empresa": "Csu Digital",
+            "data_com": "02/10/26",
+            "pagamento": "14/10/26",
             "tipo": "JCP",
-            "valor": "R$  0,72"
+            "valor": "R$  0,41"
         },
         {
-            "ticker": "ODER3",
-            "empresa": "Conservas Oderich...Conservas Oderich",
-            "data_com": "04/09/26",
-            "pagamento": "31/05/27",
+            "ticker": "ALLD3",
+            "empresa": "Allied",
+            "data_com": "05/10/26",
+            "pagamento": "12/11/26",
             "tipo": "JCP",
-            "valor": "R$  0,09"
+            "valor": "R$  0,63"
         },
         {
-            "ticker": "ODER3",
-            "empresa": "Conservas Oderich...Conservas Oderich",
-            "data_com": "04/09/26",
-            "pagamento": "30/06/27",
+            "ticker": "ISAE3",
+            "empresa": "Isa Energia Brasil...Isa Energia Brasil",
+            "data_com": "08/10/26",
+            "pagamento": "07/12/26",
             "tipo": "JCP",
-            "valor": "R$  0,09"
+            "valor": "R$  0,19"
         },
         {
-            "ticker": "ODER3",
-            "empresa": "Conservas Oderich...Conservas Oderich",
-            "data_com": "04/09/26",
-            "pagamento": "30/07/27",
+            "ticker": "ISAE4",
+            "empresa": "Isa Energia Brasil...Isa Energia Brasil",
+            "data_com": "08/10/26",
+            "pagamento": "07/12/26",
             "tipo": "JCP",
-            "valor": "R$  0,09"
+            "valor": "R$  0,19"
         },
         {
-            "ticker": "ODER3",
-            "empresa": "Conservas Oderich...Conservas Oderich",
-            "data_com": "04/09/26",
-            "pagamento": "31/08/27",
-            "tipo": "JCP",
-            "valor": "R$  0,09"
-        },
-        {
-            "ticker": "ODER3",
-            "empresa": "Conservas Oderich...Conservas Oderich",
-            "data_com": "04/09/26",
-            "pagamento": "30/09/27",
-            "tipo": "JCP",
-            "valor": "R$  0,09"
-        },
-        {
-            "ticker": "ODER4",
-            "empresa": "Conservas Oderich...Conservas Oderich",
-            "data_com": "04/09/26",
-            "pagamento": "31/05/27",
-            "tipo": "JCP",
-            "valor": "R$  0,09"
-        },
-        {
-            "ticker": "ODER4",
-            "empresa": "Conservas Oderich...Conservas Oderich",
-            "data_com": "04/09/26",
-            "pagamento": "30/06/27",
-            "tipo": "JCP",
-            "valor": "R$  0,09"
-        },
-        {
-            "ticker": "ODER4",
-            "empresa": "Conservas Oderich...Conservas Oderich",
-            "data_com": "04/09/26",
-            "pagamento": "31/07/27",
-            "tipo": "JCP",
-            "valor": "R$  0,09"
-        },
-        {
-            "ticker": "ODER4",
-            "empresa": "Conservas Oderich...Conservas Oderich",
-            "data_com": "04/09/26",
-            "pagamento": "31/08/27",
-            "tipo": "JCP",
-            "valor": "R$  0,09"
-        },
-        {
-            "ticker": "ODER4",
-            "empresa": "Conservas Oderich...Conservas Oderich",
-            "data_com": "04/09/26",
-            "pagamento": "30/09/27",
-            "tipo": "JCP",
-            "valor": "R$  0,09"
-        },
-        {
-            "ticker": "MTRE3",
-            "empresa": "Mitre Realty",
-            "data_com": "08/09/26",
-            "pagamento": "18/09/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,03"
-        },
-        {
-            "ticker": "BRSR3",
-            "empresa": "Banco Banrisul",
-            "data_com": "11/09/26",
-            "pagamento": "28/09/26",
-            "tipo": "JCP",
-            "valor": "R$  0,22"
-        },
-        {
-            "ticker": "BRSR5",
-            "empresa": "Banco Banrisul",
-            "data_com": "11/09/26",
-            "pagamento": "28/09/26",
-            "tipo": "JCP",
-            "valor": "R$  0,22"
-        },
-        {
-            "ticker": "BRSR6",
-            "empresa": "Banco Banrisul",
-            "data_com": "11/09/26",
-            "pagamento": "28/09/26",
-            "tipo": "JCP",
-            "valor": "R$  0,22"
-        },
-        {
-            "ticker": "OPCT3",
-            "empresa": "Oceanpact",
-            "data_com": "16/09/26",
-            "pagamento": "25/09/26",
-            "tipo": "Red. Cap.",
-            "valor": "R$  0,01"
-        },
-        {
-            "ticker": "CAMB3",
-            "empresa": "Cambuci",
-            "data_com": "17/09/26",
-            "pagamento": "30/09/26",
-            "tipo": "JCP",
-            "valor": "R$  0,14"
-        },
-        {
-            "ticker": "WEGE3",
-            "empresa": "Weg",
-            "data_com": "18/09/26",
-            "pagamento": "10/03/27",
-            "tipo": "JCP",
-            "valor": "R$  0,11"
-        },
-        {
-            "ticker": "ABEV3",
-            "empresa": "Ambev",
-            "data_com": "21/09/26",
-            "pagamento": "31/12/26",
-            "tipo": "JCP",
-            "valor": "R$  0,07"
-        },
-        {
-            "ticker": "CSMG3",
-            "empresa": "Copasa",
-            "data_com": "21/09/26",
-            "pagamento": "09/11/26",
+            "ticker": "WLMM3",
+            "empresa": "Wlm Indústria E Comé...Wlm Indústria E Comércio",
+            "data_com": "09/10/26",
+            "pagamento": "05/11/26",
             "tipo": "JCP",
             "valor": "R$  0,26"
         },
         {
-            "ticker": "EMBJ3",
-            "empresa": "Embraer",
-            "data_com": "21/09/26",
-            "pagamento": "24/05/27",
+            "ticker": "WLMM4",
+            "empresa": "Wlm Indústria E Comé...Wlm Indústria E Comércio",
+            "data_com": "09/10/26",
+            "pagamento": "05/11/26",
             "tipo": "JCP",
-            "valor": "R$  0,22"
+            "valor": "R$  0,26"
         },
         {
-            "ticker": "INTB3",
-            "empresa": "Intelbras",
-            "data_com": "21/09/26",
-            "pagamento": "15/03/27",
+            "ticker": "BBDC3",
+            "empresa": "Banco Bradesco",
+            "data_com": "13/10/26",
+            "pagamento": "30/04/27",
             "tipo": "JCP",
-            "valor": "R$  0,06"
+            "valor": "R$  0,34"
         },
         {
-            "ticker": "MTSA3",
-            "empresa": "Metisa",
-            "data_com": "21/09/26",
-            "pagamento": "10/12/26",
+            "ticker": "BBDC4",
+            "empresa": "Banco Bradesco",
+            "data_com": "13/10/26",
+            "pagamento": "30/04/27",
             "tipo": "JCP",
-            "valor": "R$  0,50"
+            "valor": "R$  0,38"
         },
         {
-            "ticker": "MTSA4",
-            "empresa": "Metisa",
-            "data_com": "21/09/26",
-            "pagamento": "10/12/26",
-            "tipo": "JCP",
-            "valor": "R$  0,55"
+            "ticker": "IGTI11",
+            "empresa": "Jereissati",
+            "data_com": "15/10/26",
+            "pagamento": "29/10/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,17"
         },
         {
-            "ticker": "VBBR3",
-            "empresa": "Vibra Energia S.a....Vibra Energia S.a.",
-            "data_com": "21/09/26",
-            "pagamento": "16/11/27",
-            "tipo": "JCP",
-            "valor": "R$  0,42"
+            "ticker": "IGTI3",
+            "empresa": "Jereissati",
+            "data_com": "15/10/26",
+            "pagamento": "29/10/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,02"
+        },
+        {
+            "ticker": "IGTI4",
+            "empresa": "Jereissati",
+            "data_com": "15/10/26",
+            "pagamento": "29/10/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,07"
         },
         {
             "ticker": "ALOS3",
             "empresa": "Allos",
-            "data_com": "22/09/26",
-            "pagamento": "02/10/26",
+            "data_com": "22/10/26",
+            "pagamento": "04/11/26",
             "tipo": "Dividendos",
             "valor": "R$  0,29"
         },
         {
-            "ticker": "B3SA3",
-            "empresa": "B3",
-            "data_com": "22/09/26",
-            "pagamento": "07/10/26",
-            "tipo": "JCP",
-            "valor": "R$  0,08"
+            "ticker": "MDIA3",
+            "empresa": "M. Dias Branco",
+            "data_com": "22/10/26",
+            "pagamento": "30/10/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,03"
         },
         {
-            "ticker": "B3SA3",
-            "empresa": "B3",
-            "data_com": "22/09/26",
-            "pagamento": "07/10/26",
-            "tipo": "JCP",
-            "valor": "R$  0,15"
+            "ticker": "JHSF3",
+            "empresa": "Jhsf",
+            "data_com": "28/10/26",
+            "pagamento": "09/11/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,07"
         },
         {
-            "ticker": "CMIG3",
-            "empresa": "Cemig",
-            "data_com": "22/09/26",
-            "pagamento": "30/06/27",
+            "ticker": "ITUB3",
+            "empresa": "Banco Itaú",
+            "data_com": "30/10/26",
+            "pagamento": "01/12/26",
             "tipo": "JCP",
-            "valor": "R$  0,04"
+            "valor": "R$  0,02"
         },
         {
-            "ticker": "CMIG3",
-            "empresa": "Cemig",
-            "data_com": "22/09/26",
-            "pagamento": "30/12/27",
+            "ticker": "ITUB4",
+            "empresa": "Banco Itaú",
+            "data_com": "30/10/26",
+            "pagamento": "01/12/26",
             "tipo": "JCP",
-            "valor": "R$  0,04"
-        },
-        {
-            "ticker": "CMIG4",
-            "empresa": "Cemig",
-            "data_com": "22/09/26",
-            "pagamento": "30/12/27",
-            "tipo": "JCP",
-            "valor": "R$  0,04"
-        },
-        {
-            "ticker": "CMIG4",
-            "empresa": "Cemig",
-            "data_com": "22/09/26",
-            "pagamento": "30/06/27",
-            "tipo": "JCP",
-            "valor": "R$  0,04"
+            "valor": "R$  0,02"
         }
     ]
 }
