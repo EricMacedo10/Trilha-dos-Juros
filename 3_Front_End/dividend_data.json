@@ -1,5 +1,5 @@
 {
-    "last_update": "01/10/2026 14:07",
+    "last_update": "02/10/2026 13:29",
     "items": [
         {
             "ticker": "BBDC3",
@@ -59,7 +59,7 @@
         },
         {
             "ticker": "ALLD3",
-            "empresa": "Allied",
+            "empresa": "Allied Tecnologia...Allied Tecnologia",
             "data_com": "05/10/26",
             "pagamento": "12/11/26",
             "tipo": "JCP",
@@ -115,7 +115,7 @@
         },
         {
             "ticker": "IGTI11",
-            "empresa": "Jereissati",
+            "empresa": "Jereissati Participa...Jereissati Participações",
             "data_com": "15/10/26",
             "pagamento": "29/10/26",
             "tipo": "Dividendos",
@@ -123,7 +123,7 @@
         },
         {
             "ticker": "IGTI3",
-            "empresa": "Jereissati",
+            "empresa": "Jereissati Participa...Jereissati Participações",
             "data_com": "15/10/26",
             "pagamento": "29/10/26",
             "tipo": "Dividendos",
@@ -131,7 +131,7 @@
         },
         {
             "ticker": "IGTI4",
-            "empresa": "Jereissati",
+            "empresa": "Jereissati Participa...Jereissati Participações",
             "data_com": "15/10/26",
             "pagamento": "29/10/26",
             "tipo": "Dividendos",
