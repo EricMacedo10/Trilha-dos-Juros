@@ -1,5 +1,5 @@
 {
-    "last_update": "02/10/2026 13:29",
+    "last_update": "03/10/2026 12:11",
     "items": [
         {
             "ticker": "BBDC3",
@@ -64,6 +64,14 @@
             "pagamento": "12/11/26",
             "tipo": "JCP",
             "valor": "R$  0,63"
+        },
+        {
+            "ticker": "RADL3",
+            "empresa": "Rd Saúde (raia Droga...Rd Saúde (raia Drogasil)",
+            "data_com": "07/10/26",
+            "pagamento": "31/05/27",
+            "tipo": "JCP",
+            "valor": "R$  0,09"
         },
         {
             "ticker": "ISAE3",
