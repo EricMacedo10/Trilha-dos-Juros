@@ -9,6 +9,13 @@ module.exports = async (req, res) => {
         return res.status(200).end();
     }
 
+    // 🛡️ Segurança: Protege o endpoint contra acionamentos não autorizados se CRON_SECRET estiver definido
+    const expectedSecret = process.env.CRON_SECRET;
+    const providedSecret = req.headers['x-cron-secret'] || req.query.secret;
+    if (expectedSecret && providedSecret !== expectedSecret) {
+        return res.status(401).json({ error: 'Nao autorizado. Chave de seguranca x-cron-secret invalida ou ausente.' });
+    }
+
     const { turn } = req.query;
     if (!turn || !['morning', 'coffee', 'evening'].includes(turn)) {
         return res.status(400).json({ error: 'Turno invalido ou nao informado.' });

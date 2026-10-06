@@ -3,210 +3,1518 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aprenda | Trilha dos Juros - Educação Financeira</title>
+    <title>Aprenda | Trilha dos Juros — Educação Financeira & Método de Orçamento</title>
     
-    <meta name="description" content="Aprenda sobre investimentos, CDI, juros compostos e planejamento financeiro. Conteúdo exclusivo para dominar suas finanças.">
+    <meta name="description" content="Domine suas finanças com o Duelo Visual Poupança vs Renda Fixa, desmistificação dos medos da poupança, simulador interativo e o Método de Orçamento Familiar por Eric Macedo.">
+    <meta name="keywords" content="Poupança vs CDI, Duelo Poupança, Orçamento Familiar, Sair das Dívidas, Juros Compostos, Renda Fixa, Selic, Educação Financeira, Eric Macedo, SGA Invest">
     
+    <!-- Tipografia Oficial -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     
-    <link rel="stylesheet" href="css/style.css?v=606">
-    <link rel="stylesheet" href="css/components.css?v=606">
+    <!-- Estilos Globais -->
+    <link rel="stylesheet" href="css/style.css?v=695">
+    <link rel="stylesheet" href="css/components.css?v=695">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
     
     <style>
-        .blog-header {
-            text-align: center;
-            padding: 4rem 1rem 2rem;
-            margin-bottom: 2rem;
+        :root {
+            --emerald-glow: rgba(16, 185, 129, 0.25);
+            --emerald-border: rgba(16, 185, 129, 0.4);
+            --gold-glow: rgba(245, 158, 11, 0.25);
+            --gold-border: rgba(245, 158, 11, 0.4);
+            --card-glass: rgba(18, 24, 38, 0.75);
+            --card-border: rgba(255, 255, 255, 0.08);
         }
-        .blog-header h1 {
-            font-size: 3rem;
-            font-family: 'Outfit', sans-serif;
-            background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 1rem;
-        }
-        .blog-header p {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 4rem;
-        }
-        
-        .blog-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            overflow: hidden;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+        body {
+            background-color: #090d16;
+            color: var(--text-main, #f3f4f6);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            backdrop-filter: blur(10px);
+            background-image: 
+                radial-gradient(circle at 20% 15%, rgba(37, 99, 235, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 80% 40%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
+            background-attachment: fixed;
         }
-        .blog-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--brand-blue);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 5rem;
+            width: 100%;
+            box-sizing: border-box;
         }
-        
-        .blog-card-image {
-            height: 180px;
-            background: linear-gradient(45deg, #0f172a, #1e293b);
+
+        /* ==========================================================================
+           1. HERO SECTION: O ESPECIALISTA (ERIC MACEDO)
+           ========================================================================== */
+        .author-hero-card {
+            background: var(--card-glass);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .author-hero-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.6), rgba(16, 185, 129, 0.6), transparent);
+        }
+
+        .author-photo-wrapper {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto;
+        }
+
+        .author-photo-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+            display: block;
+        }
+
+        .author-badge-overlay {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 15, 29, 0.95);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #60a5fa;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+
+        .author-info-content h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            margin: 0 0 0.5rem;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .author-credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.25rem;
+        }
+
+        .credential-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .credential-pill.highlight {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.3);
+            color: #34d399;
+            font-weight: 600;
+        }
+
+        .author-quote {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+            margin: 0 0 1.5rem;
+            font-style: italic;
+            border-left: 3px solid #3b82f6;
+            padding-left: 1rem;
+        }
+
+        /* Barra de Jornada do Usuário */
+        .user-journey-track {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .journey-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .journey-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            position: relative;
+        }
+
+        .journey-step-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .journey-step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.4);
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-        }
-        .blog-card-image i {
-            font-size: 4rem;
-            color: rgba(255, 255, 255, 0.1);
-        }
-        .blog-tag {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: rgba(59, 130, 246, 0.2);
-            color: #60a5fa;
-            padding: 4px 10px;
-            border-radius: 20px;
+            font-weight: 700;
             font-size: 0.75rem;
-            font-weight: 600;
-            border: 1px solid rgba(59, 130, 246, 0.3);
+            flex-shrink: 0;
         }
-        .blog-tag.investimentos { background: rgba(16, 185, 129, 0.2); color: #34d399; border-color: rgba(16, 185, 129, 0.3); }
-        .blog-tag.planejamento { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }
-        
-        .blog-card-content {
-            padding: 1.5rem;
-            flex-grow: 1;
+
+        .journey-step-item.active .journey-step-num {
+            background: #10b981;
+            color: #042f2e;
+            border-color: #34d399;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+        }
+
+        .journey-step-item.active {
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .author-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-journey-start {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-journey-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-sga-institutional {
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s;
+        }
+
+        .btn-sga-institutional:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        /* ==========================================================================
+           2. BANNER DESTAQUE: MÉTODO ORÇAMENTO FAMILIAR (GUIA / LIVRO DIGITAL)
+           ========================================================================== */
+        .book-promo-banner {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 60%, rgba(30, 41, 59, 0.8) 100%);
+            border: 1px solid var(--emerald-border);
+            border-radius: 20px;
+            padding: 2rem 2.5rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: 0 15px 35px rgba(6, 78, 59, 0.25);
+        }
+
+        .book-promo-banner::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .book-promo-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .book-tag-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.25);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: #6ee7b7;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+        }
+
+        .book-promo-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.7rem;
+            color: #fff;
+            margin: 0 0 0.5rem;
+            line-height: 1.2;
+        }
+
+        .book-promo-title span {
+            color: #34d399;
+        }
+
+        .book-promo-desc {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            max-width: 650px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .btn-waitlist {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #022c22;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-waitlist:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.6);
+            background: linear-gradient(135deg, #34d399, #10b981);
+        }
+
+        /* ==========================================================================
+           3. O DUELO VISUAL INTERATIVO (POUPANÇA VS RENDA FIXA COM SLIDER)
+           ========================================================================== */
+        .poupanca-duel-section {
+            background: var(--card-glass);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 4rem;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .poupanca-duel-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #38bdf8, #10b981);
+        }
+
+        .duel-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 2rem;
+        }
+
+        .duel-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #fbbf24;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+        }
+
+        .duel-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            color: #fff;
+            margin: 0 0 0.75rem;
+            line-height: 1.2;
+        }
+
+        .duel-desc {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Caixa do Slider */
+        .slider-control-box {
+            background: rgba(10, 15, 29, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 1.75rem 2rem;
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .slider-label {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .slider-val-display {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 1.25rem;
+            text-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+        }
+
+        .money-slider {
+            width: 100%;
+            height: 10px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .money-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #38bdf8;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.9);
+            border: 3px solid #fff;
+            transition: transform 0.15s;
+        }
+
+        .money-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Grade do Duelo das Barras */
+        .bars-duel-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .duel-bar-card {
+            background: rgba(10, 15, 29, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 1.75rem;
+            text-align: center;
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s;
         }
-        .blog-card-title {
-            font-size: 1.25rem;
+
+        .duel-bar-card.cdi {
+            border-color: rgba(16, 185, 129, 0.4);
+            background: linear-gradient(180deg, rgba(6, 78, 59, 0.25) 0%, rgba(10, 15, 29, 0.85) 100%);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.15);
+        }
+
+        .bar-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .bar-visual-wrap {
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            position: relative;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+        }
+
+        .bar-column {
+            width: 100px;
+            border-radius: 12px 12px 0 0;
+            transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 10px;
+            font-weight: 800;
             font-family: 'Outfit', sans-serif;
-            color: var(--text-main);
-            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .bar-column.poupanca {
+            background: linear-gradient(180deg, #fbbf24, #d97706);
+            color: #451a03;
+        }
+
+        .bar-column.cdi {
+            background: linear-gradient(180deg, #34d399, #059669);
+            color: #022c22;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+        }
+
+        .bar-yield-badge {
+            font-size: 1.6rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .bar-rate-sub {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* Linha Tracejada de Inflação */
+        .inflation-cut-line {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px dashed rgba(239, 68, 68, 0.4);
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            color: #fca5a5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        /* Banner de Ganho Real no Bolso */
+        .real-gain-banner {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.1) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            border-radius: 18px;
+            padding: 1.75rem 2rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15);
+        }
+
+        .gain-val-highlight {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #34d399;
+            text-shadow: 0 0 25px rgba(16, 185, 129, 0.5);
+            margin: 0.25rem 0;
+        }
+
+        /* Tradução para Coisas Reais (Poder de Compra) */
+        .real-things-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .real-thing-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .real-thing-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .real-thing-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .real-thing-desc {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        /* ==========================================================================
+           4. OS 3 MITOS DA POUPANÇA (DESMISTIFICADOS DE FORMA VISUAL)
+           ========================================================================== */
+        .myths-section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .myths-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .myth-card {
+            background: var(--card-glass);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s;
+        }
+
+        .myth-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .myth-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f87171;
+            margin-bottom: 1rem;
+        }
+
+        .myth-reality {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .myth-reality strong {
+            color: #34d399;
+        }
+
+        /* ==========================================================================
+           5. CHAMADA DE CONTATO HUMANA (ERIC / SGA INVEST)
+           ========================================================================== */
+        .human-contact-card {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.15) 0%, rgba(15, 23, 42, 0.85) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            border-radius: 20px;
+            padding: 2rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .contact-btn-insta {
+            background: linear-gradient(135deg, #e1306c, #fd1d1d, #f56040);
+            color: #fff;
+            padding: 14px 26px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            box-shadow: 0 6px 25px rgba(225, 48, 108, 0.4);
+            transition: all 0.2s;
+        }
+
+        .contact-btn-insta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(225, 48, 108, 0.6);
+        }
+
+        /* ==========================================================================
+           6. SEÇÃO: ARTIGOS COMPLEMENTARES
+           ========================================================================== */
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            color: #fff;
+            margin: 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header p {
+            color: #94a3b8;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .insight-card {
+            background: var(--card-glass);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .insight-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-number-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        .insight-card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            color: #fff;
+            margin: 0.75rem 0;
             line-height: 1.3;
         }
-        .blog-card-excerpt {
-            color: var(--text-muted);
+
+        .insight-card-desc {
+            color: #94a3b8;
             font-size: 0.9rem;
             line-height: 1.6;
             margin-bottom: 1.5rem;
             flex-grow: 1;
         }
-        .blog-card-footer {
+
+        .insight-card-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding-top: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
-        .blog-read-more {
-            color: var(--brand-blue);
+
+        .card-read-link {
+            color: #60a5fa;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             display: flex;
             align-items: center;
             gap: 5px;
             transition: color 0.2s;
         }
-        .blog-card:hover .blog-read-more {
-            color: #60a5fa;
+
+        .card-read-link:hover {
+            color: #93c5fd;
         }
-        .blog-date {
-            color: rgba(255, 255, 255, 0.3);
+
+        .read-time-pill {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        /* ==========================================================================
+           RODAPÉ DE COMPLIANCE CVM & SGA INVEST
+           ========================================================================== */
+        .compliance-box {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .compliance-text {
             font-size: 0.8rem;
+            color: #64748b;
+            line-height: 1.5;
+            max-width: 800px;
+        }
+
+        .compliance-text strong {
+            color: #94a3b8;
+        }
+
+        .btn-sga-advisory {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #93c5fd;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-sga-advisory:hover {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: #60a5fa;
+            color: #fff;
+        }
+
+        /* ==========================================================================
+           MODAL DE CAPTURA (LISTA DE ESPERA DO LIVRO)
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .modal-card {
+            background: #0f172a;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .modal-close-btn:hover {
+            color: #fff;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: #fff;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-submit-modal {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #022c22;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .btn-submit-modal:hover {
+            background: linear-gradient(135deg, #34d399, #10b981);
+        }
+
+        /* ==========================================================================
+           RESPONSIVIDADE
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .author-hero-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 2rem 1.5rem;
+            }
+            .author-quote {
+                border-left: none;
+                border-top: 2px solid #3b82f6;
+                padding-left: 0;
+                padding-top: 1rem;
+            }
+            .journey-steps {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+            .author-actions {
+                justify-content: center;
+            }
+            .bars-duel-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .real-things-grid {
+                grid-template-columns: 1fr;
+            }
+            .myths-grid {
+                grid-template-columns: 1fr;
+            }
+            .human-contact-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 1.5rem;
+            }
+            .insights-grid {
+                grid-template-columns: 1fr;
+            }
+            .book-promo-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+            }
+            .compliance-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
     </style>
 </head>
 <body>
-    <header class="main-header" style="z-index: 1100;">
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
-            <a href="index.html" class="logo" style="text-decoration: none;">
-                <i class="ph-fill ph-trend-up"></i>
+
+    <!-- Cabeçalho Institucional -->
+    <header class="main-header" style="z-index: 1100; border-bottom: 1px solid rgba(255,255,255,0.06); background: rgba(9, 13, 22, 0.85); backdrop-filter: blur(12px);">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem;">
+            <a href="index.html" class="logo" style="text-decoration: none; display: flex; align-items: center; gap: 8px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.25rem; color: #fff;">
+                <img src="assets/logo_trilha.png" alt="Logo Trilha dos Juros" style="height: 28px; width: auto;" onerror="this.style.display='none'">
                 Trilha dos Juros
             </a>
             <nav class="pill-nav">
-                <a href="index.html" class="nav-btn" style="text-decoration: none; display: flex; align-items: center; gap: 5px;">
-                    <i class="ph-bold ph-arrow-left"></i> Voltar para Ferramentas
+                <a href="index.html" class="nav-btn" style="text-decoration: none; display: flex; align-items: center; gap: 6px; color: #cbd5e1; font-size: 0.85rem; padding: 6px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px;">
+                    <i class="ph-bold ph-arrow-left"></i> Voltar para o Simulador
                 </a>
             </nav>
         </div>
     </header>
 
-    <main class="container">
-        <div class="blog-header">
-            <h1>Arsenal do Conhecimento</h1>
-            <p>Artigos aprofundados, guias práticos e estratégias para você dominar o mercado financeiro e blindar o seu patrimônio.</p>
-        </div>
+    <!-- Conteúdo Principal -->
+    <main class="page-container">
 
-        <div class="blog-grid">
-            <article class="blog-card">
-                <div class="blog-card-image">
-                    <i class="ph-fill ph-chart-line-up"></i>
-                    <span class="blog-tag investimentos">Investimentos</span>
+        <!-- 1. HERO SECTION: O ESPECIALISTA (ERIC MACEDO) -->
+        <section class="author-hero-card">
+            <div class="author-photo-wrapper">
+                <img src="assets/eric_macedo.jpg" alt="Eric Macedo" class="author-photo-img" onerror="this.src='assets/favicon.png'">
+                <div class="author-badge-overlay">
+                    <i class="ph-fill ph-seal-check" style="color: #38bdf8;"></i> Especialista Financeiro
                 </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">O que é o CDI e como ele dita o ritmo dos seus investimentos?</h2>
-                    <p class="blog-card-excerpt">Entenda definitivamente a diferença entre Selic e Taxa DI, e descubra porque render "100% do CDI" se tornou o padrão ouro da renda fixa brasileira.</p>
-                    <div class="blog-card-footer">
-                        <a href="artigo-cdi.html" class="blog-read-more">Ler artigo <i class="ph-bold ph-arrow-right"></i></a>
-                        <span class="blog-date">Leitura de 4 min</span>
+            </div>
+
+            <div class="author-info-content">
+                <h1>Eric Macedo</h1>
+                <div class="author-credentials">
+                    <span class="credential-pill highlight"><i class="ph-bold ph-briefcase"></i> Assessor de Investimentos (SGA Invest)</span>
+                    <span class="credential-pill"><i class="ph-bold ph-chart-line-up"></i> 20+ Anos em Finanças & Tesouraria</span>
+                    <span class="credential-pill"><i class="ph-bold ph-cpu"></i> Orquestrador de IA & FinOps</span>
+                </div>
+
+                <p class="author-quote">
+                    “Dominar suas finanças é o primeiro passo para a verdadeira liberdade. O mercado financeiro parece complicado de propósito; o meu papel é tirar o véu dos juros e te entregar o cálculo real.”
+                </p>
+
+                <!-- Barra da Jornada do Usuário -->
+                <div class="user-journey-track">
+                    <div class="journey-label">
+                        <i class="ph-bold ph-compass"></i> Sua Jornada Patrimonial Recomendada:
+                    </div>
+                    <div class="journey-steps">
+                        <div class="journey-step-item active">
+                            <div class="journey-step-num">1</div>
+                            <span>Conhecimento Base (Orçamento & Dívidas)</span>
+                        </div>
+                        <div class="journey-step-item">
+                            <div class="journey-step-num">2</div>
+                            <span>Estratégia (Poupança vs CDI & Selic)</span>
+                        </div>
+                        <div class="journey-step-item">
+                            <div class="journey-step-num">3</div>
+                            <span>Construção de Riqueza (Juros Compostos)</span>
+                        </div>
                     </div>
                 </div>
-            </article>
 
-            <article class="blog-card">
-                <div class="blog-card-image">
-                    <i class="ph-fill ph-wallet"></i>
-                    <span class="blog-tag planejamento">Planejamento</span>
+                <div class="author-actions">
+                    <a href="#duelo-poupanca" class="btn-journey-start">
+                        <i class="ph-bold ph-chart-bar"></i> Ver Duelo Poupança vs CDI
+                    </a>
+                    <a href="https://www.instagram.com/sga_invest/" target="_blank" rel="noopener noreferrer" class="btn-sga-institutional">
+                        <i class="ph-bold ph-instagram-logo"></i> Conhecer SGA Invest
+                    </a>
                 </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">Orçamento Inteligente: A Regra 50/30/20 na prática</h2>
-                    <p class="blog-card-excerpt">Pare de fechar o mês no vermelho. Aprenda o método mais eficaz de divisão de renda para equilibrar contas essenciais, desejos pessoais e construção de riqueza.</p>
-                    <div class="blog-card-footer">
-                        <a href="artigo-orcamento.html" class="blog-read-more">Ler artigo <i class="ph-bold ph-arrow-right"></i></a>
-                        <span class="blog-date">Leitura de 5 min</span>
+            </div>
+        </section>
+
+        <!-- 2. BANNER DESTAQUE: MÉTODO ORÇAMENTO FAMILIAR (GUIA / LIVRO DIGITAL) -->
+        <section class="book-promo-banner">
+            <div class="book-promo-content">
+                <span class="book-tag-badge">
+                    <i class="ph-fill ph-sparkle"></i> Lançamento Oficial & Lista de Espera
+                </span>
+                <h2 class="book-promo-title">
+                    GUIA PRÁTICO: <span>MÉTODO ORÇAMENTO FAMILIAR</span>
+                </h2>
+                <p class="book-promo-desc">
+                    Da Dívida ao Investimento: aprenda o método passo a passo para organizar as contas da casa, renegociar pendências com desconto de até 80% e montar sua reserva segura com a nova taxa Selic.
+                </p>
+            </div>
+            <div>
+                <button class="btn-waitlist" onclick="openWaitlistModal()">
+                    <i class="ph-bold ph-envelope-simple-open"></i> Entrar na Lista de Espera
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. O DUELO VISUAL INTERATIVO: POUPANÇA VS RENDA FIXA (SLIDER & BARRAS 2D) -->
+        <section id="duelo-poupanca" class="poupanca-duel-section">
+            <div class="duel-header">
+                <span class="duel-badge"><i class="ph-fill ph-lightning"></i> Duelo Visual Interativo</span>
+                <h2 class="duel-title">Quanto Você Está Deixando na Mesa para o Banco?</h2>
+                <p class="duel-desc">
+                    Arraste a barra com o valor que você tem guardado na poupança e veja em tempo real o que acontece com o seu dinheiro em 1 ano:
+                </p>
+            </div>
+
+            <!-- Controle do Slider -->
+            <div class="slider-control-box">
+                <div class="slider-label">
+                    <span><i class="ph-bold ph-hand-pointing"></i> Arraste o valor guardado:</span>
+                    <span style="color: #94a3b8; font-size: 0.8rem;">Min: R$ 1.000 / Max: R$ 100.000</span>
+                </div>
+                <div class="slider-val-display" id="sliderValDisplay">R$ 10.000</div>
+                <input type="range" id="moneySlider" class="money-slider" min="1000" max="100000" step="1000" value="10000" oninput="updateDuelValues(this.value)">
+            </div>
+
+            <!-- Linha de Corte da Inflação -->
+            <div class="inflation-cut-line">
+                <span><i class="ph-bold ph-warning"></i> <strong>Aumento dos Preços (Inflação IPCA ~4,20%):</strong> <span id="inflationVal">R$ 420</span></span>
+                <span>O mínimo que seu dinheiro precisa render para não perder valor de compra</span>
+            </div>
+
+            <!-- As 2 Barras Contrastantes (2D) -->
+            <div class="bars-duel-container">
+                
+                <!-- Card 1: Poupança -->
+                <div class="duel-bar-card">
+                    <div class="bar-card-header" style="color: #fbbf24;">
+                        <i class="ph-fill ph-bank"></i> Na Poupança Tradicional
+                    </div>
+                    <div class="bar-visual-wrap">
+                        <div class="bar-column poupanca" id="poupancaBar" style="height: 90px;">
+                            <span id="poupancaBarVal">R$ 617</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bar-yield-badge" style="color: #fbbf24;" id="poupancaTotalDisplay">R$ 10.617</div>
+                        <div class="bar-rate-sub">Rendimento de ~6,17% ao ano (TR + 0,5% a.m.)</div>
                     </div>
                 </div>
-            </article>
 
-            <article class="blog-card">
-                <div class="blog-card-image">
-                    <i class="ph-fill ph-trend-up"></i>
-                    <span class="blog-tag investimentos">Matemática</span>
-                </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">A Mágica dos Juros Compostos: O Segredo do Longo Prazo</h2>
-                    <p class="blog-card-excerpt">Descubra como o tempo é o seu maior aliado nos investimentos. Entenda o efeito "bola de neve" que enriquece investidores consistentes.</p>
-                    <div class="blog-card-footer">
-                        <a href="artigo-juros-compostos.html" class="blog-read-more">Ler artigo <i class="ph-bold ph-arrow-right"></i></a>
-                        <span class="blog-date">Leitura de 4 min</span>
+                <!-- Card 2: CDB 100% / Renda Fixa Segura -->
+                <div class="duel-bar-card cdi">
+                    <div class="bar-card-header" style="color: #34d399;">
+                        <i class="ph-fill ph-trend-up"></i> No CDB Seguro (100% CDI)
+                    </div>
+                    <div class="bar-visual-wrap">
+                        <div class="bar-column cdi" id="cdiBar" style="height: 180px;">
+                            <span id="cdiBarVal">R$ 1.126</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bar-yield-badge" style="color: #34d399;" id="cdiTotalDisplay">R$ 11.126</div>
+                        <div class="bar-rate-sub">Rendimento líquido de ~11,26% a.a. (Já descontado o IR do governo!)</div>
                     </div>
                 </div>
-            </article>
-        </div>
+
+            </div>
+
+            <!-- Banner de Ganho Real no Bolso -->
+            <div class="real-gain-banner">
+                <div style="font-size: 0.95rem; color: #cbd5e1; font-weight: 600;">
+                    Diferença líquida que sobra no seu bolso:
+                </div>
+                <div class="gain-val-highlight" id="gainDiffDisplay">+ R$ 509 a mais</div>
+                <div style="font-size: 0.85rem; color: #94a3b8;">
+                    Sem correr nenhum risco a mais e com a mesmíssima proteção do FGC (Fundo Garantidor).
+                </div>
+            </div>
+
+            <!-- Tradução para Coisas Reais (Poder de Compra) -->
+            <div class="real-things-grid">
+                <div class="real-thing-card">
+                    <div class="real-thing-icon">🛒</div>
+                    <div class="real-thing-title">Compras de Supermercado</div>
+                    <div class="real-thing-desc" id="thingMarket">Equivale a 1 compra de mês cheia ou mantimentos frescos para a família.</div>
+                </div>
+                <div class="real-thing-card">
+                    <div class="real-thing-icon">💡</div>
+                    <div class="real-thing-title">Conta de Luz Paga</div>
+                    <div class="real-thing-desc" id="thingEnergy">Paga até 2 faturas mensais inteiras de energia elétrica da sua residência.</div>
+                </div>
+                <div class="real-thing-card">
+                    <div class="real-thing-icon">⛽</div>
+                    <div class="real-thing-title">Tanque de Combustível</div>
+                    <div class="real-thing-desc" id="thingFuel">Enche até 2 tanques completos de gasolina para o seu carro.</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="index.html" class="btn-journey-start" style="padding: 12px 28px; font-size: 1rem;">
+                    <i class="ph-bold ph-calculator"></i> Simular Prazos Maiores no Trilha dos Juros
+                </a>
+            </div>
+        </section>
+
+        <!-- 4. OS 3 MITOS DA POUPANÇA (DESMISTIFICADOS DE FORMA VISUAL) -->
+        <section>
+            <h3 class="myths-section-title">
+                <i class="ph-bold ph-shield-warning" style="color: #fbbf24;"></i> Os 3 Grandes Mitos que Deixam Seu Dinheiro Preso na Poupança
+            </h3>
+
+            <div class="myths-grid">
+                
+                <!-- Mito 1: Segurança -->
+                <div class="myth-card">
+                    <div class="myth-header">
+                        <i class="ph-bold ph-x-circle"></i> Mito: "E se o banco quebrar?"
+                    </div>
+                    <p class="myth-reality">
+                        <strong>A Realidade:</strong> Tanto a Poupança quanto o CDB são protegidos pela mesma lei: o <strong>FGC (Fundo Garantidor de Créditos)</strong> cobre até R$ 250.000 por CPF e por banco. O risco de segurança é exatamente idêntico.
+                    </p>
+                </div>
+
+                <!-- Mito 2: Imposto de Renda -->
+                <div class="myth-card">
+                    <div class="myth-header">
+                        <i class="ph-bold ph-x-circle"></i> Mito: "O Imposto vai comer tudo"
+                    </div>
+                    <p class="myth-reality">
+                        <strong>A Realidade:</strong> O imposto é descontado <strong>automaticamente pelo banco</strong> no momento do resgate, sem nenhuma burocracia. Mesmo pagando o imposto, <strong>sobra quase o dobro de dinheiro no seu bolso</strong> comparado à poupança.
+                    </p>
+                </div>
+
+                <!-- Mito 3: Liquidez no Fim de Semana -->
+                <div class="myth-card">
+                    <div class="myth-header">
+                        <i class="ph-bold ph-x-circle"></i> Mito: "Não posso resgatar no domingo"
+                    </div>
+                    <p class="myth-reality">
+                        <strong>A Realidade:</strong> O CDB de <strong>Liquidez Diária</strong> permite resgates rápidos pelo próprio aplicativo do banco ou corretora, caindo na sua conta corrente via Pix para qualquer emergência.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. CHAMADA DE CONTATO HUMANO (ERIC / SGA INVEST) -->
+        <section class="human-contact-card">
+            <div>
+                <span class="card-tag-pill blue" style="margin-bottom: 0.5rem;">Atendimento Pessoal & Educacional</span>
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; color: #fff; margin: 0 0 0.5rem;">
+                    Ainda com receio de tirar seu dinheiro da Poupança?
+                </h3>
+                <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; margin: 0; max-width: 650px;">
+                    É totalmente normal ter receio quando se trata do dinheiro do seu trabalho. Fale diretamente com a equipe do Eric na SGA Invest pelo Instagram oficial. Tiramos todas as suas dúvidas com transparência, sem termos difíceis e sem nenhum custo.
+                </p>
+            </div>
+            <div>
+                <a href="https://www.instagram.com/sga_invest/" target="_blank" rel="noopener noreferrer" class="contact-btn-insta">
+                    <i class="ph-bold ph-instagram-logo"></i> Falar com Eric na SGA
+                </a>
+            </div>
+        </section>
+
+        <!-- 6. SEÇÃO DE ARTIGOS COMPLEMENTARES -->
+        <section>
+            <div class="section-header">
+                <h2><i class="ph-bold ph-newspaper" style="color: #60a5fa;"></i> Artigos & Guias Detalhados</h2>
+                <p>Mergulhe na matemática e nas regras práticas para organizar suas finanças:</p>
+            </div>
+
+            <div class="insights-grid">
+                
+                <!-- Card 1: Juros Compostos -->
+                <article class="insight-card">
+                    <span class="card-number-badge">01</span>
+                    <div>
+                        <span class="card-tag-pill emerald">Matemática Pura</span>
+                        <h4 class="insight-card-title">A Mágica dos Juros Compostos: O Efeito da Bola de Neve</h4>
+                        <p class="insight-card-desc">
+                            Descubra como o fator tempo multiplica seus aportes no longo prazo. Entenda por que a disciplina supera a busca por "atalhos milagrosos".
+                        </p>
+                    </div>
+                    <div class="insight-card-footer">
+                        <a href="artigo-juros-compostos.html" class="card-read-link">
+                            Ler Artigo <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                        <span class="read-time-pill"><i class="ph-bold ph-clock"></i> 4 min</span>
+                    </div>
+                </article>
+
+                <!-- Card 2: Orçamento 50/30/20 -->
+                <article class="insight-card">
+                    <span class="card-number-badge">02</span>
+                    <div>
+                        <span class="card-tag-pill blue">Gestão Pessoal</span>
+                        <h4 class="insight-card-title">Orçamento Inteligente: A Regra 50/30/20 na Prática</h4>
+                        <p class="insight-card-desc">
+                            Pare de fechar o mês no vermelho. Aprenda a equilibrar despesas essenciais, desejos pessoais e a parcela sagrada para seu futuro patrimônio.
+                        </p>
+                    </div>
+                    <div class="insight-card-footer">
+                        <a href="artigo-orcamento.html" class="card-read-link">
+                            Ler Artigo <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                        <span class="read-time-pill"><i class="ph-bold ph-clock"></i> 5 min</span>
+                    </div>
+                </article>
+
+                <!-- Card 3: Gestão de Dívidas -->
+                <article class="insight-card">
+                    <span class="card-number-badge">03</span>
+                    <div>
+                        <span class="card-tag-pill emerald">Sair do Vermelho</span>
+                        <h4 class="insight-card-title">Gestão Eficaz de Dívidas: Como Quitar e Começar a Poupar</h4>
+                        <p class="insight-card-desc">
+                            Cheque especial e rotativo cobram juros abusivos. Veja a ordem prioritária de quitação e táticas práticas para negociar com bancos.
+                        </p>
+                    </div>
+                    <div class="insight-card-footer">
+                        <a href="artigo-orcamento.html" class="card-read-link">
+                            Ver Estratégia <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                        <span class="read-time-pill"><i class="ph-bold ph-clock"></i> 6 min</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 7. COMPLIANCE REGULATÓRIO CVM & SGA INVEST -->
+        <section class="compliance-box">
+            <div class="compliance-text">
+                <strong><i class="ph-bold ph-shield-check"></i> Conformidade Regulatória & Isenção de Responsabilidade (CVM):</strong><br>
+                Os conteúdos, simulações, taxas e materiais apresentados nesta plataforma possuem finalidade estritamente educacional, informativa e de modelagem matemática. Não constituem recomendação de investimento, análise de valores mobiliários, consultoria financeira ou oferta de produtos. A rentabilidade passada não representa garantia de rentabilidade futura. Para atendimento institucional devidamente registrado na CVM, consulte a SGA Invest.
+            </div>
+            <div>
+                <a href="https://www.instagram.com/sga_invest/" target="_blank" rel="noopener noreferrer" class="btn-sga-advisory">
+                    <i class="ph-bold ph-instagram-logo"></i> SGA Invest Oficial
+                </a>
+            </div>
+        </section>
+
     </main>
 
-    <footer class="app-footer">
-        <div class="container footer-content" style="display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 2rem;">
-            <p style="color: var(--text-muted); font-size: 0.85rem;">&copy; 2026 Trilha dos Juros. Todos os direitos reservados.</p>
-            <div style="display: flex; gap: 1rem;">
-                <a href="termos.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem;">Termos de Uso</a>
-                <a href="privacidade.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem;">Privacidade</a>
+    <!-- Rodapé -->
+    <footer class="app-footer" style="background: #070a12; border-top: 1px solid rgba(255,255,255,0.06); padding: 2rem 0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <p style="color: #64748b; font-size: 0.85rem; margin: 0;">
+                &copy; 2026 Trilha dos Juros. Desenvolvido com rigor matemático por Eric Macedo.
+            </p>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="termos.html" style="color: #94a3b8; text-decoration: none; font-size: 0.85rem;">Termos de Uso</a>
+                <a href="privacidade.html" style="color: #94a3b8; text-decoration: none; font-size: 0.85rem;">Privacidade</a>
+                <a href="index.html" style="color: #60a5fa; text-decoration: none; font-size: 0.85rem;">Simulador</a>
             </div>
         </div>
     </footer>
+
+    <!-- MODAL DE CAPTURA: LISTA DE ESPERA DO LIVRO -->
+    <div class="modal-backdrop" id="waitlistModal">
+        <div class="modal-card">
+            <button class="modal-close-btn" onclick="closeWaitlistModal()">&times;</button>
+            
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <span class="book-tag-badge" style="margin-bottom: 0.5rem;">
+                    <i class="ph-fill ph-book-bookmark"></i> Lista Prioritária
+                </span>
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.4rem; color: #fff; margin: 0.5rem 0 0.25rem;">
+                    Método Orçamento Familiar
+                </h3>
+                <p style="color: #94a3b8; font-size: 0.85rem; margin: 0;">
+                    Cadastre-se para receber o primeiro capítulo gratuito e garantir condições especiais no lançamento.
+                </p>
+            </div>
+
+            <form id="waitlistForm" onsubmit="handleWaitlistSubmit(event)">
+                <div class="form-group">
+                    <label for="waitlistName">Seu Nome Completo</label>
+                    <input type="text" id="waitlistName" class="form-control" placeholder="Ex: Eric Macedo" required>
+                </div>
+                <div class="form-group">
+                    <label for="waitlistPhone">WhatsApp com DDD</label>
+                    <input type="tel" id="waitlistPhone" class="form-control" placeholder="(11) 99999-9999" required>
+                </div>
+                <div class="form-group">
+                    <label for="waitlistEmail">Seu Melhor E-mail</label>
+                    <input type="email" id="waitlistEmail" class="form-control" placeholder="seuemail@exemplo.com" required>
+                </div>
+                <button type="submit" class="btn-submit-modal">
+                    Garantir Vaga na Lista de Espera <i class="ph-bold ph-check"></i>
+                </button>
+            </form>
+
+            <div id="waitlistSuccess" style="display: none; text-align: center; padding: 1.5rem 0;">
+                <i class="ph-fill ph-check-circle" style="font-size: 3rem; color: #34d399; margin-bottom: 0.5rem;"></i>
+                <h4 style="color: #fff; font-family: 'Outfit', sans-serif; margin: 0 0 0.5rem;">Inscrição Confirmada!</h4>
+                <p style="color: #94a3b8; font-size: 0.85rem; margin: 0;">
+                    Você já está na lista prioritária. Entraremos em contato com os materiais exclusivos!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts Interativos da Página -->
+    <script>
+        // Modal de Lista de Espera
+        function openWaitlistModal() {
+            document.getElementById('waitlistModal').style.display = 'flex';
+        }
+
+        function closeWaitlistModal() {
+            document.getElementById('waitlistModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('waitlistModal');
+            if (event.target === modal) {
+                closeWaitlistModal();
+            }
+        };
+
+        function handleWaitlistSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('waitlistName').value.trim();
+            const phone = document.getElementById('waitlistPhone').value.trim();
+            const email = document.getElementById('waitlistEmail').value.trim();
+
+            if (!name || !phone || !email) return;
+
+            const leads = JSON.parse(localStorage.getItem('@trilha_livro_leads') || '[]');
+            leads.push({
+                name,
+                phone,
+                email,
+                date: new Date().toISOString()
+            });
+            localStorage.setItem('@trilha_livro_leads', JSON.stringify(leads));
+
+            document.getElementById('waitlistForm').style.display = 'none';
+            document.getElementById('waitlistSuccess').style.display = 'block';
+
+            setTimeout(() => {
+                closeWaitlistModal();
+                document.getElementById('waitlistForm').reset();
+                document.getElementById('waitlistForm').style.display = 'block';
+                document.getElementById('waitlistSuccess').style.display = 'none';
+            }, 3000);
+        }
+
+        // =========================================================================
+        // MOTOR DO DUELO VISUAL POUPANÇA VS CDI (SLIDER DINÂMICO)
+        // =========================================================================
+        const fmtBRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
+        function updateDuelValues(val) {
+            const amount = parseFloat(val);
+
+            // Premissas Oficiais:
+            // Poupança: 6,17% a.a. (TR + 0,5% a.m.)
+            // CDI: 13,65% a.a. (Selic Meta 13,75%)
+            // IR 1 ano (17,5%): Alíquota líquida efetiva do CDI = 13,65% * (1 - 0.175) = 11,26% a.a.
+            // Inflação IPCA estimada: 4,20% a.a.
+            
+            const poupancaYield = amount * 0.0617;
+            const cdiNetYield = amount * 0.1126;
+            const inflationCost = amount * 0.0420;
+            const diffGain = cdiNetYield - poupancaYield;
+
+            // Atualiza Textos
+            document.getElementById('sliderValDisplay').textContent = fmtBRL.format(amount);
+            document.getElementById('inflationVal').textContent = fmtBRL.format(inflationCost);
+
+            document.getElementById('poupancaBarVal').textContent = fmtBRL.format(poupancaYield);
+            document.getElementById('poupancaTotalDisplay').textContent = fmtBRL.format(amount + poupancaYield);
+
+            document.getElementById('cdiBarVal').textContent = fmtBRL.format(cdiNetYield);
+            document.getElementById('cdiTotalDisplay').textContent = fmtBRL.format(amount + cdiNetYield);
+
+            document.getElementById('gainDiffDisplay').textContent = `+ ${fmtBRL.format(diffGain)} a mais`;
+
+            // Alturas das Barras (Proporção visual 2D com max 180px)
+            // Barra do CDI é a referência (180px)
+            // Barra da poupança é proporcional: (0.0617 / 0.1126) * 180 = ~98px
+            const maxBarHeight = 180;
+            const poupancaHeight = Math.max(40, (poupancaYield / cdiNetYield) * maxBarHeight);
+            document.getElementById('poupancaBar').style.height = `${poupancaHeight}px`;
+            document.getElementById('cdiBar').style.height = `${maxBarHeight}px`;
+
+            // Atualização Dinâmica das Coisas Reais (Poder de Compra)
+            const marketMultiplier = Math.max(1, Math.round(diffGain / 400));
+            const energyMultiplier = Math.max(1, Math.round(diffGain / 250));
+            const fuelMultiplier = Math.max(1, Math.round(diffGain / 280));
+
+            document.getElementById('thingMarket').textContent = `Equivale a aproximadamente ${marketMultiplier} compra(s) de mês completa(s) para a casa.`;
+            document.getElementById('thingEnergy').textContent = `Paga aproximadamente ${energyMultiplier} conta(s) de luz inteira(s) da sua residência.`;
+            document.getElementById('thingFuel').textContent = `Enche aproximadamente ${fuelMultiplier} tanque(s) cheio(s) de gasolina para o seu carro.`;
+        }
+
+        // Executa uma vez no carregamento
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDuelValues(10000);
+        });
+    </script>
 </body>
 </html>

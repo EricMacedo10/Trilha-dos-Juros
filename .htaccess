@@ -8,19 +8,25 @@ DirectoryIndex index.html
 # Cabeçalhos de Segurança
 <IfModule mod_headers.c>
     # Previne que o site seja renderizado em iframes (Anti-Clickjacking)
-    Header set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Frame-Options "SAMEORIGIN"
     
     # Previne que o browser tente adivinhar o Content-Type (Anti-Sniffing)
-    Header set X-Content-Type-Options "nosniff"
+    Header always set X-Content-Type-Options "nosniff"
     
     # Proteção contra XSS em browsers antigos
-    Header set X-XSS-Protection "1; mode=block"
+    Header always set X-XSS-Protection "1; mode=block"
     
     # Referrer Policy para proteger privacidade do usuário
-    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
-    # HTTPS Forçado (HSTS) - Ativar se houver SSL configurado
-    # Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    # HTTPS Forçado (HSTS)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    # Permissões do Navegador
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+
+    # Content Security Policy (CSP)
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://adservice.google.com https://cdn.jsdelivr.net https://unpkg.com https://ep1.adtrafficquality.google; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com data:; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://pagead2.googlesyndication.com https://*.doubleclick.net https://*.amazonaws.com https://api.deepseek.com https://ep1.adtrafficquality.google; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self';"
 </IfModule>
 
 # ----------------------------------------------------------------------

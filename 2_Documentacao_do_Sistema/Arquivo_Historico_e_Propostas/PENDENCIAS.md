@@ -37,17 +37,23 @@
 
 ---
 
-## ✅ Conquistas Recentes (Sessão Sênior 02/04/2026)
+## ✅ Conquistas Recentes (Sessão Sênior 02/04/2026 - 20/09/2026)
 *   **Escriturador de Permissões GitHub:** Resolvido o erro 403 Forbidden nas Actions, garantindo que o robô tenha autoridade para salvar as notícias no repositório.
 *   **Estilhaçador de Cache:** Implementação de `?v=timestamp` no carregamento do editorial, resolvendo o problema de "notícias presas no navegador".
 *   **Sincronização de Deploy:** Resolvido o bloqueio de "Hobby Team" da Vercel através de commits assinados pelo proprietário localmente.
 *   **Compliance CVM:** Refinamento do System Prompt da IA para garantir tom informativo e não-advisory.
+*   **Blindagem de Deployment Storage (20/09/2026):** Implementado `commandForIgnoringBuildStep` para cancelar builds da Vercel em commits automáticos de dividendos (`chore: [Auto] ...`), estancando o acúmulo de deploys diários e protegendo a cota de 10 GB do Hobby Plan.
 
 ### 5. Bloqueio de Deploy na Vercel (Hobby Plan)
 **Status:** ✅ Resolvido (03/04/2026)
 **Descrição:** Os deploys automáticos do robô editorial estavam sendo **bloqueados** pela Vercel porque o commit era assinado como `"Trilha Editorial Automático"` (bot@trilhadosjuros.com.br) — um autor que não existe na conta Hobby.
 **Causa Raiz:** O workflow `.github/workflows/editorial-automation.yml` usava `git config user.name` com nome de bot fictício, violando a regra do ADR-013 do Skill Senior.
 **Correção:** Alterado o autor do commit para `"EricMacedo10"` / `"ericmacedo10@gmail.com"`, garantindo que a Vercel reconheça como o proprietário da conta.
+
+### 5.1. Acúmulo de Deployment Storage por Commits Automáticos
+**Status:** ✅ Resolvido (20/09/2026)
+**Descrição:** Commits automáticos diários de dividendos geravam novos deploys de produção, acumulando histórico e estourando a cota de 10 GB de Deployment Storage.
+**Correção:** Configurado na Vercel o `commandForIgnoringBuildStep`: `if [[ "$VERCEL_GIT_COMMIT_MESSAGE" =~ "[Auto]" ]]; then exit 0; else exit 1; fi`. Deploys antigos foram purgados via API, mantendo apenas a versão ativa de produção.
 
 ### 6. Blindagem de Segurança do .gitignore
 **Status:** ✅ Resolvido (03/04/2026)
