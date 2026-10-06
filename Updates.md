@@ -1,5 +1,16 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [05/10/2026] v94.2: Auditoria DAST & Hardening de Segurança (A+ / 100)
+
+**Contexto:** Realização de Pentest Contínuo Automatizado (DAST) com o agente de IA e Project Balboa (Sentinel-XDR). O portal passou por uma blindagem de segurança sênior e em 360°, erradicando falhas residuais de cabeçalhos e configurações de proxy. O sistema agora atinge a pontuação máxima de segurança (A+ / 100).
+
+**Implementações:**
+- **Defesa em Profundidade no Vercel (`vercel.json`):** Injeção de cabeçalhos globais de segurança estritos (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`, `Permissions-Policy`). Ativação do comportamento moderno `cleanUrls` e remoção da propriedade legada `routes` que bloqueava a injeção.
+- **Sincronização de Infraestrutura (`.htaccess`):** As mesmas regras de segurança foram propagadas para os arquivos `.htaccess`, garantindo *defense-in-depth* em ambientes Apache.
+- **Proteção contra MitM (`3_Front_End/cabeca-proxy.php`):** Habilitação da validação rigorosa de certificados SSL/TLS da Autoridade Certificadora (`CURLOPT_SSL_VERIFYPEER` = true), mitigando interceptações *Man-in-the-Middle*.
+- **Guardião de API (`3_Front_End/api/trigger-editorial.js`):** Implementada barreira de segurança e autenticação baseada em `x-cron-secret` contra disparos indevidos de workflows e abusa da API.
+- **Service Worker Cache Bump (`3_Front_End/sw.js`):** Resolução de pendências de conflito e aumento da versão do cache (`v711`) para propagação imediata das novas políticas de segurança.
+
 ## [18/09/2026] v94.1: Transparência & Segurança Mobile — Hardening PWA, Desmistificação Xiaomi/Android e Compliance de Permissões
 
 **Contexto:** Diagnóstico e resolução de dúvida levantada por cliente ao instalar o aplicativo via navegador em smartphone Xiaomi (Redmi/Poco com MIUI/HyperOS). O aplicativo proprietário de segurança do fabricante exibiu um alerta de cautela com o cabeçalho genérico *"Podem Haver Riscos"*, gerando apreensão indevida. Uma análise técnica sênior constatou que o próprio antivírus do aparelho atestou `[✓] Verificação de vírus: Aprovado` e que a única "permissão sensível" assinalada era a de *Notificações* (padrão do Android 13+). A plataforma foi aprimorada para oferecer transparência ativa e conformidade exemplar.
