@@ -1,5 +1,17 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [13/10/2026] v95.1: Rigor Matemático & Alinhamento Regulatório da Poupança — TR Dinâmica (BCB SGS 226), Regras da Lei 12.703/2012 e Armadilha do Aniversário
+
+**Contexto:** Diagnóstico sênior identificou divergência matemática histórica comum no mercado: a suposição de Taxa Referencial (TR) zerada fixando o rendimento da Poupança em 6,17% a.a. Com a Selic Meta em 13,75% a.a., a TR oficial calculada pelo Banco Central acumulou ~1,71% a.a. nos últimos 12 meses, elevando o rendimento real da Poupança Nova para ~7,98% a.a. Todo o motor de cálculo, simuladores, comparativos do Blog e avisos legais de compliance foram alinhados com rigor absoluto.
+
+**Implementações:**
+- **Motor Matemático Dinâmico (`3_Front_End/js/calculator.js`):** Implementada a fórmula oficial da Lei nº 12.703/2012 (`0,5% a.m. + TR` quando Selic > 8,5% a.a., e `70% Selic + TR` quando Selic ≤ 8,5% a.a.). Consulta em tempo real à série SGS 226 do Banco Central do Brasil para apuração da TR acumulada (1,71% a.a.), integrando `tr` e `poupanca` ao `FinMath.getRates()` e evento `ratesLoaded`.
+- **Controlador de UI & Simulação (`3_Front_End/js/ui-controller.js`):** Atualizada a explicação dinâmica da regra da poupança com taxa anualizada correta (~7,98% a.a.) e ênfase na regra da data de aniversário de 30 dias.
+- **Blog & Duelo Visual Interativo (`3_Front_End/artigos.html`):** Atualização do slider e das barras 2D para valores reais irrefutáveis (Poupança R$ 798 vs CDB 100% CDI Líquido R$ 1.126 para R$ 10.000 em 1 ano, mantendo folga líquida de +R$ 328 no bolso). Desmistificação do Mito 3 com explicação aprofundada sobre a armadilha do aniversário de 30 dias (perda de 100% dos juros em saques no 29º dia) versus liquidez diária real do CDB.
+- **Conexão e Vitrine de Artigos (`3_Front_End/artigos.html` & `index.html`):** Card 3 do grid de artigos conectado com precisão cirúrgica ao `artigo-cdi.html`. Rodapé do `index.html` enriquecido com link direto para o blog e declaração de conformidade estrita com a Lei 12.703/2012.
+- **Atualização Didática (`3_Front_End/artigo-cdi.html`):** Alinhamento das taxas pós-Copom (Selic 13,75% / CDI 13,65%) e das regras oficiais da poupança e liquidez diária.
+- **Pipeline de Auto-Versioning (`4_Automacao_IA/auto_versioning.py`):** Inclusão de todos os arquivos do Blog (`artigos.html` e artigos satélites) na varredura global de versionamento, garantindo bump sincronizado para `v=720` e Service Worker `trilha-juros-v721`.
+
 ## [13/10/2026] v95.0: Auditoria Integral Sênior — Governança de Segredos, Compliance LGPD, Resiliência Serverless Multi-Feriados e Hardening Front-End/SSRF
 
 **Contexto:** Realização de auditoria técnica profunda e sênior em 360°, abrangendo políticas de segurança de credenciais, conformidade regulatória com a LGPD (Lei Geral de Proteção de Dados), observabilidade em tempo real de logs de execução (AWS CloudWatch e GitHub Actions), integridade da árvore Git e eliminação de potenciais vetores de SSRF e lentidão no front-end.

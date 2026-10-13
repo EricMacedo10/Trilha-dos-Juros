@@ -9,10 +9,27 @@ const FinMath = (function () {
     let SELIC_ANUAL_DEFAULT = 13.75; 
     let CDI_ANUAL_DEFAULT = 13.65; // CDI = Selic Meta - 0,10 (Convenção de mercado B3/Cetip)
     let IPCA_PROJETADO_DEFAULT = 4.10; 
-    let POUPANCA_ANUAL = SELIC_ANUAL_DEFAULT > 8.5 ? 6.17 : (SELIC_ANUAL_DEFAULT * 0.7);
+    let TR_ANUAL_DEFAULT = 1.71; // TR acumulada oficial BCB (série 226) para o patamar atual de Selic
 
     /**
-     * Busca os indicadores reais (Selic, CDI e IPCA) da API do Banco Central (BCB)
+     * Calcula o rendimento anual da Poupança de acordo com a Lei nº 12.703/2012
+     * - Selic > 8,5% a.a.: 0,5% ao mês + TR -> (1 + 0.005)^12 * (1 + TR/100) - 1
+     * - Selic <= 8,5% a.a.: 70% da Selic anual + TR
+     */
+    function calcularPoupancaAnual(selic, tr) {
+        if (selic > 8.5) {
+            const fatorFixo = Math.pow(1 + 0.005, 12); // ~1.0616778 (6.1678% a.a.)
+            const fatorTR = 1 + (tr / 100);
+            return Math.round((fatorFixo * fatorTR - 1) * 10000) / 100;
+        } else {
+            return Math.round(((selic * 0.70) + tr) * 100) / 100;
+        }
+    }
+
+    let POUPANCA_ANUAL = calcularPoupancaAnual(SELIC_ANUAL_DEFAULT, TR_ANUAL_DEFAULT);
+
+    /**
+     * Busca os indicadores reais (Selic, CDI, TR e IPCA) da API do Banco Central (BCB)
      */
     async function fetchRealRates() {
         console.log('[Trilha dos Juros] Sincronizando taxas oficiais com o Banco Central...');
@@ -22,7 +39,8 @@ const FinMath = (function () {
                 cdi: 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json',
                 ipcaMensal: 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados/ultimos/1?formato=json',
                 ipca12m: 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/1?formato=json',
-                ipcaFocus: "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoInflacao12Meses?$filter=Indicador%20eq%20'IPCA'%20and%20Suavizada%20eq%20'S'&$orderby=Data%20desc&$top=1&$format=json"
+                ipcaFocus: "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoInflacao12Meses?$filter=Indicador%20eq%20'IPCA'%20and%20Suavizada%20eq%20'S'&$orderby=Data%20desc&$top=1&$format=json",
+                trMensal: 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.226/dados/ultimos/12?formato=json'
             };
 
             // 1. Tenta carregar o hg.json (Padrão Nuclear Safety - Dados Sincronizados)
@@ -35,12 +53,13 @@ const FinMath = (function () {
             }
 
             // 2. Busca indicadores complementares da API do Banco Central (BCB) - Máxima Autoridade Monetária
-            const [selicRes, cdiRes, ipcaMensalRes, ipca12mRes, ipcaFocusRes] = await Promise.allSettled([
+            const [selicRes, cdiRes, ipcaMensalRes, ipca12mRes, ipcaFocusRes, trRes] = await Promise.allSettled([
                 fetch(endpoints.selic).then(r => r.ok ? r.json() : null),
                 fetch(endpoints.cdi).then(r => r.ok ? r.json() : null),
                 fetch(endpoints.ipcaMensal).then(r => r.ok ? r.json() : null),
                 fetch(endpoints.ipca12m).then(r => r.ok ? r.json() : null),
-                fetch(endpoints.ipcaFocus).then(r => r.ok ? r.json() : null)
+                fetch(endpoints.ipcaFocus).then(r => r.ok ? r.json() : null),
+                fetch(endpoints.trMensal).then(r => r.ok ? r.json() : null)
             ]);
 
             let realData = {
@@ -82,16 +101,34 @@ const FinMath = (function () {
             // Função extra para garantir valor do IPCA mensal
             function ipcaMonthlyVal(val) { return val && val.length > 0; }
 
-            // Atualiza poupança baseada na nova Selic (Regra Pós-2012)
-            POUPANCA_ANUAL = SELIC_ANUAL_DEFAULT > 8.5 ? 6.17 : (SELIC_ANUAL_DEFAULT * 0.7);
+            // Processa a Taxa Referencial (TR) acumulada de 12 meses
+            if (trRes.status === 'fulfilled' && Array.isArray(trRes.value) && trRes.value.length > 0) {
+                let trAcumulada = 1.0;
+                trRes.value.forEach(item => {
+                    const v = parseFloat(item.valor) / 100;
+                    if (!isNaN(v)) trAcumulada *= (1 + v);
+                });
+                const trCalculada = Math.round((trAcumulada - 1) * 10000) / 100;
+                if (!isNaN(trCalculada) && trCalculada >= 0 && trCalculada < 15) {
+                    realData.tr = trCalculada;
+                    TR_ANUAL_DEFAULT = realData.tr;
+                }
+            } else {
+                realData.tr = TR_ANUAL_DEFAULT;
+            }
 
-            console.log(`[Trilha dos Juros] Indicadores BCB sintonizados: Selic ${realData.selic}% | CDI ${realData.cdi}% | IPCA 12m ${realData.ipca12m}% | IPCA Focus ${realData.ipcaProjetado}%`);
+            // Atualiza poupança baseada na nova Selic e TR oficial (Lei 12.703/2012)
+            POUPANCA_ANUAL = calcularPoupancaAnual(SELIC_ANUAL_DEFAULT, TR_ANUAL_DEFAULT);
+
+            console.log(`[Trilha dos Juros] Indicadores BCB sintonizados: Selic ${realData.selic}% | CDI ${realData.cdi}% | TR 12m ${TR_ANUAL_DEFAULT}% | Poupança ${POUPANCA_ANUAL}% | IPCA 12m ${realData.ipca12m}% | IPCA Focus ${realData.ipcaProjetado}%`);
 
             // Dispara evento global para o Ticker e UI
             document.dispatchEvent(new CustomEvent('ratesLoaded', {
                 detail: {
                     selic: realData.selic,
                     cdi: realData.cdi,
+                    tr: TR_ANUAL_DEFAULT,
+                    poupanca: POUPANCA_ANUAL,
                     ipca: realData.ipca12m, // Realizado 12m
                     ipcaMensal: realData.ipcaMensal, // Realizado 1 mês
                     ipcaProjetado: realData.ipcaProjetado // Projeção Focus 12m (Suavizada)
@@ -215,6 +252,8 @@ const FinMath = (function () {
         getRates: () => ({ 
             selic: SELIC_ANUAL_DEFAULT, 
             cdi: CDI_ANUAL_DEFAULT, 
+            tr: TR_ANUAL_DEFAULT,
+            poupanca: POUPANCA_ANUAL,
             ipca: IPCA_PROJETADO_DEFAULT 
         })
     };

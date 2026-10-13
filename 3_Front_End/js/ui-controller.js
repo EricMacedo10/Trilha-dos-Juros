@@ -418,12 +418,16 @@ document.addEventListener('DOMContentLoaded', () => {
             // Mostra o card da poupança
             if (poupancaInfo) poupancaInfo.style.display = 'block';
 
-            // Define o texto baseado na Selic atual
+            // Define o texto baseado na Selic atual, TR oficial e regra do aniversário
             const taxasReais = FinMath.getRates();
+            const poupancaTaxa = (taxasReais.poupanca || 7.98).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const trTaxa = (taxasReais.tr || 1.71).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const selicTaxa = (taxasReais.selic || 13.75).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
             if (poupancaRuleText && taxasReais.selic > 8.5) {
-                poupancaRuleText.innerHTML = `Como a Selic atual (${taxasReais.selic}%) está acima de 8,5% ao ano, a regra em vigor garante rendimento fixo de <strong>0,5% ao mês + Taxa Referencial (TR)</strong>. (Aprox. 6.17% a.a.)`;
+                poupancaRuleText.innerHTML = `Como a Selic atual (${selicTaxa}%) está acima de 8,5% ao ano, a regra da Lei 12.703/2012 garante <strong>0,5% ao mês + Taxa Referencial (TR)</strong> (atualmente ~<strong>${poupancaTaxa}% a.a.</strong> com TR acumulada de ~${trTaxa}% a.a.), creditado exclusivamente no <strong>dia de aniversário de 30 dias</strong> (resgates antes perdem os juros do mês).`;
             } else if (poupancaRuleText) {
-                poupancaRuleText.innerHTML = `Como a Selic atual (${taxasReais.selic}%) está igual ou abaixo de 8,5% ao ano, a regra indica que a poupança rende <strong>70% da Selic + Taxa Referencial (TR)</strong>.`;
+                poupancaRuleText.innerHTML = `Como a Selic atual (${selicTaxa}%) está igual ou abaixo de 8,5% ao ano, a regra indica que a poupança rende <strong>70% da Selic + Taxa Referencial (TR)</strong> (~<strong>${poupancaTaxa}% a.a.</strong>), creditado no aniversário de 30 dias.`;
             }
 
         } else {

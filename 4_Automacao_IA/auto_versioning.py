@@ -12,7 +12,10 @@ def auto_increment_version():
     root_dir = os.path.abspath(os.path.join(script_dir, ".."))
     front_dir = os.path.join(root_dir, "3_Front_End")
     
-    html_files = ["index.html", "loja.html", "sobre.html", "privacidade.html", "termos.html"]
+    html_files = [
+        "index.html", "loja.html", "sobre.html", "privacidade.html", "termos.html",
+        "artigos.html", "artigo-cdi.html", "artigo-juros-compostos.html", "artigo-orcamento.html"
+    ]
     
     current_version = 0
     version_pattern = re.compile(r'\?v=(\d+)')

@@ -13,8 +13,8 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     
     <!-- Estilos Globais -->
-    <link rel="stylesheet" href="css/style.css?v=695">
-    <link rel="stylesheet" href="css/components.css?v=695">
+    <link rel="stylesheet" href="css/style.css?v=720">
+    <link rel="stylesheet" href="css/components.css?v=720">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     
     <style>
@@ -1152,13 +1152,13 @@
                         <i class="ph-fill ph-bank"></i> Na Poupança Tradicional
                     </div>
                     <div class="bar-visual-wrap">
-                        <div class="bar-column poupanca" id="poupancaBar" style="height: 90px;">
-                            <span id="poupancaBarVal">R$ 617</span>
+                        <div class="bar-column poupanca" id="poupancaBar" style="height: 127px;">
+                            <span id="poupancaBarVal">R$ 798</span>
                         </div>
                     </div>
                     <div>
-                        <div class="bar-yield-badge" style="color: #fbbf24;" id="poupancaTotalDisplay">R$ 10.617</div>
-                        <div class="bar-rate-sub">Rendimento de ~6,17% ao ano (TR + 0,5% a.m.)</div>
+                        <div class="bar-yield-badge" style="color: #fbbf24;" id="poupancaTotalDisplay">R$ 10.798</div>
+                        <div class="bar-rate-sub">Rendimento oficial de ~7,98% ao ano (0,5% a.m. + TR oficial de ~1,71% a.a.)</div>
                     </div>
                 </div>
 
@@ -1174,7 +1174,7 @@
                     </div>
                     <div>
                         <div class="bar-yield-badge" style="color: #34d399;" id="cdiTotalDisplay">R$ 11.126</div>
-                        <div class="bar-rate-sub">Rendimento líquido de ~11,26% a.a. (Já descontado o IR do governo!)</div>
+                        <div class="bar-rate-sub">Rendimento líquido de ~11,26% a.a. (Já descontado o IR de 17,5%!)</div>
                     </div>
                 </div>
 
@@ -1183,9 +1183,9 @@
             <!-- Banner de Ganho Real no Bolso -->
             <div class="real-gain-banner">
                 <div style="font-size: 0.95rem; color: #cbd5e1; font-weight: 600;">
-                    Diferença líquida que sobra no seu bolso:
+                    Diferença líquida que sobra a mais no seu bolso:
                 </div>
-                <div class="gain-val-highlight" id="gainDiffDisplay">+ R$ 509 a mais</div>
+                <div class="gain-val-highlight" id="gainDiffDisplay">+ R$ 328 a mais</div>
                 <div style="font-size: 0.85rem; color: #94a3b8;">
                     Sem correr nenhum risco a mais e com a mesmíssima proteção do FGC (Fundo Garantidor).
                 </div>
@@ -1245,13 +1245,13 @@
                     </p>
                 </div>
 
-                <!-- Mito 3: Liquidez no Fim de Semana -->
+                <!-- Mito 3: Liquidez Diária vs Armadilha do Aniversário -->
                 <div class="myth-card">
                     <div class="myth-header">
-                        <i class="ph-bold ph-x-circle"></i> Mito: "Não posso resgatar no domingo"
+                        <i class="ph-bold ph-x-circle"></i> Mito: "A Poupança rende todo dia e tem a mesma liquidez"
                     </div>
                     <p class="myth-reality">
-                        <strong>A Realidade:</strong> O CDB de <strong>Liquidez Diária</strong> permite resgates rápidos pelo próprio aplicativo do banco ou corretora, caindo na sua conta corrente via Pix para qualquer emergência.
+                        <strong>A Realidade — A Armadilha do Aniversário:</strong> A poupança <strong>NÃO</strong> rende diariamente. Ela só credita os juros após completar o ciclo de 30 dias (data de aniversário de cada depósito). Se você resgatar o dinheiro no 29º dia, você perde <strong>100% do rendimento do mês</strong>! Já o CDB de <strong>Liquidez Diária</strong> rende todos os dias úteis. A partir do 30º dia (quando o IOF zera), você resgata no momento que desejar com o rendimento proporcional de cada dia útil garantido no bolso.
                     </p>
                 </div>
 
@@ -1321,21 +1321,21 @@
                     </div>
                 </article>
 
-                <!-- Card 3: Gestão de Dívidas -->
+                <!-- Card 3: Desvendando o CDI -->
                 <article class="insight-card">
                     <span class="card-number-badge">03</span>
                     <div>
-                        <span class="card-tag-pill emerald">Sair do Vermelho</span>
-                        <h4 class="insight-card-title">Gestão Eficaz de Dívidas: Como Quitar e Começar a Poupar</h4>
+                        <span class="card-tag-pill emerald">Renda Fixa Básica</span>
+                        <h4 class="insight-card-title">Desvendando o CDI: O Que É e Como Superar a Poupança</h4>
                         <p class="insight-card-desc">
-                            Cheque especial e rotativo cobram juros abusivos. Veja a ordem prioritária de quitação e táticas práticas para negociar com bancos.
+                            Entenda como a taxa interbancária dita o ritmo dos investimentos e por que o padrão 100% do CDI é indispensável para sua reserva de emergência.
                         </p>
                     </div>
                     <div class="insight-card-footer">
-                        <a href="artigo-orcamento.html" class="card-read-link">
-                            Ver Estratégia <i class="ph-bold ph-arrow-right"></i>
+                        <a href="artigo-cdi.html" class="card-read-link">
+                            Ler Artigo <i class="ph-bold ph-arrow-right"></i>
                         </a>
-                        <span class="read-time-pill"><i class="ph-bold ph-clock"></i> 6 min</span>
+                        <span class="read-time-pill"><i class="ph-bold ph-clock"></i> 5 min</span>
                     </div>
                 </article>
 
@@ -1470,13 +1470,13 @@
         function updateDuelValues(val) {
             const amount = parseFloat(val);
 
-            // Premissas Oficiais:
-            // Poupança: 6,17% a.a. (TR + 0,5% a.m.)
+            // Premissas Oficiais BCB / Lei 12.703/2012:
+            // Poupança Nova: 0,5% a.m. + TR oficial (~1,71% a.a.) = (1 + 0.005)^12 * (1 + 0.017119) - 1 = ~7,98% a.a.
             // CDI: 13,65% a.a. (Selic Meta 13,75%)
-            // IR 1 ano (17,5%): Alíquota líquida efetiva do CDI = 13,65% * (1 - 0.175) = 11,26% a.a.
+            // IR 1 ano (17,5%): Alíquota líquida efetiva do CDB = 13,65% * (1 - 0.175) = 11,26% a.a.
             // Inflação IPCA estimada: 4,20% a.a.
             
-            const poupancaYield = amount * 0.0617;
+            const poupancaYield = amount * 0.0798;
             const cdiNetYield = amount * 0.1126;
             const inflationCost = amount * 0.0420;
             const diffGain = cdiNetYield - poupancaYield;
@@ -1494,19 +1494,18 @@
             document.getElementById('gainDiffDisplay').textContent = `+ ${fmtBRL.format(diffGain)} a mais`;
 
             // Alturas das Barras (Proporção visual 2D com max 180px)
-            // Barra do CDI é a referência (180px)
-            // Barra da poupança é proporcional: (0.0617 / 0.1126) * 180 = ~98px
+            // Barra do CDB (180px) vs Barra da Poupança (~127px)
             const maxBarHeight = 180;
-            const poupancaHeight = Math.max(40, (poupancaYield / cdiNetYield) * maxBarHeight);
+            const poupancaHeight = Math.max(50, (poupancaYield / cdiNetYield) * maxBarHeight);
             document.getElementById('poupancaBar').style.height = `${poupancaHeight}px`;
             document.getElementById('cdiBar').style.height = `${maxBarHeight}px`;
 
             // Atualização Dinâmica das Coisas Reais (Poder de Compra)
-            const marketMultiplier = Math.max(1, Math.round(diffGain / 400));
-            const energyMultiplier = Math.max(1, Math.round(diffGain / 250));
+            const marketMultiplier = Math.max(1, Math.round(diffGain / 300));
+            const energyMultiplier = Math.max(1, Math.round(diffGain / 200));
             const fuelMultiplier = Math.max(1, Math.round(diffGain / 280));
 
-            document.getElementById('thingMarket').textContent = `Equivale a aproximadamente ${marketMultiplier} compra(s) de mês completa(s) para a casa.`;
+            document.getElementById('thingMarket').textContent = `Equivale a aproximadamente ${marketMultiplier} compra(s) de mantimentos essenciais para a casa.`;
             document.getElementById('thingEnergy').textContent = `Paga aproximadamente ${energyMultiplier} conta(s) de luz inteira(s) da sua residência.`;
             document.getElementById('thingFuel').textContent = `Enche aproximadamente ${fuelMultiplier} tanque(s) cheio(s) de gasolina para o seu carro.`;
         }
