@@ -13,8 +13,8 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     
     <!-- Estilos Globais -->
-    <link rel="stylesheet" href="css/style.css?v=720">
-    <link rel="stylesheet" href="css/components.css?v=720">
+    <link rel="stylesheet" href="css/style.css?v=721">
+    <link rel="stylesheet" href="css/components.css?v=721">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     
     <style>
@@ -193,11 +193,26 @@
             gap: 10px;
             font-size: 0.85rem;
             color: #94a3b8;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .journey-step-item:hover {
+            background: rgba(59, 130, 246, 0.12);
+            border-color: rgba(59, 130, 246, 0.4);
+            color: #60a5fa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
         }
 
         .journey-step-num {
-            width: 24px;
-            height: 24px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             background: rgba(59, 130, 246, 0.2);
             color: #60a5fa;
@@ -206,8 +221,16 @@
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             flex-shrink: 0;
+            transition: all 0.25s;
+        }
+
+        .journey-step-item:hover .journey-step-num {
+            background: #3b82f6;
+            color: #ffffff;
+            border-color: #60a5fa;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
         }
 
         .journey-step-item.active .journey-step-num {
@@ -220,6 +243,14 @@
         .journey-step-item.active {
             color: #e2e8f0;
             font-weight: 600;
+            border-color: rgba(16, 185, 129, 0.3);
+            background: rgba(16, 185, 129, 0.06);
+        }
+
+        .journey-step-item.active:hover {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: #10b981;
+            color: #34d399;
         }
 
         .author-actions {
@@ -707,17 +738,52 @@
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
         }
 
-        .contact-btn-insta {
-            background: linear-gradient(135deg, #e1306c, #fd1d1d, #f56040);
-            color: #fff;
-            padding: 14px 26px;
+        .human-contact-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: stretch;
+            flex-shrink: 0;
+        }
+
+        .contact-btn-email {
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            color: #60a5fa;
+            padding: 12px 22px;
             border-radius: 12px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        .contact-btn-email:hover {
+            background: rgba(59, 130, 246, 0.28);
+            border-color: #3b82f6;
+            color: #93c5fd;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.35);
+        }
+
+        .contact-btn-insta {
+            background: linear-gradient(135deg, #e1306c, #fd1d1d, #f56040);
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             white-space: nowrap;
             box-shadow: 0 6px 25px rgba(225, 48, 108, 0.4);
             transition: all 0.2s;
@@ -1047,7 +1113,7 @@
         <!-- 1. HERO SECTION: O ESPECIALISTA (ERIC MACEDO) -->
         <section class="author-hero-card">
             <div class="author-photo-wrapper">
-                <img src="assets/eric_macedo.jpg" alt="Eric Macedo" class="author-photo-img" onerror="this.src='assets/favicon.png'">
+                <img src="assets/eric.jpg.jpeg_2K_20261013134007.jpg" alt="Eric Macedo" class="author-photo-img" onerror="this.src='assets/eric_macedo.jpg'">
                 <div class="author-badge-overlay">
                     <i class="ph-fill ph-seal-check" style="color: #38bdf8;"></i> Especialista Financeiro
                 </div>
@@ -1065,24 +1131,24 @@
                     “Dominar suas finanças é o primeiro passo para a verdadeira liberdade. O mercado financeiro parece complicado de propósito; o meu papel é tirar o véu dos juros e te entregar o cálculo real.”
                 </p>
 
-                <!-- Barra da Jornada do Usuário -->
+                <!-- Barra da Jornada do Usuário (Interativa & Clicável) -->
                 <div class="user-journey-track">
                     <div class="journey-label">
-                        <i class="ph-bold ph-compass"></i> Sua Jornada Patrimonial Recomendada:
+                        <i class="ph-bold ph-compass"></i> Sua Jornada Patrimonial Recomendada (Clique para explorar):
                     </div>
                     <div class="journey-steps">
-                        <div class="journey-step-item active">
+                        <a href="artigo-orcamento.html" class="journey-step-item active" title="Passo 1: Método de Orçamento e Gestão de Dívidas">
                             <div class="journey-step-num">1</div>
                             <span>Conhecimento Base (Orçamento & Dívidas)</span>
-                        </div>
-                        <div class="journey-step-item">
+                        </a>
+                        <a href="#duelo-poupanca" class="journey-step-item" title="Passo 2: Entenda o Duelo da Poupança vs CDI">
                             <div class="journey-step-num">2</div>
                             <span>Estratégia (Poupança vs CDI & Selic)</span>
-                        </div>
-                        <div class="journey-step-item">
+                        </a>
+                        <a href="artigo-juros-compostos.html" class="journey-step-item" title="Passo 3: A Mágica dos Juros Compostos">
                             <div class="journey-step-num">3</div>
                             <span>Construção de Riqueza (Juros Compostos)</span>
-                        </div>
+                        </a>
                     </div>
                 </div>
 
@@ -1090,8 +1156,11 @@
                     <a href="#duelo-poupanca" class="btn-journey-start">
                         <i class="ph-bold ph-chart-bar"></i> Ver Duelo Poupança vs CDI
                     </a>
+                    <a href="mailto:eric.macedo@sgainvest.com.br" class="btn-sga-institutional" style="background: rgba(59,130,246,0.12); border-color: rgba(59,130,246,0.35); color: #60a5fa;" title="Enviar e-mail para Eric">
+                        <i class="ph-bold ph-envelope"></i> eric.macedo@sgainvest.com.br
+                    </a>
                     <a href="https://www.instagram.com/sga_invest/" target="_blank" rel="noopener noreferrer" class="btn-sga-institutional">
-                        <i class="ph-bold ph-instagram-logo"></i> Conhecer SGA Invest
+                        <i class="ph-bold ph-instagram-logo"></i> SGA Invest
                     </a>
                 </div>
             </div>
@@ -1266,11 +1335,14 @@
                     Ainda com receio de tirar seu dinheiro da Poupança?
                 </h3>
                 <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; margin: 0; max-width: 650px;">
-                    É totalmente normal ter receio quando se trata do dinheiro do seu trabalho. Fale diretamente com a equipe do Eric na SGA Invest pelo Instagram oficial. Tiramos todas as suas dúvidas com transparência, sem termos difíceis e sem nenhum custo.
+                    É totalmente normal ter receio quando se trata do dinheiro do seu trabalho. Fale diretamente com o Eric na SGA Invest por e-mail ou pelo Instagram oficial. Tiramos todas as suas dúvidas com transparência, sem termos difíceis e sem nenhum custo.
                 </p>
             </div>
-            <div>
-                <a href="https://www.instagram.com/sga_invest/" target="_blank" rel="noopener noreferrer" class="contact-btn-insta">
+            <div class="human-contact-actions">
+                <a href="mailto:eric.macedo@sgainvest.com.br" class="contact-btn-email" title="Enviar e-mail para Eric Macedo">
+                    <i class="ph-bold ph-envelope"></i> eric.macedo@sgainvest.com.br
+                </a>
+                <a href="https://www.instagram.com/sga_invest/" target="_blank" rel="noopener noreferrer" class="contact-btn-insta" title="Instagram Oficial SGA Invest">
                     <i class="ph-bold ph-instagram-logo"></i> Falar com Eric na SGA
                 </a>
             </div>
