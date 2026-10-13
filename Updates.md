@@ -1,5 +1,18 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [13/10/2026] v95.0: Auditoria Integral Sênior — Governança de Segredos, Compliance LGPD, Resiliência Serverless Multi-Feriados e Hardening Front-End/SSRF
+
+**Contexto:** Realização de auditoria técnica profunda e sênior em 360°, abrangendo políticas de segurança de credenciais, conformidade regulatória com a LGPD (Lei Geral de Proteção de Dados), observabilidade em tempo real de logs de execução (AWS CloudWatch e GitHub Actions), integridade da árvore Git e eliminação de potenciais vetores de SSRF e lentidão no front-end.
+
+**Implementações:**
+- **Sanitização de Git Remote & Governança de Segredos:** Remoção do Personal Access Token (PAT) com escopos `repo` e `workflow` que estava exposto em texto puro no `.git/config`. O Git local foi reconvertido para autenticação segura nativa via `Git Credential Manager` do Windows, eliminando qualquer risco de vazamento de credenciais administrativas.
+- **Blindagem e Desindexação de Relatórios de Clientes (LGPD Compliance):** Os relatórios confidenciais de propostas patrimoniais de clientes (`investimento-paula-baroni.html` e `investimento-rayssa.html`), contendo nomes de clientes, saldos patrimoniais (R$ 50.000,00) e senhas hardcoded em JavaScript, foram completamente desvinculados do índice do Git (`git rm --cached`) e blindados no `.gitignore`, preservando as cópias físicas locais de trabalho.
+- **Proteção contra SSRF na API Edge (`3_Front_End/api/news.js`):** Implementada barreira de segurança estrita exigindo protocolo HTTPS, bloqueando endereços IP privados/loopback e impondo uma *Allowlist* restrita de portais financeiros autorizados (`infomoney.com.br`, `globo.com`, `ebc.com.br`, `estadao.com.br`, `bcb.gov.br`), eliminando vulnerabilidade de Open Proxy / SSRF.
+- **Otimização de Performance e Métricas no Front-End (`3_Front_End/index.html`):** Remoção de injeção redundante em duplicidade dos scripts do Google Analytics 4 (`G-PVNT5LSYC8`) e Google AdSense (`ca-pub-9241818899468539`) no `<head>`, acelerando o First Contentful Paint (FCP) e corrigindo contagens distorcidas no GA4.
+- **Resiliência Serverless Multi-Feriados na AWS Lambda (`api_handler`):** Substituição do algoritmo de fallback por iteração estática de 3 dias (`MAX_FALLBACK_DAYS = 3`) por uma query decrescente (`ScanIndexForward=False, Limit=1`) no Amazon DynamoDB. A alteração garante que em feriados prolongados (ex: Carnaval, Semana Santa ou feriados na segunda/sexta-feira), os endpoints `/market`, `/commodities`, `/radar` e `/editorial` sempre retornem o último pregão disponível sem disparar warnings ou erros 404 falsos.
+- **Higienização de Repositório:** Remoção do arquivo estático fantasma `hg.json` da raiz (datado de Março/2026), centralizando o consumo de dados exclusivamente no pipeline ativo.
+- **Cache-Busting Global & PWA:** Execução do `auto_versioning.py` com bump de assets para `v=719` e Service Worker PWA para `trilha-juros-v720`.
+
 ## [05/10/2026] v94.2: Auditoria DAST & Hardening de Segurança (A+ / 100)
 
 **Contexto:** Realização de Pentest Contínuo Automatizado (DAST) com o agente de IA e Project Balboa (Sentinel-XDR). O portal passou por uma blindagem de segurança sênior e em 360°, erradicando falhas residuais de cabeçalhos e configurações de proxy. O sistema agora atinge a pontuação máxima de segurança (A+ / 100).

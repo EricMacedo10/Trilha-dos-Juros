@@ -6,7 +6,7 @@
 [![Backend](https://img.shields.io/badge/Engine-Python%203.11-gold?style=for-the-badge)]()
 [![Security](https://img.shields.io/badge/Cyber--Defense-Gitleaks%20|%20Dependabot-red?style=for-the-badge)]()
 
-**Trilha dos Juros** (v94.1) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode, Living Background Canvas & Glassmorphism). O projeto conta com **Living Background Engine em 2 Fases**, **Navegação Mobile Otimizada com Barra Neon Fixa**, **Vercel Edge CDN Hardening**, **Arquitetura de Dados Multi-Fonte Custo Zero ($0/mês)**, **Autonomia Monetária 360° (Copom Selic 13,75% / CDI 13,65%)**, **Observabilidade Sênior (CloudWatch + SNS)**, **Migração de Lives da Ágora para AWS Serverless com Dual-Engine Front-End** e **PWA Hardening & Transparência Mobile (Zero Permissões Invasivas)**.
+**Trilha dos Juros** (v95.0) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode, Living Background Canvas & Glassmorphism). O projeto conta com **Living Background Engine em 2 Fases**, **Navegação Mobile Otimizada com Barra Neon Fixa**, **Vercel Edge CDN Hardening**, **Arquitetura de Dados Multi-Fonte Custo Zero ($0/mês)**, **Autonomia Monetária 360° (Copom Selic 13,75% / CDI 13,65%)**, **Observabilidade Sênior (CloudWatch + SNS)**, **Migração de Lives da Ágora para AWS Serverless**, **Governança de Segredos & Compliance LGPD**, **Blindagem SSRF em Edge Functions** e **Resiliência Serverless Multi-Feriados via DynamoDB Query Decrescente**.
 
 ---
 
@@ -80,15 +80,17 @@ graph TD
 
 ## 🛠️ Stack Tecnológica & Cyber-Defense
 
-- **Frontend:** Vanilla JS (ES6+), CSS3 Nativo, PWA Resiliente (Service Worker v693).
-- **Backend (API):** AWS API Gateway (`vn08xobog4`) roteando para Lambda Functions (`api_handler`) com CORS e fallback temporal D-3.
+- **Frontend:** Vanilla JS (ES6+), CSS3 Nativo, PWA Resiliente (Service Worker v720 / Cache v=719).
+- **Backend (API):** AWS API Gateway (`vn08xobog4`) roteando para Lambda Functions (`api_handler`) com CORS e fallback dinâmico resiliente a feriados prolongados (DynamoDB Query Decrescente).
 - **Automação (Data Pipelines):** AWS Lambdas (`radar_runner`, `editorial_runner`, `market_updater`, `commodity_scraper`) orquestradas no segundo exato via Amazon EventBridge (Cron).
 - **Observabilidade & Alertas:** Amazon CloudWatch monitorando 5 alarmes estritos integrados ao Amazon SNS (`TrilhaDosJurosAlerts`) com push imediato por e-mail ($0/mês).
 - **Engenharia de Deploy Nuvem (Serverless Fix):** Sistema de empacotamento em PowerShell forçando compilação `manylinux2014_x86_64` (via PIP). Essa estratégia sênior elimina 100% o risco de *ImportModuleError* ao empacotar dependências pesadas em C/Rust (ex: `pydantic-core`) a partir do Windows, garantindo estabilidade nativa no Amazon Linux da AWS. Além disso, as integrações LLM foram otimizadas de SDKs pesados (`openai`) para requisições nativas ultra-rápidas (`urllib.request`).
-- **Cyber-Defense:**
+- **Cyber-Defense & Compliance:**
     1. **Local:** `Gitleaks v8.30` configurado no pre-commit bloqueando qualquer padrão de credenciais.
     2. **Remoto:** *GitHub Push Protection* + *Secret Scanning* contínuo.
-    3. **DevSecOps:** Atualização contínua pelo Dependabot com deploy blindado multi-arquitetura na AWS.
+    3. **Edge Functions (SSRF Guard):** Validação estrita de protocolo HTTPS e *Allowlist* de domínios confiáveis em `/api/news`.
+    4. **LGPD & Data Privacy:** Desindexação de propostas patrimoniais e eliminação de credenciais estáticas client-side.
+    5. **DevSecOps:** Atualização contínua pelo Dependabot com deploy blindado multi-arquitetura na AWS.
 
 ---
 
