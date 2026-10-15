@@ -1,5 +1,5 @@
 {
-    "last_update": "14/10/2026 12:36",
+    "last_update": "15/10/2026 12:24",
     "items": [
         {
             "ticker": "BBDC3",
@@ -200,6 +200,14 @@
             "pagamento": "30/10/26",
             "tipo": "Dividendos",
             "valor": "R$  0,03"
+        },
+        {
+            "ticker": "VIVT3",
+            "empresa": "Vivo - Telefônica Br...Vivo - Telefônica Brasil",
+            "data_com": "26/10/26",
+            "pagamento": "30/04/27",
+            "tipo": "JCP",
+            "valor": "R$  0,14"
         },
         {
             "ticker": "JHSF3",
