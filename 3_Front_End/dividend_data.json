@@ -1,5 +1,5 @@
 {
-    "last_update": "15/10/2026 12:24",
+    "last_update": "16/10/2026 12:03",
     "items": [
         {
             "ticker": "BBDC3",
@@ -144,6 +144,14 @@
             "pagamento": "29/10/26",
             "tipo": "Dividendos",
             "valor": "R$  0,07"
+        },
+        {
+            "ticker": "MTRE3",
+            "empresa": "Mitre Realty",
+            "data_com": "20/10/26",
+            "pagamento": "30/10/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,04"
         },
         {
             "ticker": "PINE3",
