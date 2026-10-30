@@ -207,7 +207,7 @@ const TreasuryService = (function () {
         if (treasuryChartInstance) {
             // Linha some do gráfico quando o título está desmarcado (array vazio = linha invisível)
             const emptyData = [];
-            treasuryChartInstance.data.labels = (results.selic || results.ipca || results.pre).historicoMensal.map(h => `Mês ${h.mes}`);
+            treasuryChartInstance.data.labels = (results.selic || results.ipca || results.pre).historicoMensal.map(h => h.mes === 0 ? 'Início' : `Mês ${h.mes}`);
             treasuryChartInstance.data.datasets[0].data = results.selic   ? results.selic.historicoMensal.map(h   => h.saldo) : emptyData;
             treasuryChartInstance.data.datasets[1].data = results.ipca    ? results.ipca.historicoMensal.map(h    => h.saldo) : emptyData;
             treasuryChartInstance.data.datasets[2].data = results.pre     ? results.pre.historicoMensal.map(h     => h.saldo) : emptyData;
@@ -223,7 +223,7 @@ const TreasuryService = (function () {
         
         let saldo = initial;
         let investido = initial;
-        const history = [];
+        const history = [{ mes: 0, saldo: initial }];
 
         for (let i = 1; i <= months; i++) {
             let rendimento = saldo * monthlyRate;

@@ -191,7 +191,14 @@ const FinMath = (function () {
         }
 
         const taxaMensal = toMonthlyRate(taxaAnual);
-        const historico = [];
+        
+        // Ponto de partida inicial (Início / Mês 0) para permitir gráfico contínuo desde o 1º mês
+        const historico = [{
+            mes: 0,
+            rendimentoMes: 0,
+            saldo: valorInicial,
+            investido: valorInicial
+        }];
 
         // Simulação Mês a Mês
         let saldoAcumulado = valorInicial;

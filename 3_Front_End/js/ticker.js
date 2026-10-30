@@ -127,19 +127,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // 2. AwesomeAPI (Fallback para Moedas + Bitcoin)
         try {
-            const currencyResponse = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,BTC-USD');
-            if (currencyResponse.ok) {
-                const cData = await currencyResponse.json();
+            let cData = null;
+            try {
+                const currencyResponse = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,BTC-USD', { signal: AbortSignal.timeout(6000) });
+                if (currencyResponse.ok) {
+                    cData = await currencyResponse.json();
+                }
+            } catch (errDirect) {
+                console.warn('[Ticker] AwesomeAPI direto indisponível, acionando proxy /api/hg...', errDirect);
+            }
 
-                // Só atualiza se o HG não tiver trazido ou se for Bitcoin (que o HG Free às vezes não traz em todas as chaves)
-                if (!hgData || !hgData.results.currencies.USD) {
+            // Fallback via proxy serverless /api/hg se a chamada direta for bloqueada por CSP/CORS
+            if (!cData) {
+                try {
+                    const proxyRes = await fetch('/api/hg', { signal: AbortSignal.timeout(6000) });
+                    if (proxyRes.ok) {
+                        const proxyData = await proxyRes.json();
+                        if (proxyData?.results?.currencies) {
+                            const cur = proxyData.results.currencies;
+                            if (cur.EUR && (!hgData || !hgData.results?.currencies?.EUR)) {
+                                const status = (cur.EUR.variation || 0) >= 0 ? "up" : "down";
+                                updateTickerNode("EURO", `R$ ${Number(cur.EUR.buy).toFixed(2)}`, status);
+                            }
+                            if (cur.BTC) {
+                                const status = (cur.BTC.variation || 0) >= 0 ? "up" : "down";
+                                updateTickerNode("BITCOIN", `R$ ${Number(cur.BTC.buy).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`, status);
+                            }
+                        }
+                    }
+                } catch (eProxy) {
+                    console.warn('[Ticker] Proxy /api/hg falhou.', eProxy);
+                }
+            }
+
+            if (cData) {
+                if (!hgData || !hgData.results?.currencies?.USD) {
                     if (cData.USDBRL && cData.USDBRL.bid) {
                         const status = parseFloat(cData.USDBRL.pctChange) >= 0 ? "up" : "down";
                         updateTickerNode("DÓLAR", `R$ ${parseFloat(cData.USDBRL.bid).toFixed(2)}`, status);
                     }
                 }
                 
-                if (!hgData || !hgData.results.currencies.EUR) {
+                if (!hgData || !hgData.results?.currencies?.EUR) {
                     if (cData.EURBRL && cData.EURBRL.bid) {
                         const status = parseFloat(cData.EURBRL.pctChange) >= 0 ? "up" : "down";
                         updateTickerNode("EURO", `R$ ${parseFloat(cData.EURBRL.bid).toFixed(2)}`, status);

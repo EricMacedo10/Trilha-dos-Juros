@@ -217,6 +217,12 @@ document.addEventListener('DOMContentLoaded', () => {
                                     const index = context.dataIndex;
                                     const investido = context.chart.data.datasets[0].data[index];
                                     const lucro = context.parsed.y - investido;
+                                    if (index === 0 || investido === 0) {
+                                        return [
+                                            label,
+                                            'Aporte Inicial'
+                                        ];
+                                    }
                                     const pct = ((lucro / investido) * 100).toFixed(1);
                                     
                                     return [
@@ -237,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             color: '#a1a1aa',
                             maxTicksLimit: 12, // Evita sobreposição de dezenas de labels
                             maxRotation: 45,
-                            minRotation: 45
+                            minRotation: 0
                         }
                     },
                     y: {
@@ -454,10 +460,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const result = FinMath.simulate(type, initial, monthly, duration, activeRate, rateType);
         const dados = result.dadosGerais;
 
+        const lucroLiquido = dados.valorLiquido - dados.totalInvestido;
+
         // Atualizar KPIs com Animação
         animateValue(resNetTotal, lastResults.total, dados.valorLiquido, 400);
         animateValue(resTotalInvested, lastResults.invested, dados.totalInvestido, 400);
-        animateValue(resTotalInterest, lastResults.interest, dados.lucroBruto, 400);
+        animateValue(resTotalInterest, lastResults.interest, lucroLiquido, 400);
 
         // Feedback Visual de Pulso no Card Principal
         const mainCard = resNetTotal.closest('.kpi-card');
@@ -465,6 +473,18 @@ document.addEventListener('DOMContentLoaded', () => {
             mainCard.classList.remove('pulse-animation');
             void mainCard.offsetWidth; // Force reflow
             mainCard.classList.add('pulse-animation');
+        }
+
+        // Atualizar Tooltip de Rendimento com transparência tributária
+        const interestTooltip = document.getElementById('res-interest-tooltip');
+        if (interestTooltip) {
+            const fmt = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            if (dados.isentoIR) {
+                interestTooltip.innerHTML = `Lucro líquido creditado no seu bolso. Aplicação isenta de Imposto de Renda.`;
+            } else {
+                const aliquotaTexto = (dados.aliquotaIR * 100).toFixed(1).replace('.', ',');
+                interestTooltip.innerHTML = `Lucro líquido que entra no seu bolso, já descontado o IR.<br><br><strong>Rendimento Bruto:</strong> ${fmt(dados.lucroBruto)}<br><strong>IR Retido (${aliquotaTexto}%):</strong> -${fmt(dados.impostoRetido)}`;
+            }
         }
 
         if (dados.isentoIR) {
@@ -481,14 +501,14 @@ document.addEventListener('DOMContentLoaded', () => {
         lastResults = {
             total: dados.valorLiquido,
             invested: dados.totalInvestido,
-            interest: dados.lucroBruto,
+            interest: lucroLiquido,
             tax: -dados.impostoRetido
         };
 
         // Atualizar Chart.js
         if (growthChartInstance) {
             // Obter dataset do investimento principal
-            const labelsHtml = result.historicoMensal.map(h => `Mês ${h.mes}`);
+            const labelsHtml = result.historicoMensal.map(h => h.mes === 0 ? 'Início' : `Mês ${h.mes}`);
             const dataInvestido = result.historicoMensal.map(h => h.investido);
             const dataAcumulado = result.historicoMensal.map(h => h.saldo);
 
@@ -498,9 +518,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             growthChartInstance.data.labels = labelsHtml;
             growthChartInstance.data.datasets[0].data = dataInvestido;
-            growthChartInstance.data.datasets[1].data = dataAcumulado;
-            growthChartInstance.data.datasets[2].data = dataPoupanca;
-
             growthChartInstance.data.datasets[1].data = dataAcumulado;
             growthChartInstance.data.datasets[2].data = dataPoupanca;
 

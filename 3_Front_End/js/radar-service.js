@@ -118,16 +118,39 @@ document.addEventListener('DOMContentLoaded', () => {
     async function fetchRadarData() {
         // Busca Crypto (Bitcoin)
         try {
-            const resCrypto = await fetch('https://economia.awesomeapi.com.br/json/last/BTC-USD');
-            if (resCrypto.ok) {
-                const data = await resCrypto.json();
-                if (data.BTCUSD) {
-                    const btc = ativosData.find(a => a.id === 'BTC');
-                    if (btc) {
-                        btc.price = `$ ${parseFloat(data.BTCUSD.bid).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-                        btc.change = parseFloat(data.BTCUSD.pctChange);
-                    }
+            let data = null;
+            try {
+                const resCrypto = await fetch('https://economia.awesomeapi.com.br/json/last/BTC-USD', { signal: AbortSignal.timeout(6000) });
+                if (resCrypto.ok) {
+                    data = await resCrypto.json();
                 }
+            } catch (eDirect) {
+                console.warn('[Radar] AwesomeAPI direta falhou para BTC, tentando fallback proxy...', eDirect);
+            }
+
+            if (data && data.BTCUSD) {
+                const btc = ativosData.find(a => a.id === 'BTC');
+                if (btc) {
+                    btc.price = `$ ${parseFloat(data.BTCUSD.bid).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                    btc.change = parseFloat(data.BTCUSD.pctChange);
+                }
+            } else if (!isLocal) {
+                // Fallback via proxy serverless /api/yahoo?symbol=BTC-USD
+                try {
+                    const resY = await fetch('/api/yahoo?symbol=BTC-USD', { signal: AbortSignal.timeout(6000) });
+                    if (resY.ok) {
+                        const yData = await resY.json();
+                        const meta = yData?.chart?.result?.[0]?.meta;
+                        if (meta && meta.regularMarketPrice) {
+                            const btc = ativosData.find(a => a.id === 'BTC');
+                            if (btc) {
+                                btc.price = `$ ${meta.regularMarketPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                                const prev = meta.previousClose || meta.chartPreviousClose || meta.regularMarketPrice;
+                                btc.change = ((meta.regularMarketPrice - prev) / prev) * 100;
+                            }
+                        }
+                    }
+                } catch (eY) {}
             }
         } catch (e) {}
 

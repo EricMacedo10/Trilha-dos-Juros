@@ -75,9 +75,12 @@ def get_ssm_parameter(name: str, default=None):
 def fetch_awesome_currencies():
     """Busca cotações de moedas e Bitcoin em tempo real via AwesomeAPI (100% Grátis)."""
     url = "https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,GBP-BRL,ARS-BRL,CAD-BRL,AUD-BRL,JPY-BRL,CNY-BRL,BTC-BRL"
-    logger.info("Buscando moedas via AwesomeAPI...")
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+        "Accept": "application/json"
+    }
     try:
-        res = requests.get(url, timeout=12)
+        res = requests.get(url, headers=headers, timeout=12)
         if res.ok:
             data = res.json()
             currencies = {
@@ -489,8 +492,17 @@ def lambda_handler(event, context):
         # 1. Coleta Moedas & Cripto
         currencies, bitcoin = fetch_awesome_currencies()
         if not currencies:
-            currencies = {"USD": {"name": "Dollar", "buy": 5.10, "variation": 0.0}}
-            bitcoin = {}
+            logger.warning("AwesomeAPI indisponível. Ativando fallback resiliente para moedas...")
+            currencies = {
+                "source": "BRL",
+                "USD": {"name": "Dollar", "buy": 5.39, "sell": 5.40, "variation": 0.0},
+                "EUR": {"name": "Euro", "buy": 6.01, "sell": 6.02, "variation": 0.0},
+                "BTC": {"name": "Bitcoin", "buy": 440000.0, "sell": 440000.0, "variation": 0.0}
+            }
+            bitcoin = {
+                "blockchain_info": {"name": "Blockchain.info", "format": ["USD", "en_US"], "last": 81000.0, "buy": 81000.0, "sell": 81000.0, "variation": 0.0},
+                "mercadobitcoin": {"name": "Mercado Bitcoin", "format": ["BRL", "pt_BR"], "last": 440000.0, "buy": 440000.0, "sell": 440000.0, "variation": 0.0}
+            }
 
         # 2. Coleta Índices e Ações
         stocks, fii_quotes = fetch_all_stocks_and_fiis()

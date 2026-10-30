@@ -769,18 +769,21 @@
                     <!-- Main KPI Cards -->
                     <div class="kpi-grid">
                         <div class="glass-card kpi-card highlight">
-                            <span class="kpi-label">Valor Total Líquido
+                            <span class="kpi-label">Saldo Total a Resgatar
                                 <span class="info-tooltip">
                                     <i class="ph ph-info"></i>
-                                    <span class="tooltip-text">Este é o valor final que sobra na sua mão. Já calculamos
-                                        e subtraímos automaticamente o Imposto de Renda (IR) conforme o prazo
-                                        escolhido.</span>
+                                    <span class="tooltip-text">Este é o saldo líquido final que você receberá ao resgatar o investimento. É a soma do que você investiu do seu bolso com o rendimento líquido acumulado, já livre de impostos.</span>
                                 </span>
                             </span>
                             <strong class="kpi-value neon-text" id="res-net-total">R$ 0,00</strong>
                         </div>
                         <div class="glass-card kpi-card">
-                            <span class="kpi-label">Total Investido (Do seu bolso)</span>
+                            <span class="kpi-label">Total Investido (Do seu bolso)
+                                <span class="info-tooltip">
+                                    <i class="ph ph-info"></i>
+                                    <span class="tooltip-text">Soma de todos os valores aportados que saíram do seu bolso (valor inicial + aportes mensais), sem contar juros.</span>
+                                </span>
+                            </span>
                             <strong class="kpi-value" id="res-total-invested">R$ 0,00</strong>
                         </div>
                     </div>
@@ -788,11 +791,22 @@
                     <!-- Secondary KPI Cards -->
                     <div class="kpi-grid secondary">
                         <div class="glass-card kpi-card">
-                            <span class="kpi-label">Total Ganhos em Juros</span>
+                            <span class="kpi-label">Rendimento Líquido
+                                <span class="info-tooltip">
+                                    <i class="ph ph-info"></i>
+                                    <span class="tooltip-text" id="res-interest-tooltip">Lucro líquido creditado no seu bolso, já deduzido o Imposto de Renda.</span>
+                                </span>
+                            </span>
                             <strong class="kpi-value positive" id="res-total-interest">R$ 0,00</strong>
                         </div>
                         <div class="glass-card kpi-card danger">
-                            <span class="kpi-label" id="res-tax-label">Imposto de Renda Retido</span>
+                            <span class="kpi-label">
+                                <span id="res-tax-label">Imposto de Renda Retido</span>
+                                <span class="info-tooltip">
+                                    <i class="ph ph-info"></i>
+                                    <span class="tooltip-text" id="res-tax-tooltip">Tributação retida na fonte sobre os rendimentos brutos conforme a tabela regressiva de IR (ou isenta).</span>
+                                </span>
+                            </span>
                             <strong class="kpi-value negative" id="res-tax-discount">- R$ 0,00</strong>
                         </div>
                     </div>
@@ -1802,7 +1816,7 @@
                             <!-- KPI Cards do Tesouro -->
                             <div class="kpi-grid" style="margin-bottom: 1.5rem;">
                                 <div class="glass-card kpi-card highlight" style="padding: 1rem;">
-                                    <span class="kpi-label" style="font-size: 0.7rem;">Valor Total Líquido</span>
+                                    <span class="kpi-label" style="font-size: 0.7rem;">Saldo Total a Resgatar</span>
                                     <strong class="kpi-value neon-text" id="treasury-res-net-total" style="font-size: 1.2rem;">R$ 0,00</strong>
                                 </div>
                                 <div class="glass-card kpi-card" style="padding: 1rem;">
@@ -1812,7 +1826,7 @@
                             </div>
                             <div class="kpi-grid secondary" style="margin-bottom: 1.5rem;">
                                 <div class="glass-card kpi-card" style="padding: 1rem;">
-                                    <span class="kpi-label" style="font-size: 0.7rem;">Total Ganho Juros</span>
+                                    <span class="kpi-label" style="font-size: 0.7rem;">Rendimento Líquido</span>
                                     <strong class="kpi-value positive" id="treasury-res-total-interest" style="font-size: 1.2rem;">R$ 0,00</strong>
                                 </div>
                                 <div class="glass-card kpi-card danger" style="padding: 1rem;">
@@ -2583,22 +2597,22 @@
     </script>
 
     <!-- Scripts do Sistema -->
-    <script src="js/compliance-service.js?v=722"></script>
-    <script src="js/dictionary-service.js?v=722"></script>
-    <script src="js/editorial-service.js?v=722"></script>
-    <script src="js/market-global-service.js?v=722"></script>
-    <script src="js/news-service.js?v=722"></script>
-    <script src="js/radar-service.js?v=722"></script>
-    <script src="js/ticker.js?v=722"></script>
-    <script src="js/calculator.js?v=722"></script>
-    <script src="js/gamification.js?v=722"></script>
-    <script src="js/dividend-service.js?v=722"></script>
-    <script src="js/youtube-service.js?v=722"></script>
-    <script src="js/treasury-service.js?v=722"></script>
-    <script src="js/buying-power.js?v=722"></script>
-    <script src="js/ui-controller.js?v=722"></script>
-    <script src="js/bussola.js?v=722"></script>
-    <script src="js/budget-controller.js?v=722"></script>
+    <script src="js/compliance-service.js?v=725"></script>
+    <script src="js/dictionary-service.js?v=725"></script>
+    <script src="js/editorial-service.js?v=725"></script>
+    <script src="js/market-global-service.js?v=725"></script>
+    <script src="js/news-service.js?v=725"></script>
+    <script src="js/radar-service.js?v=725"></script>
+    <script src="js/ticker.js?v=725"></script>
+    <script src="js/calculator.js?v=725"></script>
+    <script src="js/gamification.js?v=725"></script>
+    <script src="js/dividend-service.js?v=725"></script>
+    <script src="js/youtube-service.js?v=725"></script>
+    <script src="js/treasury-service.js?v=725"></script>
+    <script src="js/buying-power.js?v=725"></script>
+    <script src="js/ui-controller.js?v=725"></script>
+    <script src="js/bussola.js?v=725"></script>
+    <script src="js/budget-controller.js?v=725"></script>
 
     <script>
         // --- SISTEMA DE ROTAÇÃO DOS DEPOIMENTOS ---
