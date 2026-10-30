@@ -6,7 +6,7 @@
 [![Backend](https://img.shields.io/badge/Engine-Python%203.11-gold?style=for-the-badge)]()
 [![Security](https://img.shields.io/badge/Cyber--Defense-Gitleaks%20|%20Dependabot-red?style=for-the-badge)]()
 
-**Trilha dos Juros** (v95.1) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos e Poupança via Lei 12.703/2012 com TR Dinâmica) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode, Living Background Canvas & Glassmorphism). O projeto conta com **Living Background Engine em 2 Fases**, **Navegação Mobile Otimizada com Barra Neon Fixa**, **Vercel Edge CDN Hardening**, **Arquitetura de Dados Multi-Fonte Custo Zero ($0/mês)**, **Autonomia Monetária 360° (Copom Selic 13,75% / CDI 13,65%)**, **Observabilidade Sênior (CloudWatch + SNS)**, **Migração de Lives da Ágora para AWS Serverless**, **Governança de Segredos & Compliance LGPD**, **Blindagem SSRF em Edge Functions** e **Resiliência Serverless Multi-Feriados via DynamoDB Query Decrescente**.
+**Trilha dos Juros** (v95.2) é um **terminal de inteligência financeira autônomo**. Evoluindo de uma calculadora tradicional, o sistema funde precisão matemática de Renda Fixa (CDI, IPCA+, Juros Compostos e Poupança via Lei 12.703/2012 com TR Dinâmica) com um motor editorial de Inteligência Artificial *zero-toque*, envelopado em uma UX Premium inspirada nos terminais da Faria Lima (Dark Mode, Living Background Canvas & Glassmorphism). O projeto conta com **Living Background Engine em 2 Fases**, **Navegação Mobile Otimizada com Barra Neon Fixa**, **Vercel Edge CDN Hardening**, **Arquitetura de Dados Multi-Fonte Custo Zero ($0/mês)**, **Autonomia Monetária 360° (Copom Selic 13,75% / CDI 13,65%)**, **Observabilidade Sênior (CloudWatch + SNS)**, **Migração de Lives da Ágora para AWS Serverless**, **Governança de Segredos & Compliance LGPD**, **Blindagem SSRF em Edge Functions**, **Resiliência Serverless Multi-Feriados via DynamoDB Query Decrescente**, **Desacoplamento de Saldo a Resgatar e Rendimento Líquido nos Simuladores**, **Renderização Gráfica Comparativa a partir de 1 Mês** e **Blindagem CSP de Cotações em Produção**.
 
 ---
 
@@ -80,7 +80,7 @@ graph TD
 
 ## 🛠️ Stack Tecnológica & Cyber-Defense
 
-- **Frontend:** Vanilla JS (ES6+), CSS3 Nativo, PWA Resiliente (Service Worker v720 / Cache v=719).
+- **Frontend:** Vanilla JS (ES6+), CSS3 Nativo, PWA Resiliente (Service Worker v740 / Cache v=740).
 - **Backend (API):** AWS API Gateway (`vn08xobog4`) roteando para Lambda Functions (`api_handler`) com CORS e fallback dinâmico resiliente a feriados prolongados (DynamoDB Query Decrescente).
 - **Automação (Data Pipelines):** AWS Lambdas (`radar_runner`, `editorial_runner`, `market_updater`, `commodity_scraper`) orquestradas no segundo exato via Amazon EventBridge (Cron).
 - **Observabilidade & Alertas:** Amazon CloudWatch monitorando 5 alarmes estritos integrados ao Amazon SNS (`TrilhaDosJurosAlerts`) com push imediato por e-mail ($0/mês).

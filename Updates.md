@@ -1,5 +1,31 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [29/10/2026] v95.2: Refinamento de UX/UI dos Simuladores (Desacoplamento de Saldo a Resgatar), Curva Comparativa a partir de 1 Mês, CSP Whitelist e Resiliência Câmbio/Cripto Multi-Fonte
+
+**Contexto:** O investidor médio frequentemente se confundia com a métrica "Valor Total Líquido", que somava o capital inicial aportado com os rendimentos líquidos acumulados, gerando a impressão de retorno ilusório ou ambiguidade quanto ao lucro real do bolso. Além disso, ao selecionar prazos curtos (1 mês), o gráfico comparativo do Chart.js não desenhava as linhas de projeção por ausência de um segundo ponto no eixo X (iniciava em `i = 1`), e na ponta de cotações, os tickers de Euro e Bitcoin ficavam em estado permanente de "Aguardando..." em produção por bloqueio estrito de Content-Security-Policy (CSP) no navegador e ausência de headers de browser na AWS Lambda `market_updater`.
+
+**Implementações:**
+- **Desacoplamento dos KPIs de Resultado (Opção 2 - `3_Front_End/index.html` & `ui-controller.js`):**
+  - O antigo card ambíguo foi desdobrado em quatro pilares de transparência executiva:
+    1. **Saldo Total a Resgatar:** O montante financeiro bruto total disponível para saque após o desconto do Imposto de Renda.
+    2. **Total Investido (Do seu bolso):** A soma do aporte inicial mais os aportes mensais realizados pelo investidor.
+    3. **Rendimento Líquido:** O lucro real e limpo que os juros geraram no bolso do investidor (`Saldo Líquido - Total Investido`), acompanhado de tooltip detalhando o valor bruto e a alíquota retida pelo Leão.
+    4. **Imposto de Renda Retido:** O valor exato retido na fonte pela Tabela Regressiva da Receita Federal (ou R$ 0,00 para LCI/LCA).
+  - Réplica idêntica de arquitetura de cards aplicada ao Simulador do Tesouro Direto.
+- **Renderização Gráfica a partir de 1 Mês (`3_Front_End/js/calculator.js`, `treasury-service.js` & `ui-controller.js`):**
+  - Inserção do marco zero (`mes: 0`, label `"Início"`) no vetor de histórico antes do loop temporal.
+  - Com no mínimo dois pontos no vetor (`[Início, Mês 1]`), o Chart.js passou a renderizar normalmente as curvas comparativas, linhas de projeção e áreas preenchidas com precisão milimétrica desde o primeiro mês de simulação.
+  - Rotação dinâmica de labels desativada para prazos curtos (`ticks.minRotation: 0`), garantindo visualização horizontal límpida.
+- **Desbloqueio de CSP & Resiliência Câmbio/Cripto (`vercel.json`, `.htaccess`, `ticker.js`, `radar-service.js`):**
+  - Inclusão formal de `https://economia.awesomeapi.com.br`, `https://*.awesomeapi.com.br`, `https://api.bcb.gov.br`, `https://olinda.bcb.gov.br` e `https://query1.finance.yahoo.com` na diretiva `connect-src` do Content-Security-Policy no `vercel.json` e `.htaccess`.
+  - Implementação de timeout seguro de 4s com failover transparente para os proxies locais `/api/hg` e `/api/yahoo` caso a CDN externa demore ou sofra instabilidade.
+- **Nuvem AWS Serverless (`5_AWS_Cloud/lambdas/market_updater/lambda_function.py`):**
+  - Injeção de headers `User-Agent` de navegador desktop nas chamadas HTTP para a AwesomeAPI, contornando o bloqueio automatizado anti-bot/Cloudflare que ocorria em chamadas brutas do `requests` em Python.
+  - Implementação de dicionário triplo de fallback em tempo real para USD, EUR e BTC caso a API pública esteja indisponível.
+  - Deploy em nuvem executado e validado via `build_and_deploy.ps1`.
+- **Cache-Busting & PWA:**
+  - Bump global unificado dos scripts do sistema para `v=740` no `index.html` e atualização do Service Worker para `trilha-juros-v740` no `sw.js`.
+
 ## [13/10/2026] v95.1: Rigor Matemático & Alinhamento Regulatório da Poupança — TR Dinâmica (BCB SGS 226), Regras da Lei 12.703/2012 e Armadilha do Aniversário
 
 **Contexto:** Diagnóstico sênior identificou divergência matemática histórica comum no mercado: a suposição de Taxa Referencial (TR) zerada fixando o rendimento da Poupança em 6,17% a.a. Com a Selic Meta em 13,75% a.a., a TR oficial calculada pelo Banco Central acumulou ~1,71% a.a. nos últimos 12 meses, elevando o rendimento real da Poupança Nova para ~7,98% a.a. Todo o motor de cálculo, simuladores, comparativos do Blog e avisos legais de compliance foram alinhados com rigor absoluto.
