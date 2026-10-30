@@ -1,5 +1,5 @@
 {
-    "last_update": "13/10/2026 14:45",
+    "last_update": "29/10/2026 13:53",
     "items": [
         {
             "ticker": "BBDC3",
@@ -146,6 +146,30 @@
             "valor": "R$  0,07"
         },
         {
+            "ticker": "MTRE3",
+            "empresa": "Mitre Realty",
+            "data_com": "20/10/26",
+            "pagamento": "30/10/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,04"
+        },
+        {
+            "ticker": "PINE3",
+            "empresa": "Banco Pine",
+            "data_com": "20/10/26",
+            "pagamento": "29/10/26",
+            "tipo": "JCP",
+            "valor": "R$  0,18"
+        },
+        {
+            "ticker": "PINE4",
+            "empresa": "Banco Pine",
+            "data_com": "20/10/26",
+            "pagamento": "29/10/26",
+            "tipo": "JCP",
+            "valor": "R$  0,18"
+        },
+        {
             "ticker": "SANB11",
             "empresa": "Banco Santander...Banco Santander",
             "data_com": "20/10/26",
@@ -170,6 +194,14 @@
             "valor": "R$  0,21"
         },
         {
+            "ticker": "AGRO3",
+            "empresa": "Brasilagro",
+            "data_com": "21/10/26",
+            "pagamento": "16/11/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,30"
+        },
+        {
             "ticker": "ALOS3",
             "empresa": "Allos",
             "data_com": "22/10/26",
@@ -184,6 +216,14 @@
             "pagamento": "30/10/26",
             "tipo": "Dividendos",
             "valor": "R$  0,03"
+        },
+        {
+            "ticker": "VIVT3",
+            "empresa": "Vivo - Telefônica Br...Vivo - Telefônica Brasil",
+            "data_com": "26/10/26",
+            "pagamento": "30/04/27",
+            "tipo": "JCP",
+            "valor": "R$  0,14"
         },
         {
             "ticker": "JHSF3",
@@ -208,6 +248,14 @@
             "pagamento": "01/12/26",
             "tipo": "JCP",
             "valor": "R$  0,02"
+        },
+        {
+            "ticker": "SAUD3",
+            "empresa": "Bradsaúde",
+            "data_com": "30/10/26",
+            "pagamento": "30/03/27",
+            "tipo": "Dividendos",
+            "valor": "R$  0,34"
         }
     ]
 }
