@@ -1,5 +1,5 @@
 {
-    "last_update": "04/11/2026 15:01",
+    "last_update": "05/11/2026 15:07",
     "items": [
         {
             "ticker": "BBDC3",
@@ -136,6 +136,30 @@
             "pagamento": "07/12/26",
             "tipo": "JCP",
             "valor": "R$  0,19"
+        },
+        {
+            "ticker": "RANI3",
+            "empresa": "Irani",
+            "data_com": "09/11/26",
+            "pagamento": "19/11/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,06"
+        },
+        {
+            "ticker": "TGMA3",
+            "empresa": "Tegma Gestão Logísti...Tegma Gestão Logística",
+            "data_com": "09/11/26",
+            "pagamento": "19/11/26",
+            "tipo": "JCP",
+            "valor": "R$  0,27"
+        },
+        {
+            "ticker": "TGMA3",
+            "empresa": "Tegma Gestão Logísti...Tegma Gestão Logística",
+            "data_com": "09/11/26",
+            "pagamento": "19/11/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,80"
         },
         {
             "ticker": "GGBR3",
@@ -296,14 +320,6 @@
             "pagamento": "04/01/27",
             "tipo": "JCP",
             "valor": "R$  0,02"
-        },
-        {
-            "ticker": "JHSF3",
-            "empresa": "Jhsf",
-            "data_com": "30/11/26",
-            "pagamento": "09/12/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,07"
         }
     ]
 }
