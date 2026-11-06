@@ -1,5 +1,5 @@
 {
-    "last_update": "05/11/2026 15:07",
+    "last_update": "06/11/2026 14:45",
     "items": [
         {
             "ticker": "BBDC3",
@@ -194,6 +194,54 @@
             "valor": "R$  0,16"
         },
         {
+            "ticker": "SBSP3",
+            "empresa": "Sabesp",
+            "data_com": "10/11/26",
+            "pagamento": "Provisionado",
+            "tipo": "JCP",
+            "valor": "R$  0,75"
+        },
+        {
+            "ticker": "GRND3",
+            "empresa": "Grendene",
+            "data_com": "11/11/26",
+            "pagamento": "09/12/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,06"
+        },
+        {
+            "ticker": "BRBI11",
+            "empresa": "Br Partners",
+            "data_com": "12/11/26",
+            "pagamento": "26/11/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,12"
+        },
+        {
+            "ticker": "BRBI3",
+            "empresa": "Br Partners",
+            "data_com": "12/11/26",
+            "pagamento": "26/11/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,04"
+        },
+        {
+            "ticker": "BRBI4",
+            "empresa": "Br Partners",
+            "data_com": "12/11/26",
+            "pagamento": "26/11/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,04"
+        },
+        {
+            "ticker": "EZTC3",
+            "empresa": "Eztec",
+            "data_com": "12/11/26",
+            "pagamento": "30/11/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,07"
+        },
+        {
             "ticker": "DEXP3",
             "empresa": "Dexxos Participações...Dexxos Participações",
             "data_com": "13/11/26",
@@ -266,60 +314,12 @@
             "valor": "R$  0,03"
         },
         {
-            "ticker": "ISAE3",
-            "empresa": "Isa Energia Brasil...Isa Energia Brasil",
-            "data_com": "25/11/26",
-            "pagamento": "07/12/26",
+            "ticker": "BMGB4",
+            "empresa": "Banco Bmg",
+            "data_com": "23/11/26",
+            "pagamento": "04/12/26",
             "tipo": "JCP",
-            "valor": "R$  0,19"
-        },
-        {
-            "ticker": "ISAE4",
-            "empresa": "Isa Energia Brasil...Isa Energia Brasil",
-            "data_com": "25/11/26",
-            "pagamento": "07/12/26",
-            "tipo": "JCP",
-            "valor": "R$  0,19"
-        },
-        {
-            "ticker": "CAML3",
-            "empresa": "Camil",
-            "data_com": "30/11/26",
-            "pagamento": "08/12/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,19"
-        },
-        {
-            "ticker": "ITSA3",
-            "empresa": "Itaúsa",
-            "data_com": "30/11/26",
-            "pagamento": "04/01/27",
-            "tipo": "JCP",
-            "valor": "R$  0,02"
-        },
-        {
-            "ticker": "ITSA4",
-            "empresa": "Itaúsa",
-            "data_com": "30/11/26",
-            "pagamento": "04/01/27",
-            "tipo": "JCP",
-            "valor": "R$  0,02"
-        },
-        {
-            "ticker": "ITUB3",
-            "empresa": "Banco Itaú",
-            "data_com": "30/11/26",
-            "pagamento": "04/01/27",
-            "tipo": "JCP",
-            "valor": "R$  0,02"
-        },
-        {
-            "ticker": "ITUB4",
-            "empresa": "Banco Itaú",
-            "data_com": "30/11/26",
-            "pagamento": "04/01/27",
-            "tipo": "JCP",
-            "valor": "R$  0,02"
+            "valor": "R$  0,10"
         }
     ]
 }
