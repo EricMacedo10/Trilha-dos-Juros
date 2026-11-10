@@ -1,5 +1,5 @@
 {
-    "last_update": "09/11/2026 17:05",
+    "last_update": "10/11/2026 15:22",
     "items": [
         {
             "ticker": "BBDC3",
@@ -290,6 +290,14 @@
             "valor": "R$  0,17"
         },
         {
+            "ticker": "LOGG3",
+            "empresa": "Log Commercial Prope...Log Commercial Properties",
+            "data_com": "13/11/26",
+            "pagamento": "30/11/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,99"
+        },
+        {
             "ticker": "MTRE3",
             "empresa": "Mitre Realty",
             "data_com": "13/11/26",
@@ -312,14 +320,6 @@
             "pagamento": "30/11/26",
             "tipo": "Dividendos",
             "valor": "R$  0,03"
-        },
-        {
-            "ticker": "BMGB4",
-            "empresa": "Banco Bmg",
-            "data_com": "23/11/26",
-            "pagamento": "04/12/26",
-            "tipo": "JCP",
-            "valor": "R$  0,10"
         }
     ]
 }
