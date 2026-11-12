@@ -1,5 +1,5 @@
 {
-    "last_update": "11/11/2026 14:52",
+    "last_update": "12/11/2026 15:43",
     "items": [
         {
             "ticker": "BBDC3",
@@ -197,7 +197,7 @@
             "ticker": "SBSP3",
             "empresa": "Sabesp",
             "data_com": "10/11/26",
-            "pagamento": "Provisionado",
+            "pagamento": "30/04/27",
             "tipo": "JCP",
             "valor": "R$  0,75"
         },
