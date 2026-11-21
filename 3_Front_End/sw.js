@@ -15,7 +15,7 @@
 
 'use strict';
 
-const CACHE_NAME = 'trilha-juros-v762';
+const CACHE_NAME = 'trilha-juros-v763';
 
 // Shell mínimo da aplicação (~50 KB). Frames WebP ficam no cache HTTP da CDN.
 const ASSETS_TO_CACHE = [
