@@ -1,5 +1,5 @@
 {
-    "last_update": "02/12/2026 03:53",
+    "last_update": "03/12/2026 08:36",
     "items": [
         {
             "ticker": "BBDC3",
@@ -144,6 +144,22 @@
             "pagamento": "01/02/27",
             "tipo": "JCP",
             "valor": "R$  0,02"
+        },
+        {
+            "ticker": "VBBR3",
+            "empresa": "Vibra Energia",
+            "data_com": "30/12/26",
+            "pagamento": "15/03/27",
+            "tipo": "Dividendos",
+            "valor": "R$  0,44"
+        },
+        {
+            "ticker": "VBBR3",
+            "empresa": "Vibra Energia",
+            "data_com": "30/12/26",
+            "pagamento": "15/06/27",
+            "tipo": "Dividendos",
+            "valor": "R$  0,44"
         }
     ]
 }
