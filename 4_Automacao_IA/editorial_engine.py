@@ -461,7 +461,7 @@ def generate_news_archive(article: dict, turn: str, noticias_dir: str, sitemap_p
 </head>
 <body>
     <header class="page-header">
-        <a href="../index.html" class="logo-link">&#x2197; Trilha dos Juros</a>
+        <a href="/" class="logo-link">&#x2197; Trilha dos Juros</a>
         <span class="breadcrumb">/ Not&iacute;cias / {turn_label}</span>
     </header>
 
@@ -491,13 +491,13 @@ def generate_news_archive(article: dict, turn: str, noticias_dir: str, sitemap_p
 
             {adsense_block}
 
-            <a href="../index.html" class="back-cta">&#x2190; Voltar ao Simulador</a>
+            <a href="/" class="back-cta">&#x2190; Voltar ao Simulador</a>
         </article>
     </main>
 
     <footer>
         <p>
-            &copy; 2026 <a href="../index.html">Trilha dos Juros</a> &mdash; Intelig&ecirc;ncia Financeira.<br>
+            &copy; 2026 <a href="/">Trilha dos Juros</a> &mdash; Intelig&ecirc;ncia Financeira.<br>
             Conte&uacute;do gerado por IA (DeepSeek) para fins educativos.
             N&atilde;o constitui recomenda&ccedil;&atilde;o de investimento.
         </p>

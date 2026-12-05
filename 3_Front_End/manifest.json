@@ -3,7 +3,7 @@
   "name": "Trilha dos Juros | Simulador Financeiro",
   "short_name": "Trilha Juros",
   "description": "Simulador premium de renda fixa, inteligência de mercado e desafio gamificado.",
-  "start_url": "/index.html?source=pwa",
+  "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",

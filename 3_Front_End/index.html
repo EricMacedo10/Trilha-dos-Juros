@@ -556,10 +556,10 @@
                     <button class="nav-btn" data-target="bussola-view" data-track-cat="Navigation" data-track-label="Bussola" style="color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3);">
                         <i class="ph-fill ph-compass"></i> <span class="hide-mobile">Bússola Trilha</span><span class="show-mobile">Bússola</span>
                     </button>
-                    <a href="artigos.html" class="nav-btn" data-track-cat="Navigation" data-track-label="Aprenda" style="color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.3); text-decoration: none; display: flex; align-items: center; gap: 5px;">
+                    <a href="/artigos" class="nav-btn" data-track-cat="Navigation" data-track-label="Aprenda" style="color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.3); text-decoration: none; display: flex; align-items: center; gap: 5px;">
                         <i class="ph-fill ph-book-open"></i> <span class="hide-mobile">Aprenda (Blog)</span><span class="show-mobile">Blog</span>
                     </a>
-                    <a href="loja.html" class="nav-btn" data-track-cat="Outbound" data-track-label="Arsenal_Conhecimento" style="color: #ffcc00; border: 1px solid rgba(255, 204, 0, 0.3); text-decoration: none; display: flex; align-items: center; gap: 5px;">
+                    <a href="/loja" class="nav-btn" data-track-cat="Outbound" data-track-label="Arsenal_Conhecimento" style="color: #ffcc00; border: 1px solid rgba(255, 204, 0, 0.3); text-decoration: none; display: flex; align-items: center; gap: 5px;">
                         <i class="ph-fill ph-sketch-logo"></i> <span class="hide-mobile">Arsenal do Conhecimento</span><span class="show-mobile">Loja</span>
                     </a>
                     <button class="nav-btn" id="btn-open-contact" data-track-cat="Conversion" data-track-label="Fale_Com_Assessor"
@@ -2334,10 +2334,10 @@
                 <a href="https://www.ancord.org.br" target="_blank" rel="noopener noreferrer"
                     style="color: var(--primary-glow); text-decoration: none; display: flex; align-items: center; gap: 0.3rem;"><i
                         class="ph ph-certificate"></i> Ancord</a>
-                <a href="artigos.html"
+                <a href="/artigos"
                     style="color: #60a5fa; text-decoration: none; display: flex; align-items: center; gap: 0.3rem; font-weight: 500;"><i
                         class="ph ph-book-open"></i> Artigos & Aprenda</a>
-                <a href="privacidade.html"
+                <a href="/privacidade"
                     style="color: var(--neon-green); text-decoration: none; display: flex; align-items: center; gap: 0.3rem; font-weight: 500;"><i
                         class="ph ph-shield-check"></i> Política de Privacidade</a>
             </div>
@@ -2456,10 +2456,10 @@
             </div>
             
             <nav style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;">
-                <a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s;">Simulador</a>
-                <a href="sobre.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s;">Sobre Nós</a>
-                <a href="termos.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s;">Termos de Uso</a>
-                <a href="privacidade.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s;">Privacidade</a>
+                <a href="/" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s;">Simulador</a>
+                <a href="/sobre" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s;">Sobre Nós</a>
+                <a href="/termos" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s;">Termos de Uso</a>
+                <a href="/privacidade" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s;">Privacidade</a>
             </nav>
 
             <div style="text-align: center;">
@@ -2527,7 +2527,7 @@
                 <p style="margin-bottom: 1.25rem;">Observe que no próprio relatório do seu celular há um <strong>check azul em "Verificação de vírus"</strong> e a única menção é a permissão opcional de <strong>Notificações</strong> (para você escolher se quer receber avisos de abertura e fechamento de mercado).</p>
 
                 <div style="display: flex; gap: 0.75rem; align-items: center; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap;">
-                    <a href="privacidade.html" target="_blank" style="color: var(--neon-green); font-size: 0.82rem; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                    <a href="/privacidade" target="_blank" rel="noopener noreferrer" style="color: var(--neon-green); font-size: 0.82rem; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
                         Política de Privacidade Completa <i class="ph ph-arrow-square-out"></i>
                     </a>
                     <button id="btn-security-modal-ok" type="button" class="btn btn-primary" style="padding: 0.45rem 1.2rem; font-size: 0.85rem; border-radius: 8px; cursor: pointer;">
@@ -2585,7 +2585,7 @@
         // PWA - Registro do Service Worker
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js')
+                navigator.serviceWorker.register('/sw.js', { scope: '/' })
                     .then(registration => {
                         console.log('[PWA] Service Worker registrado com sucesso:', registration.scope);
                     })
