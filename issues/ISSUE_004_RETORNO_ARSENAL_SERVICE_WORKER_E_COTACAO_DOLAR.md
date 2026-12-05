@@ -1,6 +1,6 @@
 # Issue 004: Correção do Retorno do Arsenal (Service Worker Redirect ERR_FAILED) & Alinhamento em Tempo Real do Dólar 🛡️💵
 
-**Status:** Aberto / Backlog Prioritário para Execução Imediata  
+**Status:** Parcialmente Concluído — Problema 1 (Service Worker & Clean URLs) **CONCLUÍDO em 05/12/2026 (commit `f9eb9f1` / `ADR-035`)** | Problema 2 (Dólar) Pendente de Validação  
 **Módulos:** `3_Front_End/loja.html`, `3_Front_End/sw.js`, `3_Front_End/js/ticker.js`, `3_Front_End/js/market-global-service.js`, `5_AWS_Cloud/lambdas/market_updater`  
 **Prioridade:** Alta (Navegabilidade / Quebra visual de página em produção + Precisão de dados de mercado)  
 **Autor:** Eric Macedo  
@@ -75,9 +75,9 @@
 
 ## 3. Checklist de Execução
 
-- [ ] **Passo 1:** Substituir `href="index.html"` por `href="/"` em `loja.html`, `artigos.html`, `termos.html`, `sobre.html` e `privacidade.html`.
-- [ ] **Passo 2:** Atualizar o manipulador de navegação no `sw.js` para tolerar redirects 308 de `cleanUrls` sem disparar `TypeError` no Chrome.
+- [x] **Passo 1:** Substituir `href="index.html"` por `href="/"` em `loja.html`, `artigos.html`, `termos.html`, `sobre.html` e `privacidade.html` *(estendido também para `index.html`, artigos satélites, `noticias/`, `manifest.json` e `4_Automacao_IA/editorial_engine.py`)*.
+- [x] **Passo 2:** Atualizar o manipulador de navegação no `sw.js` para tolerar redirects 308 de `cleanUrls` sem disparar `TypeError` no Chrome *(removido `./index.html` do pré-cache, adicionado Network-First para `navigate`, guarda `!response.redirected`, validação estrita de `URL.origin` e bypass de `/api/`, `/hq/`, `/cabeca`)*.
 - [ ] **Passo 3:** Disparar a Lambda AWS `market_updater` para atualizar os valores de câmbio no DynamoDB.
-- [ ] **Passo 4:** Validar no DevTools (Network e Console) o fluxo: Home -> Arsenal -> Voltar para Home.
+- [x] **Passo 4:** Validar no DevTools (Network e Console) o fluxo: Home -> Arsenal -> Voltar para Home *(validado em produção em 05/12/2026)*.
 - [ ] **Passo 5:** Validar a exibição da cotação do Dólar (`R$ 5,38` em vez de `5,10`) no Ticker e no Painel Global.
-- [ ] **Passo 6:** Bump de versão do Service Worker (`v741`), commit, deploy e push.
+- [x] **Passo 6:** Bump de versão do Service Worker (`trilha-juros-v777`, sincronizado acima da `v776` de `origin/main`), commit (`f9eb9f1`), deploy e push com auditoria Gitleaks.

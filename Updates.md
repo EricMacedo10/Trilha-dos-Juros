@@ -1,5 +1,22 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [05/12/2026] v95.3: Blindagem de Navegação do Service Worker (Fix `ERR_FAILED` / Clean URLs) & Hardening de Segurança PWA (ADR-035)
+
+**Contexto:** Ao navegar para páginas internas do portal (`/loja`, `/artigos`, `/sobre`, `/termos`, `/privacidade`) e clicar em "Voltar ao Simulador", o Chrome abortava o carregamento com `ERR_FAILED` (*"a redirected response was used for a request whose redirect mode is not 'follow'"*). A causa raiz era a combinação de links apontando para `index.html`, redirecionamento HTTP 308 do `cleanUrls: true` na Vercel e o pré-cache de `'./index.html'` (resposta com `redirected: true`) dentro do `sw.js`.
+
+**Implementações:**
+- **Service Worker Blindado (`3_Front_End/sw.js` — `trilha-juros-v777`):**
+  - Remoção de `'./index.html'` do `ASSETS_TO_CACHE`, mantendo apenas a rota canônica `'./'`.
+  - Implementação de estratégia **Network-First** para requisições de navegação (`event.request.mode === 'navigate'`), preservando `redirect: 'manual'` para que redirects 308 da Vercel sejam resolvidos nativamente pelo navegador, com fallback offline seguro para `'./'`.
+  - Guarda `isCacheableResponse()` bloqueando cache de respostas redirecionadas (`!response.redirected`), não-`200` ou não-`basic`.
+  - **Cibersegurança:** validação estrita de mesma origem via `new URL(url).origin === self.location.origin` (prevenindo spoofing por prefixo de domínio) e bypass explícito para `/api/`, `/hq/`, `/cabeca` e feeds JSON dinâmicos com query string.
+- **Padronização de URLs Limpas Canônicas (`3_Front_End/*.html`, `noticias/`, `4_Automacao_IA/editorial_engine.py`):**
+  - Substituição de `href="index.html"` / `href="../index.html"` por `href="/"` e remoção de extensões `.html` em todos os links internos, inclusive no template gerador de notícias SSG.
+  - Alinhamento de `start_url` em `3_Front_End/manifest.json` para `"/?source=pwa"` e registro do SW em `index.html` para `'/sw.js'` com `{ scope: '/' }`.
+  - Adição de `rel="noopener noreferrer"` nos links `target="_blank"` atualizados em `loja.html` e `index.html` (proteção contra *reverse tabnabbing*).
+- **Governança & Validação:**
+  - Formalização na `ADR_035_BLINDAGEM_SERVICE_WORKER_NAVEGACAO_E_CLEAN_URLS.md`, testes unitários do Service Worker, validação Gitleaks (`no leaks found`) e deploy em produção via commit `f9eb9f1`.
+
 ## [29/10/2026] v95.2: Refinamento de UX/UI dos Simuladores (Desacoplamento de Saldo a Resgatar), Curva Comparativa a partir de 1 Mês, CSP Whitelist e Resiliência Câmbio/Cripto Multi-Fonte
 
 **Contexto:** O investidor médio frequentemente se confundia com a métrica "Valor Total Líquido", que somava o capital inicial aportado com os rendimentos líquidos acumulados, gerando a impressão de retorno ilusório ou ambiguidade quanto ao lucro real do bolso. Além disso, ao selecionar prazos curtos (1 mês), o gráfico comparativo do Chart.js não desenhava as linhas de projeção por ausência de um segundo ponto no eixo X (iniciava em `i = 1`), e na ponta de cotações, os tickers de Euro e Bitcoin ficavam em estado permanente de "Aguardando..." em produção por bloqueio estrito de Content-Security-Policy (CSP) no navegador e ausência de headers de browser na AWS Lambda `market_updater`.
