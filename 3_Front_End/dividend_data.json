@@ -1,5 +1,5 @@
 {
-    "last_update": "04/12/2026 15:37",
+    "last_update": "05/12/2026 16:03",
     "items": [
         {
             "ticker": "BBDC3",
@@ -80,6 +80,14 @@
             "pagamento": "23/12/26",
             "tipo": "Dividendos",
             "valor": "R$  1,21"
+        },
+        {
+            "ticker": "RADL3",
+            "empresa": "Rd Saúde (raia Droga...Rd Saúde (raia Drogasil)",
+            "data_com": "09/12/26",
+            "pagamento": "25/05/27",
+            "tipo": "JCP",
+            "valor": "R$  0,09"
         },
         {
             "ticker": "MTRE3",
