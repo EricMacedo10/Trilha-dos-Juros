@@ -1,5 +1,5 @@
 {
-    "last_update": "07/12/2026 20:27",
+    "last_update": "08/12/2026 19:16",
     "items": [
         {
             "ticker": "BBDC3",
@@ -88,6 +88,38 @@
             "pagamento": "25/05/27",
             "tipo": "JCP",
             "valor": "R$  0,09"
+        },
+        {
+            "ticker": "BALM3",
+            "empresa": "Baumer",
+            "data_com": "10/12/26",
+            "pagamento": "10/12/27",
+            "tipo": "JCP",
+            "valor": "R$  1,03"
+        },
+        {
+            "ticker": "BALM4",
+            "empresa": "Baumer",
+            "data_com": "10/12/26",
+            "pagamento": "10/12/27",
+            "tipo": "JCP",
+            "valor": "R$  1,03"
+        },
+        {
+            "ticker": "ISAE3",
+            "empresa": "Isa Energia Brasil...Isa Energia Brasil",
+            "data_com": "10/12/26",
+            "pagamento": "22/12/26",
+            "tipo": "JCP",
+            "valor": "R$  0,30"
+        },
+        {
+            "ticker": "ISAE4",
+            "empresa": "Isa Energia Brasil...Isa Energia Brasil",
+            "data_com": "10/12/26",
+            "pagamento": "22/12/26",
+            "tipo": "JCP",
+            "valor": "R$  0,30"
         },
         {
             "ticker": "MTRE3",
