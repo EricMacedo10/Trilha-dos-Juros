@@ -1,5 +1,5 @@
 {
-    "last_update": "08/12/2026 19:16",
+    "last_update": "09/12/2026 21:58",
     "items": [
         {
             "ticker": "BBDC3",
@@ -120,6 +120,46 @@
             "pagamento": "22/12/26",
             "tipo": "JCP",
             "valor": "R$  0,30"
+        },
+        {
+            "ticker": "BRSR3",
+            "empresa": "Banco Banrisul",
+            "data_com": "11/12/26",
+            "pagamento": "23/12/26",
+            "tipo": "JCP",
+            "valor": "R$  0,17"
+        },
+        {
+            "ticker": "BRSR5",
+            "empresa": "Banco Banrisul",
+            "data_com": "11/12/26",
+            "pagamento": "23/12/26",
+            "tipo": "JCP",
+            "valor": "R$  0,17"
+        },
+        {
+            "ticker": "BRSR6",
+            "empresa": "Banco Banrisul",
+            "data_com": "11/12/26",
+            "pagamento": "23/12/26",
+            "tipo": "JCP",
+            "valor": "R$  0,17"
+        },
+        {
+            "ticker": "CASN3",
+            "empresa": "Casan",
+            "data_com": "11/12/26",
+            "pagamento": "30/12/27",
+            "tipo": "JCP",
+            "valor": "R$  0,01"
+        },
+        {
+            "ticker": "CASN4",
+            "empresa": "Casan",
+            "data_com": "11/12/26",
+            "pagamento": "30/12/27",
+            "tipo": "JCP",
+            "valor": "R$  0,01"
         },
         {
             "ticker": "MTRE3",
