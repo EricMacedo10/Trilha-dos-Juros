@@ -1,5 +1,5 @@
 {
-    "last_update": "09/12/2026 21:58",
+    "last_update": "10/12/2026 23:43",
     "items": [
         {
             "ticker": "BBDC3",
@@ -216,6 +216,14 @@
             "pagamento": "22/03/27",
             "tipo": "A Definir",
             "valor": "R$  0,59"
+        },
+        {
+            "ticker": "HYPE3",
+            "empresa": "Hypera",
+            "data_com": "28/12/26",
+            "pagamento": "31/12/27",
+            "tipo": "JCP",
+            "valor": "R$  0,26"
         },
         {
             "ticker": "BRST3",
