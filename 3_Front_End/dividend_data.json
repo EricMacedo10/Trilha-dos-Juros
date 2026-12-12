@@ -1,5 +1,5 @@
 {
-    "last_update": "12/12/2026 00:06",
+    "last_update": "12/12/2026 22:53",
     "items": [
         {
             "ticker": "BBDC3",
@@ -210,6 +210,14 @@
             "valor": "R$  1,89"
         },
         {
+            "ticker": "BMOB3",
+            "empresa": "Bemobi Mobile Tech...Bemobi Mobile Tech",
+            "data_com": "16/12/26",
+            "pagamento": "30/12/26",
+            "tipo": "JCP",
+            "valor": "R$  0,29"
+        },
+        {
             "ticker": "CLSC3",
             "empresa": "Celesc",
             "data_com": "16/12/26",
@@ -240,6 +248,54 @@
             "pagamento": "30/12/27",
             "tipo": "JCP",
             "valor": "R$  1,02"
+        },
+        {
+            "ticker": "LEVE3",
+            "empresa": "Mahle Metal Leve...Mahle Metal Leve",
+            "data_com": "16/12/26",
+            "pagamento": "26/05/27",
+            "tipo": "JCP",
+            "valor": "R$  0,24"
+        },
+        {
+            "ticker": "MTSA3",
+            "empresa": "Metisa",
+            "data_com": "16/12/26",
+            "pagamento": "30/03/27",
+            "tipo": "JCP",
+            "valor": "R$  0,40"
+        },
+        {
+            "ticker": "MTSA4",
+            "empresa": "Metisa",
+            "data_com": "16/12/26",
+            "pagamento": "30/03/27",
+            "tipo": "JCP",
+            "valor": "R$  0,44"
+        },
+        {
+            "ticker": "PSSA3",
+            "empresa": "Porto Seguro",
+            "data_com": "16/12/26",
+            "pagamento": "30/04/27",
+            "tipo": "JCP",
+            "valor": "R$  0,53"
+        },
+        {
+            "ticker": "TOTS3",
+            "empresa": "Totvs",
+            "data_com": "16/12/26",
+            "pagamento": "30/12/26",
+            "tipo": "JCP",
+            "valor": "R$  0,16"
+        },
+        {
+            "ticker": "VULC3",
+            "empresa": "Vulcabras",
+            "data_com": "16/12/26",
+            "pagamento": "29/12/26",
+            "tipo": "JCP",
+            "valor": "R$  0,10"
         },
         {
             "ticker": "ABEV3",
@@ -258,68 +314,12 @@
             "valor": "R$  0,19"
         },
         {
-            "ticker": "MDIA3",
-            "empresa": "M. Dias Branco",
-            "data_com": "18/12/26",
-            "pagamento": "30/12/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,03"
-        },
-        {
-            "ticker": "EMBJ3",
-            "empresa": "Embraer",
-            "data_com": "21/12/26",
-            "pagamento": "24/05/27",
+            "ticker": "EGIE3",
+            "empresa": "Engie Brasil",
+            "data_com": "17/12/26",
+            "pagamento": "12/01/27",
             "tipo": "JCP",
-            "valor": "R$  0,15"
-        },
-        {
-            "ticker": "PETR3",
-            "empresa": "Petrobras",
-            "data_com": "21/12/26",
-            "pagamento": "22/02/27",
-            "tipo": "JCP",
-            "valor": "R$  0,59"
-        },
-        {
-            "ticker": "PETR3",
-            "empresa": "Petrobras",
-            "data_com": "21/12/26",
-            "pagamento": "22/03/27",
-            "tipo": "JCP",
-            "valor": "R$  0,23"
-        },
-        {
-            "ticker": "PETR3",
-            "empresa": "Petrobras",
-            "data_com": "21/12/26",
-            "pagamento": "22/03/27",
-            "tipo": "Dividendos",
-            "valor": "R$  0,36"
-        },
-        {
-            "ticker": "PETR4",
-            "empresa": "Petrobras",
-            "data_com": "21/12/26",
-            "pagamento": "22/02/27",
-            "tipo": "JCP",
-            "valor": "R$  0,59"
-        },
-        {
-            "ticker": "PETR4",
-            "empresa": "Petrobras",
-            "data_com": "21/12/26",
-            "pagamento": "22/03/27",
-            "tipo": "JCP",
-            "valor": "R$  0,23"
-        },
-        {
-            "ticker": "PETR4",
-            "empresa": "Petrobras",
-            "data_com": "21/12/26",
-            "pagamento": "22/03/27",
-            "tipo": "Dividendos",
-            "valor": "R$  0,36"
+            "valor": "R$  0,07"
         }
     ]
 }
