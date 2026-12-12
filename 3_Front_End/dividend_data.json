@@ -1,5 +1,5 @@
 {
-    "last_update": "10/12/2026 23:43",
+    "last_update": "12/12/2026 00:06",
     "items": [
         {
             "ticker": "BBDC3",
@@ -178,6 +178,86 @@
             "valor": "R$  0,89"
         },
         {
+            "ticker": "CGAS3",
+            "empresa": "Comgás",
+            "data_com": "15/12/26",
+            "pagamento": "28/12/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,85"
+        },
+        {
+            "ticker": "CGAS3",
+            "empresa": "Comgás",
+            "data_com": "15/12/26",
+            "pagamento": "28/12/26",
+            "tipo": "JCP",
+            "valor": "R$  1,72"
+        },
+        {
+            "ticker": "CGAS5",
+            "empresa": "Comgás",
+            "data_com": "15/12/26",
+            "pagamento": "28/12/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,93"
+        },
+        {
+            "ticker": "CGAS5",
+            "empresa": "Comgás",
+            "data_com": "15/12/26",
+            "pagamento": "28/12/26",
+            "tipo": "JCP",
+            "valor": "R$  1,89"
+        },
+        {
+            "ticker": "CLSC3",
+            "empresa": "Celesc",
+            "data_com": "16/12/26",
+            "pagamento": "30/06/27",
+            "tipo": "JCP",
+            "valor": "R$  0,92"
+        },
+        {
+            "ticker": "CLSC3",
+            "empresa": "Celesc",
+            "data_com": "16/12/26",
+            "pagamento": "30/12/27",
+            "tipo": "JCP",
+            "valor": "R$  0,92"
+        },
+        {
+            "ticker": "CLSC4",
+            "empresa": "Celesc",
+            "data_com": "16/12/26",
+            "pagamento": "30/06/27",
+            "tipo": "JCP",
+            "valor": "R$  1,02"
+        },
+        {
+            "ticker": "CLSC4",
+            "empresa": "Celesc",
+            "data_com": "16/12/26",
+            "pagamento": "30/12/27",
+            "tipo": "JCP",
+            "valor": "R$  1,02"
+        },
+        {
+            "ticker": "ABEV3",
+            "empresa": "Ambev",
+            "data_com": "17/12/26",
+            "pagamento": "30/12/26",
+            "tipo": "JCP",
+            "valor": "R$  0,23"
+        },
+        {
+            "ticker": "ABEV3",
+            "empresa": "Ambev",
+            "data_com": "17/12/26",
+            "pagamento": "30/12/26",
+            "tipo": "Dividendos",
+            "valor": "R$  0,19"
+        },
+        {
             "ticker": "MDIA3",
             "empresa": "M. Dias Branco",
             "data_com": "18/12/26",
@@ -186,11 +266,19 @@
             "valor": "R$  0,03"
         },
         {
+            "ticker": "EMBJ3",
+            "empresa": "Embraer",
+            "data_com": "21/12/26",
+            "pagamento": "24/05/27",
+            "tipo": "JCP",
+            "valor": "R$  0,15"
+        },
+        {
             "ticker": "PETR3",
             "empresa": "Petrobras",
             "data_com": "21/12/26",
             "pagamento": "22/02/27",
-            "tipo": "A Definir",
+            "tipo": "JCP",
             "valor": "R$  0,59"
         },
         {
@@ -198,15 +286,23 @@
             "empresa": "Petrobras",
             "data_com": "21/12/26",
             "pagamento": "22/03/27",
-            "tipo": "A Definir",
-            "valor": "R$  0,59"
+            "tipo": "JCP",
+            "valor": "R$  0,23"
+        },
+        {
+            "ticker": "PETR3",
+            "empresa": "Petrobras",
+            "data_com": "21/12/26",
+            "pagamento": "22/03/27",
+            "tipo": "Dividendos",
+            "valor": "R$  0,36"
         },
         {
             "ticker": "PETR4",
             "empresa": "Petrobras",
             "data_com": "21/12/26",
             "pagamento": "22/02/27",
-            "tipo": "A Definir",
+            "tipo": "JCP",
             "valor": "R$  0,59"
         },
         {
@@ -214,56 +310,16 @@
             "empresa": "Petrobras",
             "data_com": "21/12/26",
             "pagamento": "22/03/27",
-            "tipo": "A Definir",
-            "valor": "R$  0,59"
-        },
-        {
-            "ticker": "HYPE3",
-            "empresa": "Hypera",
-            "data_com": "28/12/26",
-            "pagamento": "31/12/27",
             "tipo": "JCP",
-            "valor": "R$  0,26"
+            "valor": "R$  0,23"
         },
         {
-            "ticker": "BRST3",
-            "empresa": "Brisanet",
-            "data_com": "29/12/26",
-            "pagamento": "30/06/27",
-            "tipo": "JCP",
-            "valor": "R$  0,07"
-        },
-        {
-            "ticker": "ITUB3",
-            "empresa": "Banco Itaú",
-            "data_com": "30/12/26",
-            "pagamento": "01/02/27",
-            "tipo": "JCP",
-            "valor": "R$  0,02"
-        },
-        {
-            "ticker": "ITUB4",
-            "empresa": "Banco Itaú",
-            "data_com": "30/12/26",
-            "pagamento": "01/02/27",
-            "tipo": "JCP",
-            "valor": "R$  0,02"
-        },
-        {
-            "ticker": "VBBR3",
-            "empresa": "Vibra Energia",
-            "data_com": "30/12/26",
-            "pagamento": "15/03/27",
+            "ticker": "PETR4",
+            "empresa": "Petrobras",
+            "data_com": "21/12/26",
+            "pagamento": "22/03/27",
             "tipo": "Dividendos",
-            "valor": "R$  0,44"
-        },
-        {
-            "ticker": "VBBR3",
-            "empresa": "Vibra Energia",
-            "data_com": "30/12/26",
-            "pagamento": "15/06/27",
-            "tipo": "Dividendos",
-            "valor": "R$  0,44"
+            "valor": "R$  0,36"
         }
     ]
 }

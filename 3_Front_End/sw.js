@@ -17,7 +17,7 @@
 
 'use strict';
 
-const CACHE_NAME = 'trilha-juros-v782';
+const CACHE_NAME = 'trilha-juros-v783';
 
 // Shell mínimo da aplicação (~50 KB). Rota canônica '/' sem './index.html' (cleanUrls: true).
 const ASSETS_TO_CACHE = [
