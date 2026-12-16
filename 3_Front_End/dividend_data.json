@@ -1,5 +1,5 @@
 {
-    "last_update": "15/12/2026 03:06",
+    "last_update": "16/12/2026 02:45",
     "items": [
         {
             "ticker": "BBDC3",
@@ -314,12 +314,12 @@
             "valor": "R$  0,19"
         },
         {
-            "ticker": "EGIE3",
-            "empresa": "Engie Brasil",
+            "ticker": "ASAI3",
+            "empresa": "Assaí",
             "data_com": "17/12/26",
-            "pagamento": "12/01/27",
+            "pagamento": "25/03/27",
             "tipo": "JCP",
-            "valor": "R$  0,07"
+            "valor": "R$  0,35"
         }
     ]
 }
