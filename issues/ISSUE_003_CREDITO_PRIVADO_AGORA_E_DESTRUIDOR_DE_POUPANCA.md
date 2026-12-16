@@ -59,7 +59,7 @@ $$j_{\text{real\_equivalente}} = \frac{1 + R_{\text{bruto\_equivalente}}}{1 + \t
 ## 4. Especificação de Produto (Front-End & UX)
 
 ### 4.1. O Componente: *"Simulador: Destruidor de Poupança"*
-Localizado estrategicamente logo após a calculadora principal do [index.html](file:///c:/Users/ericm/OneDrive/Área%20de%20Trabalho/PESSOAL/RH%20CVs/Trilha%20dos%20Juros/3_Front_End/index.html):
+Localizado estrategicamente logo após a calculadora principal do [index.html](../3_Front_End/index.html):
 * **Input Único e Intuitivo:** Slider ou campo de digitação rápida:
   > *"Quanto você tem parado na poupança hoje?"* (Default: R$ 10.000).
 * **Grid de 3 Caixas de Alto Contraste (Glassmorphism Dark Mode):**

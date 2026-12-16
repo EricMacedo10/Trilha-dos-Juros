@@ -55,7 +55,7 @@ Auditoria realizada com base nos relatórios oficiais do Google Analytics da **T
 ---
 
 ### Alavanca 2: Diagnóstico Patrimonial & Consultoria (High-Ticket)
-* **Ativo Existente:** A expertise demonstrada nos relatórios executivos sob medida ([`investimento-rayssa.html`](file:///c:/Users/ericm/OneDrive/Área%20de%20Trabalho/PESSOAL/RH%20CVs/Trilha%20dos%20Juros/investimento-rayssa.html) e [`investimento-paula-baroni.html`](file:///c:/Users/ericm/OneDrive/Área%20de%20Trabalho/PESSOAL/RH%20CVs/Trilha%20dos%20Juros/investimento-paula-baroni.html)).
+* **Ativo Existente:** A expertise demonstrada nos relatórios executivos sob medida de diagnóstico e alocação patrimonial (`TEMPLATE_RELATORIO_SENIOR.html`).
 * **Implementação:** Na **Bússola Trilha** e no rodapé do simulador, disponibilizar a CTA de atendimento executivo:
   > *"💼 **Quer um Diagnóstico Patrimonial Estruturado da sua Carteira?**  
   > Auditoria de custos bancários, otimização tributária e alocação estratégica personalizada.  

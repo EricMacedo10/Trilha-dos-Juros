@@ -6,17 +6,17 @@
 # Para cada Lambda, um alarme CloudWatch monitora a métrica 'Errors'.
 # Se ocorrer >= 1 erro em 5 minutos, um e-mail é disparado automaticamente.
 #
-# Pré-requisito: AWS CLI configurado com o perfil ericmacedo10aws
-# Conta: 376129883634 | Region: us-east-1
+# Pré-requisito: AWS CLI configurado e variável ALERT_EMAIL definida
+# Region: us-east-1 (Account ID resolvido dinamicamente via AWS CLI / AWS_ACCOUNT_ID)
 #
-# Uso: bash infrastructure/setup_alerts.sh
+# Uso: ALERT_EMAIL="seu@email.com" bash infrastructure/setup_alerts.sh
 # =============================================================================
 
 set -e
 
-REGION="us-east-1"
-ACCOUNT_ID="376129883634"
-ALERT_EMAIL="ericmacedo10@gmail.com"
+REGION="${AWS_REGION:-us-east-1}"
+ACCOUNT_ID="${AWS_ACCOUNT_ID:-$(aws sts get-caller-identity --query Account --output text)}"
+ALERT_EMAIL="${ALERT_EMAIL:?Defina a variável de ambiente ALERT_EMAIL antes de executar}"
 SNS_TOPIC_NAME="TrilhaDosJurosAlerts"
 
 echo "=============================================="

@@ -4,15 +4,15 @@
 # =============================================================================
 # Expõe os dados do DynamoDB via endpoints HTTP para o Front-End Vercel
 # Pré-requisito: deploy_lambdas.sh + setup_eventbridge.sh executados
-# Conta: 376129883634 | Region: us-east-1
+# Region: us-east-1 (Account ID resolvido dinamicamente via AWS CLI / AWS_ACCOUNT_ID)
 #
 # Uso: bash infrastructure/create_api_gateway.sh
 # =============================================================================
 
 set -e
 
-REGION="us-east-1"
-ACCOUNT_ID="376129883634"
+REGION="${AWS_REGION:-us-east-1}"
+ACCOUNT_ID="${AWS_ACCOUNT_ID:-$(aws sts get-caller-identity --query Account --output text)}"
 API_NAME="trilha-dos-juros-api"
 STAGE_NAME="v1"
 

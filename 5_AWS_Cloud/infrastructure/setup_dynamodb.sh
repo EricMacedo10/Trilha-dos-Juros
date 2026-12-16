@@ -3,15 +3,15 @@
 # setup_dynamodb.sh — Criação das Tabelas DynamoDB (Trilha dos Juros)
 # =============================================================================
 # Pré-requisito: AWS CLI configurado com 'aws configure'
-# Conta: 376129883634 | Region: us-east-1
+# Region: us-east-1 (Account ID resolvido dinamicamente via AWS CLI / AWS_ACCOUNT_ID)
 #
 # Uso: bash infrastructure/setup_dynamodb.sh
 # =============================================================================
 
 set -e  # Para imediatamente se qualquer comando falhar
 
-REGION="us-east-1"
-ACCOUNT_ID="376129883634"
+REGION="${AWS_REGION:-us-east-1}"
+ACCOUNT_ID="${AWS_ACCOUNT_ID:-$(aws sts get-caller-identity --query Account --output text)}"
 
 echo "=============================================="
 echo " Trilha dos Juros — Setup DynamoDB"

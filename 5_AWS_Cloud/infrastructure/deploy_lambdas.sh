@@ -3,15 +3,15 @@
 # deploy_lambdas.sh — Empacotamento e Deploy de todos os Lambdas (Trilha dos Juros)
 # =============================================================================
 # Pré-requisito: AWS CLI configurado + Python 3.11 instalado + setup_dynamodb.sh executado
-# Conta: 376129883634 | Region: us-east-1
+# Region: us-east-1 (Account ID resolvido dinamicamente via AWS CLI / AWS_ACCOUNT_ID)
 #
 # Uso: bash infrastructure/deploy_lambdas.sh
 # =============================================================================
 
 set -e
 
-REGION="us-east-1"
-ACCOUNT_ID="376129883634"
+REGION="${AWS_REGION:-us-east-1}"
+ACCOUNT_ID="${AWS_ACCOUNT_ID:-$(aws sts get-caller-identity --query Account --output text)}"
 ROLE_NAME="trilha-lambda-execution-role"
 ROLE_ARN="arn:aws:iam::${ACCOUNT_ID}:role/${ROLE_NAME}"
 LAMBDAS_DIR="$(cd "$(dirname "$0")/../lambdas" && pwd)"

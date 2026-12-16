@@ -13,7 +13,7 @@ param(
 # ---------------------------------------------------------------------------
 # Configuração
 # ---------------------------------------------------------------------------
-$GIT_ROOT   = "c:\Users\ericm\OneDrive\Área de Trabalho\PESSOAL\RH CVs\Trilha dos Juros"
+$GIT_ROOT   = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $PROJ_DIR   = "3_Front_End"
 $BRANCH     = "main"
 
