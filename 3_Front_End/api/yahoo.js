@@ -1,8 +1,10 @@
+const SYMBOL_REGEX = /^[A-Za-z0-9^.=_-]{1,20}$/;
+
 module.exports = async (req, res) => {
     const { symbol } = req.query;
 
-    if (!symbol) {
-        return res.status(400).json({ error: 'Missing symbol parameter' });
+    if (!symbol || !SYMBOL_REGEX.test(String(symbol).trim())) {
+        return res.status(400).json({ error: 'Invalid or missing symbol parameter' });
     }
 
     try {
@@ -20,8 +22,7 @@ module.exports = async (req, res) => {
 
         const data = await response.json();
 
-        // CORS Headers
-        res.setHeader('Access-Control-Allow-Credentials', 'true');
+        // CORS Headers (sem Allow-Credentials quando Origin é *)
         res.setHeader('Access-Control-Allow-Origin', '*');
         res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
         

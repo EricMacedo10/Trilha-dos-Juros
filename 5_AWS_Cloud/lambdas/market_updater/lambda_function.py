@@ -12,7 +12,7 @@ Responsabilidade:
 Acionamento: Amazon EventBridge (Cron: 08:00, 12:00, 18:00 BRT)
 Custo: $0.00 (Free Tier vitalício AWS)
 
-Author: Trilha dos Juros — Arquitetura AWS v2.0 | Account: 376129883634
+Author: Trilha dos Juros — Arquitetura AWS v2.0
 """
 
 import json

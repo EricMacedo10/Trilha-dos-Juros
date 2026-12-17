@@ -1,6 +1,6 @@
 # 🚀 Guia de Deploy AWS — Trilha dos Juros
 
-**Versão:** 1.0 | **Data:** Junho 2026 | **Conta:** `376129883634` | **Região:** `us-east-1`
+**Versão:** 1.0 | **Data:** Junho 2026 | **Conta:** `<YOUR_AWS_ACCOUNT_ID>` | **Região:** `us-east-1`
 
 Este guia te leva do zero ao 100% da infraestrutura AWS rodando em produção.
 Siga as etapas **em ordem**. Cada etapa depende da anterior.
@@ -34,7 +34,7 @@ Quando solicitado, informe:
 - **Default region name:** `us-east-1`
 - **Default output format:** `json`
 
-**Verificação:** Execute o comando abaixo. Se retornar `376129883634`, está correto:
+**Verificação:** Execute o comando abaixo. Se retornar o ID da sua conta AWS, está correto:
 ```bash
 aws sts get-caller-identity --query Account --output text
 ```

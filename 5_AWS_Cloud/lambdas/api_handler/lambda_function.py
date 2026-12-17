@@ -15,7 +15,7 @@ Endpoints:
   GET /radar         → Radar de eventos econômicos de alto impacto
   GET /editorial     → Feed editorial (morning, coffee, evening, daily_term)
 
-Author: Trilha dos Juros — Arquitetura AWS v2.0 | Account: 376129883634
+Author: Trilha dos Juros — Arquitetura AWS v2.0
 """
 
 import json

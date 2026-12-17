@@ -1,5 +1,26 @@
 # Updates & Backlog: Trilha dos Juros
 
+## [17/12/2026] v95.4: Reconstrução do Radar de Eventos (Dual-Engine JSON), Hardening de APIs Edge & Higienização de Segurança
+
+**Contexto:** Auditoria técnica sênior identificou queda do Radar de Eventos em produção desde 14/12/2026 devido ao bloqueio simultâneo dos 3 motores legados de scraping HTML do Investing.com (HTTP 403/410) somado ao TTL curto de 24h no DynamoDB. Foram corrigidas ainda vulnerabilidades de segurança em endpoints Edge da Vercel, defasagem de dados macroeconômicos e resquícios do AWS Account ID em arquivos públicos.
+
+**Implementações:**
+- **Radar de Eventos v2.0 (`5_AWS_Cloud/lambdas/radar_runner/lambda_function.py`):**
+  - Substituição definitiva do scraping HTML por arquitetura **Dual-Engine 100% JSON estruturado**: **Motor 1 (TradingView Economic Calendar API — inclui BR, US, EU, GB, JP, CN)** e **Motor 2 Fallback (Faireconomy / ForexFactory JSON)**.
+  - Tradução financeira concisa para PT-BR via DeepSeek (~200 tokens/dia) com fallback gracioso para título original.
+  - Aumento do TTL no DynamoDB (`trilha-market-data` / `RADAR_DATA`) de 24h para **7 dias**, garantindo resiliência em fins de semana e feriados prolongados.
+- **Hardening de Segurança & APIs Vercel (`3_Front_End/api/*`, `vercel.json`, `editorial-service.js`):**
+  - `trigger-editorial.js`: convertido para **fail-closed** (`crypto.timingSafeEqual` + exige `CRON_SECRET`) retornando `410 Gone` para o fluxo legado migrado para AWS EventBridge.
+  - `hg.js`: atualização da taxa Selic/CDI de fallback (`14,50%`/`14,00%` → `13,75%`/`13,65%`) com consulta dinâmica ao BCB SGS 432, validação estrita por regex e limite de 15 símbolos por lote.
+  - `yahoo.js`: remoção do header CORS inválido `Access-Control-Allow-Credentials: true` junto a `*` e validação estrita de `symbol`.
+  - `editorial-service.js`: sanitização XSS (`escapeHtml`) na renderização do calendário econômico e remoção de chamadas client-side ao endpoint descontinuado.
+  - `vercel.json`: inclusão de `https://cdn.jsdelivr.net` em `connect-src` no CSP, eliminando erro de source-map no console.
+- **Contexto Macro & Governança (`macro_context.json`, GitHub Actions & AWS Docs):**
+  - Sincronização de `4_Automacao_IA/macro_context.json` com as decisões de 09/12/2026 (Selic mantida em 13,75% a.a.; Fed em 4,00%–4,25%) e remoção de data congelada de maio/2026.
+  - Remoção de todas as ocorrências residuais do AWS Account ID nos cabeçalhos das Lambdas e documentações públicas.
+  - Upgrade de Python para `3.12` nos workflows `shopee-automation.yml` e `dividend-automation.yml`, removendo o bump diário desnecessário de cache PWA no workflow de dividendos.
+  - Bump global de assets para `v=787` e Service Worker para `trilha-juros-v788`.
+
 ## [05/12/2026] v95.3: Blindagem de Navegação do Service Worker (Fix `ERR_FAILED` / Clean URLs) & Hardening de Segurança PWA (ADR-035)
 
 **Contexto:** Ao navegar para páginas internas do portal (`/loja`, `/artigos`, `/sobre`, `/termos`, `/privacidade`) e clicar em "Voltar ao Simulador", o Chrome abortava o carregamento com `ERR_FAILED` (*"a redirected response was used for a request whose redirect mode is not 'follow'"*). A causa raiz era a combinação de links apontando para `index.html`, redirecionamento HTTP 308 do `cleanUrls: true` na Vercel e o pré-cache de `'./index.html'` (resposta com `redirected: true`) dentro do `sw.js`.

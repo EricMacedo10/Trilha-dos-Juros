@@ -1,11 +1,7 @@
 {
   "selic_override": 13.75,
   "cdi_override": 13.65,
-  "copom_status": "O Copom reduziu a Selic para 13,75% a.a.",
-  "fed_status": "O Fed manteve os juros na faixa de 3,50% a 3,75% em 29/04/2026.",
-  "additional_facts": [
-    "Hoje é quinta-feira, 07/05/2026. O mercado monitora dados de inflação e a continuidade do alívio geopolítico.",
-    "O petróleo Brent tenta estabilização após o forte tombo da véspera.",
-    "Bolsas globais operam em tom de consolidação após renovarem máximas."
-  ]
+  "copom_status": "O Copom manteve a Selic em 13,75% a.a. na reunião de 09/12/2026.",
+  "fed_status": "O Fed elevou os juros em 0,25 p.p. para a faixa de 4,00% a 4,25% na reunião de 09/12/2026.",
+  "additional_facts": []
 }

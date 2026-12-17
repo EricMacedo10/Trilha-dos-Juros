@@ -20,7 +20,7 @@ A vitrine de vídeos da Ágora Investimentos no Trilha dos Juros dependia histor
 
 ## 2. Decisão Arquitetural
 
-Adotada a migração definitiva para a infraestrutura **AWS Serverless** (us-east-1, Account `376129883634`):
+Adotada a migração definitiva para a infraestrutura **AWS Serverless** (us-east-1):
 
 1. **Scraping Resiliente Custo Zero (Aba `/streams` Pública):**
    - Implementada a função `fetch_channel_streams_tab()`, que inspeciona o payload estruturado `ytInitialData` da aba pública do canal da Ágora.

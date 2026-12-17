@@ -18,7 +18,7 @@ Acionamento: Amazon EventBridge
 
 Custo estimado: ~$0.00 (Free Tier Lambda) + custo de tokens DeepSeek
 
-Author: Trilha dos Juros — Arquitetura AWS v1.0 | Account: 376129883634
+Author: Trilha dos Juros — Arquitetura AWS v1.0
 """
 
 import json

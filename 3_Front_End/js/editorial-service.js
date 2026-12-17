@@ -101,20 +101,9 @@ const EditorialService = {
     },
 
     async triggerSelfHealing(turn) {
-        const cacheKey = `healing_triggered_${turn}`;
-        const lastTrigger = sessionStorage.getItem(cacheKey);
-        const now = Date.now();
-
-        // Evita flood: só dispara 1 vez a cada 30 minutos por sessão
-        if (lastTrigger && (now - Number(lastTrigger) < 30 * 60 * 1000)) return;
-
-        sessionStorage.setItem(cacheKey, now);
-        try {
-            console.log(`[Self-Healing] Disparando contingência para turno: ${turn}`);
-            await fetch(`/api/trigger-editorial?turn=${turn}`, { method: 'POST' });
-        } catch (err) {
-            console.error('[Self-Healing] Falha ao contatar API Vercel:', err);
-        }
+        // Motor editorial migrado para AWS Lambda (EventBridge).
+        // Mantido como no-op seguro no client-side para evitar chamadas públicas não autenticadas.
+        console.info(`[Self-Healing] Turno '${turn}' gerenciado automaticamente pela AWS Lambda.`);
     },
 
     renderDelayWarning(containerId) {
@@ -296,20 +285,28 @@ const EditorialService = {
             </div>
         `;
 
+        const esc = (str) => String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
         data.events.forEach(item => {
-            const impact      = (item.impact || 'medium').toLowerCase();
+            const impactRaw   = String(item.impact || 'medium').toLowerCase();
+            const impact      = ['high', 'medium', 'low'].includes(impactRaw) ? impactRaw : 'medium';
             const impactClass = `impact-${impact}`;
-            const country     = (item.country || '--').toUpperCase();
+            const country     = esc((item.country || '--').toUpperCase());
             html += `
                 <div class="event-row ${impactClass}">
                     <span class="col-time">
-                        <span style="display:flex; align-items:center; gap:4px;">${item.time || '--:--'} <span class="country-tag">${country}</span></span>
-                        <small>${item.date || ''}</small>
+                        <span style="display:flex; align-items:center; gap:4px;">${esc(item.time || '--:--')} <span class="country-tag">${country}</span></span>
+                        <small>${esc(item.date || '')}</small>
                     </span>
-                    <span class="col-event">${item.event || '---'}</span>
-                    <span class="col-val val-atual">${item.atual || '---'}</span>
-                    <span class="col-val val-muted">${item.proj  || '---'}</span>
-                    <span class="col-val val-muted-more">${item.prev  || '---'}</span>
+                    <span class="col-event">${esc(item.event || '---')}</span>
+                    <span class="col-val val-atual">${esc(item.atual || '---')}</span>
+                    <span class="col-val val-muted">${esc(item.proj  || '---')}</span>
+                    <span class="col-val val-muted-more">${esc(item.prev  || '---')}</span>
                 </div>
             `;
         });

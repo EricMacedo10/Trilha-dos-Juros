@@ -64,7 +64,7 @@ Todas as rotas são servidas pela Lambda `api_handler` com suporte a CORS (`*`),
 
 ## 🚀 Account Info
 
-*   **Account ID:** 376129883634
+*   **Account ID:** `<YOUR_AWS_ACCOUNT_ID>`
 *   **Region:** us-east-1 (N. Virginia)
 *   **Deploy User:** ericmacedo10aws (IAM Admin)
 *   **API Gateway Base URL:** `https://vn08xobog4.execute-api.us-east-1.amazonaws.com/v1`

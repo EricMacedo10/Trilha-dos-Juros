@@ -13,13 +13,17 @@ const HEADERS = {
     'Accept': 'application/json'
 };
 
+const SYMBOL_REGEX = /^[A-Z0-9^.=_-]{1,16}$/;
+const MAX_BATCH_SYMBOLS = 15;
+
 async function fetchAssetQuote(symbol) {
     const sClean = symbol.toUpperCase().replace('.SA', '').trim();
+    if (!SYMBOL_REGEX.test(sClean)) return null;
     
     // 1. Tenta Yahoo Finance (com sufixo .SA se for ativo brasileiro)
     try {
         const yahooSymbol = sClean.startsWith('^') ? sClean : `${sClean}.SA`;
-        const yUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${yahooSymbol}?interval=1d&range=1d`;
+        const yUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1d`;
         const res = await fetch(yUrl, { headers: HEADERS });
         
         if (res.ok) {
@@ -50,7 +54,7 @@ async function fetchAssetQuote(symbol) {
 
     // 2. Fallback: Brapi.dev
     try {
-        const bUrl = `https://brapi.dev/api/quote/${sClean}`;
+        const bUrl = `https://brapi.dev/api/quote/${encodeURIComponent(sClean)}`;
         const bRes = await fetch(bUrl, { headers: HEADERS });
         if (bRes.ok) {
             const bData = await bRes.json();
@@ -88,9 +92,18 @@ module.exports = async (req, res) => {
 
     const { symbol } = req.query;
 
-    // Cenário 1: Busca de Ativo Específico ou em Lote
+    // Cenário 1: Busca de Ativo Específico ou em Lote (com sanitização e limite)
     if (symbol) {
-        const symbolsList = symbol.split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
+        const symbolsList = String(symbol)
+            .split(',')
+            .map(s => s.trim().toUpperCase())
+            .filter(s => SYMBOL_REGEX.test(s))
+            .slice(0, MAX_BATCH_SYMBOLS);
+
+        if (symbolsList.length === 0) {
+            return res.status(400).json({ error: 'Parametro symbol invalido.' });
+        }
+
         const results = {};
 
         await Promise.all(symbolsList.map(async (s) => {
@@ -151,6 +164,25 @@ module.exports = async (req, res) => {
             }
         };
 
+        // Busca Selic oficial no BCB (SGS 432) com fallback sincronizado (13,75% / 13,65%)
+        let selicRate = 13.75;
+        try {
+            const bcbRes = await fetch(
+                'https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json',
+                { headers: HEADERS, signal: AbortSignal.timeout(3000) }
+            );
+            if (bcbRes.ok) {
+                const bcbData = await bcbRes.json();
+                const parsedSelic = parseFloat(bcbData?.[0]?.valor);
+                if (!isNaN(parsedSelic) && parsedSelic > 0 && parsedSelic < 50) {
+                    selicRate = parsedSelic;
+                }
+            }
+        } catch (e) {
+            console.warn('[hg.js] BCB SGS 432 indisponivel, usando fallback:', selicRate);
+        }
+        const cdiRate = Math.round(Math.max(0, selicRate - 0.10) * 100) / 100;
+
         return res.status(200).json({
             by: 'trilha_zero_cost_proxy',
             valid_key: true,
@@ -160,8 +192,8 @@ module.exports = async (req, res) => {
                 taxes: [
                     {
                         date: new Date().toISOString().split('T')[0],
-                        cdi: 14.0,
-                        selic: 14.50,
+                        cdi: cdiRate,
+                        selic: selicRate,
                         daily_factor: 0.0
                     }
                 ]

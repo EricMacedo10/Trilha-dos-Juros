@@ -21,23 +21,22 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
-        python-version: '3.11'
+        python-version: '3.12'
 
     - name: Install Dependencies
       run: |
         python -m pip install --upgrade pip
         pip install requests beautifulsoup4
 
-    - name: Run Dividend Scraper and Auto-Versioning
+    - name: Run Dividend Scraper
       run: |
         python 4_Automacao_IA/dividend_engine.py
-        python 4_Automacao_IA/auto_versioning.py
 
     - name: Commit and Push changes
       run: |
         git config --local user.email "ericmacedo10@gmail.com"
         git config --local user.name "EricMacedo10"
-        git add 3_Front_End/dividend_data.json 3_Front_End/*.html 3_Front_End/sw.js
-        git commit -m "chore: [Auto] Atualização da agenda de dividendos (Investidor10)" || echo "No changes to commit"
+        git add 3_Front_End/dividend_data.json
+        git diff --quiet && git diff --staged --quiet || git commit -m "chore: [Auto] Atualização da agenda de dividendos (Investidor10)"
         git pull --rebase
         git push
