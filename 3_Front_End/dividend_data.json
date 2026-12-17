@@ -1,5 +1,5 @@
 {
-    "last_update": "16/12/2026 17:45",
+    "last_update": "17/12/2026 13:56",
     "items": [
         {
             "ticker": "BBDC3",
@@ -250,6 +250,22 @@
             "valor": "R$  1,02"
         },
         {
+            "ticker": "GEPA3",
+            "empresa": "Rio Paranapanema...Rio Paranapanema",
+            "data_com": "16/12/26",
+            "pagamento": "31/12/27",
+            "tipo": "JCP",
+            "valor": "R$  1,05"
+        },
+        {
+            "ticker": "GEPA4",
+            "empresa": "Rio Paranapanema...Rio Paranapanema",
+            "data_com": "16/12/26",
+            "pagamento": "31/12/27",
+            "tipo": "JCP",
+            "valor": "R$  1,05"
+        },
+        {
             "ticker": "LEVE3",
             "empresa": "Mahle Metal Leve...Mahle Metal Leve",
             "data_com": "16/12/26",
@@ -304,22 +320,6 @@
             "pagamento": "30/12/26",
             "tipo": "JCP",
             "valor": "R$  0,23"
-        },
-        {
-            "ticker": "ABEV3",
-            "empresa": "Ambev",
-            "data_com": "17/12/26",
-            "pagamento": "30/12/26",
-            "tipo": "Dividendos",
-            "valor": "R$  0,19"
-        },
-        {
-            "ticker": "ASAI3",
-            "empresa": "Assaí",
-            "data_com": "17/12/26",
-            "pagamento": "25/03/27",
-            "tipo": "JCP",
-            "valor": "R$  0,35"
         }
     ]
 }
