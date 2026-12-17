@@ -61,7 +61,7 @@ def fetch_commodity_price(key: str, ticker: str) -> dict | None:
     Mesma lógica do scraper.py original — sem custo, sem chave de API.
     """
     url = f"https://query2.finance.yahoo.com/v8/finance/chart/{ticker}"
-    params = {"interval": "1d", "range": "2d"}
+    params = {"interval": "1d", "range": "5d"}
 
     try:
         res = requests.get(url, headers=YAHOO_HEADERS, params=params, timeout=15)
@@ -74,14 +74,40 @@ def fetch_commodity_price(key: str, ticker: str) -> dict | None:
             return None
 
         meta = result_block[0].get("meta", {})
+        closes_raw = (
+            result_block[0]
+            .get("indicators", {})
+            .get("quote", [{}])[0]
+            .get("close", [])
+        )
+        valid_closes = [float(c) for c in closes_raw if c is not None and float(c) > 0]
+
         current_price = meta.get("regularMarketPrice")
         prev_close = meta.get("chartPreviousClose") or meta.get("previousClose")
 
+        if current_price is None and valid_closes:
+            current_price = valid_closes[-1]
         if current_price is None:
             logger.warning(f"{key.upper()} ({ticker}): regularMarketPrice ausente.")
             return None
 
-        current_price = round(float(current_price), 2)
+        current_price = float(current_price)
+
+        # Guarda de sanidade contra glitches de rollover de contratos futuros no Yahoo (ex: TIO=F)
+        if valid_closes:
+            last_close = valid_closes[-1]
+            if last_close > 0 and abs(current_price - last_close) / last_close > 0.25:
+                logger.warning(
+                    f"{key.upper()} ({ticker}): anomalia detectada em regularMarketPrice "
+                    f"({current_price:.2f} vs último fechamento {last_close:.2f}). Usando fechamento real."
+                )
+                current_price = last_close
+                prev_close = valid_closes[-2] if len(valid_closes) >= 2 else last_close
+            elif len(valid_closes) >= 2:
+                # Prefere o penúltimo fechamento real para variação diária (evita chartPreviousClose de 5 dias atrás)
+                prev_close = valid_closes[-2] if abs(current_price - last_close) / last_close < 0.0001 else last_close
+
+        current_price = round(current_price, 2)
         variation = 0.0
         if prev_close and float(prev_close) != 0:
             variation = round(
@@ -107,7 +133,7 @@ def persist_to_dynamodb(prices: dict) -> None:
         "date_key": now_brt.strftime("%Y-%m-%d"),  # Sort Key
         "last_update": now_brt.strftime("%Y-%m-%d %H:%M:%S BRT"),
         "payload": json.dumps(prices, ensure_ascii=False),
-        "ttl": int((now_brt + timedelta(hours=24)).timestamp()),  # Auto-expira em 24h
+        "ttl": int((now_brt + timedelta(days=7)).timestamp()),  # TTL de 7 dias para resiliência em feriados
     }
     table.put_item(Item=item)
     logger.info(f"Commodities persistidas no DynamoDB (Tabela: {TABLE_NAME})")

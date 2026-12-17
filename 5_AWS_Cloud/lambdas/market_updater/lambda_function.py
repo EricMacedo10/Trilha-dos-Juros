@@ -170,6 +170,83 @@ def fetch_awesome_currencies():
     return None, None
 
 
+def fetch_yahoo_currencies():
+    """Motor 2 (Resiliente AWS): Busca cotações de moedas e Bitcoin via Yahoo Finance."""
+    logger.info("[Moedas Motor 2] Buscando câmbio e BTC via Yahoo Finance...")
+    fx_map = {
+        "USD": ("USDBRL=X", "Dollar", True),
+        "EUR": ("EURBRL=X", "Euro", True),
+        "GBP": ("GBPBRL=X", "Pound Sterling", False),
+        "ARS": ("ARSBRL=X", "Argentine Peso", False),
+        "CAD": ("CADBRL=X", "Canadian Dollar", False),
+        "AUD": ("AUDBRL=X", "Australian Dollar", False),
+        "JPY": ("JPYBRL=X", "Japanese Yen", False),
+        "CNY": ("CNYBRL=X", "Renminbi", False),
+    }
+
+    quotes = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
+        futures = {executor.submit(fetch_yahoo_quote, sym): code for code, (sym, _, _) in fx_map.items()}
+        futures[executor.submit(fetch_yahoo_quote, "BTC-USD")] = "BTC_USD"
+        for future in concurrent.futures.as_completed(futures):
+            code = futures[future]
+            q = future.result()
+            if q and q.get("price"):
+                quotes[code] = q
+
+    if "USD" not in quotes or "EUR" not in quotes:
+        logger.warning("[Moedas Motor 2] Yahoo Finance falhou para USD/EUR.")
+        return None, None
+
+    currencies = {"source": "BRL"}
+    for code, (_, name, has_sell) in fx_map.items():
+        q = quotes.get(code)
+        if q:
+            price = round(float(q["price"]), 4)
+            currencies[code] = {
+                "name": name,
+                "buy": price,
+                "sell": round(price * 1.0005, 4) if has_sell else None,
+                "variation": round(float(q["change_percent"]), 2)
+            }
+
+    usd_buy = currencies["USD"]["buy"]
+    btc_q = quotes.get("BTC_USD")
+    btc_usd = round(float(btc_q["price"]), 2) if btc_q else 0.0
+    btc_var = round(float(btc_q["change_percent"]), 2) if btc_q else 0.0
+    btc_brl = round(btc_usd * usd_buy, 2) if btc_usd else 0.0
+
+    if btc_brl > 0:
+        currencies["BTC"] = {
+            "name": "Bitcoin",
+            "buy": btc_brl,
+            "sell": btc_brl,
+            "variation": btc_var
+        }
+
+    bitcoin = {
+        "blockchain_info": {
+            "name": "Blockchain.info",
+            "format": ["USD", "en_US"],
+            "last": btc_usd,
+            "buy": btc_usd,
+            "sell": btc_usd,
+            "variation": btc_var
+        },
+        "mercadobitcoin": {
+            "name": "Mercado Bitcoin",
+            "format": ["BRL", "pt_BR"],
+            "last": btc_brl,
+            "buy": btc_brl,
+            "sell": btc_brl,
+            "variation": btc_var
+        }
+    }
+
+    logger.info(f"[Moedas Motor 2] Sucesso via Yahoo: USD={usd_buy} | EUR={currencies['EUR']['buy']} | BTC=${btc_usd}")
+    return currencies, bitcoin
+
+
 def fetch_yahoo_quote(symbol):
     """Busca cotação e variação via Yahoo Finance REST API."""
     try:
@@ -186,10 +263,12 @@ def fetch_yahoo_quote(symbol):
                 if current_price is not None and prev_close:
                     diff = current_price - prev_close
                     pct_change = round((diff / prev_close) * 100, 2) if prev_close else 0.0
+                    is_fx = str(symbol).endswith("=X")
+                    decimals = 4 if is_fx else 2
                     return {
-                        "price": round(float(current_price), 2),
-                        "prev_close": round(float(prev_close), 2),
-                        "change_price": round(float(diff), 2),
+                        "price": round(float(current_price), decimals),
+                        "prev_close": round(float(prev_close), decimals),
+                        "change_price": round(float(diff), decimals),
                         "change_percent": pct_change,
                         "volume": meta.get("regularMarketVolume", 0) or 0
                     }
@@ -489,19 +568,23 @@ def lambda_handler(event, context):
     logger.info(f"[market_updater v2.0] Iniciando execução — {datetime.now(BRT).strftime('%Y-%m-%d %H:%M:%S BRT')}")
 
     try:
-        # 1. Coleta Moedas & Cripto
+        # 1. Coleta Moedas & Cripto (Motor 1: AwesomeAPI -> Motor 2: Yahoo Finance -> Fallback)
         currencies, bitcoin = fetch_awesome_currencies()
         if not currencies:
-            logger.warning("AwesomeAPI indisponível. Ativando fallback resiliente para moedas...")
+            logger.warning("AwesomeAPI indisponível na AWS. Acionando Motor 2 (Yahoo Finance FX/Cripto)...")
+            currencies, bitcoin = fetch_yahoo_currencies()
+        if not currencies:
+            logger.error("Todos os motores de câmbio falharam. Usando fallback de emergência.")
             currencies = {
                 "source": "BRL",
-                "USD": {"name": "Dollar", "buy": 5.39, "sell": 5.40, "variation": 0.0},
-                "EUR": {"name": "Euro", "buy": 6.01, "sell": 6.02, "variation": 0.0},
-                "BTC": {"name": "Bitcoin", "buy": 440000.0, "sell": 440000.0, "variation": 0.0}
+                "USD": {"name": "Dollar", "buy": 5.75, "sell": 5.76, "variation": 0.0},
+                "EUR": {"name": "Euro", "buy": 6.15, "sell": 6.16, "variation": 0.0},
+                "GBP": {"name": "Pound Sterling", "buy": 7.30, "sell": None, "variation": 0.0},
+                "BTC": {"name": "Bitcoin", "buy": 265000.0, "sell": 265000.0, "variation": 0.0}
             }
             bitcoin = {
-                "blockchain_info": {"name": "Blockchain.info", "format": ["USD", "en_US"], "last": 81000.0, "buy": 81000.0, "sell": 81000.0, "variation": 0.0},
-                "mercadobitcoin": {"name": "Mercado Bitcoin", "format": ["BRL", "pt_BR"], "last": 440000.0, "buy": 440000.0, "sell": 440000.0, "variation": 0.0}
+                "blockchain_info": {"name": "Blockchain.info", "format": ["USD", "en_US"], "last": 46000.0, "buy": 46000.0, "sell": 46000.0, "variation": 0.0},
+                "mercadobitcoin": {"name": "Mercado Bitcoin", "format": ["BRL", "pt_BR"], "last": 265000.0, "buy": 265000.0, "sell": 265000.0, "variation": 0.0}
             }
 
         # 2. Coleta Índices e Ações
@@ -549,8 +632,8 @@ def lambda_handler(event, context):
                 "cdi": cdi_val,
                 "selic": selic_val,
                 "daily_factor": 0.0,
-                "selic_daily": round(selic_val + 0.15, 2),
-                "cdi_daily": round(cdi_val + 0.15, 2)
+                "selic_daily": selic_val,
+                "cdi_daily": cdi_val
             }
         ]
 
