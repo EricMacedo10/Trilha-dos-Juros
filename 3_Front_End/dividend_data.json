@@ -1,5 +1,5 @@
 {
-    "last_update": "27/12/2026 14:10",
+    "last_update": "28/12/2026 17:27",
     "items": [
         {
             "ticker": "BBDC3",
@@ -96,6 +96,14 @@
             "pagamento": "25/05/27",
             "tipo": "JCP",
             "valor": "R$  0,09"
+        },
+        {
+            "ticker": "RADL3",
+            "empresa": "Rd Saúde (raia Droga...Rd Saúde (raia Drogasil)",
+            "data_com": "09/12/26",
+            "pagamento": "25/05/27",
+            "tipo": "Rend. Trib.R$  -",
+            "valor": "R$  -"
         },
         {
             "ticker": "BALM3",
@@ -312,14 +320,6 @@
             "pagamento": "30/12/26",
             "tipo": "JCP",
             "valor": "R$  0,16"
-        },
-        {
-            "ticker": "VULC3",
-            "empresa": "Vulcabras",
-            "data_com": "16/12/26",
-            "pagamento": "29/12/26",
-            "tipo": "JCP",
-            "valor": "R$  0,10"
         }
     ]
 }
